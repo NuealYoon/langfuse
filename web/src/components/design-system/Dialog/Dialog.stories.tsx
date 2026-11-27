@@ -335,3 +335,135 @@ export const ScrollableBodyKeepsControlsAboveFooter = meta.story({
     await expect(lowerControl).toHaveFocus();
   },
 });
+
+export const Description = meta.story({
+  name: "(Test) Description",
+  render: () => (
+    <DialogController
+      renderDialog={() => (
+        <Dialog
+          title="Invite your team"
+          description="They get an email to join Acme."
+          text="Dialog body content."
+          actions={[{ label: "Continue", onClick: fn() }]}
+        />
+      )}
+    >
+      {({ openDialog }) => (
+        <button type="button" onClick={() => openDialog()}>
+          Open dialog
+        </button>
+      )}
+    </DialogController>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+
+    await expect(
+      await body.findByRole("dialog", { name: "Invite your team" }),
+    ).toHaveAccessibleDescription("They get an email to join Acme.");
+  },
+});
+
+export const ReturnsFocus = meta.story({
+  name: "(Test) Returns the focus to the opener on close",
+  render: () => (
+    <DialogController
+      renderDialog={() => (
+        <Dialog
+          title="Import prompts"
+          actions={[{ label: "Continue", onClick: fn() }]}
+        >
+          <Dialog.Body>
+            {/* An autofocused field takes the focus before the dialog's own autofocus runs. */}
+            <input aria-label="Prompt name" autoFocus />
+          </Dialog.Body>
+        </Dialog>
+      )}
+    >
+      {({ openDialog }) => (
+        <button type="button" onClick={() => openDialog()}>
+          Open dialog
+        </button>
+      )}
+    </DialogController>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const opener = canvas.getByRole("button", { name: "Open dialog" });
+
+    await userEvent.click(opener);
+    await userEvent.click(await body.findByRole("button", { name: "Cancel" }));
+
+    await waitFor(() => expect(opener).toHaveFocus());
+  },
+});
+
+function DialogHandOff() {
+  const [hasHandedOff, setHasHandedOff] = React.useState(false);
+  return (
+    <DialogController
+      renderDialog={() => (
+        <Dialog title="Invite your team">
+          <Dialog.Body>
+            <input aria-label="Email addresses" autoFocus />
+          </Dialog.Body>
+        </Dialog>
+      )}
+    >
+      {({ openDialog: openInviteDialog }) => (
+        <DialogController
+          renderDialog={({ closeDialog }) =>
+            // Gone at once when it hands off, as a dialog that opens another one is.
+            !hasHandedOff && (
+              <Dialog
+                title="Make this trace public?"
+                actions={[
+                  {
+                    label: "Invite instead",
+                    onClick: () => {
+                      setHasHandedOff(true);
+                      closeDialog();
+                      openInviteDialog();
+                    },
+                  },
+                ]}
+              >
+                <Dialog.Body>Anyone with the link can view it.</Dialog.Body>
+              </Dialog>
+            )
+          }
+        >
+          {({ openDialog }) => (
+            <button type="button" onClick={() => openDialog()}>
+              Open dialog
+            </button>
+          )}
+        </DialogController>
+      )}
+    </DialogController>
+  );
+}
+
+export const LeavesFocusInNextDialog = meta.story({
+  name: "(Test) Leaves the focus in a dialog that opened as it closed",
+  render: () => <DialogHandOff />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+    await userEvent.click(
+      await body.findByRole("button", { name: "Invite instead" }),
+    );
+    const field = await body.findByRole("textbox", { name: "Email addresses" });
+    // The closed dialog's focus return runs after its content unmounts.
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
+    expect(field).toHaveFocus();
+  },
+});
