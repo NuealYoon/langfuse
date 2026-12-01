@@ -55,7 +55,7 @@ const presentationEvents: Record<BrowserObject, ReadonlySet<string>> = {
 };
 
 export default createRule({
-  name: "restrict-browser-apis",
+  name: "no-impure-browser-apis",
   meta: {
     type: "problem",
     docs: { description: "Disallow ambient browser I/O in pure modules." },
@@ -73,7 +73,14 @@ export default createRule({
     ): BrowserObject | undefined {
       if (seen.has(node)) return undefined;
       seen.add(node);
-      if (node.type === AST_NODE_TYPES.ChainExpression) {
+      if (
+        node.type === AST_NODE_TYPES.ChainExpression ||
+        node.type === AST_NODE_TYPES.TSAsExpression ||
+        node.type === AST_NODE_TYPES.TSTypeAssertion ||
+        node.type === AST_NODE_TYPES.TSNonNullExpression ||
+        node.type === AST_NODE_TYPES.TSSatisfiesExpression ||
+        node.type === AST_NODE_TYPES.TSInstantiationExpression
+      ) {
         return getBrowserObject(node.expression, seen);
       }
       if (node.type === AST_NODE_TYPES.MemberExpression) {
@@ -97,6 +104,14 @@ export default createRule({
           definition.node.init
         )
           return getBrowserObject(definition.node.init, seen);
+        if (
+          definition?.type === "Parameter" &&
+          definition.name.type === AST_NODE_TYPES.Identifier &&
+          definition.name.parent.type === AST_NODE_TYPES.AssignmentPattern &&
+          definition.name.parent.left === definition.name
+        ) {
+          return getBrowserObject(definition.name.parent.right, seen);
+        }
         return undefined;
       }
       return browserGlobals.get(node.name);

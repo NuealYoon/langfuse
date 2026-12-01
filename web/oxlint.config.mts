@@ -361,7 +361,7 @@ export default defineConfig({
       jsPlugins: ["@repo/eslint-plugin"],
       rules: {
         "@repo/no-computed-imports": "error",
-        "@repo/restrict-browser-apis": "error",
+        "@repo/no-impure-browser-apis": "error",
         "no-restricted-globals": [
           "error",
           "fetch",
@@ -369,6 +369,11 @@ export default defineConfig({
           "WebSocket",
           "WebTransport",
           "EventSource",
+          "open",
+          "postMessage",
+          "BroadcastChannel",
+          "Worker",
+          "SharedWorker",
           "localStorage",
           "sessionStorage",
           "indexedDB",

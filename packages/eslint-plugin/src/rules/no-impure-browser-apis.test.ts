@@ -1,10 +1,10 @@
 import { RuleTester } from "@typescript-eslint/rule-tester";
 import * as parser from "@typescript-eslint/parser";
-import restrictBrowserApis from "./restrict-browser-apis.js";
+import noImpureBrowserApis from "./no-impure-browser-apis.js";
 
 const tester = new RuleTester({ languageOptions: { parser } });
 
-tester.run("restrict-browser-apis", restrictBrowserApis, {
+tester.run("no-impure-browser-apis", noImpureBrowserApis, {
   valid: [
     `containerRef.current?.querySelector("input")?.focus();`,
     `const viewport = window.visualViewport; viewport?.addEventListener("resize", update);`,
@@ -15,6 +15,8 @@ tester.run("restrict-browser-apis", restrictBrowserApis, {
     `const { activeElement } = document;`,
     `const browser = browser; browser.location;`,
     `const { location } = props.browser;`,
+    `function read(browser = window as Window) { return browser.innerWidth; }`,
+    `function read(window = props.browser) { return window.location; }`,
   ],
   invalid: [
     {
@@ -57,6 +59,14 @@ tester.run("restrict-browser-apis", restrictBrowserApis, {
     },
     {
       code: `navigator.sendBeacon("/log", data);`,
+      errors: [{ messageId: "browser" }],
+    },
+    {
+      code: `(window as Window).localStorage.setItem("key", value);`,
+      errors: [{ messageId: "browser" }],
+    },
+    {
+      code: `const send = (browser = navigator) => browser.sendBeacon("/log", data);`,
       errors: [{ messageId: "browser" }],
     },
     {
