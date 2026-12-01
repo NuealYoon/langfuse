@@ -53,21 +53,21 @@ describe("buildComponentRelationshipGraph", () => {
           label: "Button",
           kind: "component",
           group: null,
-          paths: ["Button/Button.tsx"],
+          paths: ["Button/Button.pure.tsx"],
         },
         {
           id: "Dialog",
           label: "Dialog",
           kind: "component",
           group: null,
-          paths: ["Dialog/Dialog.tsx"],
+          paths: ["Dialog/Dialog.pure.tsx"],
         },
         {
           id: "Form",
           label: "Form",
           kind: "component",
           group: null,
-          paths: ["Form/Form.tsx"],
+          paths: ["Form/Form.pure.tsx"],
         },
       ],
       edges: [
@@ -86,7 +86,7 @@ describe("buildComponentRelationshipGraph", () => {
 
     expect(graph.nodes).toHaveLength(1);
     expect(graph.nodes[0]?.paths).toEqual([
-      "Button/Button.tsx",
+      "Button/Button.pure.tsx",
       "Button/components/ButtonIcon.tsx",
     ]);
   });
@@ -117,6 +117,28 @@ describe("buildComponentRelationshipGraph", () => {
         source: "Table / createTextTableColumn",
         target: "Table / EmptyValue",
       },
+    ]);
+  });
+
+  it("merges a wrapper and its pure implementation into the story node", () => {
+    const root = "../../src/components/design-system";
+    const column = "table/columns/createTextTableColumn";
+    const graph = buildComponentRelationshipGraph({
+      [`${root}/${column}.tsx`]:
+        'export { createTextTableColumn } from "./createTextTableColumn.pure";',
+      [`${root}/${column}.pure.tsx`]:
+        'import { Button } from "../../Button/Button.pure";',
+      [`${root}/Button/Button.pure.tsx`]: "export {};",
+    });
+    const id = componentIdForDesignSystemStory(`${root}/${column}.stories.tsx`);
+
+    expect(graph.nodes).toHaveLength(2);
+    expect(graph.nodes.find((node) => node.id === id)?.paths).toEqual([
+      `${column}.tsx`,
+      `${column}.pure.tsx`,
+    ]);
+    expect(graph.edges).toEqual([
+      { id: `${id}->Button`, source: id, target: "Button" },
     ]);
   });
 

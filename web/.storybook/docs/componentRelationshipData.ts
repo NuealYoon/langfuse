@@ -80,7 +80,8 @@ function componentId(path: string) {
   const subject =
     segments.find((segment) => /^[A-Z]/.test(segment)) ?? segments.at(-1);
   if (!subject) return group;
-  return `${group} / ${subject.replace(SOURCE_FILE_PATTERN, "")}`;
+  const name = subject.replace(SOURCE_FILE_PATTERN, "").replace(/\.pure$/, "");
+  return `${group} / ${name}`;
 }
 
 export const COMPONENT_RELATIONSHIP_STORY_TAG = "component-relationships";
@@ -101,7 +102,7 @@ function nodeGroup(path: string) {
 }
 
 function nodeKind(path: string) {
-  if (path.endsWith("/constants.ts")) return "constants" as const;
+  if (/\/constants(?:\.pure)?\.ts$/.test(path)) return "constants" as const;
   if (path.startsWith("internal/")) return "internal" as const;
   if (path.startsWith("factories/") || path.startsWith("table/columns/")) {
     return "function" as const;
