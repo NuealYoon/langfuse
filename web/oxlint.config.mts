@@ -2,7 +2,9 @@ import baseConfig from "@repo/oxlint-config/next";
 import { globSync } from "node:fs";
 import { defineConfig } from "oxlint";
 
-const pureTrustedImports = [
+// These external entry points support presentation without requiring app data
+// or services. Review additions at the entry-point level, not the package level.
+const PURE_TRUSTED_IMPORTS = [
   "react",
   "react-dom",
   "react/jsx-runtime",
@@ -60,11 +62,23 @@ const pureTrustedImports = [
   "react18-json-view/src/dark.css",
 ];
 
-const pureFiles = "**/*.pure.{ts,tsx}";
-const storyFiles = "**/*.{story,stories}.{ts,tsx,js,jsx,mjs,cjs}";
-const trustedWorkspaceImports = ["@langfuse/icons"];
-const trustedStoryImports = ["storybook/test", "vitest/browser"];
-const purityPolicies = ["pure", "story"].map((category) => {
+const PURE_FILES = "**/*.pure.{ts,tsx}";
+const STORY_FILES = "**/*.{story,stories}.{ts,tsx,js,jsx,mjs,cjs}";
+
+// A `.pure` module should be usable with fixture data and explicit callbacks,
+// without booting the app or loading its data-fetching, authentication, or other
+// services. Check every pure module's runtime imports so that a chain of pure
+// modules cannot silently pull those dependencies into a story.
+//
+// Runtime imports must resolve to another checked pure module, a CSS module, or
+// an approved package entry point. Reject unknown and out-of-web local targets
+// because their purity is not checked here. Type-only imports are exempt because
+// they disappear at runtime.
+//
+// Apply the same boundary to stories so they exercise the presentational code
+// used by the app. Stories additionally get access to Storybook setup and test
+// helpers to supply providers, fixtures, and interaction assertions.
+const PURITY_POLICIES = ["pure", "story"].map((category) => {
   const isStory = category === "story";
   const allowedCategories = [
     "pure",
@@ -72,9 +86,9 @@ const purityPolicies = ["pure", "story"].map((category) => {
     ...(isStory ? ["storybook-support"] : []),
   ];
   const trustedImports = [
-    ...pureTrustedImports,
-    ...trustedWorkspaceImports,
-    ...(isStory ? trustedStoryImports : []),
+    ...PURE_TRUSTED_IMPORTS,
+    "@langfuse/icons",
+    ...(isStory ? ["storybook/test", "vitest/browser"] : []),
   ];
 
   return {
@@ -85,7 +99,7 @@ const purityPolicies = ["pure", "story"].map((category) => {
         // points are exempt; a pure-looking file outside web is not linted here.
         dependency: {
           kind: "value",
-          source: `!${trustedWorkspaceImports[0]}`,
+          source: "!@langfuse/icons",
         },
         to: [
           { module: { origin: "local" }, file: { isUnknown: true } },
@@ -267,8 +281,8 @@ export default defineConfig({
       },
     ],
     "boundaries/files": [
-      { category: "pure", pattern: pureFiles },
-      { category: "story", pattern: storyFiles },
+      { category: "pure", pattern: PURE_FILES },
+      { category: "story", pattern: STORY_FILES },
       { category: "css-module", pattern: "**/*.module.css" },
       {
         category: "storybook-support",
@@ -333,7 +347,7 @@ export default defineConfig({
       },
     },
     {
-      files: [storyFiles],
+      files: [STORY_FILES],
       jsPlugins: ["eslint-plugin-storybook"],
       rules: {
         "react/rules-of-hooks": "off",
@@ -357,7 +371,7 @@ export default defineConfig({
       },
     },
     {
-      files: [pureFiles],
+      files: [PURE_FILES],
       jsPlugins: ["@repo/eslint-plugin"],
       rules: {
         "@repo/no-computed-imports": "error",
@@ -387,7 +401,7 @@ export default defineConfig({
       },
     },
     {
-      files: [storyFiles],
+      files: [STORY_FILES],
       jsPlugins: ["@repo/eslint-plugin"],
       rules: {
         "@repo/no-computed-imports": "error",
@@ -690,7 +704,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["src/**/*.{ts,tsx,js,jsx}", pureFiles, storyFiles],
+      files: ["src/**/*.{ts,tsx,js,jsx}", PURE_FILES, STORY_FILES],
       jsPlugins: ["eslint-plugin-boundaries"],
       rules: {
         "boundaries/dependencies": [
@@ -700,7 +714,7 @@ export default defineConfig({
             checkAllOrigins: true,
             checkUnknownLocals: true,
             checkInternals: true,
-            policies: [...componentPrivacyPolicies, ...purityPolicies],
+            policies: [...componentPrivacyPolicies, ...PURITY_POLICIES],
           },
         ],
       },
@@ -710,7 +724,7 @@ export default defineConfig({
       // privacy policies. The import ban stays on non-story design-system files.
       // Stories are excluded here and still get privacy from the override above.
       files: ["src/components/design-system/**/*.{ts,tsx}"],
-      excludeFiles: [storyFiles],
+      excludeFiles: [STORY_FILES],
       jsPlugins: ["eslint-plugin-boundaries"],
       rules: {
         "boundaries/dependencies": [
@@ -741,7 +755,7 @@ export default defineConfig({
                   "Design-system files must not import from the outer `src/components` tree or from `src/features`.",
               },
               ...componentPrivacyPolicies,
-              ...purityPolicies,
+              ...PURITY_POLICIES,
             ],
           },
         ],
