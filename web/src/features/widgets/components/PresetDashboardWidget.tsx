@@ -17,7 +17,7 @@ import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePos
 import {
   DataCard,
   type DataCardActions,
-} from "@/src/components/design-system/DataCard/DataCard.pure";
+} from "@/src/components/design-system/DataCard/DataCard";
 
 /**
  * A "preset" dashboard placement: renders a registered curated component by

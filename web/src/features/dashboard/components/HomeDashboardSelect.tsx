@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 
 export function HomeDashboardSelect({
   options,

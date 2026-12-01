@@ -10,13 +10,13 @@ import {
 import { useState, useEffect } from "react";
 import { Button } from "@/src/components/ui/button";
 import { api } from "@/src/utils/api";
-import { Progress } from "@/src/components/design-system/Progress/Progress.pure";
+import { Progress } from "@/src/components/design-system/Progress/Progress";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { DialogBody, DialogFooter } from "@/src/components/ui/dialog";
 import { CsvImportValidationError } from "./CsvImportValidationError";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
 import { Label } from "@/src/components/ui/label";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { InfoIcon, GripVertical } from "@langfuse/icons";
 import { useCsvMapping } from "@/src/features/datasets/hooks/useCsvMapping";
 import { useCsvDragAndDrop } from "@/src/features/datasets/hooks/useCsvDragAndDrop";

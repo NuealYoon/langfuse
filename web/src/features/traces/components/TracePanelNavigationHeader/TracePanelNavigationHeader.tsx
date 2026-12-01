@@ -17,10 +17,10 @@ import { useTraceData } from "@/src/features/traces/contexts/TraceDataProvider";
 import { useTraceGraphData } from "@/src/features/traces/contexts/TraceGraphDataProvider";
 import { useTracePresentation } from "@/src/features/traces/contexts/TracePresentationProvider";
 import { type GraphUnavailableReason } from "@/src/features/traces/fns/graphAvailability";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { Command, CommandInput } from "@/src/components/ui/command";
 import { Button } from "@/src/components/ui/button";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import {
   ChevronDown,
   FoldVertical,

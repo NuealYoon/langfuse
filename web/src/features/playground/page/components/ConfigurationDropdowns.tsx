@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Button } from "@/src/components/ui/button";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Wrench, Braces, Variable, type IconComponent } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import {
   Popover,
   PopoverContent,

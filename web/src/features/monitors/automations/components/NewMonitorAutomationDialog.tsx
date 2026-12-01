@@ -4,9 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { type ActionTypes } from "@langfuse/shared";
 import { type PagerDutyTestEventState } from "@/src/features/pagerduty/hooks/usePagerDutyTestEvent";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { Form } from "@/src/components/design-system/Form/Form.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Form } from "@/src/components/design-system/Form/Form";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 import { GitHubDispatchActionFields } from "./GitHubDispatchActionFields";
 import { PagerDutyActionFields } from "./PagerDutyActionFields";
 import { SlackActionFields, type SlackFieldsState } from "./SlackActionFields";

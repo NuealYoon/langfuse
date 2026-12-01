@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import { useState } from "react";
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { type BulkDatasetItemValidationError } from "@langfuse/shared";
 
 type CsvImportValidationErrorProps = {

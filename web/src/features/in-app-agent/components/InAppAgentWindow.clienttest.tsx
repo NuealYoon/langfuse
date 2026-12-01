@@ -9,7 +9,7 @@ import {
 import { ScanSearch } from "@langfuse/icons";
 import { InAppAgentRunStatus } from "@langfuse/shared/in-app-agent";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import {
   InAppAgentWindow,
   type InAppAgentWindowProps,

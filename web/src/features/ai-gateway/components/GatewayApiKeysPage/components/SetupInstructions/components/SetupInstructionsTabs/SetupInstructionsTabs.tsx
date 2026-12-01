@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Braces, SquareTerminal, type IconComponent } from "@langfuse/icons";
 import { SiClaude, SiGithubcopilot, SiOpenai } from "@langfuse/icons/si";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import type { AgentSetupInstructions } from "@/src/features/ai-gateway/types/agentSetupInstructions";
 import { AgentInstructionsPanel } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/AgentInstructionsPanel";
 import {

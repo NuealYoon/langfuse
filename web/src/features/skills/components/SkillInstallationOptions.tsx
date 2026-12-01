@@ -1,8 +1,8 @@
 import { useId, useState, type ChangeEvent } from "react";
 import { SkillNameSchema } from "@langfuse/shared";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
 import { CopyAgentPromptPanel } from "./CopyAgentPromptPanel";
 import { SkillCliSelector } from "./SkillCliSelector";
 import { shellQuote } from "../utils/shellQuote";

@@ -24,21 +24,21 @@ import {
 import Page from "@/src/components/layouts/Page";
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";
 import { Button } from "@/src/components/ui/button";
-import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button.pure";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar";
 import { SplashScreen } from "@/src/components/ui/SplashScreen";
 import {
   Table,
   type AsyncTableData,
 } from "@/src/components/design-system/table/Table";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn";
 import {
   DataTableControls,
   DataTableControlsProvider,
@@ -51,7 +51,7 @@ import { toObservedOptions } from "@/src/features/search-bar/lib/observed-option
 import { useFullTextSearch } from "@/src/features/search-bar/hooks/useFullTextSearch";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { api } from "@/src/utils/api";
 import { type RouterOutput } from "@/src/utils/types";

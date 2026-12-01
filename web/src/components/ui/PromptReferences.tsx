@@ -6,7 +6,7 @@ import {
   isValidVariableName,
   type ParsedPromptDependencyTag,
 } from "@langfuse/shared";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
 import { cn } from "@/src/utils/tailwind";
 import { FileCode } from "@langfuse/icons";

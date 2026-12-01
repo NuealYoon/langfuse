@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { FlaskConical } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { Textarea } from "@/src/components/ui/textarea";
 import {
   ConnectionTestStatus,

@@ -9,7 +9,7 @@ import { StringParam, useQueryParam } from "use-query-params";
 /* eslint-disable @repo/no-style-props */
 import { cn } from "@/src/utils/tailwind";
 import { ErrorPage } from "@/src/components/ErrorPage";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 import { IOPreview } from "@/src/features/traces/components/IOPreview/IOPreview";
 import { JsonSkeleton } from "@/src/components/ui/CodeJsonViewer";
 import { DetailPageNav } from "@/src/features/navigate-detail-pages/DetailPageNav";
@@ -39,7 +39,7 @@ import { Button } from "@/src/components/ui/button";
 import { getCommentDrawerInitialStateFromUrl } from "@/src/features/comments/CommentDrawerController";
 import { useSession } from "next-auth/react";
 import { Download, MoreVertical, Webhook } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import Page from "@/src/components/layouts/Page";
 import {
@@ -99,8 +99,8 @@ import { SessionDeleteViewDialog } from "@/src/features/sessions/SessionDeleteVi
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { ConnectedSessionCustomizationDialog } from "@/src/features/sessions/SessionCustomizationDialog/ConnectedSessionCustomizationDialog";
 import { default as useIsFeatureEnabled } from "@/src/features/feature-flags/hooks/useIsFeatureEnabled";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import { useSessionHeaderMenuItems } from "@/src/features/sessions/useSessionHeaderMenuItems";
 import { useIsMobile } from "@/src/hooks/use-mobile";
 import { useStore } from "zustand";

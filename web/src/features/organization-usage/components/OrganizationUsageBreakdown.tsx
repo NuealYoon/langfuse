@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { DownloadIcon } from "@langfuse/icons";
 
 import { Card } from "@/src/components/ui/card";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { TimeRangePicker } from "@/src/components/date-picker";
 import { downloadChartDataCsv } from "@/src/features/widgets/chart-library/downloadChartDataCsv";
 import { useVerticalBarChartTimeSeries } from "@/src/features/widgets/chart-library/useVerticalBarChartTimeSeries";
@@ -12,7 +12,7 @@ import { DEFAULT_MAX_RENDERED_SERIES } from "@/src/features/widgets/chart-librar
 import {
   VisualizationFrame,
   type Visualization,
-} from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame.pure";
+} from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame";
 import {
   useLargeDatasetGuard,
   LARGE_DATASET_CONFIRMATION,

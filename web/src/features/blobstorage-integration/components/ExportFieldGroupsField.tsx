@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useFormState, useWatch } from "react-hook-form";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import {
   FormDescription,
   FormField,

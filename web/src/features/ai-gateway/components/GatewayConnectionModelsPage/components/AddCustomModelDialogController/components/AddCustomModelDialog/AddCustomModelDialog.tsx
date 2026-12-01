@@ -1,10 +1,10 @@
 import { type ChangeEvent, useState } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { FormField } from "@/src/components/design-system/FormField/FormField.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { FormField } from "@/src/components/design-system/FormField/FormField";
+import { Input } from "@/src/components/design-system/Input/Input";
 import {
   ConnectionSelect,
   type ConnectionSelectOption,

@@ -29,7 +29,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/src/components/ui/popover";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import {
   DropdownMenuController,
   DropdownMenuItem,

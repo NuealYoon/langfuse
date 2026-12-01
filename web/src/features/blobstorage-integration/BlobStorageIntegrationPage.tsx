@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import Header from "@/src/components/layouts/header";
 import ContainerPage from "@/src/components/layouts/ContainerPage";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
 import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { IntegrationSettingsSkeleton } from "@/src/features/analytics-integrations/components/IntegrationSettingsSkeleton";

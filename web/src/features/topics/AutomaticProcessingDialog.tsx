@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
 import { Slider } from "@/src/components/ui/Slider";
 import { TOPIC_SETUP_BACKFILL_DAYS } from "./topic-setup-flow";
 

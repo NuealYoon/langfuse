@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { Check, Globe } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import {
   Command,
   CommandEmpty,

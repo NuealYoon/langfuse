@@ -1,5 +1,5 @@
 /* eslint-disable @repo/component-file-structure */
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
 import { Label } from "@/src/components/ui/label";
 import { SidebarNavItem } from "@/src/components/nav/SidebarNavItem";
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";

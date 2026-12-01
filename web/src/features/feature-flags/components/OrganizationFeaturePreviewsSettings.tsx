@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 
 import Header from "@/src/components/layouts/header";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,7 +16,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/src/components/ui/alert-dialog";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { Card } from "@/src/components/ui/card";
 import {
   featurePreviewFlags,

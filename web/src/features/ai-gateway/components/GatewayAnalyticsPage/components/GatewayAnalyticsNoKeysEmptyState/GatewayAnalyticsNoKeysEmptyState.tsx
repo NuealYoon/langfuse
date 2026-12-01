@@ -5,7 +5,7 @@ import {
   TextAlignStart,
 } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { GatewayTrafficDiagram } from "@/src/features/ai-gateway/components/GatewayPlaceholder/GatewayTrafficDiagram";
 import { GatewayPlaceholder } from "@/src/features/ai-gateway/components/GatewayPlaceholder/GatewayPlaceholder";
 

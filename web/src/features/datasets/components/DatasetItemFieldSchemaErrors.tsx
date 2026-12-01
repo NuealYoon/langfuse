@@ -1,4 +1,4 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 
 type DatasetError = {
   datasetId: string;

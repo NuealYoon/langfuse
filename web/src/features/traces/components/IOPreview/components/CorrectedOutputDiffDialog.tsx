@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-deprecated, @typescript-eslint/no-use-before-define -- Legacy UI usage retained during migration to design-system components. */
 import React from "react";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { Button } from "@/src/components/ui/button";
 import {
   Dialog,

@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { useResetGatewayBudget } from "@/src/features/ai-gateway/hooks/useResetGatewayBudget";
 import type { AiGatewayEventMap } from "@/src/features/ai-gateway/types/aiGatewayAnalytics";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";

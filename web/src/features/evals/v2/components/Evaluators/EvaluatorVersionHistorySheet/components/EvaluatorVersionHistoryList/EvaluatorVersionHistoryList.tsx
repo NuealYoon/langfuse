@@ -5,7 +5,7 @@ import {
 import { formatDistanceToNowStrict } from "date-fns";
 import { RotateCcw } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
 import { CollapsibleCard } from "@/src/components/CollapsibleCard/CollapsibleCard";
 import {

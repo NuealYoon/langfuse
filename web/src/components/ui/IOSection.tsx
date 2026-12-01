@@ -9,11 +9,11 @@ import {
 } from "@langfuse/icons";
 import Link from "next/link";
 import { Button } from "@/src/components/ui/button";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import { cn } from "@/src/utils/tailwind";
 
 /** An icon button in the section header. */

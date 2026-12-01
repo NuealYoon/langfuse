@@ -1,6 +1,6 @@
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { GitCompareArrows, X } from "@langfuse/icons";
 import {
   describeScoreComparisonFilter,

@@ -1,7 +1,7 @@
 import { SquareArrowOutUpRight } from "@langfuse/icons";
 import { type SystemRole } from "@langfuse/shared/src/db";
 
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { SelectItem } from "@/src/components/ui/select";
 import {
   roleDisplay,

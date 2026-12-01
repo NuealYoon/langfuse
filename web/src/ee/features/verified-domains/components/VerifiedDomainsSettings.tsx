@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Button } from "@/src/components/design-system/Button/Button";
 import Header from "@/src/components/layouts/header";
 import { useHasEntitlement } from "@/src/features/entitlements/hooks";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";

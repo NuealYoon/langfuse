@@ -24,7 +24,7 @@ import { type WithStringifiedMetadata } from "@/src/utils/clientSideDomainTypes"
 import { EntityTitle } from "@/src/components/EntityTitle";
 import { DetailViewHeaderShell } from "@/src/features/traces/components/DetailViewHeaderShell";
 import { DetailViewHeaderTitleRow } from "@/src/features/traces/components/DetailViewHeaderTitleRow";
-import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
+import { Metric } from "@/src/components/design-system/Metric/Metric";
 import { cn } from "@/src/utils/tailwind";
 import { ConnectedDetailHeaderActionsMenuController } from "@/src/features/traces/components/ConnectedDetailHeaderActionsMenuController";
 import { AnnotateDrawerController } from "@/src/features/scores/components/AnnotateDrawerController";
@@ -50,8 +50,8 @@ import {
   PlusIcon,
   SquarePen,
 } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 
 export interface TraceDetailViewHeaderProps {

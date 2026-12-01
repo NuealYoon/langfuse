@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput.pure";
+import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 
 /**

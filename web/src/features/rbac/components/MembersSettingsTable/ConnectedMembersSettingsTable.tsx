@@ -10,7 +10,7 @@ import {
 import { type Role } from "@langfuse/shared";
 import { organizationRoleAccessRights } from "@langfuse/shared/rbac";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import useSessionStorage from "@/src/components/useSessionStorage";
 import { env } from "@/src/env.mjs";

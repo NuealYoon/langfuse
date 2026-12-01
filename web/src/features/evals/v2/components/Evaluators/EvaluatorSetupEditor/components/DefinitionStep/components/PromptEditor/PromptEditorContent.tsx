@@ -31,13 +31,10 @@ import { CSS } from "@dnd-kit/utilities";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import {
-  Badge,
-  BadgeShell,
-} from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge, BadgeShell } from "@/src/components/design-system/Badge/Badge";
 import { TextActionButton } from "@/src/components/TextActionButton/TextActionButton";
 import { Button } from "@/src/components/ui/button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 import { splitStringByMediaReferences } from "@/src/components/ui/media/mediaUtils.pure";
 import {

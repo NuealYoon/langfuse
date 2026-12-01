@@ -1,5 +1,5 @@
 import { Unlink } from "@langfuse/icons";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 
 export interface SlackDisconnectDialogProps {
   isPending: boolean;

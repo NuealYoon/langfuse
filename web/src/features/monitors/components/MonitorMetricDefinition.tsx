@@ -10,7 +10,7 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { Label } from "@/src/components/ui/label";
-import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown.pure";
+import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown";
 import { CompactConnectorRow } from "@/src/features/filters/components/CompactConnectorRow";
 import { CompactPickerButton } from "@/src/features/filters/components/CompactPickerButton";
 import { ConnectedMetricsFilterBuilder } from "@/src/features/metrics/components/ConnectedMetricsFilterBuilder";

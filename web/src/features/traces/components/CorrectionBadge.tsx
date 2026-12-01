@@ -1,4 +1,4 @@
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
 
 /**
  * Presence-only chip for a CORRECTION score. Same BadgeShell density as

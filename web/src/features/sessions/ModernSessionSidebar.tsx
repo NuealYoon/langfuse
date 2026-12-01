@@ -15,7 +15,7 @@ import {
 } from "@langfuse/icons";
 import { type FilterState } from "@langfuse/shared";
 
-import { renderFilterIcon } from "@/src/components/ItemBadge.pure";
+import { renderFilterIcon } from "@/src/components/ItemBadge";
 import { SessionVirtualizedRow } from "@/src/features/sessions/SessionVirtualizedRow";
 import { type EventSessionTrace } from "@/src/features/sessions/sessionDetailPageTypes";
 import {
@@ -40,9 +40,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/src/components/ui/tooltip";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { InlineFilterState } from "@/src/features/filters/components/filter-builder";
-import { QueryTokens } from "@/src/components/design-system/QueryTokens/QueryTokens.pure";
+import { QueryTokens } from "@/src/components/design-system/QueryTokens/QueryTokens";
 import { deriveQueryTokens } from "@/src/features/search-bar/lib/fns/deriveQueryTokens";
 import { EVENTS_FIELD_REGISTRY } from "@/src/features/search-bar/lib/fields";
 import { filterStateToQueryText } from "@/src/features/search-bar/lib/filter-state-to-query";

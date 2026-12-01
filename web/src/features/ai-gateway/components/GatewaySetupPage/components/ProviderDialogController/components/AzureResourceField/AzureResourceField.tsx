@@ -1,4 +1,4 @@
-import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Input } from "@/src/components/design-system/Input/Input";
 import { FieldHeader } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/ProviderDialogController/components/FieldHeader";
 import {
   isAzureProjectName,

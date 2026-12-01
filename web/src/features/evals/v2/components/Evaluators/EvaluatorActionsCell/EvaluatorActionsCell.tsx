@@ -8,7 +8,7 @@ import {
 } from "@langfuse/icons";
 
 import { Button } from "@/src/components/ui/button";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 
 export function EvaluatorActionsCell({

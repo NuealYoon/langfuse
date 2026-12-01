@@ -14,9 +14,9 @@ import {
   DataTableControlsProvider,
 } from "@/src/components/table/data-table-controls";
 import { StickySearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
-import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn.pure";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { getUsersFilterConfig } from "@/src/features/filters/config/users-config";
 import {

@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
-import { Callout } from "@/src/components/design-system/Callout/Callout.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Callout } from "@/src/components/design-system/Callout/Callout";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { useSkillHasRecentUsage } from "@/src/features/skills/hooks/useSkillHasRecentUsage";
 import { TraceSkillDialog } from "./TraceSkillDialog";
 

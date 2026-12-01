@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
 
 export function DeleteMonitorDialogController({
   children,

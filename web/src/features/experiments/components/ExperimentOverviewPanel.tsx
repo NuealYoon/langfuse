@@ -1,4 +1,4 @@
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
 import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 import { useState } from "react";
 import Link from "next/link";

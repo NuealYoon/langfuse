@@ -1,5 +1,5 @@
 /* eslint-disable @repo/no-style-props */
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
 import {
   extractTimeSeriesData,
   fillMissingValuesAndTransform,

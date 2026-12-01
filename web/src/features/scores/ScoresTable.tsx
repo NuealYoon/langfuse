@@ -15,12 +15,12 @@ import {
   DataTableControlsProvider,
   DataTableControls,
 } from "@/src/components/table/data-table-controls";
-import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn.pure";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { SearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
@@ -67,7 +67,7 @@ import { api } from "@/src/utils/api";
 import { TableHeaderControls } from "@/src/components/table/TableHeaderControls";
 
 import type { RouterOutput } from "@/src/utils/types";
-import { default as TagList } from "@/src/features/tag/components/TagList.pure";
+import { default as TagList } from "@/src/features/tag/components/TagList";
 import { cn } from "@/src/utils/tailwind";
 import { BatchExportTableButton } from "@/src/components/BatchExportTableButton";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
@@ -87,7 +87,7 @@ import { useHasEntitlement } from "@/src/features/entitlements/hooks";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { useTableViewManager } from "@/src/components/table/table-view-presets/hooks/useTableViewManager";
 import { useTableViewFilterChange } from "@/src/components/table/table-view-presets/hooks/useTableViewFilterChange";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
 import { usePaginationState } from "@/src/hooks/usePaginationState";
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";
 import {

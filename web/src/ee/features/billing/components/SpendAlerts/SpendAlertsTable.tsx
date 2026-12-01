@@ -4,9 +4,9 @@ import { formatDistanceToNow } from "date-fns";
 import { TableCard } from "@/src/components/TableCard/TableCard";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { costFormatter } from "@/src/utils/numbers.pure";
 
 export type SpendAlertRow = Pick<

@@ -4,8 +4,8 @@ import {
   type ReactNode,
 } from "react";
 import { X } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { cn } from "@/src/utils/tailwind";
 
 type FacetHeaderProps = Pick<

@@ -3,8 +3,8 @@ import type PageHeader from "@/src/components/layouts/page-header";
 import {
   DropdownMenu,
   type DropdownMenuItemDefinition,
-} from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
-import { ControlledDropdownMenu } from "@/src/components/design-system/ControlledDropdownMenu/ControlledDropdownMenu.pure";
+} from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { ControlledDropdownMenu } from "@/src/components/design-system/ControlledDropdownMenu/ControlledDropdownMenu";
 import { HeaderActionButton } from "@/src/components/HeaderActionButton";
 import { EntityTitle } from "@/src/components/EntityTitle";
 import { EntityTitleTabs } from "@/src/components/EntityTitleTabs";
@@ -19,20 +19,20 @@ import {
   Loader2,
 } from "@langfuse/icons";
 import { assertUnreachable } from "@/src/utils/types";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 import { ScoreBadge } from "@/src/components/ScoreBadge/ScoreBadge";
 import { CorrectionBadge } from "@/src/features/traces/components/CorrectionBadge";
-import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip.pure";
-import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList.pure";
+import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip";
+import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList";
 import { OverflowCountBadge } from "@/src/components/OverflowCountBadge";
 import { Input } from "@/src/components/ui/input";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
 import { CollapsibleBadgeRow } from "@/src/features/traces/components/CollapsibleBadgeRow";
 import { CostBadge } from "@/src/features/traces/components/ObservationMetadataBadgesTooltip";
 import { UsageCostWarningBadge } from "@/src/features/traces/components/UsageCostWarningBadge";

@@ -23,9 +23,9 @@ import {
   FileCode2,
   FileText,
 } from "@langfuse/icons";
-import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import {
   Collapsible,
   CollapsibleContent,

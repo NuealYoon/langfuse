@@ -11,7 +11,7 @@ import { StringParam, useQueryParam, withDefault } from "use-query-params";
 import { DetailPageNav } from "@/src/features/navigate-detail-pages/DetailPageNav";
 import { default as SessionsTable } from "@/src/features/sessions/SessionsTable";
 import { cn } from "@/src/utils/tailwind";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { ActionButton } from "@/src/components/ActionButton";
 import { LayoutDashboard } from "@langfuse/icons";
 import Page from "@/src/components/layouts/Page";

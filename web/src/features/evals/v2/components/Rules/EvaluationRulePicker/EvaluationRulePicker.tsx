@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { Check, Plus } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import {
   Command,
   CommandEmpty,

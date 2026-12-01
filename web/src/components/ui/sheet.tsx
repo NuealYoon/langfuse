@@ -10,8 +10,8 @@ import { cn } from "@/src/utils/tailwind";
 import {
   LayerContainerProvider,
   useLayerContainer,
-} from "@/src/context/LayerContext/LayerContext.pure";
-import { PopoverLayerProvider } from "@/src/context/LayerContext/PopoverLayerProvider.pure";
+} from "@/src/context/LayerContext/LayerContext";
+import { PopoverLayerProvider } from "@/src/context/LayerContext/PopoverLayerProvider";
 
 const Sheet = SheetPrimitive.Root;
 

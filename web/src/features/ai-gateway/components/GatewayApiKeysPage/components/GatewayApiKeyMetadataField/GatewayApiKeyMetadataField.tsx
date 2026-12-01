@@ -1,11 +1,11 @@
 import { Plus, Trash2 } from "@langfuse/icons";
 import { useController, useFieldArray, type Control } from "react-hook-form";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
-import { FormField } from "@/src/components/design-system/FormField/FormField.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { FormField } from "@/src/components/design-system/FormField/FormField";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Input } from "@/src/components/design-system/Input/Input";
 import type { EditableGatewayApiKeyFields } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/types/editableGatewayApiKeyFieldsSchema";
 
 const EMPTY_METADATA_FIELD = { key: "", value: "" };

@@ -1,6 +1,6 @@
 import { PanelLeft } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { APP_SIDEBAR_ID } from "@/src/features/app-shell/constants/sidebarDom";
 import {
   useAppShellSidebar,

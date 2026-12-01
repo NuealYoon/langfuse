@@ -1,7 +1,7 @@
 import { Plus } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { DisabledActionTooltip } from "@/src/components/design-system/DisabledActionTooltip/DisabledActionTooltip.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { DisabledActionTooltip } from "@/src/components/design-system/DisabledActionTooltip/DisabledActionTooltip";
 
 type AddSectionButtonProps = {
   label: string;

@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary, react/no-unstable-nested-components */
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
 import { DataTable } from "@/src/components/table/data-table";
 import {
   type CustomHeights,
@@ -14,9 +14,9 @@ import {
 } from "@/src/components/table/data-table-controls";
 import { SearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import { default as useColumnOrder } from "@/src/features/column-visibility/hooks/useColumnOrder";
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
@@ -31,7 +31,7 @@ import { safeExtract } from "@/src/utils/map-utils";
 import { JobExecutionStatus, type Prisma } from "@langfuse/shared";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useQueryParams, withDefault, NumberParam } from "use-query-params";
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
 
 const jobExecutionStatusToStatus = {
   [JobExecutionStatus.COMPLETED]: "completed",

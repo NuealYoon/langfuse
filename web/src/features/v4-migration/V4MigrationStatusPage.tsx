@@ -9,7 +9,7 @@ import ContainerPage from "@/src/components/layouts/ContainerPage";
 import { Card } from "@/src/components/ui/card";
 import { Table } from "@/src/components/design-system/table/Table";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import {
   useCopyMigrationPrompt,
   useHasV4MigrationDeadline,

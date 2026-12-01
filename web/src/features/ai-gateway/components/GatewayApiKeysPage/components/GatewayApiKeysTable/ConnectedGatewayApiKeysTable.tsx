@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
 import type { OrderByState } from "@langfuse/shared";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { usePaginationState } from "@/src/hooks/usePaginationState";
 import { useOrderByState } from "@/src/features/orderBy/hooks/useOrderByState";

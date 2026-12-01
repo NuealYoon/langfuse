@@ -1,4 +1,4 @@
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
 import { type topicFilterParts } from "./topic-maps";
 
 /** A filter as a chip: muted column and operator, then the value. */

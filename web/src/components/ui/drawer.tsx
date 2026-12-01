@@ -5,7 +5,7 @@ import * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 
 import { cn } from "@/src/utils/tailwind";
-import { useLayerContainer } from "@/src/context/LayerContext/LayerContext.pure";
+import { useLayerContainer } from "@/src/context/LayerContext/LayerContext";
 import { type LayerName } from "@/src/context/LayerContext/layers.pure";
 import { useMediaQuery } from "react-responsive";
 import { cva } from "class-variance-authority";

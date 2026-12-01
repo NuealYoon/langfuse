@@ -5,7 +5,7 @@ import {
 } from "@langfuse/shared";
 import { RefreshCcw } from "@langfuse/icons";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 
 const DEFAULT_BLOCK_MESSAGE =
   "This evaluator is paused until its configuration is fixed.";

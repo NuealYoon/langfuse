@@ -4,7 +4,7 @@ import { Loader2, Sparkles } from "@langfuse/icons";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import textShimmerStyles from "@/src/components/ui/text-shimmer.module.css";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { cn } from "@/src/utils/tailwind";
 
 type AIAssistedInputProps = Pick<

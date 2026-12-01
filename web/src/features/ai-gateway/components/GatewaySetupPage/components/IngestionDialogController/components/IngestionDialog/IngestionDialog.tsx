@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import { IngestionSettingsFields } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionSettingsFields/IngestionSettingsFields";
 import { IngestionProjectAccessAlert } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionDialogController/components/IngestionDialog/components/IngestionProjectAccessAlert";
 import { IngestionSpendLimitsAlert } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionDialogController/components/IngestionDialog/components/IngestionSpendLimitsAlert";

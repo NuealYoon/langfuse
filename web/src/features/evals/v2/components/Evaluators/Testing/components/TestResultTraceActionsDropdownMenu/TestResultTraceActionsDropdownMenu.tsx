@@ -3,7 +3,7 @@ import { forwardRef, type ComponentProps } from "react";
 import { SquareArrowOutUpRight, MoreVertical } from "@langfuse/icons";
 
 import { Button } from "@/src/components/ui/button";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 
 export const TestResultTraceActionsTrigger = forwardRef<
   HTMLButtonElement,

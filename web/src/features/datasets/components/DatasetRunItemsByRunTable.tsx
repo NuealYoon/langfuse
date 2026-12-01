@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary, react/no-unstable-nested-components */
 import { DataTable } from "@/src/components/table/data-table";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
 import { api } from "@/src/utils/api";
 import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 import { usdFormatter } from "@/src/utils/numbers.pure";
@@ -24,8 +24,8 @@ import { TraceObservationIOCell } from "@/src/features/datasets/components/Trace
 import { datasetRunItemsTableColsWithOptions } from "@langfuse/shared";
 import { convertRunItemToItemsByRunUiTableRow } from "@/src/features/datasets/lib/convertRunItemDataToUiTableRow";
 import { type DatasetRunItemByRunRowData } from "@/src/features/datasets/lib/types";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
 import { useQueryFilterState } from "@/src/features/filters/hooks/useFilterState";
 import { useDebounce } from "@/src/hooks/useDebounce";
 

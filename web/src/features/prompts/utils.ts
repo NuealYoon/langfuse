@@ -1,5 +1,5 @@
 import { LATEST_PROMPT_LABEL, PRODUCTION_LABEL } from "@langfuse/shared";
-import { type LabelListItem } from "@/src/components/design-system/LabelList/LabelList.pure";
+import { type LabelListItem } from "@/src/components/design-system/LabelList/LabelList";
 
 export const isReservedPromptLabel = (label: string) => {
   return [PRODUCTION_LABEL, LATEST_PROMPT_LABEL].includes(label);

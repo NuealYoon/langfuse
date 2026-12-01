@@ -1,7 +1,7 @@
 import { type ChangeEvent } from "react";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
-import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput.pure";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput";
 import { type ExperimentFilterDraft } from "./experimentFilterEditing";
 import { type ExperimentFilterOptions } from "./experimentFilterTypes";
 

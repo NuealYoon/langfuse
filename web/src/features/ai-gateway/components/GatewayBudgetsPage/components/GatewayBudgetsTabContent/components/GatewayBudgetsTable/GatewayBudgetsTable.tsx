@@ -4,11 +4,11 @@ import {
   TableCard,
   type TableCardProps,
 } from "@/src/components/TableCard/TableCard";
-import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
-import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
+import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
+import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn";
 import type { TableProps } from "@/src/components/design-system/table/Table";
 import type { MultiSelect } from "@/src/components/table/data-table-toolbar";
 import type { RouterOutputs } from "@/src/utils/api";

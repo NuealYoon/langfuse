@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/src/components/ui/button";
 import { X, Trash, Plus } from "@langfuse/icons";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 import {
   type TableAction,
   type CustomDialogTableAction,
@@ -10,7 +10,7 @@ import {
 import { TableActionDialog } from "@/src/features/table/components/TableActionDialog";
 import { type BatchExportTableName } from "@langfuse/shared";
 import { numberFormatter } from "@/src/utils/numbers.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 
 type TableActionMenuProps = {
   projectId: string;

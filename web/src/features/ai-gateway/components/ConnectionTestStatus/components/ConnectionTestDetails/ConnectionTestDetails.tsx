@@ -1,9 +1,9 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Check, Copy } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
 import { useCopyToClipboard } from "@/src/hooks/useCopyToClipboard";
 
 /** Popover with the provider's answer to a failed test; the caller supplies the trigger. */

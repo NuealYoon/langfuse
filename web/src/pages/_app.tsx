@@ -98,7 +98,7 @@ import { InAppAiAgentProvider } from "@/src/features/in-app-agent/components/InA
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
 import { ScoreCacheProvider } from "@/src/features/scores/contexts/ScoreCacheProvider";
 import { CorrectionCacheProvider } from "@/src/features/corrections/contexts/CorrectionCacheProvider";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { V4_BETA_ENABLED_POSTHOG_PROPERTY } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import {
   getPostHogClientConfig,

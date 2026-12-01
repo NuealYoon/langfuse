@@ -3,7 +3,7 @@ import * as React from "react";
 import { api } from "@/src/utils/api";
 import { useRouter } from "next/router";
 import EvalLogTable from "@/src/features/evals/components/EvalLogTable";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
 import { DetailPageNav } from "@/src/features/navigate-detail-pages/DetailPageNav";
 import Page from "@/src/components/layouts/Page";
 import { LevelCountsDisplay } from "@/src/components/LevelCountsDisplay";
@@ -14,7 +14,7 @@ import {
   validateEvaluatorFiltersForTarget,
 } from "@langfuse/shared";
 import { useLazyEvaluatorExecutionCounts } from "@/src/features/evals/hooks/useLazyEvaluatorExecutionCounts";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 
 export const EvaluatorDetail = () => {
   const router = useRouter();

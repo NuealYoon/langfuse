@@ -1,4 +1,4 @@
-import { Progress } from "@/src/components/design-system/Progress/Progress.pure";
+import { Progress } from "@/src/components/design-system/Progress/Progress";
 import type { GatewaySpendBudgetInterval } from "@/src/features/ai-gateway/constants/gatewaySpendBudgetIntervalOptions";
 import { formatGatewaySpendBudgetResetsAt } from "@/src/features/ai-gateway/fns/formatGatewaySpendBudgetResetsAt";
 import {

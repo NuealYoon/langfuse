@@ -1,4 +1,4 @@
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { TeamInviteFailuresAlert } from "@/src/features/ai-gateway/components/TeamInviteFailuresAlert";
 import { TeamInviteFields } from "@/src/features/ai-gateway/components/TeamInviteFields/TeamInviteFields";
 import type { GatewayTeamInviteResult } from "@/src/features/ai-gateway/components/GatewaySetupPage/types/gatewaySetup";

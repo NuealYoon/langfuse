@@ -1,6 +1,6 @@
 import { Mail } from "@langfuse/icons";
 
-import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
+import { Tag } from "@/src/components/design-system/Tag/Tag";
 import type { getInviteeKind } from "@/src/features/ai-gateway/fns/getInviteeKind";
 
 type InviteeKind = ReturnType<typeof getInviteeKind>;

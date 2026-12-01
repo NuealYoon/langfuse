@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuItemWithSecondaryAction,
 } from "@/src/components/ui/dropdown-menu";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 
 describe("DropdownMenuItemWithSecondaryAction", () => {
   it("opens href items in a new tab when target is _blank", () => {

@@ -1,6 +1,6 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { ConnectedGatewayApiKeyDialog } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/ConnectedGatewayApiKeyDialog/ConnectedGatewayApiKeyDialog";
 import { GATEWAY_DEFAULT_BUDGET_CHANGE_REASON } from "@/src/features/ai-gateway/constants/gatewayAdminSetBudgetReasons";
 import { useGatewayDefaultBudget } from "@/src/features/ai-gateway/hooks/useGatewayDefaultBudget";

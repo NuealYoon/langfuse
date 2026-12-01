@@ -22,21 +22,21 @@ import {
   PopoverTrigger,
 } from "@/src/components/ui/popover";
 import { CheckIcon, PlusIcon, EyeIcon, TriangleAlert } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { CreateOrEditLLMSchemaDialog } from "@/src/features/playground/page/components/CreateOrEditLLMSchemaDialog";
 import {
   hasPromptToolStructuredOutputConflict,
   PROMPT_TOOL_STRUCTURED_OUTPUT_CONFLICT_MESSAGE,
   type LlmSchema,
 } from "@langfuse/shared";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
 import { api } from "@/src/utils/api";
 import { CardDescription } from "@/src/components/ui/card";
 import { cn } from "@/src/utils/tailwind";
 import { type PromptModelStepProps } from "@/src/features/experiments/types/stepProps";
 import { StepHeader } from "@/src/features/experiments/components/shared/StepHeader";
 import { toPromptLabelListItems } from "@/src/features/prompts/utils";
-import { LabelList } from "@/src/components/design-system/LabelList/LabelList.pure";
+import { LabelList } from "@/src/components/design-system/LabelList/LabelList";
 
 export const PromptModelStep: React.FC<PromptModelStepProps> = ({
   projectId,

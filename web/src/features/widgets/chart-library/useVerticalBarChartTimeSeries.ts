@@ -1,7 +1,7 @@
 import { type ComponentProps, useMemo } from "react";
 
-import { type StackedBarChart } from "@/src/components/design-system/charts/StackedBarChart/StackedBarChart.pure";
-import type { LineChartLegend } from "@/src/components/design-system/charts/LineChart/LineChart.pure";
+import { type StackedBarChart } from "@/src/components/design-system/charts/StackedBarChart/StackedBarChart";
+import type { LineChartLegend } from "@/src/components/design-system/charts/LineChart/LineChart";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import {
   formatMetric,

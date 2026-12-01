@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRef, type RefObject } from "react";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
 import {
   type TableSelectionStoreLike,
   useTableRowIsSelected,

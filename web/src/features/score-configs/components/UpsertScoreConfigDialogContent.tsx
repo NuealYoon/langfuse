@@ -3,10 +3,10 @@ import { ScoreDataTypeEnum, type ScoreConfigDataType } from "@langfuse/shared";
 import { useId, useState } from "react";
 import { type UseFormReturn, useFieldArray, useForm } from "react-hook-form";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import {
   Form,
   FormControl,
@@ -15,7 +15,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/src/components/ui/form";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Input } from "@/src/components/design-system/Input/Input";
 import { Textarea } from "@/src/components/ui/textarea";
 import DocPopup, { DocPopupTrigger } from "@/src/components/layouts/doc-popup";
 import {

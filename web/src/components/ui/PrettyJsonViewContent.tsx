@@ -39,10 +39,7 @@ import {
   getValueStringLength,
   isJsonRowExpandable,
 } from "@/src/components/table/ValueCell";
-import {
-  ItemBadge,
-  type LangfuseItemType,
-} from "@/src/components/ItemBadge.pure";
+import { ItemBadge, type LangfuseItemType } from "@/src/components/ItemBadge";
 
 import { LargeStringFallback } from "@/src/components/ui/LargeStringFallback";
 

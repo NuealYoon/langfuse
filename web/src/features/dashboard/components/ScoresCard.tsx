@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
 import { type ScoreDataTypeType, type FilterState } from "@langfuse/shared";
 import {
   extractTimeSeriesData,

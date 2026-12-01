@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   Banner,
   type BannerAction,
-} from "@/src/components/design-system/Banner/Banner.pure";
+} from "@/src/components/design-system/Banner/Banner";
 import { GATEWAY_BUDGETS_DOCS_URL } from "@/src/features/ai-gateway/constants/gatewayDocsUrls";
 import { GATEWAY_PAGE_SLUGS } from "@/src/features/ai-gateway/constants/gatewayPageSlugs";
 import { formatGatewaySpendBudgetResetsAt } from "@/src/features/ai-gateway/fns/formatGatewaySpendBudgetResetsAt";

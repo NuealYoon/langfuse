@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import type { FilterState } from "@langfuse/shared";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { TOPICS_MODEL_SLOTS, type TopicRule } from "@langfuse/shared/topics";
 import { api, type RouterOutputs } from "@/src/utils/api";
 import { AutomaticProcessingDialog } from "./AutomaticProcessingDialog";

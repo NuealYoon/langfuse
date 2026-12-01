@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo } from "react";
 import { Plus } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { AddCustomModelDialogController } from "@/src/features/ai-gateway/components/GatewayConnectionModelsPage/components/AddCustomModelDialogController/AddCustomModelDialogController";
 import { RefreshModelsButton } from "@/src/features/ai-gateway/components/GatewayConnectionModelsPage/components/RefreshModelsButton/RefreshModelsButton";
 import { GatewayConnectionModelsTable } from "@/src/features/ai-gateway/components/GatewayConnectionModelsPage/components/GatewayConnectionModelsTable/GatewayConnectionModelsTable";

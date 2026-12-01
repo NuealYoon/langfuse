@@ -12,7 +12,7 @@ import {
 } from "@/src/features/search-bar/lib/observed-options";
 import { useFullTextSearch } from "@/src/features/search-bar/hooks/useFullTextSearch";
 
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
 import { DataTable } from "@/src/components/table/data-table";
 import { TRACING_PAGE_SIZE_OPTIONS } from "@/src/components/table/DataTablePagination";
 import { DataTableToolbar } from "@/src/components/table/data-table-toolbar";
@@ -58,16 +58,16 @@ import {
   getCachedInputMetric,
 } from "@langfuse/shared";
 import { formatIntervalSeconds } from "@/src/utils/dates.pure";
-import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn.pure";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createDurationTableColumn } from "@/src/components/design-system/table/columns/createDurationTableColumn.pure";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
-import { createItemBadgeTableColumn } from "@/src/components/design-system/table/columns/createItemBadgeTableColumn.pure";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createTagTableColumn } from "@/src/components/design-system/table/columns/createTagTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createDurationTableColumn } from "@/src/components/design-system/table/columns/createDurationTableColumn";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createItemBadgeTableColumn } from "@/src/components/design-system/table/columns/createItemBadgeTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
-import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
-import { createTagsTableColumn } from "@/src/components/design-system/table/columns/createTagsTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn";
+import { createTagsTableColumn } from "@/src/components/design-system/table/columns/createTagsTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 
 import { cn } from "@/src/utils/tailwind";
@@ -109,7 +109,7 @@ import { default as useColumnOrder } from "@/src/features/column-visibility/hook
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
 import { BatchExportTableButton } from "@/src/components/BatchExportTableButton";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
-import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip.pure";
+import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip";
 import { InfoIcon, LightbulbIcon } from "@langfuse/icons";
 import { ProvidedModelNameCell } from "@/src/features/models/components/ProvidedModelNameCell";
 import { type RowSelectionState } from "@tanstack/react-table";

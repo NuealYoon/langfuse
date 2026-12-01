@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary -- Legacy UI usage retained during migration to design-system components. */
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
 import { EvaluatorCostCalculationTooltipContent } from "@/src/features/evals/v2/components/EvaluatorCostCalculationTooltipContent/EvaluatorCostCalculationTooltipContent";
 import { formatEvaluatorCostCalculation } from "@/src/features/evals/v2/fns/formatEvaluatorCostCalculation";
 import type { RuleCostEstimate } from "@/src/features/evals/v2/hooks/useRuleCostEstimate";

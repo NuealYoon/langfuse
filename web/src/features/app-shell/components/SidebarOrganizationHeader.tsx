@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { X } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { LangfuseIcon } from "@/src/components/design-system/LangfuseIcon/LangfuseIcon";
 import { AppSidebar } from "@/src/components/nav/AppSidebar/AppSidebar";
 import { useUiCustomization } from "@/src/ee/features/ui-customization/useUiCustomization";

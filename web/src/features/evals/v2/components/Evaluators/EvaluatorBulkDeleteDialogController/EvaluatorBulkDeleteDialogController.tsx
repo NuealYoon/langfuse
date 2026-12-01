@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
 
 export type EvaluatorDeleteSelection =
   | { scope: "selected"; evaluatorIds: string[] }

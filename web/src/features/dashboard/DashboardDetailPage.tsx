@@ -87,7 +87,7 @@ import {
 import { type PresetPlacement } from "@/src/features/widgets/components/PresetDashboardWidget";
 import { readTextFromClipboard } from "@/src/utils/clipboard";
 import { extractTransferFiles } from "@/src/components/editor/fileDropPaste";
-import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
+import { Layer } from "@/src/components/design-system/Layer/Layer";
 import { useDashboardDefinitionDraft } from "@/src/features/dashboard/hooks/useDashboardDefinitionDraft";
 import { RouteParamsPendingFallback } from "@/src/components/RouteParamsPendingFallback/RouteParamsPendingFallback";
 import { useReadyRouteParams } from "@/src/hooks/useReadyRouteParams";

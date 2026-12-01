@@ -11,7 +11,7 @@ import {
 } from "@/src/utils/dates.pure";
 import { TimeIcon } from "@/src/components/ui/TimeIcon";
 import { cn } from "@/src/utils/tailwind";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 
 interface TimePickerProps {
   date: Date | undefined;

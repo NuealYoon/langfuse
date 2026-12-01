@@ -4,7 +4,7 @@ import {
   extractTimeSeriesData,
   fillMissingValuesAndTransform,
 } from "@/src/features/dashboard/components/hooks";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
 import { useDashboardCardTabs } from "@/src/features/dashboard/hooks/useDashboardCardTabs";
 import {
   type DashboardDateRangeAggregationOption,

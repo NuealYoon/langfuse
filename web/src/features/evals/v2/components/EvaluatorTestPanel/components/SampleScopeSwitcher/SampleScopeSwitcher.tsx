@@ -5,8 +5,8 @@ import {
 } from "@langfuse/shared";
 import { useStore } from "zustand";
 
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import type {
   EvaluatorSetupStore,
   EvaluatorTargetObject,

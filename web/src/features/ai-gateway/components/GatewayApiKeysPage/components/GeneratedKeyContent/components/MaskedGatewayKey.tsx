@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Check, Copy, Eye, EyeOff } from "@langfuse/icons";
 
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { maskSecretKey } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/fns/maskSecretKey";
 import { useCopyToClipboard } from "@/src/hooks/useCopyToClipboard";
 

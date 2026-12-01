@@ -1,6 +1,6 @@
 /* eslint-disable @repo/no-abstracted-overlay-trigger -- The reaction control owns both its trigger and the emoji panel. Callers do not supply a different trigger. */
-import { EmojiPicker } from "@/src/components/design-system/EmojiPicker/EmojiPicker.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { EmojiPicker } from "@/src/components/design-system/EmojiPicker/EmojiPicker";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import {
   Popover,
   PopoverContent,

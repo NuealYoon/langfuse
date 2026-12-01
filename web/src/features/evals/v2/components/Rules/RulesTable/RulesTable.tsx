@@ -18,11 +18,11 @@ import {
 } from "@/src/components/table/data-table-row-height-switch";
 import { createTableSelectionStore } from "@/src/components/table/table-selection-store";
 import type { LangfuseColumnDef } from "@/src/components/table/types";
-import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList.pure";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { CreateRuleDialog } from "@/src/features/evals/v2/components/Rules/CreateRuleDialog/CreateRuleDialog";
 import { EditRuleDialog } from "@/src/features/evals/v2/components/Rules/EditRuleDialog/EditRuleDialog";
 import { RulesOverviewSelectionBar } from "@/src/features/evals/v2/components/Rules/RulesTable/components/RulesOverviewSelectionBar/RulesOverviewSelectionBar";
@@ -36,7 +36,7 @@ import { RuleFilterPills } from "@/src/features/evals/v2/components/Rules/RuleFi
 import { default as useColumnOrder } from "@/src/features/column-visibility/hooks/useColumnOrder";
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
 import type { RuleTableRow } from "@/src/features/evals/v2/types/rules";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { api, type RouterInputs } from "@/src/utils/api";
 import { usdFormatter } from "@/src/utils/numbers.pure";
 import { trpcErrorToast } from "@/src/utils/trpcErrorToast";
@@ -62,9 +62,9 @@ import {
   evaluationRuleTableFilterConfig,
   evaluationRuleTableFilterOptions,
 } from "@/src/features/evals/v2/constants/tableFilterColumns";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
 import { useOrderByState } from "@/src/features/orderBy/hooks/useOrderByState";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
 
 function RelativeDate({ date }: { date: Date }) {
   return (

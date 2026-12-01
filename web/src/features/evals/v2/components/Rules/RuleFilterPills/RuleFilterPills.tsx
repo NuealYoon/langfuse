@@ -2,8 +2,8 @@
 import type { FilterState } from "@langfuse/shared";
 import type { ReactNode } from "react";
 
-import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList.pure";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import {
   Tooltip,
   TooltipContent,
@@ -11,7 +11,7 @@ import {
 } from "@/src/components/ui/tooltip";
 import { RULE_FIELD_REGISTRY } from "@/src/features/evals/v2/constants/ruleSearchRegistry";
 import { InlineFilterState } from "@/src/features/filters/components/filter-builder";
-import { QueryTokens } from "@/src/components/design-system/QueryTokens/QueryTokens.pure";
+import { QueryTokens } from "@/src/components/design-system/QueryTokens/QueryTokens";
 import { deriveQueryTokens } from "@/src/features/search-bar/lib/fns/deriveQueryTokens";
 import { filterStateToQueryText } from "@/src/features/search-bar/lib/filter-state-to-query";
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { CategoricalFilterSelect } from "@/src/features/filters/components/CategoricalFilterSelect";
 import type { ManagedEnvironmentPolicyConfig } from "@/src/features/filters/lib/managedEnvironmentPolicy";
 import { type ScoreTypeContext } from "../../lib/adapter";

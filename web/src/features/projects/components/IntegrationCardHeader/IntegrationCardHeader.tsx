@@ -1,7 +1,7 @@
 import {
   StatusBadge,
   type Status,
-} from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+} from "@/src/components/ui/StatusBadge/StatusBadge";
 
 export const IntegrationCardHeader = (props: {
   status: Status | undefined;

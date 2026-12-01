@@ -4,8 +4,8 @@ import {
   getEvaluatorBlockMetadata,
   type EvaluatorBlockReason,
 } from "@langfuse/shared";
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 
 type ExecutionSummary = { total: number; failed: number };
 

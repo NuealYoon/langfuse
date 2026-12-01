@@ -13,13 +13,13 @@ import {
   toWidgetCreateFields,
   type WidgetExportSource,
 } from "@/src/features/widgets/utils/import-export-utils";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { useRouter } from "next/router";
 import { type metricAggregations } from "@langfuse/shared/query";
 import { type z } from "zod";
-import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import { assertUnreachable } from "@/src/utils/types";
 import { classifyTrpcToastError } from "@/src/utils/trpcErrorClassification";

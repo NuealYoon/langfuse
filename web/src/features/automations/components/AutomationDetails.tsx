@@ -11,7 +11,7 @@ import {
   TriggerEventSource,
   type FilterState,
 } from "@langfuse/shared";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import Header from "@/src/components/layouts/header";
 import { TableCardContainer } from "@/src/components/layouts/TableCardContainer";
 import { DeleteAutomationDialogController } from "./DeleteAutomationDialogController";

@@ -1,4 +1,4 @@
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
 
 import { InfoTooltip } from "@/src/components/ui/InfoTooltip/InfoTooltip";
 import { EvaluatorGallerySectionHeader } from "@/src/features/evals/v2/components/EvaluatorGallerySectionHeader/EvaluatorGallerySectionHeader";

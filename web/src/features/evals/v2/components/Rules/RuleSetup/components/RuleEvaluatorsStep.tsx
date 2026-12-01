@@ -5,7 +5,7 @@ import {
 } from "@langfuse/shared";
 import { useStore } from "zustand";
 
-import { Stepper } from "@/src/components/design-system/Stepper/Stepper.pure";
+import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
 import { EvaluatorAssignmentsEditor } from "@/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor";
 import {
   EvalVariableSourceColumnsProvider,

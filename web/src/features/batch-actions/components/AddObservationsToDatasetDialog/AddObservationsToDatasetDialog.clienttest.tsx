@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { vi } from "vitest";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { AddObservationsToDatasetDialog } from "./AddObservationsToDatasetDialog";
 
 const { submit, submitted, previewQuery } = vi.hoisted(() => ({

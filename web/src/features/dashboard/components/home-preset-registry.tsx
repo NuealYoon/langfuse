@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
 import { type FilterState, type HomeDashboardPresetId } from "@langfuse/shared";
 import { type ViewVersion } from "@langfuse/shared/query";
 import { type DashboardDateRangeAggregationOption } from "@/src/utils/date-range-utils";

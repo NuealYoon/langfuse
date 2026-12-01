@@ -1,5 +1,5 @@
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import { type ReactNode } from "react";
 import { type DomainRowData } from "../VerifiedDomainsSettingsTable/VerifiedDomainsSettingsTable";
 import { DnsRecordTable } from "../DnsRecordTable/DnsRecordTable";

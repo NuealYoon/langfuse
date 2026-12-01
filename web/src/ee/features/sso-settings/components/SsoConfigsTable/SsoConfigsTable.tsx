@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { TrashIcon } from "@langfuse/icons";
 import { TableCard } from "@/src/components/TableCard/TableCard";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
-import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
+import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 
 export type SsoConfigRow = {

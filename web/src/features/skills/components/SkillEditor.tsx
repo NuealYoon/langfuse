@@ -23,17 +23,17 @@ import {
   Save,
   Terminal,
 } from "@langfuse/icons";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import { SkillLinkedTraces } from "@/src/features/skills/components/SkillLinkedTraces";
 import { SkillUsage } from "@/src/features/skills/components/SkillUsage";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import Page from "@/src/components/layouts/Page";
 import { Button } from "@/src/components/ui/button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button";
 import { InstallSkillDialog } from "@/src/features/skills/components/InstallSkillDialog";
 import { useSkillHaloActions } from "@/src/features/skills/components/useSkillHaloActions";
 import { useIsInAppAgentLauncherVisible } from "@/src/features/in-app-agent/components/InAppAiAgentProvider";
@@ -45,7 +45,7 @@ import { downloadSkillVersion } from "@/src/features/skills/actions/downloadSkil
 import { saveSkillLabels } from "@/src/features/skills/actions/saveSkillLabels";
 import { saveSkillTags } from "@/src/features/skills/actions/saveSkillTags";
 import { CreateSkillVersionDialog } from "@/src/features/skills/components/CreateSkillVersionDialog";
-import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone.pure";
+import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone";
 import {
   ResizableHandle,
   ResizablePanel,

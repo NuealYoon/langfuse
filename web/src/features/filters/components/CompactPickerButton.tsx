@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cva } from "class-variance-authority";
 
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { Button } from "@/src/components/ui/button";
 
 /** pickerVariants sizes the picker: shrinking freely in compact rows or keeping a readable minimum. */

@@ -1,4 +1,4 @@
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { api } from "@/src/utils/api";
 

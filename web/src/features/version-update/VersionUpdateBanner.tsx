@@ -1,4 +1,4 @@
-import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
+import { Layer } from "@/src/components/design-system/Layer/Layer";
 import { VersionUpdateBannerView } from "./VersionUpdateBannerView";
 
 /**

@@ -1,4 +1,4 @@
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import type { AgentSetupInstructions } from "@/src/features/ai-gateway/types/agentSetupInstructions";
 import { AgentInstructionsPanel } from "./AgentInstructionsPanel";
 

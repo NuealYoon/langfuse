@@ -1,7 +1,7 @@
 import { useId, useState, type ChangeEvent } from "react";
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import { CopyAgentPromptPanel } from "./CopyAgentPromptPanel";
 import { CliSetupAccordion } from "./CliSetupAccordion";
 import { shellQuote } from "../utils/shellQuote";

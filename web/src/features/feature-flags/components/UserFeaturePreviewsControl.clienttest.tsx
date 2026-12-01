@@ -6,7 +6,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import type { ComponentProps, ReactNode } from "react";
-import type { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import type { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 
 import { UserFeaturePreviewsControl } from "./UserFeaturePreviewsControl";
 import { userFeaturePreviewFlags } from "../available-flags";

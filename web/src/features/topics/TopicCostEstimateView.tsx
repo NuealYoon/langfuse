@@ -4,12 +4,12 @@ import {
   type TopicCostEstimate,
   type TopicCostEstimatePrices,
 } from "@langfuse/shared/topics";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { Info } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { cn } from "@/src/utils/tailwind";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 import { usdFormatter } from "@/src/utils/numbers.pure";
 
 type Estimate = TopicCostEstimate & { prices: TopicCostEstimatePrices };

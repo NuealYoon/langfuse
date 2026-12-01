@@ -8,8 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import {
   type AggregationFn,
   type DimensionKey,

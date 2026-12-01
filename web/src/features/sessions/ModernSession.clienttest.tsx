@@ -7,7 +7,7 @@ import { type ComponentProps, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ModernSession } from "@/src/features/sessions/ModernSession";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 
 const render = (ui: ReactNode) =>
   renderWithOptions(ui, { wrapper: LayerProvider });

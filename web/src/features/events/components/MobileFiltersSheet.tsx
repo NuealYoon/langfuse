@@ -4,7 +4,7 @@
 import { type ReactNode } from "react";
 import { SlidersHorizontal, X } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
 import {
   Sheet,

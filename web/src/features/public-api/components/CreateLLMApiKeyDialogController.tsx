@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
 import { type ReactNode, useState } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import {
   DialogContent,
   DialogHeader,

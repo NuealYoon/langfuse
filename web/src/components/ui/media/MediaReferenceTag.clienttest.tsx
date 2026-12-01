@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { MediaReferenceTag } from "./MediaReferenceTag";
 import { classifyMediaValue } from "./mediaUtils.pure";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 
 vi.mock("./useResolvedMedia", () => ({
   useResolvedMedia: () => ({

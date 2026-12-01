@@ -8,7 +8,7 @@ import { type Row } from "@tanstack/react-table";
 import { type FilterState } from "@langfuse/shared";
 
 import { getCopyValue } from "@/src/components/table/ValueCell";
-import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { type JsonTableRow } from "@/src/components/table/utils/jsonExpansionUtils";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
 import { buildEventsTablePathForColumnFilter } from "@/src/features/events/lib/eventsTablePaths";

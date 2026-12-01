@@ -3,8 +3,8 @@ import { SquareArrowOutUpRight } from "@langfuse/icons";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";

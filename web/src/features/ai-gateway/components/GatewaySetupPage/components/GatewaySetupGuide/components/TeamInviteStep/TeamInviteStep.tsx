@@ -1,7 +1,7 @@
 import {
   Stepper,
   type RichDescription,
-} from "@/src/components/design-system/Stepper/Stepper.pure";
+} from "@/src/components/design-system/Stepper/Stepper";
 import {
   TeamInviteForm,
   type TeamInviteFormProps,

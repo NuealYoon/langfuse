@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { createEvaluatorSetupStore } from "@/src/features/evals/v2/store/evaluatorSetupStore/evaluatorSetupStore";
 import { DecisionModelSelector } from "./DecisionModelSelector";
 

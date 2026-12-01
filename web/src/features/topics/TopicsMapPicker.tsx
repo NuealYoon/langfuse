@@ -16,12 +16,12 @@ import {
   Sparkles,
   type IconComponent,
 } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
 import { cn } from "@/src/utils/tailwind";
 import { TopicFilterChip } from "./TopicFilterChip";
 import { treemapSwatchColor } from "./topic-map-colors";

@@ -1,13 +1,13 @@
 import DiffViewer from "@/src/components/DiffViewer";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { createActorTableColumn } from "@/src/components/design-system/table/columns/createActorTableColumn.pure";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
-import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn.pure";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
+import { createActorTableColumn } from "@/src/components/design-system/table/columns/createActorTableColumn";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
+import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import {
   TableCard,

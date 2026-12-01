@@ -1,4 +1,4 @@
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 
 type GatewayApiKeyModelsCellProps = {
   /** Null allows every model the admin enabled. */

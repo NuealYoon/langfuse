@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { V4_MIGRATION_DEADLINE } from "@/src/features/v4-migration/V4MigrationContent";
 
 export type LegacyUiBannerViewProps = {

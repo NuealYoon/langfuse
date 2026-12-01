@@ -3,12 +3,12 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { type FilterState } from "@langfuse/shared";
 import { type RouterOutputs } from "@/src/utils/api";
 import { ListTree, Sparkles } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
-import { Form } from "@/src/components/design-system/Form/Form.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { Form } from "@/src/components/design-system/Form/Form";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup";
 import {
   SessionFilterInput,
   useSessionFilterInput,

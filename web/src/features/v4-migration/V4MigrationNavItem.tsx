@@ -1,4 +1,4 @@
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { SidebarNavItem } from "@/src/components/nav/SidebarNavItem";
 import { useAppNavigation } from "@/src/components/nav/AppNavigationProvider";
 import { useV4UpgradeUiEnabled } from "@/src/features/v4-migration/useV4UpgradeUiEnabled";

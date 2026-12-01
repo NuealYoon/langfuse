@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useExperimentResultsState } from "@/src/features/experiments/hooks/useExperimentResultsState";
 import { buildExperimentFilterContextId } from "@/src/features/experiments/lib/experiment-filter-context";
 import { DataTableToolbar } from "@/src/components/table/data-table-toolbar";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { DataTableControlsProvider } from "@/src/components/table/data-table-controls";
 import { ExperimentFilterSidebar } from "../filters/ExperimentFilterSidebar";
 import { SearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
@@ -73,9 +73,9 @@ import {
   type ExperimentOutputData,
   getExperimentColorStyles,
 } from "./types";
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { type DataTablePeekViewProps } from "@/src/components/table/peek";
 import { cn } from "@/src/utils/tailwind";
 import {

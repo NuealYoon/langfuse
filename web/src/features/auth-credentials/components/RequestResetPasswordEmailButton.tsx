@@ -1,5 +1,5 @@
 import { signIn, useSession } from "next-auth/react";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";

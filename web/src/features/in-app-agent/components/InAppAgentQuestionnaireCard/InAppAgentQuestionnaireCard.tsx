@@ -12,7 +12,7 @@ import type {
   InAppAgentQuestionnaireAnswers,
   InAppAgentQuestionnaireQuestion,
 } from "@langfuse/shared/in-app-agent";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { QuestionnaireStep } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/QuestionnaireStep";
 import { createQuestionnaireFormValues } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/fns/createQuestionnaireFormValues";
 import { toQuestionnaireAnswers } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/fns/toQuestionnaireAnswers";

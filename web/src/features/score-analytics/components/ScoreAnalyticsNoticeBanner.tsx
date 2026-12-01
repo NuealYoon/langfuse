@@ -1,5 +1,5 @@
 import { Clock } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { assertUnreachable } from "@/src/utils/types";
 import type { ScoreAnalyticsContextValue } from "./ScoreAnalyticsProvider";
 import { SamplingDetailsHoverCard } from "./SamplingDetailsHoverCard";

@@ -1,6 +1,6 @@
 /* eslint-disable @repo/no-style-props */
 import { type FilterState, getGenerationLikeTypes } from "@langfuse/shared";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
 import {
   compactNumberFormatter,
   costFormatter,

@@ -1,4 +1,4 @@
-import { Button as TextButton } from "@/src/components/design-system/Button/Button.pure";
+import { Button as TextButton } from "@/src/components/design-system/Button/Button";
 import { GATEWAY_MODELS_DOCS_URL } from "@/src/features/ai-gateway/constants/gatewayDocsUrls";
 import { GatewayLoadError } from "@/src/features/ai-gateway/components/GatewayLoadError/GatewayLoadError";
 import { getGatewayModelCounts } from "@/src/features/ai-gateway/components/GatewayModelsPage/fns/getGatewayModelCounts";

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { type TopicSetupNoticeState } from "./useTopicSettings";
 import { TopicPilesIllustration } from "./TopicPilesIllustration";
 

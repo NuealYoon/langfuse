@@ -1,7 +1,7 @@
 import { type RouterOutputs } from "@/src/utils/api";
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 
 export function AnnotationQueueSessionViewSettings({
   viewsState,

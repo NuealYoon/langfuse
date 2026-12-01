@@ -7,21 +7,21 @@ import {
 import {
   PaginationBar,
   type PaginationBarProps,
-} from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+} from "@/src/components/design-system/PaginationBar/PaginationBar";
 import {
   Table,
   type TableProps,
 } from "@/src/components/design-system/table/Table";
-import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput.pure";
-import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput";
+import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 import { TableCardContainer } from "@/src/components/layouts/TableCardContainer";
 import { DataTableColumnVisibilityFilter } from "@/src/components/table/DataTableColumnVisibilityFilter";
 import { DataTableSelectAllBanner } from "@/src/components/table/data-table-multi-select-actions/DataTableSelectAllBanner";
 import { isSelectAllBannerVisible } from "@/src/components/table/data-table-multi-select-actions/isSelectAllBannerVisible";
 import { type MultiSelect } from "@/src/components/table/data-table-toolbar";
 import { type RowHeight } from "@/src/components/table/data-table-row-height-switch";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { Button } from "@/src/components/ui/button";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { Rows3 } from "@langfuse/icons";

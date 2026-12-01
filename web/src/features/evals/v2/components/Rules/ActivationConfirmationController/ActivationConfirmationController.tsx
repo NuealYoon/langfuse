@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { useActivationEstimate } from "@/src/features/evals/v2/hooks/useActivationEstimate";
 import type { ActivationConfirmationRequest } from "@/src/features/evals/v2/types/rules";
 import { ActivationConfirmationDialog } from "../ActivationConfirmationDialog/ActivationConfirmationDialog";

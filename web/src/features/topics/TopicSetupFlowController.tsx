@@ -8,7 +8,7 @@ import {
   type TopicsModelSlotName,
 } from "@langfuse/shared/topics";
 import { useTopicTraceFilter } from "./useTopicTraceFilter";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { env } from "@/src/env.mjs";
 import { type JudgeModel } from "@/src/features/evals/v2/judgeModel";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";

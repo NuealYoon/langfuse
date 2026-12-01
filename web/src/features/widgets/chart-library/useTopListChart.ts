@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { type HorizontalBarChart } from "@/src/components/design-system/charts/HorizontalBarChart/HorizontalBarChart.pure";
+import { type HorizontalBarChart } from "@/src/components/design-system/charts/HorizontalBarChart/HorizontalBarChart";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import {
   formatMetric,

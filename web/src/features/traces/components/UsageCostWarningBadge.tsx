@@ -1,7 +1,7 @@
 import { TriangleAlert } from "@langfuse/icons";
-import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
+import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
 
 export function UsageCostWarningBadge({
   projectId,

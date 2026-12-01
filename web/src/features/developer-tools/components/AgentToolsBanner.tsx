@@ -1,4 +1,4 @@
-import { Callout } from "@/src/components/design-system/Callout/Callout.pure";
+import { Callout } from "@/src/components/design-system/Callout/Callout";
 import { DismissController } from "@/src/components/DismissController";
 import { Bot } from "@langfuse/icons";
 

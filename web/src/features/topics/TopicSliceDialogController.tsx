@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import type { TopicFacet, TopicRule } from "@langfuse/shared/topics";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { NewMapDialog } from "./NewMapDialog";
 import { SnapshotDialog } from "./SnapshotDialog";
 import { TopicRefreshMapDialog } from "./TopicRefreshMapDialog";

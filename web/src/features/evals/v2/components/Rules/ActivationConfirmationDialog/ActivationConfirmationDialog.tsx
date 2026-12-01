@@ -1,4 +1,4 @@
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import type { ActivationEstimateState } from "@/src/features/evals/v2/hooks/useActivationEstimate";
 import type { ActivationConfirmationRequest } from "@/src/features/evals/v2/types/rules";
 import { ActivationCostEstimateDetails } from "./components/ActivationCostEstimateDetails/ActivationCostEstimateDetails";

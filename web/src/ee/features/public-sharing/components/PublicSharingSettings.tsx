@@ -1,6 +1,6 @@
 import Header from "@/src/components/layouts/header";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
-import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput";
 import { usePublicSharingSetting } from "@/src/ee/features/public-sharing/hooks/usePublicSharingSetting";
 
 export function PublicSharingSettings(props: { orgId: string }) {

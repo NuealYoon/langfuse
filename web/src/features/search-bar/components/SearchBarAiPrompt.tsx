@@ -16,7 +16,7 @@
 
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Loader2 } from "@langfuse/icons";
-import { type QueryInput } from "@/src/components/design-system/QueryInput/QueryInput.pure";
+import { type QueryInput } from "@/src/components/design-system/QueryInput/QueryInput";
 import { useStore } from "zustand";
 
 import { type FilterState } from "@langfuse/shared";
@@ -31,7 +31,7 @@ import {
   AI_REFINEMENT_FULL_TEXT_MESSAGE,
 } from "../lib/ai-refine-budget";
 import { TRPCClientError } from "@trpc/client";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
 import type { ObservedScoreNames } from "@/src/features/search-bar/lib/observed-options";
 import type { SearchBarStore } from "@/src/features/search-bar/store/searchBarStore";

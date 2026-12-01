@@ -8,11 +8,11 @@ import {
 } from "@langfuse/icons";
 
 import { TableCard } from "@/src/components/TableCard/TableCard";
-import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
-import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn.pure";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
-import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
+import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn";
 import type { TableProps } from "@/src/components/design-system/table/Table";
 import type { MultiSelect } from "@/src/components/table/data-table-toolbar";
 import type { LangfuseColumnDef } from "@/src/components/table/types";

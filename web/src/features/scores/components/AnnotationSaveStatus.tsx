@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useFormState, useWatch, type UseFormReturn } from "react-hook-form";
 import { useStore } from "zustand";
 import { Check } from "@langfuse/icons";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 import type { AnnotationFormActions } from "@/src/features/scores/actions/annotationFormActions";
 import type { AnnotateFormSchemaType } from "@/src/features/scores/types";
 import { annotationFieldKey } from "@/src/features/scores/lib/annotationConfigSelection";

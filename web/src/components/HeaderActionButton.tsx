@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import { type KeyboardKey } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { type KeyboardKey } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { ActionButtonCountBadge } from "@/src/components/ui/ActionButtonCountBadge";
 import { Button, type ButtonProps } from "@/src/components/ui/button";
 import { cn } from "@/src/utils/tailwind";

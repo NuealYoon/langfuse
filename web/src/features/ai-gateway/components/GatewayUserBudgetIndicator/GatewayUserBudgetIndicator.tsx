@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Gauge } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
 import {
   GatewayUserBudgetDetails,
   type GatewayUserBudgetDetailsProps,

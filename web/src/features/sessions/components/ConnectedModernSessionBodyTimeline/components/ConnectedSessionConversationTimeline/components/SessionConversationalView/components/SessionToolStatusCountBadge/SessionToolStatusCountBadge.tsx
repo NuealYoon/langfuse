@@ -1,6 +1,6 @@
 import { type ComponentProps } from "react";
 import { CircleAlert, TriangleAlert } from "@langfuse/icons";
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
 
 type SessionToolStatusCountBadgeProps = {
   severity: "error" | "warning";

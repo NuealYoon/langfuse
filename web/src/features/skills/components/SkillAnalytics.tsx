@@ -5,10 +5,10 @@ import {
   Table,
   type AsyncTableData,
 } from "@/src/components/design-system/table/Table";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { StatusMessage } from "@/src/components/design-system/StatusMessage/StatusMessage.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { StatusMessage } from "@/src/components/design-system/StatusMessage/StatusMessage";
 import { TableHeaderControls } from "@/src/components/table/TableHeaderControls";
 import { PageHeaderControlsPortal } from "@/src/components/layouts/page-header-controls-slot";
 import { useTableDateRange } from "@/src/hooks/useTableDateRange";

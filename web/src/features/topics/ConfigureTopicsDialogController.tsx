@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { formatDistanceToNow } from "date-fns";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { env } from "@/src/env.mjs";
 import { type JudgeModel } from "@/src/features/evals/v2/judgeModel";
 import { api } from "@/src/utils/api";

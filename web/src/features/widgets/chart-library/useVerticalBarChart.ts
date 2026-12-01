@@ -1,6 +1,6 @@
 import { type ComponentProps, useMemo } from "react";
 
-import { type BarChart as DesignSystemBarChart } from "@/src/components/design-system/charts/BarChart/BarChart.pure";
+import { type BarChart as DesignSystemBarChart } from "@/src/components/design-system/charts/BarChart/BarChart";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import { prepareCategoryBars } from "@/src/features/widgets/chart-library/prepareCategoryBars";
 import {

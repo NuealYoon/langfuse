@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { Button } from "@/src/components/ui/button";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
 import { Play } from "@langfuse/icons";
 import { ResetPlaygroundButton } from "@/src/features/playground/page/components/ResetPlaygroundButton";
 import { useWindowCoordination } from "@/src/features/playground/page/hooks/useWindowCoordination";
@@ -13,7 +13,7 @@ import { NoModelConfiguredAlert } from "@/src/features/playground/page/component
 import { MessageSearchProvider } from "@/src/components/ChatMessages/messageSearch/context";
 import { MessageSearchToolbar } from "@/src/components/ChatMessages/messageSearch/toolbar";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 
 /**
  * PlaygroundPage Component

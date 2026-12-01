@@ -2,8 +2,8 @@ import { ChevronRight, Split } from "@langfuse/icons";
 import { LakeraMark } from "@langfuse/icons/brand";
 import { SiOpenai } from "@langfuse/icons/si";
 
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import {
   GATEWAY_GUARDRAIL_TEMPLATES,
   type GatewayGuardrailTemplate,

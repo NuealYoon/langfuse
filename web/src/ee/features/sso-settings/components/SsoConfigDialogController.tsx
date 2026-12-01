@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
 import { Button } from "@/src/components/ui/button";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 import {
   DialogBody,
   DialogContent,

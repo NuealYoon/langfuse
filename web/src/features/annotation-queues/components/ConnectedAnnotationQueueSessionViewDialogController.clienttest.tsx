@@ -1,9 +1,9 @@
 import { type ComponentProps } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
 import { type SessionCustomizationDialog } from "@/src/features/sessions/SessionCustomizationDialog/SessionCustomizationDialog";
 import { ConnectedAnnotationQueueSessionViewSettings } from "./ConnectedAnnotationQueueSessionViewSettings";

@@ -1,7 +1,7 @@
 import { type FilterState, type ScoreAggregate } from "@langfuse/shared";
 import { type VisibilityState } from "@tanstack/react-table";
 import { type ReactNode } from "react";
-import { markerColors } from "@/src/components/design-system/Tag/Tag.pure";
+import { markerColors } from "@/src/components/design-system/Tag/Tag";
 
 // Shared font color palette for experiment rows/columns
 const EXPERIMENT_COLOR_STYLES = [

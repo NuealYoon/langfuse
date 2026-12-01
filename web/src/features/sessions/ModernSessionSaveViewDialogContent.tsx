@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { type z } from "zod";
 import { type SessionViewInputSchema } from "@langfuse/shared";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup";
 
 type SessionViewInput = z.infer<typeof SessionViewInputSchema>;
 

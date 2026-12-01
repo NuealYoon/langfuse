@@ -11,7 +11,7 @@ import { type QueryType, type ViewVersion } from "@langfuse/shared/query";
 import { mapLegacyUiTableFilterToView } from "@/src/features/dashboard/lib/dashboardUiTableToViewMapping";
 import { type DatabaseRow } from "@/src/server/api/services/sqlInterface";
 import { useVerticalBarChart } from "@/src/features/widgets/chart-library/useVerticalBarChart";
-import { DataCard } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { DataCard } from "@/src/components/design-system/DataCard/DataCard";
 import {
   useLargeDatasetGuard,
   LARGE_DATASET_CONFIRMATION,

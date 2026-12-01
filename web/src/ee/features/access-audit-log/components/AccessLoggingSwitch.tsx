@@ -1,4 +1,4 @@
-import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput.pure";
+import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput";
 import { useAccessAuditLogSetting } from "@/src/ee/features/access-audit-log/hooks/useAccessAuditLogSetting";
 
 export function AccessLoggingSwitch(props: { orgId: string }) {

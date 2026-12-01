@@ -5,9 +5,9 @@ import {
   useDismiss,
   useFloating,
 } from "@floating-ui/react";
-import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
-import { LayerContainerProvider } from "@/src/context/LayerContext/LayerContext.pure";
-import { PopoverLayerProvider } from "@/src/context/LayerContext/PopoverLayerProvider.pure";
+import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { LayerContainerProvider } from "@/src/context/LayerContext/LayerContext";
+import { PopoverLayerProvider } from "@/src/context/LayerContext/PopoverLayerProvider";
 import { SidebarBorderToggle } from "@/src/features/app-shell/components/SidebarBorderToggle";
 import { APP_SIDEBAR_ID } from "@/src/features/app-shell/constants/sidebarDom";
 import {

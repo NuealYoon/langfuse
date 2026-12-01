@@ -23,9 +23,9 @@ import {
   skillDraftStorageKey,
   type SkillDraft,
 } from "@/src/features/skills/components/skillDraftStorage";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { useStoredSkillDraft } from "@/src/features/skills/hooks/useStoredSkillDraft";
 import { parseSkillFrontmatterMetadata } from "@/src/features/skills/utils/parseSkillFrontmatterMetadata";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";

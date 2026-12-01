@@ -1,6 +1,6 @@
 /* eslint-disable @repo/no-style-props, @repo/no-null-render, @typescript-eslint/no-deprecated, @typescript-eslint/no-use-before-define -- Legacy UI usage retained during migration to design-system components. */
 import { Button } from "@/src/components/ui/button";
-import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button.pure";
+import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button";
 import * as z from "zod";
 import { safeRandomUUID } from "@/src/utils/safe-random-uuid";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,7 +46,7 @@ import {
 import { DatasetItemFieldSchemaErrors } from "./DatasetItemFieldSchemaErrors";
 import { generateSchemaExample } from "../lib/generateSchemaExample";
 import { DialogBody, DialogFooter } from "@/src/components/ui/dialog";
-import { MultiSelectTagInput } from "@/src/components/design-system/MultiSelectTagInput/MultiSelectTagInput.pure";
+import { MultiSelectTagInput } from "@/src/components/design-system/MultiSelectTagInput/MultiSelectTagInput";
 import {
   isValidDatasetJson,
   parseDatasetJson,

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 
-import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
-import { LayerProvider, useLayerContainer } from "./LayerContext.pure";
+import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { LayerProvider, useLayerContainer } from "./LayerContext";
 
 function LayerContainerProbe() {
   const container = useLayerContainer("modal");

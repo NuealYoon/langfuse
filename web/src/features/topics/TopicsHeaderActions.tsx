@@ -1,9 +1,9 @@
 import { EllipsisVertical, MessageSquare, Pencil } from "@langfuse/icons";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { type TopicsActions } from "./prepare-topics-actions";
 
 export function TopicsHeaderActions({ actions }: { actions: TopicsActions }) {

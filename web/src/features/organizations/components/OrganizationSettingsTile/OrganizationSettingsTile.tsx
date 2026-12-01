@@ -1,6 +1,6 @@
 import { KeyRound, PlusIcon, Settings, Waypoints } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import {
   Card,
   CardDescription,

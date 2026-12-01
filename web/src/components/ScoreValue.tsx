@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import { type WithStringifiedMetadata } from "@/src/utils/clientSideDomainTypes";
 

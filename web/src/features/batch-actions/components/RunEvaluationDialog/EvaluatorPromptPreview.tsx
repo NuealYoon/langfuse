@@ -1,4 +1,4 @@
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 
 type EvaluatorPromptPreviewProps = {
   trigger: React.ComponentProps<typeof HoverCard>["children"];

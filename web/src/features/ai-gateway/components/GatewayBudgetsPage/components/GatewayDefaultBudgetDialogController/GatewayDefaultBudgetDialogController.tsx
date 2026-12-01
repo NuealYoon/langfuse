@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { useCaptureGatewayBudgetChange } from "@/src/features/ai-gateway/hooks/useCaptureGatewayBudgetChange";
 import { useGatewayDefaultBudget } from "@/src/features/ai-gateway/hooks/useGatewayDefaultBudget";
 import { useSetGatewayDefaultBudget } from "@/src/features/ai-gateway/hooks/useSetGatewayDefaultBudget";

@@ -2,7 +2,7 @@ import { ArrowRight, X } from "@langfuse/icons";
 import { useState } from "react";
 
 import { DismissController } from "@/src/components/DismissController";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { Button } from "@/src/components/ui/button";
 import { GatewayFanOutDiagram } from "@/src/features/ai-gateway/components/GatewayFanOutDiagram/GatewayFanOutDiagram";
 import diagramStyles from "@/src/features/ai-gateway/components/GatewayFanOutDiagram/gatewayFanOutDiagram.module.css";
@@ -13,7 +13,7 @@ import {
 } from "@/src/features/ai-gateway/hooks/useGatewayLaunchEligibility";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { cn } from "@/src/utils/tailwind";
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
 
 function ctaLabel(state: GatewayLaunchState) {
   if (state === "get-key") return "Get gateway key";

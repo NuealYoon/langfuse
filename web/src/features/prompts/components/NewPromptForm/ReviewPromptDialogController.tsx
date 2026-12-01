@@ -1,7 +1,7 @@
 import React from "react";
 import { type Prompt } from "@langfuse/shared";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import DiffViewer from "@/src/components/DiffViewer";
 import { type NewPromptFormSchemaType } from "./validation";
 

@@ -1,6 +1,6 @@
 import { type UseFormReturn } from "react-hook-form";
 
-import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { Form } from "@/src/components/design-system/Form/Form";
 import { type MonitorAutomationFormValues } from "../helpers/monitorAutomationFormSchema";
 import { stripUrlScheme } from "../helpers/stripUrlScheme";
 

@@ -1,5 +1,5 @@
 import { type UseQueryResult } from "@tanstack/react-query";
-import { type MediaTagStatus } from "@/src/components/MediaTag/MediaTag.pure";
+import { type MediaTagStatus } from "@/src/components/MediaTag/MediaTag";
 
 const RENEWAL_MARGIN_FRACTION = 0.25;
 const MAX_RENEWAL_MARGIN_MS = 30_000;

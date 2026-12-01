@@ -1,4 +1,4 @@
-import { MediaTag, type MediaTagProps } from "../../MediaTag/MediaTag.pure";
+import { MediaTag, type MediaTagProps } from "../../MediaTag/MediaTag";
 import { useResolvedMedia } from "./useResolvedMedia";
 import { useResolvedExternalMedia } from "./useResolvedExternalMedia";
 import { type MediaDescriptor } from "./mediaUtils.pure";

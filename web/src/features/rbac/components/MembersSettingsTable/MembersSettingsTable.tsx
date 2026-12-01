@@ -5,22 +5,22 @@ import { type Role } from "@langfuse/shared";
 import { systemRoleAccessRights } from "@langfuse/shared/rbac";
 
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
 import {
   TableCard,
   type TableCardProps,
 } from "@/src/components/TableCard/TableCard";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { RoleSelect } from "@/src/features/rbac/components/RoleSelect";
 import type { FeaturePreviewFlag } from "@/src/features/feature-flags/available-flags";
 import { UserFeaturePreviewsControl } from "@/src/features/feature-flags/components/UserFeaturePreviewsControl";
 import type { RouterOutput } from "@/src/utils/types";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import Link from "next/link";
 import { Popover, PopoverTrigger } from "@/src/components/ui/popover";
 import { Button } from "@/src/components/ui/button";

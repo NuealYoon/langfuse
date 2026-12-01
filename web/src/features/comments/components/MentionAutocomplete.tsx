@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
-import { Avatar } from "@/src/components/design-system/Avatar/Avatar.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Avatar } from "@/src/components/design-system/Avatar/Avatar";
 import {
   Command,
   CommandEmpty,

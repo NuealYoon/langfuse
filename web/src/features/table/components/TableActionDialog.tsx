@@ -31,7 +31,7 @@ import { useOptionalEntitlement } from "@/src/features/entitlements/hooks";
 import { type BatchExportTableName } from "@langfuse/shared";
 import { api } from "@/src/utils/api";
 import { targetOptionsQueryMap } from "@/src/features/table/components/targetOptionsQueryMap";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 
 type TableActionDialogProps = {
   isOpen: boolean;

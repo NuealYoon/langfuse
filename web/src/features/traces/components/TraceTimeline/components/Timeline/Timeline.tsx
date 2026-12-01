@@ -58,11 +58,11 @@ import { Scan, Minus, Plus, UnfoldVertical } from "@langfuse/icons";
 import {
   ItemTypeIcon,
   type LangfuseItemType,
-} from "@/src/components/ItemBadge.pure";
+} from "@/src/components/ItemBadge";
 import { tooltipPlacement } from "./fns/tooltipPlacement";
-import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import {
   TimelineRowMetrics,
   type RowMetrics,

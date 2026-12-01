@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FileWithPath } from "react-dropzone";
-import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone.pure";
+import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone";
 import { discoverLocalSkills } from "../utils/local-import";
 import type { SkillImportSourceProps } from "./skillImportTypes";
 

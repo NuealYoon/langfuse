@@ -16,7 +16,7 @@ import { LoaderCircle, X, type IconComponent } from "@langfuse/icons";
 import { AsyncAutocompleteChip } from "@/src/components/AsyncAutocompleteInput/components/AsyncAutocompleteChip/AsyncAutocompleteChip";
 import { AsyncAutocompleteOptionItem } from "@/src/components/AsyncAutocompleteInput/components/AsyncAutocompleteOptionItem/AsyncAutocompleteOptionItem";
 import type { AsyncAutocompleteOption } from "@/src/components/AsyncAutocompleteInput/types/asyncAutocompleteOption";
-import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
+import { Tag } from "@/src/components/design-system/Tag/Tag";
 import { Command, CommandList } from "@/src/components/ui/command";
 import {
   Popover,

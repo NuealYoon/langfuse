@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
 import { DeleteOrganizationDialog } from "@/src/features/organizations/components/DeleteOrganizationDialog";
 import { useDeleteOrganization } from "@/src/features/organizations/useDeleteOrganization";
 

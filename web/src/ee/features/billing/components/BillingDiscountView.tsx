@@ -1,5 +1,5 @@
 import { api } from "@/src/utils/api";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { BillingDiscountCodeButton } from "@/src/ee/features/billing/components/BillingDiscountCodeButton";
 
 export const BillingDiscountView = ({

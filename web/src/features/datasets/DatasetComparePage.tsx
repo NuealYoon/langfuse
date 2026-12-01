@@ -27,7 +27,7 @@ import {
 } from "@/src/features/datasets/contexts/ActiveCellProvider";
 import { SidePanel, SidePanelContent } from "@/src/components/ui/side-panel";
 import { AnnotationPanel } from "@/src/features/datasets/components/AnnotationPanel";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 
 function DatasetCompareLegacy() {
   const router = useRouter();

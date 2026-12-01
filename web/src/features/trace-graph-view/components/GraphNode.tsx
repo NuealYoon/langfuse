@@ -1,6 +1,6 @@
 import React from "react";
 
-import { renderFilterIcon } from "@/src/components/ItemBadge.pure";
+import { renderFilterIcon } from "@/src/components/ItemBadge";
 import { cn } from "@/src/utils/tailwind";
 import { truncateLabel } from "../layout/measureNode";
 import {

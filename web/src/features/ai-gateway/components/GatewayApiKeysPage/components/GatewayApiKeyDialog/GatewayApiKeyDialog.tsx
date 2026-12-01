@@ -7,11 +7,11 @@ import {
   type UseFormReturn,
 } from "react-hook-form";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
-import { Form } from "@/src/components/design-system/Form/Form.pure";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Form } from "@/src/components/design-system/Form/Form";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
 import { AddSectionButton } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/components/AddSectionButton/AddSectionButton";
 import { GatewaySpendBudgetField } from "@/src/features/ai-gateway/components/GatewaySpendBudgetField/GatewaySpendBudgetField";
 import { OptionalSection } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/components/OptionalSection/OptionalSection";

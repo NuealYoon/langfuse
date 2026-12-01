@@ -1,6 +1,6 @@
 import { RotateCw, Sparkles, X } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { cn } from "@/src/utils/tailwind";
 
 export type VersionUpdateBannerViewProps = {

@@ -1,7 +1,7 @@
 import { Trash2, Users } from "@langfuse/icons";
 
 import { OverviewSelectionBar } from "@/src/components/table/OverviewSelectionBar/OverviewSelectionBar";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 
 export type GatewayGuardrailsSelectionBarProps = {
   selectedCount: number;

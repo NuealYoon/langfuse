@@ -3,12 +3,12 @@ import { useRouter } from "next/router";
 
 import ContainerPage from "@/src/components/layouts/ContainerPage";
 import Header from "@/src/components/layouts/header";
-import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button.pure";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Button as DesignSystemButton } from "@/src/components/design-system/Button/Button";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { Button } from "@/src/components/ui/button";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
 import { Card } from "@/src/components/ui/card";
 import { IntegrationSettingsSkeleton } from "@/src/features/analytics-integrations/components/IntegrationSettingsSkeleton";
 import { ExternalMediaStorageForm } from "@/src/ee/features/external-media-storage/components/ExternalMediaStorageForm/ExternalMediaStorageForm";

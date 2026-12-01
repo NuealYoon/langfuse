@@ -3,7 +3,7 @@ import { TopicsTargetObject } from "@langfuse/shared";
 import { useStore } from "zustand";
 import { Button } from "@/src/components/ui/button";
 import { DialogFooter } from "@/src/components/ui/dialog";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { needsTraceMapping } from "@/src/features/evals/v2/fns/rules/traceTranscriptAssignments";
 import {
   type createRuleSetupStore,

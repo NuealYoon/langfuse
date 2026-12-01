@@ -10,9 +10,9 @@ import {
 import type { z } from "zod";
 import { shouldRenderMessageForContentMode } from "@/src/features/traces/fns/chatMessageUtils";
 import { PromptMessagePreview } from "./PromptMessagePreview/PromptMessagePreview";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { DetailViewHeaderShell } from "@/src/features/traces/components/DetailViewHeaderShell";
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";
 import { CodeSection } from "@/src/components/design-system/CodeSection/CodeSection";
@@ -47,7 +47,7 @@ import {
   Terminal,
   Trash,
 } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { Button } from "@/src/components/ui/button";
 import { ActionButtonCountBadge } from "@/src/components/ui/ActionButtonCountBadge";
@@ -62,7 +62,7 @@ import { useMemo, useState } from "react";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { DuplicatePromptButton } from "@/src/features/prompts/components/DuplicatePromptButton";
 import Page from "@/src/components/layouts/Page";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
 import { DeletePromptVersionDialogController } from "@/src/features/prompts/components/DeletePromptVersionDialogController";
 import { TagPromptDetailsPopover } from "@/src/features/tag/components/TagPromptDetailsPopover";
 import { SetPromptVersionLabels } from "@/src/features/prompts/components/SetPromptVersionLabels";

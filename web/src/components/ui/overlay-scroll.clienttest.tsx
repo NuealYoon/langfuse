@@ -7,14 +7,14 @@
  * for wheel and touch while keyboard navigation still works.
  */
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/src/components/ui/popover";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 
 describe("overlay content keeps scroll events local", () => {
   beforeAll(() => {

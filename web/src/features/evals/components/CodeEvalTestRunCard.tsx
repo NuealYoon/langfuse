@@ -2,7 +2,7 @@ import { PrettyJsonView } from "@/src/components/ui/PrettyJsonView";
 import { CodeMirrorEditor } from "@/src/components/editor/CodeMirrorEditor";
 import { TablePeekViewTraceDetail } from "@/src/components/table/peek/TablePeekViewTraceDetail";
 import { usePeekNavigation } from "@/src/components/table/peek/hooks/usePeekNavigation";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 

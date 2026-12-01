@@ -8,7 +8,7 @@ import { type ViewVersion } from "@langfuse/shared/query";
 import { createTracesTimeFilter } from "@/src/features/dashboard/lib/dashboard-utils";
 import React from "react";
 import { useHistogramChart } from "@/src/features/widgets/chart-library/useHistogramChart";
-import { DataCard } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { DataCard } from "@/src/components/design-system/DataCard/DataCard";
 import {
   useLargeDatasetGuard,
   LARGE_DATASET_CONFIRMATION,

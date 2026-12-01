@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { Plus, Users } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Tag } from "@/src/components/design-system/Tag/Tag";
 import { EmailTagInput } from "@/src/features/ai-gateway/components/TeamInviteFields/components/EmailTagInput/EmailTagInput";
 import { ExternalInviteeHint } from "@/src/features/ai-gateway/components/TeamInviteFields/components/ExternalInviteeHint";
 import {

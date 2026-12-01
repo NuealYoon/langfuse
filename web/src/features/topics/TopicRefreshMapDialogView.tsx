@@ -2,7 +2,7 @@ import {
   TOPIC_RULE_REFRESH_COOLDOWN_MS,
   TOPICS_MAX_SELECTION_RANGE_MS,
 } from "@langfuse/shared/topics";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import {
   topicNextRefitLabel,
   topicRuleFreshness,

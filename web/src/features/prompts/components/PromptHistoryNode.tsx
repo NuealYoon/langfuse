@@ -2,11 +2,11 @@
 import { type RouterOutputs } from "@/src/utils/api";
 import { useRef, useEffect } from "react";
 import { PromptVersionDiffDialogContent } from "./PromptVersionDiffDialogContent";
-import { Timeline } from "@/src/components/design-system/Timeline/Timeline.pure";
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { LabelList } from "@/src/components/design-system/LabelList/LabelList.pure";
+import { Timeline } from "@/src/components/design-system/Timeline/Timeline";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { LabelList } from "@/src/components/design-system/LabelList/LabelList";
 import { toPromptLabelListItems } from "@/src/features/prompts/utils";
 import { CommandItem } from "@/src/components/ui/command";
 import { DialogController } from "@/src/components/ui/dialog";

@@ -1,6 +1,6 @@
 import type { FilterState } from "@langfuse/shared";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { RuleFilterPills } from "@/src/features/evals/v2/components/Rules/RuleFilterPills/RuleFilterPills";
 
 export function EvaluatorSavedRuleFilterPreview({

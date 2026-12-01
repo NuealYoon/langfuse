@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
+import { Tag } from "@/src/components/design-system/Tag/Tag";
 import { PrettyJsonView } from "@/src/components/ui/PrettyJsonView";
 import type { TestResultPanelState } from "@/src/features/evals/v2/components/Evaluators/Testing/components/TestResultPanelView/TestResultPanelView";
 

@@ -4,7 +4,7 @@ import { type LastUserScore } from "@langfuse/shared";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { ScoreBadge } from "./ScoreBadge";
 
 vi.mock("@/src/hooks/useProjectIdFromURL", () => ({

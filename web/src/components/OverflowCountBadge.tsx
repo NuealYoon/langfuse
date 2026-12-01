@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, type Ref } from "react";
 
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
 
 type OverflowCountBadgeProps = Omit<
   ComponentPropsWithoutRef<"button">,

@@ -1,7 +1,7 @@
 import type React from "react";
 import { type ObservationLevelType } from "@langfuse/shared";
 import { cn } from "@/src/utils/tailwind";
-import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
+import { Tag } from "@/src/components/design-system/Tag/Tag";
 
 const observationLevelToStatus = {
   ERROR: "error",

@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
 import { SidePanel } from "@/src/components/ui/side-panel";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
 import { ConnectedAnnotationQueueSetupController } from "./ConnectedAnnotationQueueSetupController";
 
 const mocks = vi.hoisted(() => ({

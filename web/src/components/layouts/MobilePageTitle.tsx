@@ -1,4 +1,4 @@
-import { ItemBadge } from "@/src/components/ItemBadge.pure";
+import { ItemBadge } from "@/src/components/ItemBadge";
 import { EntityTitleTabs } from "@/src/components/EntityTitleTabs";
 import BreadcrumbComponent from "@/src/components/layouts/breadcrumb";
 import { MobilePageActionsContent } from "@/src/components/layouts/MobilePageActionsContent";
@@ -8,7 +8,7 @@ import { PageTabs } from "@/src/components/layouts/PageTabs";
 import { type PageHeaderProps } from "@/src/components/layouts/page-header";
 import { Button } from "@/src/components/ui/button";
 import { Popover, PopoverTrigger } from "@/src/components/ui/popover";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
 import { cn } from "@/src/utils/tailwind";
 import { MoreHorizontal } from "@langfuse/icons";
 import { useRef, useState } from "react";

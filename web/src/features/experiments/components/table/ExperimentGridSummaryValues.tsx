@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { decomposeAggregateScoreKey } from "@/src/features/scores/lib/aggregateScores";
 import { summariseScoreColumn } from "../../fns/summariseScoreColumn";
 import {

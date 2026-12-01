@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
 import { DiffLabel } from "@/src/features/datasets/components/DiffLabel";
 import { splitScoreDataTypeIcon } from "@/src/features/scores/lib/scoreColumns";
 import {

@@ -40,7 +40,7 @@ import {
   TopicsResultsViewSelect,
   useTopicsResultsView,
 } from "./TopicsResultsViewSelect";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { useTopicSettings } from "./useTopicSettings";
 import { AutomaticProcessingDialogController } from "./AutomaticProcessingDialogController";
 import { ConfigureTopicsDialogController } from "./ConfigureTopicsDialogController";
@@ -78,7 +78,7 @@ import {
   type TopicAnalysisMap,
   type TopicMapSelection,
 } from "./topic-maps";
-import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch";
 import {
   TopicsMapPicker,
   type UsePickerCost,

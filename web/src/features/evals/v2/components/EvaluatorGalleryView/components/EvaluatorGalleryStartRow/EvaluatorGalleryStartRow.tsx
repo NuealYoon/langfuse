@@ -5,7 +5,7 @@ import { cn } from "@/src/utils/tailwind";
 
 import { EvaluatorMethodTile } from "./components/EvaluatorMethodTile/EvaluatorMethodTile";
 import styles from "./EvaluatorGalleryStartRow.module.css";
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
 
 const EVALUATOR_START_OPTIONS = [
   {

@@ -7,8 +7,8 @@ import {
 import { type RouterOutputs } from "@/src/utils/api";
 import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
 import { Input } from "@/src/components/ui/input";
 import { EvaluatorPromptPreview } from "./EvaluatorPromptPreview";
 import { renderPromptPreviewFromObservation } from "./utils";

@@ -1,4 +1,4 @@
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { type PlaygroundSourcePrompt } from "@/src/features/playground/page/types";
 
 type SourcePromptHeadingProps = {

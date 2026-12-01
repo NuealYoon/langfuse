@@ -1,4 +1,4 @@
-import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
+import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn";
 import { GatewayRoutesCell } from "@/src/features/ai-gateway/components/GatewayRoutesCell/GatewayRoutesCell";
 import type { ApiFormat } from "@/src/features/ai-gateway/fns/getGatewayModelApiFormats";
 

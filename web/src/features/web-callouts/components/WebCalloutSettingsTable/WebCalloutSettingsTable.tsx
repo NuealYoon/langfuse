@@ -7,8 +7,8 @@ import {
   type TableCardProps,
 } from "@/src/components/TableCard/TableCard";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { type RouterOutputs } from "@/src/utils/api";
 

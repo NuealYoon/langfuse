@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { StatusMessage } from "@/src/components/design-system/StatusMessage/StatusMessage.pure";
+import { StatusMessage } from "@/src/components/design-system/StatusMessage/StatusMessage";
 
 type SessionObservationStatusMessageProps = {
   name: string;

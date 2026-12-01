@@ -2,8 +2,8 @@
 import { TopicsTargetObject } from "@langfuse/shared";
 
 import { V4MigrationBadgeContent } from "@/src/features/v4-migration/V4MigrationBadgeContent";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
 import type { RuleTargetObject } from "@/src/features/evals/v2/types/rules";
 
 export function RuleNameCell({

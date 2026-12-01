@@ -2,7 +2,7 @@
 import {
   DataCard,
   type DataCardActions,
-} from "@/src/components/design-system/DataCard/DataCard.pure";
+} from "@/src/components/design-system/DataCard/DataCard";
 import { type FilterState, getGenerationLikeTypes } from "@langfuse/shared";
 import {
   compactNumberFormatter,

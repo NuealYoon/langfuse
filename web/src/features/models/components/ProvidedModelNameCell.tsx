@@ -1,5 +1,5 @@
 import { PlusCircle } from "@langfuse/icons";
-import { IdTableCell } from "@/src/components/design-system/table/components/IdTableCell/IdTableCell.pure";
+import { IdTableCell } from "@/src/components/design-system/table/components/IdTableCell/IdTableCell";
 import { UpsertModelFormDialogController } from "@/src/features/models/components/UpsertModelFormDialog/UpsertModelFormDialogController";
 
 /**

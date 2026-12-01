@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type Ref } from "react";
 
-import { Input } from "@/src/components/design-system/Input/Input.pure";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Input } from "@/src/components/design-system/Input/Input";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
 import { findBaseUrlPreset } from "@/src/components/BaseUrlPicker/fns/findBaseUrlPreset";
 import type { BaseUrlPreset } from "@/src/types/baseUrlPreset";
 

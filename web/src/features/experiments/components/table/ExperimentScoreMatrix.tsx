@@ -9,7 +9,7 @@ import {
   type Table as TanStackTable,
 } from "@tanstack/react-table";
 import { DataTablePagination } from "@/src/components/table/DataTablePagination";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { DiffLabel } from "@/src/features/datasets/components/DiffLabel";
 import {
   getScoreDataTypeExplanation,

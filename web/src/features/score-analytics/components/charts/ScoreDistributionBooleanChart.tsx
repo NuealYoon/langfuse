@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { GroupedBarChart } from "@/src/components/design-system/charts/GroupedBarChart/GroupedBarChart.pure";
+import { GroupedBarChart } from "@/src/components/design-system/charts/GroupedBarChart/GroupedBarChart";
 
 interface BooleanChartProps {
   distribution1: Array<{ binIndex: number; count: number }>;

@@ -1,7 +1,7 @@
 import { useStore } from "zustand";
 import { Save } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
 import { type SkillEditorStore } from "@/src/features/skills/components/skillEditorStore";

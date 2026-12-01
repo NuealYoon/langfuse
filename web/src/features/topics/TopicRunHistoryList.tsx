@@ -1,9 +1,9 @@
 import { TopicsCenteredState } from "./TopicsCenteredState";
 import { format, isToday, isYesterday } from "date-fns";
 import { CircleAlert, History } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
 import {
   executionBadgeTypes,
   executionLabels,

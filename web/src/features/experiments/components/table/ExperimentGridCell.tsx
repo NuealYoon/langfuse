@@ -2,11 +2,11 @@
    selected (`getExperimentColorStyles`) — so it arrives as a class rather than
    as a variant. */
 /* eslint-disable @repo/no-style-props, @repo/component-file-structure, react/no-unstable-nested-components */
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
 import { EMPTY_VALUE_PLACEHOLDER } from "@/src/components/design-system/table/constants.pure";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
-import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Metric } from "@/src/components/design-system/Metric/Metric";
 import {
   type ScoreAggregate,
   type AggregatedScoreData,
@@ -28,7 +28,7 @@ import {
 import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 import { usdFormatter } from "@/src/utils/numbers.pure";
 import { SquarePen } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
 import { decomposeAggregateScoreKey } from "@/src/features/scores/lib/aggregateScores";
 import { cn } from "@/src/utils/tailwind";
 import { type ScoreLevel } from "@/src/components/ScoreTag";

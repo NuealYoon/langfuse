@@ -1,4 +1,4 @@
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
 import { type ExportFieldGroup } from "@langfuse/shared";
 
 type FieldGroupCheckboxProps = {

@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { InfoIcon } from "@langfuse/icons";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 
 const TOOLTIP_LABEL =
   "Tick this if the model is Claude but its name doesn't say so, e.g. an inference profile ARN. Without it, LLM-as-a-judge evaluators may fail.";

@@ -1,5 +1,5 @@
 import { type MouseEvent, type ReactNode } from "react";
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { type compareSkillFiles } from "@/src/features/skills/utils/compareSkillFiles";
 import { cn } from "@/src/utils/tailwind";
 

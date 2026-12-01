@@ -1,7 +1,7 @@
 import { Plus } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Stepper } from "@/src/components/design-system/Stepper/Stepper.pure";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
 import type { getSetupStepStatus } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/GatewaySetupGuide/fns/getSetupStepStatus";
 
 export type ApiKeyStepProps = {

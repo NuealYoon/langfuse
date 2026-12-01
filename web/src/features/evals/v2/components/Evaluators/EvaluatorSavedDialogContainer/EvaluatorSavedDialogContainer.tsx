@@ -7,9 +7,9 @@ import {
   type FilterState,
   type ObservationVariableMapping,
 } from "@langfuse/shared";
-import { Callout } from "@/src/components/design-system/Callout/Callout.pure";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
+import { Callout } from "@/src/components/design-system/Callout/Callout";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
 import type { RuleNeedingOverride } from "@/src/features/evals/v2/fns/rules/traceTranscriptAssignments";
 import { getRuleNavigationUrl } from "@/src/features/evals/v2/utils/ruleNavigation";
 import { useCallback, useMemo, useRef, useState } from "react";

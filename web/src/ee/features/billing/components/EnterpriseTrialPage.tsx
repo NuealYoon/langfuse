@@ -7,9 +7,9 @@ import { useSession } from "next-auth/react";
 import { ENTERPRISE_TRIAL_UNIT_LIMIT, planLabels } from "@langfuse/shared";
 
 import ContainerPage from "@/src/components/layouts/ContainerPage";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
-import { Button } from "@/src/components/design-system/Button/Button.pure";
-import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Button } from "@/src/components/design-system/Button/Button";
+import { Form } from "@/src/components/design-system/Form/Form";
 import { useIsCloudBillingAvailable } from "@/src/ee/features/billing/utils/isCloudBilling";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { useQueryOrganization } from "@/src/features/organizations/hooks";

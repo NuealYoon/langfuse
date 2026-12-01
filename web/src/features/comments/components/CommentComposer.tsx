@@ -11,7 +11,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/src/components/ui/form";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
 import {
   Popover,
   PopoverAnchor,

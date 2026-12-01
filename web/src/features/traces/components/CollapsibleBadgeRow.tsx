@@ -11,7 +11,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
 import { cn } from "@/src/utils/tailwind";
 import { useIsMobile } from "@/src/hooks/use-mobile";
 

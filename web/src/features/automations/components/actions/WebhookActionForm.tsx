@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-deprecated, @typescript-eslint/no-use-before-define -- Legacy UI usage retained during migration to design-system components. */
-import { Form } from "@/src/components/design-system/Form/Form.pure";
-import { Button as DesignButton } from "@/src/components/design-system/Button/Button.pure";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
-import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Form } from "@/src/components/design-system/Form/Form";
+import { Button as DesignButton } from "@/src/components/design-system/Button/Button";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { Input } from "@/src/components/design-system/Input/Input";
 import { Button } from "@/src/components/ui/button";
 import {
   Card,
@@ -38,7 +38,7 @@ import {
   PopoverTrigger,
 } from "@/src/components/ui/popover";
 import { WebhookSecretRender } from "../WebhookSecretRender";
-import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner";
 import { CodeSection } from "@/src/components/design-system/CodeSection/CodeSection";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { areDestinationUrlsEquivalent } from "@/src/features/automations/destinationUrl";

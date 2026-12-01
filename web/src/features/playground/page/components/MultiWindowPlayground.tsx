@@ -14,7 +14,7 @@ import { ModelParameters } from "@/src/components/ModelParameters";
 import { Messages } from "@/src/features/playground/page/components/Messages";
 import { ConfigurationDropdowns } from "@/src/features/playground/page/components/ConfigurationDropdowns";
 import { useMessageSearchActions } from "@/src/components/ChatMessages/messageSearch/context";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { useIsMobile } from "@/src/hooks/use-mobile";
 import { getMessagesFingerprint } from "@/src/features/playground/page/utils/messagesFingerprint";
 

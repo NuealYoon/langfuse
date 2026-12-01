@@ -23,7 +23,7 @@ import {
 } from "@/src/utils/date-range-utils";
 import { BarChart3 } from "@langfuse/icons";
 import { api } from "@/src/utils/api";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 
 /**
  * Score Analytics V2 - Refactored Architecture

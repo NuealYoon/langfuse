@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary, react/no-unstable-nested-components */
 import { DataTable } from "@/src/components/table/data-table";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
 import { api } from "@/src/utils/api";
 import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 import { usdFormatter } from "@/src/utils/numbers.pure";
@@ -19,9 +19,9 @@ import {
 import { ListTree } from "@langfuse/icons";
 import { scoreFilters } from "@/src/features/scores/lib/scoreColumns";
 import { useScoreColumns } from "@/src/features/scores/hooks/useScoreColumns";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
 import { convertRunItemToItemsByItemUiTableRow } from "@/src/features/datasets/lib/convertRunItemDataToUiTableRow";
 import { DatasetItemIOCell } from "@/src/features/datasets/components/DatasetItemIOCell";
 import { TraceObservationIOCell } from "@/src/features/datasets/components/TraceObservationIOCell";

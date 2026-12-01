@@ -15,8 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/src/components/ui/dialog";
-import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import type { EvaluatorTargetObject } from "@/src/features/evals/v2/store/evaluatorSetupStore/evaluatorSetupStore";
 import { cn } from "@/src/utils/tailwind";
 import styles from "./EvaluatorSavedDialog.module.css";

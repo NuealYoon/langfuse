@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ActionButton } from "@/src/components/ActionButton";
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
 import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { IntegrationCardHeader } from "@/src/features/projects/components/IntegrationCardHeader/IntegrationCardHeader";

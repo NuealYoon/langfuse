@@ -4,7 +4,7 @@ import {
   type DecisionModelQuestion,
 } from "@langfuse/shared";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { QUESTION_TYPE_COPY } from "@/src/features/evals/v2/components/Evaluators/DecisionModel/QuestionTypeSelector/QuestionTypeSelector";
 
 function entryText(entry: DecisionModelEntry | null | undefined) {

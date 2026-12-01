@@ -2,7 +2,7 @@ import motion from "./sidebarMotion.module.css";
 import { cn } from "@/src/utils/tailwind";
 import { useId } from "react";
 import { useSidebarSurface } from "@/src/features/app-shell/contexts/SidebarSurfaceProvider";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import { SidebarNavItem } from "@/src/components/nav/SidebarNavItem";
 import {
   ROUTE_GROUP_BADGES,

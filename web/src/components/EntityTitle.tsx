@@ -3,8 +3,8 @@ import { type ObservationLevelType } from "@langfuse/shared";
 import {
   ItemTypeTile,
   type LangfuseItemType,
-} from "@/src/components/ItemBadge.pure";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+} from "@/src/components/ItemBadge";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 import DocPopup, {
   DocPopupTrigger,
   type DocPopupProps,

@@ -1,5 +1,5 @@
 /* eslint-disable @repo/component-file-structure */
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
 import { cn } from "@/src/utils/tailwind";
 
 // Status dots shared across the v4-migration surfaces (badge, panel section
