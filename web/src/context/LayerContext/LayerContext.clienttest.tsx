@@ -44,7 +44,7 @@ describe("LayerProvider", () => {
     ).toEqual(["panel", "agent", "modal", "popover", "tooltip", "toast"]);
   });
 
-  it("hands portals a body-contained layer after the overlay root is gone", () => {
+  it("does not recreate the overlay root when a consumer has no provider", () => {
     const { unmount } = render(
       <LayerProvider>
         <LayerContainerProbe />
@@ -55,10 +55,8 @@ describe("LayerProvider", () => {
 
     render(<LayerContainerProbe />);
 
-    const layer = document.querySelector("[data-layer='modal']");
-    expect(layer).not.toBeNull();
-    expect(document.body.contains(layer)).toBe(true);
-    expect(screen.getByText("modal")).toBeInTheDocument();
+    expect(screen.getByText("missing")).toBeInTheDocument();
+    expect(document.querySelector("[data-overlay-root]")).toBeNull();
   });
 
   it("recreates a body-contained layer when the provider snapshot is detached", () => {

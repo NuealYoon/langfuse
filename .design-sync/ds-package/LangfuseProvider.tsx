@@ -12,7 +12,7 @@ import { SessionProvider } from "next-auth/react";
 import { type NextRouter } from "next/router";
 import { RouterContext } from "next/dist/shared/lib/router-context.shared-runtime";
 import { TooltipProvider } from "../../web/src/components/ui/tooltip.pure";
-import { LayerProvider } from "../../web/src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "../../web/src/context/LayerContext/LayerContext";
 import { ThemeProvider } from "../../web/src/features/theming/ThemeProvider";
 
 /** stubRouter is an inert pages router whose navigation calls resolve without effect */

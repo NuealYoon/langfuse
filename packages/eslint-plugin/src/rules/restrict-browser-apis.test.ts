@@ -6,17 +6,25 @@ const tester = new RuleTester({ languageOptions: { parser } });
 
 tester.run("restrict-browser-apis", restrictBrowserApis, {
   valid: [
-    `document.querySelector("input")?.focus();`,
-    `const { querySelector } = document; const viewport = window.visualViewport; viewport?.addEventListener("resize", update);`,
+    `containerRef.current?.querySelector("input")?.focus();`,
+    `const viewport = window.visualViewport; viewport?.addEventListener("resize", update);`,
     `window.document.defaultView?.matchMedia("(hover: hover)");`,
-    `iframe.contentDocument.querySelector("input"); iframe.contentWindow.innerWidth;`,
+    `iframe.contentDocument.activeElement; iframe.contentWindow.innerWidth;`,
     `window.addEventListener("resize", handleResize);`,
     `function read(window: { location: string }) { return window.location; }`,
-    `const { querySelector } = document;`,
+    `const { activeElement } = document;`,
     `const browser = browser; browser.location;`,
     `const { location } = props.browser;`,
   ],
   invalid: [
+    {
+      code: `document.body; document.querySelector("input"); document.querySelectorAll("input");`,
+      errors: [
+        { messageId: "browser" },
+        { messageId: "browser" },
+        { messageId: "browser" },
+      ],
+    },
     {
       code: `navigator.clipboard.writeText(text);`,
       errors: [{ messageId: "browser" }],

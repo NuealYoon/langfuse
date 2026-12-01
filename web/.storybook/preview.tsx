@@ -15,7 +15,7 @@ import {
 } from "react";
 import { SessionProvider } from "next-auth/react";
 import { TooltipProvider } from "../src/components/ui/tooltip";
-import { LayerProvider } from "../src/context/LayerContext/LayerContext.pure";
+import { LayerProvider } from "../src/context/LayerContext/LayerContext";
 import { ThemeProvider } from "../src/features/theming/ThemeProvider";
 import { fontVariables } from "../src/styles/fonts";
 import { cn } from "../src/utils/tailwind";

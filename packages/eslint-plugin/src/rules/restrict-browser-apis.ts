@@ -39,12 +39,9 @@ const presentationMembers: Record<BrowserObject, ReadonlySet<string>> = {
   ]),
   document: new Set([
     "activeElement",
-    "body",
     "createElement",
     "createRange",
     "createTreeWalker",
-    "querySelector",
-    "querySelectorAll",
   ]),
   navigator: new Set(["userAgent"]),
   viewport: new Set(["height", "offsetLeft", "offsetTop", "width"]),
