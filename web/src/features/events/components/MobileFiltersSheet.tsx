@@ -4,7 +4,7 @@
 import { type ReactNode } from "react";
 import { SlidersHorizontal, X } from "@langfuse/icons";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   Sheet,
@@ -14,7 +14,7 @@ import {
   SheetTrigger,
 } from "@/src/components/ui/sheet";
 import { useDataTableControls } from "@/src/components/table/data-table-controls";
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 
 interface MobileFiltersSheetProps {
   /** Count shown on the trigger badge — active facet columns (+ free-text

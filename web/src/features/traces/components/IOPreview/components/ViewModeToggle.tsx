@@ -1,5 +1,5 @@
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { useJsonBetaToggle } from "@/src/features/traces/hooks/useJsonBetaToggle";
 import { type JsonViewPreference } from "@/src/components/ui/jsonViewPreference";
 

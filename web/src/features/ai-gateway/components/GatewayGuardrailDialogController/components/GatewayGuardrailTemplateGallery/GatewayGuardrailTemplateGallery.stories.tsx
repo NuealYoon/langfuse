@@ -1,9 +1,10 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { withOpenOverlay } from "@/.storybook/decorators/withOpenOverlay";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import type { GatewayGuardrailTemplate } from "@/src/features/ai-gateway/constants/gatewayGuardrailTemplates";
 import {
   GatewayGuardrailTemplateGallery,

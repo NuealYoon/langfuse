@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import DocPopup, { DocPopupTrigger } from "@/src/components/layouts/doc-popup";
 import {
   DropdownMenu,

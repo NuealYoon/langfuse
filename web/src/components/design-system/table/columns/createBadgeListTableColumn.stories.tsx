@@ -1,9 +1,8 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createBadgeListTableColumn } from "./createBadgeListTableColumn";
-import { createTextTableColumn } from "./createTextTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createBadgeListTableColumn } from "./createBadgeListTableColumn.pure";
+import { createTextTableColumn } from "./createTextTableColumn.pure";
 
 type Row = {
   member: string;
@@ -28,13 +27,7 @@ const columns = [
 
 function BadgeListTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
   return (
-    <DataTable
-      tableName="badge-list-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="badge-list-column-story" columns={columns} data={data} />
   );
 }
 
@@ -49,8 +42,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         { member: "ada@langfuse.com", providers: [] },
         { member: "grace@langfuse.com", providers: ["Okta"] },
@@ -70,8 +62,7 @@ export const Default = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

@@ -1,5 +1,5 @@
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
-import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown.pure";
 
 /** A select that reads as part of the sentence around it, e.g. "in the last [7 days ▾]". */
 export function TopicInlineSelect<V extends string>({

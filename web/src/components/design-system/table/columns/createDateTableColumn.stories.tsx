@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createDateTableColumn } from "./createDateTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createDateTableColumn } from "./createDateTableColumn.pure";
 
 type Row = {
   timestamp: Date | null;
@@ -24,15 +23,7 @@ function DateTableColumnStory({
     }),
   ];
 
-  return (
-    <DataTable
-      tableName="date-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
-  );
+  return <Table tableName="date-column-story" columns={columns} data={data} />;
 }
 
 const meta = preview.meta({
@@ -45,8 +36,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ timestamp: new Date("2026-01-15T10:30:00.000Z") }],
     },
   },
@@ -56,8 +46,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ timestamp: null }],
     },
   },
@@ -67,8 +56,7 @@ export const WithPrefix = meta.story({
   name: "With Prefix",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ timestamp: new Date("2026-01-15T10:30:00.000Z") }],
     },
     getPrefix: () => "Started on ",
@@ -78,8 +66,7 @@ export const WithPrefix = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

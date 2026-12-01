@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { expect, userEvent, within } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { ConnectionTestStatus } from "./ConnectionTestStatus";
 
 /** Mirrors the dialog footer, where the status pushes the actions right. */

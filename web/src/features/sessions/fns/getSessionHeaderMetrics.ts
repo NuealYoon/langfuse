@@ -4,8 +4,8 @@ import {
   formatMetricCost,
   formatMetricTokens,
 } from "@/src/features/traces/components/ObservationMetadataBadgesTooltip";
-import { formatIntervalSeconds } from "@/src/utils/dates";
-import { numberFormatter, usdFormatter } from "@/src/utils/numbers";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
+import { numberFormatter, usdFormatter } from "@/src/utils/numbers.pure";
 
 export function getSessionHeaderMetrics({
   projectId,

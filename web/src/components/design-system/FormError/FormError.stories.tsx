@@ -2,8 +2,8 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Button } from "../Button/Button";
-import { FormError } from "./FormError";
+import { Button } from "../Button/Button.pure";
+import { FormError } from "./FormError.pure";
 
 const meta = preview.meta({
   component: FormError,

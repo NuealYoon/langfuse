@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { expect, fn, userEvent, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
 import { shuffleBuildIntentOptions } from "../lib/buildIntent";

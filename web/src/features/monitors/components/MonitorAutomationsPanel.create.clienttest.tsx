@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 vi.stubGlobal(
   "ResizeObserver",

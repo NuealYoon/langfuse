@@ -1,8 +1,8 @@
 import { ArrowRight } from "@langfuse/icons";
 import type { ReactNode } from "react";
 
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import type { JudgeModel } from "@/src/features/evals/v2/judgeModel";
 import type { ProjectDefaultModelConfig } from "@/src/features/evals/v2/types/ProjectDefaultModelConfig";
 

@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import { DataTable } from "@/src/components/table/data-table";
-import { createDropdownTableColumn } from "@/src/components/design-system/table/columns/createDropdownTableColumn";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
+import { createDropdownTableColumn } from "@/src/components/design-system/table/columns/createDropdownTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
 import { api } from "@/src/utils/api";
 import { safeExtract } from "@/src/utils/map-utils";
 import { type RouterOutput } from "@/src/utils/types";
@@ -31,10 +31,10 @@ import {
 } from "@/src/components/table/data-table-row-height-switch";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
 import { BatchExportTableButton } from "@/src/components/BatchExportTableButton";
 import { useQueryFilterState } from "@/src/features/filters/hooks/useFilterState";
 import { useDebounce } from "@/src/hooks/useDebounce";

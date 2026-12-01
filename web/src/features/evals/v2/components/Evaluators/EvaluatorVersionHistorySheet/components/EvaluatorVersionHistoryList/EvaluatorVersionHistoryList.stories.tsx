@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useState } from "react";
 import { fn } from "storybook/test";
 import { EvalTemplateTypeEnum } from "@langfuse/shared";

@@ -1,6 +1,6 @@
 import preview from "@/.storybook/preview";
 import { expect } from "storybook/test";
-import { StatusMessage } from "./StatusMessage";
+import { StatusMessage } from "./StatusMessage.pure";
 
 const meta = preview.meta({
   component: StatusMessage,

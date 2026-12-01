@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import Link, { type LinkProps } from "next/link";
 import { ArrowLeft, ArrowRight, Clock } from "@langfuse/icons";
 import { HeaderActionButton } from "@/src/components/HeaderActionButton";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { Button } from "@/src/components/ui/button";
 import { SessionTraceTrack } from "../SessionTraceTrack/SessionTraceTrack";
 import {

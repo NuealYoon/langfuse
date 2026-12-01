@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import {
   History,
   LayoutDashboard,
@@ -11,7 +12,7 @@ import { fn } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
 import { HeaderActionMenuRow } from "@/src/components/HeaderActionMenuRow";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { Popover, PopoverTrigger } from "@/src/components/ui/popover";
 import { MobilePageActionsContent } from "@/src/components/layouts/MobilePageActionsContent";

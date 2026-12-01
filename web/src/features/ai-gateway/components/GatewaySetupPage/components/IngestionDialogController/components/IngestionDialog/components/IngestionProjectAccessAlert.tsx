@@ -1,6 +1,6 @@
 import type { GatewayIngestionMode } from "@langfuse/shared";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 export type IngestionProjectAccessAlertProps = {
   ingestionMode: Exclude<GatewayIngestionMode, "NONE">;

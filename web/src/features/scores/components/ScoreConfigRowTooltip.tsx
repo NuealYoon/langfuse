@@ -1,6 +1,6 @@
 import { type ComponentProps } from "react";
 import { Info } from "@langfuse/icons";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { ScoreConfigMenuDetails } from "@/src/features/scores/components/ScoreConfigMenuDetails";
 
 // Score details stay on the add-score row.

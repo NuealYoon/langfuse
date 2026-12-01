@@ -7,10 +7,10 @@ import {
   WebhookSignatureHeader,
   WebhookUserAgentHeader,
 } from "@langfuse/shared";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { type MonitorAutomationFormValues } from "../helpers/monitorAutomationFormSchema";
 import { stripUrlScheme } from "../helpers/stripUrlScheme";
 

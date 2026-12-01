@@ -6,7 +6,7 @@ import {
   getEvenTickInterval,
   toFullMetricString,
   parseMetricUnit,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 import { type DataPoint } from "@/src/features/widgets/chart-library/chart-props";
 import type { ComponentProps } from "react";
 import type { WidgetChartCard } from "../components/WidgetChartCard";

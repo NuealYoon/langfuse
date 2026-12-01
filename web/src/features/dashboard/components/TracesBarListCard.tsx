@@ -1,9 +1,9 @@
 /* eslint-disable @repo/no-style-props */
 import { type FilterState } from "@langfuse/shared";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { type QueryType, type ViewVersion } from "@langfuse/shared/query";
-import { formatMetric } from "@/src/features/widgets/chart-library/utils";
+import { formatMetric } from "@/src/features/widgets/chart-library/utils.pure";
 import { WidgetChartCard } from "@/src/features/widgets/components/WidgetChartCard";
 import { type DataPoint } from "@/src/features/widgets/chart-library/chart-props";
 import { traceViewQuery } from "@/src/features/dashboard/lib/dashboard-utils";

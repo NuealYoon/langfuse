@@ -16,14 +16,14 @@ import { LoaderCircle, X, type IconComponent } from "@langfuse/icons";
 import { AsyncAutocompleteChip } from "@/src/components/AsyncAutocompleteInput/components/AsyncAutocompleteChip/AsyncAutocompleteChip";
 import { AsyncAutocompleteOptionItem } from "@/src/components/AsyncAutocompleteInput/components/AsyncAutocompleteOptionItem/AsyncAutocompleteOptionItem";
 import type { AsyncAutocompleteOption } from "@/src/components/AsyncAutocompleteInput/types/asyncAutocompleteOption";
-import { Tag } from "@/src/components/design-system/Tag/Tag";
+import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
 import { Command, CommandList } from "@/src/components/ui/command";
 import {
   Popover,
   PopoverAnchor,
   PopoverContent,
 } from "@/src/components/ui/popover";
-import { stopScrollPropagation } from "@/src/hooks/stopScrollPropagation";
+import { stopScrollPropagation } from "@/src/hooks/stopScrollPropagation.pure";
 import { cn } from "@/src/utils/tailwind";
 
 export type { AsyncAutocompleteOption } from "@/src/components/AsyncAutocompleteInput/types/asyncAutocompleteOption";

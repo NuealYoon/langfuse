@@ -1,5 +1,5 @@
 /* eslint-disable @repo/no-null-render, @typescript-eslint/no-use-before-define */
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import {
   CommandDialog,
   CommandEmpty,

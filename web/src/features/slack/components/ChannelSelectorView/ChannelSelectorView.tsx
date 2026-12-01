@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { RefreshCw, Hash, Lock } from "@langfuse/icons";
-import { AsyncSelectInput } from "@/src/components/design-system/AsyncSelectInput/AsyncSelectInput";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { AsyncSelectInput } from "@/src/components/design-system/AsyncSelectInput/AsyncSelectInput.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
 import { type SlackChannel } from "@langfuse/shared/src/server";
 
 export interface ChannelSelectorViewProps {

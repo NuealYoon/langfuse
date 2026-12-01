@@ -9,7 +9,7 @@ import type { VisibilityState } from "@tanstack/react-table";
 import type { ComponentProps } from "react";
 import { ExperimentGridCell } from "./ExperimentGridCell";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 const metadataQuery = vi.hoisted(() => vi.fn(() => ({ data: undefined })));
 

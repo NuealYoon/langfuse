@@ -1,7 +1,10 @@
 /* eslint-disable @repo/no-style-props */
 import { type FilterState, getGenerationLikeTypes } from "@langfuse/shared";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
-import { compactNumberFormatter, costFormatter } from "@/src/utils/numbers";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import {
+  compactNumberFormatter,
+  costFormatter,
+} from "@/src/utils/numbers.pure";
 import { useDashboardCardTabs } from "@/src/features/dashboard/hooks/useDashboardCardTabs";
 import { type DataPoint } from "@/src/features/widgets/chart-library/chart-props";
 import { type QueryType, type ViewVersion } from "@langfuse/shared/query";

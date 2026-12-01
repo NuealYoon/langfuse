@@ -1,10 +1,10 @@
 import { Plus } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import {
   Stepper,
   type RichDescription,
-} from "@/src/components/design-system/Stepper/Stepper";
+} from "@/src/components/design-system/Stepper/Stepper.pure";
 import { GATEWAY_SETUP } from "@/src/features/ai-gateway/components/GatewaySetupPage/constants/gatewaySetup";
 import type { getSetupStepStatus } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/GatewaySetupGuide/fns/getSetupStepStatus";
 import { providerLabels } from "@/src/features/ai-gateway/constants/providerLabels";

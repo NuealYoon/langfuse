@@ -2,13 +2,13 @@ import { Ban, ListTree, Pencil, RotateCcw, Trash } from "@langfuse/icons";
 import { formatDistanceToNowStrict } from "date-fns";
 
 import { TableCard } from "@/src/components/TableCard/TableCard";
-import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
-import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn";
-import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
+import type { PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createBadgeListTableColumn } from "@/src/components/design-system/table/columns/createBadgeListTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { createTableColumn } from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
+import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 import type {
   AsyncTableData,
   TableProps,

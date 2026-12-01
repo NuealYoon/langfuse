@@ -1,7 +1,7 @@
 import React from "react";
 import { fn } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Switch } from "./Switch";
+import { Switch } from "./Switch.pure";
 
 type ComponentProps = React.ComponentProps<typeof Switch>;
 type Size = NonNullable<ComponentProps["size"]>;

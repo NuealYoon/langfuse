@@ -1,5 +1,5 @@
 import { ArrowUpRight, LockIcon, Copy, Check } from "@langfuse/icons";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { CodeMirrorEditor } from "@/src/components/editor/CodeMirrorEditor";
 import type { Prisma } from "@langfuse/shared";
 import { Button } from "@/src/components/ui/button";

@@ -1,6 +1,6 @@
 import React from "react";
 import preview from "../../../../.storybook/preview";
-import { StatusBadge, type Status } from "./StatusBadge";
+import { StatusBadge, type Status } from "./StatusBadge.pure";
 
 const meta = preview.meta({
   component: StatusBadge,

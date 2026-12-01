@@ -13,11 +13,11 @@ import {
   useRowHeightLocalStorage,
 } from "@/src/components/table/data-table-row-height-switch";
 import { ListTree, Trash } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { type RouterOutput } from "@/src/utils/types";
 import { type RowSelectionState } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   Dialog,
@@ -27,15 +27,15 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/src/components/ui/dialog";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
 import { useDetailPageLists } from "@/src/features/navigate-detail-pages/DetailPageListsProvider";
 import { annotationQueueItemListKey } from "@/src/features/annotation-queues/components/AnnotationQueueItemNav";
 

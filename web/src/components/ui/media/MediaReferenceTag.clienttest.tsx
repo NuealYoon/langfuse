@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { MediaReferenceTag } from "./MediaReferenceTag";
-import { classifyMediaValue } from "./mediaUtils";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { classifyMediaValue } from "./mediaUtils.pure";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 vi.mock("./useResolvedMedia", () => ({
   useResolvedMedia: () => ({

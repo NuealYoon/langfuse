@@ -6,17 +6,17 @@ import {
   type ScoreConfigDataType,
 } from "@langfuse/shared";
 
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import {
   type AsyncTableData,
   type TableProps,
 } from "@/src/components/design-system/table/Table";
-import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn.pure";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
 import {
   TableCard,
   type TableCardProps,

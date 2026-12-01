@@ -2,7 +2,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Search } from "@langfuse/icons";
 
 import preview from "../../../../.storybook/preview";
-import { Input } from "./Input";
+import { Input } from "./Input.pure";
 
 const meta = preview.meta({
   component: Input,

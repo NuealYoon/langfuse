@@ -7,8 +7,8 @@ import {
   SheetTitle,
 } from "@/src/components/ui/sheet";
 import type { JudgeModel } from "@/src/features/evals/v2/judgeModel";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import { EvaluatorVersionHistoryList } from "./components/EvaluatorVersionHistoryList/EvaluatorVersionHistoryList";
 import type { EvaluatorVersion } from "./types";
 

@@ -2,7 +2,7 @@ import React from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Avatar } from "./Avatar";
+import { Avatar } from "./Avatar.pure";
 
 type ComponentProps = React.ComponentProps<typeof Avatar>;
 type Size = NonNullable<ComponentProps["size"]>;

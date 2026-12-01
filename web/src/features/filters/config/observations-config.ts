@@ -5,7 +5,7 @@ import {
   type FilterConfig,
 } from "@/src/features/filters/lib/filter-config";
 import type { ColumnToBackendKeyMap } from "@/src/features/filters/lib/filter-transform";
-import { renderFilterIcon } from "@/src/components/ItemBadge";
+import { renderFilterIcon } from "@/src/components/ItemBadge.pure";
 import { renderLevelIcon } from "@/src/components/ObservationLevelTag";
 
 export type ObservationsOmittableFilterColumn = "model" | "promptName";

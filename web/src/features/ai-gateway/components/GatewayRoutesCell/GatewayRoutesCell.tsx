@@ -1,7 +1,7 @@
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
-import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
+import { OverflowList } from "@/src/components/design-system/OverflowList/OverflowList.pure";
 import type { ApiFormat } from "@/src/features/ai-gateway/fns/getGatewayModelApiFormats";
 
 const apiFormatLabels = {

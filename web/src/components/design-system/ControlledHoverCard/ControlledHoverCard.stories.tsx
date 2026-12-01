@@ -9,7 +9,7 @@ import {
 } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { ControlledHoverCard } from "./ControlledHoverCard";
+import { ControlledHoverCard } from "./ControlledHoverCard.pure";
 
 const meta = preview.meta({
   component: ControlledHoverCard,

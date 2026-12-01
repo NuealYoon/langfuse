@@ -3,8 +3,8 @@ import {
   type EvalTemplateSourceCodeLanguage,
 } from "@langfuse/shared";
 
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
-import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown.pure";
 import { selectTriggerClassName } from "@/src/components/ui/select";
 import { sourceCodeLanguageLabel } from "@/src/features/evals/v2/fns/evaluators/sourceCodeLanguageLabel";
 import { cn } from "@/src/utils/tailwind";

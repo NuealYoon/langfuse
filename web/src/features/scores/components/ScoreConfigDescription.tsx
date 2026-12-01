@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
 import {
   Collapsible,
   CollapsibleContent,

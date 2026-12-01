@@ -19,7 +19,7 @@ import ReactMarkdown, {
 } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Codeblock as CodeBlock } from "@/src/components/design-system/Codeblock/Codeblock";
-import { normalizeCodeblockLanguage } from "@/src/utils/normalizeCodeblockLanguage";
+import { normalizeCodeblockLanguage } from "@/src/utils/normalizeCodeblockLanguage.pure";
 import { ImageOff, Info } from "@langfuse/icons";
 import { MentionBadge } from "@/src/features/comments/components/MentionBadge";
 import {
@@ -49,7 +49,7 @@ import {
 } from "@/src/components/ui/PromptReferences";
 import { exceedsMarkdownRenderLimits } from "@/src/components/ui/markdown-render-limits";
 import { useMarkdownRenderCharacterLimit } from "@/src/hooks/useMarkdownRenderCharacterLimit";
-import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils";
+import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils.pure";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 
 type ReactMarkdownNode = ReactMarkdownExtraProps["node"];

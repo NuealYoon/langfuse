@@ -1,8 +1,8 @@
 import { type ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { SLOW_QUERY_HINT_TEXT } from "@langfuse/shared";
+import { SLOW_QUERY_HINT_TEXT } from "@/src/utils/SLOW_QUERY_HINT_TEXT.pure";
 import preview from "../../../../../../.storybook/preview";
-import { VisualizationFrame } from "./VisualizationFrame";
+import { VisualizationFrame } from "./VisualizationFrame.pure";
 
 const meta = preview.meta({
   component: VisualizationFrame,

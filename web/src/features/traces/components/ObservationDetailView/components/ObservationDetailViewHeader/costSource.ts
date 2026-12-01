@@ -3,7 +3,7 @@ import {
   ObservationType,
   type ObservationLevelType,
 } from "@langfuse/shared";
-import type { CostSource } from "@/src/features/traces/components/BreakdownTooltip";
+import type { CostSource } from "@/src/features/traces/components/BreakdownTooltip.pure";
 
 /** A GENERATION nothing priced, with or without usage. */
 export function isGenerationMissingCost({

@@ -1,5 +1,5 @@
 import preview from "@/.storybook/preview";
-import { ExpandableContentPeek } from "./ExpandableContentPeek";
+import { ExpandableContentPeek } from "./ExpandableContentPeek.pure";
 
 const meta = preview.meta({ component: ExpandableContentPeek });
 

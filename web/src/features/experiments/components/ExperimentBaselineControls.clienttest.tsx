@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ExperimentBaselineControls } from "./ExperimentBaselineControls";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 const h = vi.hoisted(() => ({
   capture: vi.fn(),

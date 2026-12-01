@@ -34,7 +34,7 @@ import {
   BatchActionType,
   buildExperimentPath,
 } from "@langfuse/shared";
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 import { useOrderByState } from "@/src/features/orderBy/hooks/useOrderByState";
 import {
   customRowHeightMenu,
@@ -48,17 +48,17 @@ import { TableHeaderControls } from "@/src/components/table/TableHeaderControls"
 import { default as useColumnOrder } from "@/src/features/column-visibility/hooks/useColumnOrder";
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
 import { GitCompareArrows, LightbulbIcon } from "@langfuse/icons";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import Link from "next/link";
 import { TableActionMenu } from "@/src/features/table/components/TableActionMenu";
 import { type TableAction } from "@/src/features/table/types";
 import { TableSelectionManager } from "@/src/features/table/components/TableSelectionManager";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { type VisibilityState } from "@tanstack/react-table";
 import { useStore } from "zustand";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
 import { useDetailPageLists } from "@/src/features/navigate-detail-pages/DetailPageListsProvider";
 import { useTableViewManager } from "@/src/components/table/table-view-presets/hooks/useTableViewManager";
 import { useTableViewFilterChange } from "@/src/components/table/table-view-presets/hooks/useTableViewFilterChange";

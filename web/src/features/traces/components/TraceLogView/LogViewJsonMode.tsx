@@ -8,11 +8,11 @@
  */
 
 import { memo, useEffect } from "react";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";
 import { type FlatLogItem } from "./log-view-types";
 import { useLogViewAllObservationsIO } from "./useLogViewAllObservationsIO";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 export interface LogViewJsonModeProps {
   items: FlatLogItem[];

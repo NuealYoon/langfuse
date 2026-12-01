@@ -3,13 +3,13 @@ import {
   COMMIT_MESSAGE_MAX_LENGTH,
   SKILL_LATEST_LABEL,
 } from "@langfuse/shared";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { api, getTrpcErrorCode, type RouterOutputs } from "@/src/utils/api";

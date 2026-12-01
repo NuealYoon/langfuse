@@ -6,8 +6,8 @@
  */
 
 import { useRef, useState, useEffect } from "react";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { type JSONTheme } from "../types";
 import {
   highlightTextWithComments,

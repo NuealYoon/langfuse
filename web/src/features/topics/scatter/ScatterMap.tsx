@@ -1,4 +1,4 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { type RouterOutputs } from "@/src/utils/api";
 import { TopicMapExplorer } from "./TopicMapExplorer";
 import { ScatterMapLoading } from "./ScatterMapLoading";

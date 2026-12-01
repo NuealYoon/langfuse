@@ -1,7 +1,7 @@
 import { useId, useRef, type Ref } from "react";
 import { PencilLine } from "@langfuse/icons";
 import type { InAppAgentQuestionnaireQuestion } from "@langfuse/shared/in-app-agent";
-import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup";
+import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup.pure";
 import type { QuestionnaireFormAnswer } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/fns/createQuestionnaireFormValues";
 import { OtherAnswerInput } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput/OtherAnswerInput";
 import { OptionList } from "@/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OptionList/OptionList";

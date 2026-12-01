@@ -9,12 +9,12 @@ import {
 } from "@langfuse/shared";
 
 import { Codeblock as CodeBlock } from "@/src/components/design-system/Codeblock/Codeblock";
-import { normalizeCodeblockLanguage } from "@/src/utils/normalizeCodeblockLanguage";
+import { normalizeCodeblockLanguage } from "@/src/utils/normalizeCodeblockLanguage.pure";
 import { sourceCodeLanguageLabel } from "@/src/features/evals/v2/fns/evaluators/sourceCodeLanguageLabel";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Label } from "@/src/components/ui/label";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
-import { splitStringByMediaReferences } from "@/src/components/ui/media/mediaUtils";
+import { splitStringByMediaReferences } from "@/src/components/ui/media/mediaUtils.pure";
 import { PopoverTrigger } from "@/src/components/ui/popover";
 import { EvaluatorCodeLanguageSelector } from "@/src/features/evals/v2/components/Evaluators/Code/EvaluatorCodeLanguageSelector/EvaluatorCodeLanguageSelector";
 import { EvaluationTypeConfiguration } from "@/src/features/evals/v2/components/Evaluators/EvaluationTypeConfiguration/EvaluationTypeConfiguration";

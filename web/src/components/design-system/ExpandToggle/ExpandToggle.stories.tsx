@@ -2,7 +2,7 @@ import { useState } from "react";
 import { expect, fn, userEvent } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { ExpandToggle } from "./ExpandToggle";
+import { ExpandToggle } from "./ExpandToggle.pure";
 
 type ExpandToggleProps = Parameters<typeof ExpandToggle>[0];
 

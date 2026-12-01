@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { Spinner } from "@/src/components/layouts/Spinner";
 import { TopicsFacetTabs } from "./TopicsFacetTabs";
 import { TopicsWorkspaceGate } from "./TopicsWorkspaceGate";

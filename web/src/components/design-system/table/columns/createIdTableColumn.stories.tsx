@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createIdTableColumn } from "./createIdTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createIdTableColumn } from "./createIdTableColumn.pure";
 
 type Row = {
   promptVersion?: number;
@@ -32,15 +31,7 @@ function IdTableColumnStory({
     }),
   ];
 
-  return (
-    <DataTable
-      tableName="id-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
-  );
+  return <Table tableName="id-column-story" columns={columns} data={data} />;
 }
 
 const meta = preview.meta({
@@ -53,8 +44,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ traceId: "2f35e71c8a91471d" }],
     },
   },
@@ -64,8 +54,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ traceId: null }],
     },
   },
@@ -76,8 +65,7 @@ export const EmptyPlaceholder = meta.story({
   args: {
     emptyValue: "-",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ traceId: null }],
     },
   },
@@ -88,8 +76,7 @@ export const DerivedValue = meta.story({
   args: {
     getValue: true,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ traceId: "prompt-name", promptVersion: 2 }],
     },
   },
@@ -98,8 +85,7 @@ export const DerivedValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

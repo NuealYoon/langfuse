@@ -13,7 +13,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { V4IntroDialog } from "@/src/features/events/components/V4IntroDialog";
 
 vi.mock("next/router", () => ({

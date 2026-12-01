@@ -2,7 +2,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { PaginationBar } from "./PaginationBar";
+import { PaginationBar } from "./PaginationBar.pure";
 
 function PaginationBarStory() {
   const [state, setState] = useState({ pageIndex: 0, pageSize: 20 });

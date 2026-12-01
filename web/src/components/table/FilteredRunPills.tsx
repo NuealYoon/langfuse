@@ -1,5 +1,5 @@
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { api } from "@/src/utils/api";
 import { ListFilter } from "@langfuse/icons";
 import React, { useMemo } from "react";

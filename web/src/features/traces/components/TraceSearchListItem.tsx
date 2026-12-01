@@ -7,11 +7,11 @@
  */
 import type { TraceSearchListItem as TraceSearchListItemData } from "@/src/features/traces/types/traceSearchListItem";
 
-import { ItemTypeIcon } from "@/src/components/ItemBadge";
+import { ItemTypeIcon } from "@/src/components/ItemBadge.pure";
 import { SpanContent } from "./SpanContent";
 import { cn } from "@/src/utils/tailwind";
 import { useTraceData } from "@/src/features/traces/contexts/TraceDataProvider";
-import { formatIntervalSeconds } from "@/src/utils/dates";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 
 interface TraceSearchListItemProps {
   item: TraceSearchListItemData;

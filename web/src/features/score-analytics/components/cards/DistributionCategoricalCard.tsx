@@ -7,12 +7,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/components/ui/card";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { useScoreAnalytics } from "../ScoreAnalyticsProvider";
 import { ScoreDistributionCategoricalChart } from "../charts/ScoreDistributionCategoricalChart";
 import { getScoreCategoryColors } from "../../lib/color-scales";
 import { SamplingDetailsHoverCard } from "../SamplingDetailsHoverCard";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 type DistributionTab = "score1" | "score2" | "all" | "matched";
 

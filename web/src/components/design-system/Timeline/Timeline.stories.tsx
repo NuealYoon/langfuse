@@ -1,7 +1,7 @@
 import { fn } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Timeline } from "./Timeline";
+import { Timeline } from "./Timeline.pure";
 
 const meta = preview.meta({
   component: Timeline,

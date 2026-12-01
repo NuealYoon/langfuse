@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { EvaluationTypeToggle } from "@/src/features/evals/v2/components/Evaluators/EvaluationTypeConfiguration/components/EvaluationTypeToggle/EvaluationTypeToggle";
 import { FieldRow } from "@/src/features/evals/v2/components/Evaluators/FieldRow/FieldRow";
-import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
+import { Stepper } from "@/src/components/design-system/Stepper/Stepper.pure";
 
 type DefinitionStepProps = {
   open: boolean;

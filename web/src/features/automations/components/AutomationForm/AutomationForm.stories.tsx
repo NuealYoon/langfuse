@@ -1,9 +1,10 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { TriggerEventSource } from "@langfuse/shared";
 import { useForm } from "react-hook-form";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../../.storybook/preview";
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 import { AutomationForm } from "./AutomationForm";
 import type { FormValues } from "../ConnectedAutomationForm";
 

@@ -8,14 +8,14 @@ import { useMemo } from "react";
 import { useWatch } from "react-hook-form";
 import { type z } from "zod";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
-import { createForm } from "@/src/components/design-system/factories/createForm";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { createForm } from "@/src/components/design-system/factories/createForm.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { SwitchInput } from "@/src/components/design-system/SwitchInput/SwitchInput.pure";
 import {
   getExportSourceFieldState,
   getExportSourceUnavailableMessage,

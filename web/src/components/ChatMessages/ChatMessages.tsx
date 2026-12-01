@@ -3,7 +3,7 @@ import { ChevronDownIcon, PlusCircleIcon } from "@langfuse/icons";
 import { useCallback, useEffect, useRef } from "react";
 
 import { Button } from "@/src/components/ui/button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import {
   DropdownMenu,
   DropdownMenuContent,

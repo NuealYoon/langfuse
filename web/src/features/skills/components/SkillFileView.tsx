@@ -1,6 +1,6 @@
 import { type ComponentProps, type ReactNode, useState } from "react";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { CodeMirrorEditor } from "@/src/components/editor/CodeMirrorEditor";
 import { SkillFilePreview } from "./SkillFilePreview";
 import { getSkillFileLanguageExtensions } from "../utils/getSkillFileLanguageExtensions";

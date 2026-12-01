@@ -3,8 +3,8 @@ import { useState } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
 import { expect, fn, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Dialog } from "../Dialog/Dialog";
-import { SortableList } from "./SortableList";
+import { Dialog } from "../Dialog/Dialog.pure";
+import { SortableList } from "./SortableList.pure";
 
 const meta = preview.meta({ component: SortableList });
 

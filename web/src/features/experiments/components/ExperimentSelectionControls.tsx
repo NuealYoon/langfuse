@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef } from "react";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import { useRouter } from "next/router";
 import { type UrlUpdateType } from "use-query-params";
 import { useExperimentComparisonAutoSelect } from "@/src/features/experiments/hooks/useExperimentComparisonAutoSelect";

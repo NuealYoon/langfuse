@@ -1,7 +1,7 @@
 import { Bug, CircleAlert, Info, TriangleAlert } from "@langfuse/icons";
 import { type ReactNode } from "react";
 import { Codeblock } from "@/src/components/design-system/Codeblock/Codeblock";
-import { renderFilterIcon } from "@/src/components/ItemBadge";
+import { renderFilterIcon } from "@/src/components/ItemBadge.pure";
 import { SessionTimelineCollapsibleRow } from "@/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/components/SessionTimelineCollapsibleRow/SessionTimelineCollapsibleRow";
 import { cn } from "@/src/utils/tailwind";
 import { SessionToolTooltip } from "@/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionToolTooltip/SessionToolTooltip";

@@ -1,7 +1,7 @@
-import { MediaTag, type MediaTagProps } from "../../MediaTag/MediaTag";
+import { MediaTag, type MediaTagProps } from "../../MediaTag/MediaTag.pure";
 import { useResolvedMedia } from "./useResolvedMedia";
 import { useResolvedExternalMedia } from "./useResolvedExternalMedia";
-import { type MediaDescriptor } from "./mediaUtils";
+import { type MediaDescriptor } from "./mediaUtils.pure";
 import { OBSERVATION_FIELD_SIZE_LIMIT_MEDIA_SOURCE } from "@langfuse/shared";
 import { useHasExternalMediaStorageAccess } from "@/src/ee/features/external-media-storage/hooks/useHasExternalMediaStorageAccess";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";

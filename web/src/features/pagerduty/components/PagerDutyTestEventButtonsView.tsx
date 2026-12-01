@@ -1,6 +1,6 @@
 import { CircleCheck, Send } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import {
   type PagerDutyTestEventState,
   type PagerDutyTestEventTarget,

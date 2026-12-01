@@ -18,8 +18,8 @@ import {
   type QueueRunDependencies,
 } from "../state/annotationQueueRun";
 import { Button } from "@/src/components/ui/button";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import {
   Dialog,
   DialogBody,

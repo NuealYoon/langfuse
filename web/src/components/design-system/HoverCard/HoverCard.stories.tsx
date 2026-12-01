@@ -3,7 +3,7 @@ import * as React from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { HoverCard } from "./HoverCard";
+import { HoverCard } from "./HoverCard.pure";
 
 const meta = preview.meta({
   component: HoverCard,

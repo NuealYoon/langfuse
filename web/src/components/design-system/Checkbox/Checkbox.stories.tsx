@@ -1,6 +1,6 @@
 import { fn } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Checkbox } from "./Checkbox";
+import { Checkbox } from "./Checkbox.pure";
 
 const meta = preview.meta({
   component: Checkbox,

@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { centCostFormatter, costFormatter } from "@/src/utils/numbers";
+import { centCostFormatter, costFormatter } from "@/src/utils/numbers.pure";
 
 describe("costFormatter", () => {
   it("formats dashboard costs with cent precision", () => {

@@ -6,8 +6,8 @@ import preview from "../../../../../.storybook/preview";
 import {
   Table,
   type AsyncTableData,
-} from "@/src/components/design-system/table/Table";
-import { createTextTableColumn } from "./createTextTableColumn";
+} from "@/src/components/design-system/table/Table.pure";
+import { createTextTableColumn } from "./createTextTableColumn.pure";
 
 type Row = {
   name: string | null;

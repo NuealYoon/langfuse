@@ -1,5 +1,5 @@
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
-import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/SelectDropdown.pure";
 import type { EvaluatorFilterExperience } from "@/src/features/evals/v2/types/evaluatorFilterExperience";
 
 const FILTER_MODE_OPTIONS = [

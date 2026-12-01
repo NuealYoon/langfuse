@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Accordion } from "./Accordion";
+import { Accordion } from "./Accordion.pure";
 
 const meta = preview.meta({
   component: Accordion,

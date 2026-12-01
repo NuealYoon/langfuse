@@ -5,7 +5,7 @@ import {
 } from "@langfuse/shared";
 import { useStore } from "zustand";
 
-import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
+import { Stepper } from "@/src/components/design-system/Stepper/Stepper.pure";
 import { EvaluatorAssignmentsEditor } from "@/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor";
 import {
   EvalVariableSourceColumnsProvider,
@@ -20,7 +20,7 @@ import type {
 } from "@/src/features/evals/v2/types/rules";
 import { api, sendAsPostOption } from "@/src/utils/api";
 import { useRuleCostEstimate } from "@/src/features/evals/v2/hooks/useRuleCostEstimate";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 import { InfoTooltip } from "@/src/components/ui/InfoTooltip/InfoTooltip";
 
 export function RuleEvaluatorsStep({

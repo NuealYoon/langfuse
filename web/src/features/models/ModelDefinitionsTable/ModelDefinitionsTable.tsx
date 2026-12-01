@@ -1,15 +1,15 @@
 import { Copy, Pencil, Trash } from "@langfuse/icons";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type TableProps } from "@/src/components/design-system/table/Table";
 import {
   TableCard,
   type TableCardProps,
 } from "@/src/components/TableCard/TableCard";
 import { type RowHeight } from "@/src/components/table/data-table-row-height-switch";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
 import { type GetModelResult } from "@/src/features/models/validation";
 import {
   type ModelMaintainer,

@@ -2,15 +2,15 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/src/components/ui/button";
 import { X, Trash, Plus } from "@langfuse/icons";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import {
   type TableAction,
   type CustomDialogTableAction,
 } from "@/src/features/table/types";
 import { TableActionDialog } from "@/src/features/table/components/TableActionDialog";
 import { type BatchExportTableName } from "@langfuse/shared";
-import { numberFormatter } from "@/src/utils/numbers";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { numberFormatter } from "@/src/utils/numbers.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 type TableActionMenuProps = {
   projectId: string;

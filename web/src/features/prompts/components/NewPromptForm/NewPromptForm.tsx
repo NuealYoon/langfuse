@@ -5,7 +5,7 @@ import router from "next/router";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/src/components/ui/button";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import {
   Form,
   FormControl,
@@ -15,7 +15,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/src/components/ui/form";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { Textarea } from "@/src/components/ui/textarea";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import { api, reportTrpcErrorWithoutToast } from "@/src/utils/api";

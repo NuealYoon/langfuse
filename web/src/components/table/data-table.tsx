@@ -16,7 +16,7 @@ import React, {
 import DocPopup, { DocPopupTrigger } from "@/src/components/layouts/doc-popup";
 import { DataTablePagination } from "@/src/components/table/DataTablePagination";
 import { shouldIgnoreRowClickTarget } from "@/src/components/table/shouldIgnoreRowClickTarget";
-import { getPlainTextFromReactNode } from "@/src/utils/react-node-plain-text";
+import { getPlainTextFromReactNode } from "@/src/utils/react-node-plain-text.pure";
 import {
   type CustomHeights,
   type RowHeight,
@@ -29,10 +29,9 @@ import {
   resolveRowHeightRendering,
   rowHeightPresetForPx,
 } from "@/src/components/table/data-table-row-height-switch";
-import { RowHeightRenderingProvider } from "./RowHeightRenderingProvider";
+import { RowHeightRenderingProvider } from "./RowHeightRenderingProvider.pure";
 import {
   type AsyncTableData,
-  type DataTableCellBackground,
   type DataTableCellPadding,
   type LangfuseColumnDef,
 } from "@/src/components/table/types";
@@ -46,6 +45,7 @@ import {
   TableRow,
 } from "@/src/components/ui/table";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
+import { getCellBackgroundClassName } from "@/src/components/design-system/table/constants.pure";
 import { cn } from "@/src/utils/tailwind";
 import {
   type ColumnOrderState,
@@ -259,14 +259,6 @@ const getCellPaddingClassName = (padding: DataTableCellPadding) => {
       return "px-1";
   }
 };
-
-const cellBackgroundClassNames = {
-  gray: "bg-muted/50 [&_.bg-skeleton]:bg-muted-foreground/20",
-  green: "bg-surface-section [&_.bg-skeleton]:bg-muted-foreground/20",
-} satisfies Record<DataTableCellBackground, string>;
-
-const getCellBackgroundClassName = (background?: DataTableCellBackground) =>
-  background ? cellBackgroundClassNames[background] : undefined;
 
 export function DataTable<TData extends object, TValue>({
   columns,

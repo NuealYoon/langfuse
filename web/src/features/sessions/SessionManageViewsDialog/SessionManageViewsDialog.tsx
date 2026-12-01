@@ -9,16 +9,16 @@ import {
   Trash2,
 } from "@langfuse/icons";
 import { type RouterOutputs } from "@/src/utils/api";
-import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import {
   Table,
   type AsyncTableData,
 } from "@/src/components/design-system/table/Table";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
 type SessionViewRow = ComponentProps<
   typeof SessionManageViewsList

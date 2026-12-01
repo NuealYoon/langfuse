@@ -2,7 +2,7 @@ import { type ReactNode, useId } from "react";
 import { ChevronRight, type IconComponent } from "@langfuse/icons";
 import { cva } from "class-variance-authority";
 
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 
 import styles from "./gatewayCatalogEmptyState.module.css";
 

@@ -5,12 +5,14 @@
 // resolve to false), the Radix TooltipProvider, and the LayerProvider z-index stack.
 // It also mounts an inert pages-router stub (Storybook's nextjs framework mocks the
 // router; table rows call `useRouter()` from next/router and throw without one).
+import { CopyTextContext } from "../../web/src/hooks/useCopyFeedback.pure";
+import { copyTextToClipboard } from "../../web/src/utils/clipboard";
 import { type ReactNode } from "react";
 import { SessionProvider } from "next-auth/react";
 import { type NextRouter } from "next/router";
 import { RouterContext } from "next/dist/shared/lib/router-context.shared-runtime";
-import { TooltipProvider } from "../../web/src/components/ui/tooltip";
-import { LayerProvider } from "../../web/src/context/LayerContext/LayerContext";
+import { TooltipProvider } from "../../web/src/components/ui/tooltip.pure";
+import { LayerProvider } from "../../web/src/context/LayerContext/LayerContext.pure";
 import { ThemeProvider } from "../../web/src/features/theming/ThemeProvider";
 
 /** stubRouter is an inert pages router whose navigation calls resolve without effect */
@@ -46,24 +48,26 @@ export function LangfuseProvider({
   return (
     <RouterContext.Provider value={stubRouter}>
       <LayerProvider>
-        <ThemeProvider
-          attribute="class"
-          forcedTheme={theme}
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <div
-            id="__next"
-            className="bg-background text-foreground"
-            style={{ height: nextHeight(fullHeight) }}
+        <CopyTextContext.Provider value={copyTextToClipboard}>
+          <ThemeProvider
+            attribute="class"
+            forcedTheme={theme}
+            enableSystem={false}
+            disableTransitionOnChange
           >
-            <div>
-              <SessionProvider session={null}>
-                <TooltipProvider>{children}</TooltipProvider>
-              </SessionProvider>
+            <div
+              id="__next"
+              className="bg-background text-foreground"
+              style={{ height: nextHeight(fullHeight) }}
+            >
+              <div>
+                <SessionProvider session={null}>
+                  <TooltipProvider>{children}</TooltipProvider>
+                </SessionProvider>
+              </div>
             </div>
-          </div>
-        </ThemeProvider>
+          </ThemeProvider>
+        </CopyTextContext.Provider>
       </LayerProvider>
     </RouterContext.Provider>
   );

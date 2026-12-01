@@ -1,9 +1,8 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { numberFormatter } from "@/src/utils/numbers";
-import { createNumberTableColumn } from "./createNumberTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { numberFormatter } from "@/src/utils/numbers.pure";
+import { createNumberTableColumn } from "./createNumberTableColumn.pure";
 
 type Row = {
   isNumberLoading?: boolean;
@@ -40,13 +39,7 @@ function NumberTableColumnStory({
   ];
 
   return (
-    <DataTable
-      tableName="number-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="number-column-story" columns={columns} data={data} />
   );
 }
 
@@ -61,8 +54,7 @@ export const Decimal = meta.story({
   args: {
     fractionDigits: 1,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 2469, latency: 2 }],
     },
   },
@@ -72,8 +64,7 @@ export const Integer = meta.story({
   args: {
     fractionDigits: 0,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 2468, latency: 2 }],
     },
   },
@@ -84,8 +75,7 @@ export const ContextualFormatting = meta.story({
   args: {
     fractionDigits: 0,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 2468, latency: 2, suffix: " tokens/s" }],
     },
   },
@@ -95,8 +85,7 @@ export const Zero = meta.story({
   args: {
     fractionDigits: 0,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 0, latency: 2 }],
     },
   },
@@ -107,8 +96,7 @@ export const EmptyValue = meta.story({
   args: {
     fractionDigits: 1,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 2469, latency: null }],
     },
   },
@@ -120,8 +108,7 @@ export const EmptyPlaceholder = meta.story({
     emptyValue: "—",
     fractionDigits: 1,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ outputTokens: 2469, latency: null }],
     },
   },
@@ -132,8 +119,7 @@ export const CellLoading = meta.story({
   args: {
     fractionDigits: 1,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ isNumberLoading: true, outputTokens: 2469, latency: null }],
     },
   },
@@ -143,8 +129,7 @@ export const Loading = meta.story({
   args: {
     fractionDigits: 1,
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

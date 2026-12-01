@@ -5,7 +5,7 @@ import {
   toQueryChartConfig,
   type QueryType,
 } from "@langfuse/shared/query";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 import type {
   GatewayAnalyticsGranularity,
   GatewayAnalyticsWidget,

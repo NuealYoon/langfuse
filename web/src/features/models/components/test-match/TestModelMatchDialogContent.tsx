@@ -21,8 +21,8 @@ import { MatchedModelCard } from "./MatchedModelCard";
 import { MatchedTierCard } from "./MatchedTierCard";
 import { NoMatchDisplay } from "./NoMatchDisplay";
 import { SquareArrowOutUpRight } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 const validStringMap = (entries: Array<[string, string]>) =>
   Object.fromEntries(entries.filter(([key]) => key.trim().length > 0));

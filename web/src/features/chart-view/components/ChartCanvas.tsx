@@ -1,14 +1,14 @@
 import React, { useMemo } from "react";
 import { type DashboardWidgetChartType } from "@langfuse/shared/src/db";
 import { usePreparedWidgetChart } from "@/src/features/widgets/components/usePreparedWidgetChart";
-import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame";
+import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame.pure";
 import { isChartDataEmpty } from "@/src/features/widgets/chart-library/isChartDataEmpty";
 import type {
   DataPoint,
   ChartProps,
 } from "@/src/features/widgets/chart-library/chart-props";
 import { getWidgetMissingBucketValue } from "@/src/features/widgets/utils";
-import { parseMetricUnit } from "@/src/features/widgets/chart-library/utils";
+import { parseMetricUnit } from "@/src/features/widgets/chart-library/utils.pure";
 
 import { type AggregationFn } from "../types";
 import { isTimeSeriesChartType } from "../vocab";

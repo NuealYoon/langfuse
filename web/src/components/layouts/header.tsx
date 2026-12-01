@@ -1,13 +1,13 @@
 /* eslint-disable @repo/no-style-props, @repo/no-margin-on-root-elements, @repo/component-file-structure */
 import Link from "next/link";
 import DocPopup, { DocPopupTrigger } from "@/src/components/layouts/doc-popup";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import {
   type Status,
   StatusBadge,
-} from "@/src/components/ui/StatusBadge/StatusBadge";
+} from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { cn } from "@/src/utils/tailwind";
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
 
 type HeaderProps = {
   title: string;

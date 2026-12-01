@@ -16,7 +16,7 @@ import { InternalViewModeDialog } from "@/src/features/feature-flags/components/
 import { useRouter, type NextRouter } from "next/router";
 import { type UserNavigationItem } from "@/src/components/nav/UserMenuItems";
 import { Toaster } from "@/src/components/ui/Toaster";
-import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
 import { VersionUpdateBanner } from "@/src/features/version-update/VersionUpdateBanner";
 import { useVersionUpdatePrompt } from "@/src/features/version-update/useVersionUpdatePrompt";
 import { AppContentWithRightDrawer } from "../right-drawer/AppContentWithRightDrawer";

@@ -36,7 +36,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { CodeMirrorEditor } from "@/src/components/editor/CodeMirrorEditor";
 
 const resolvePricingTier = <T extends { id: string }>(

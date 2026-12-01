@@ -1,4 +1,4 @@
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 
 export function TopicsFacetTabs({
   facets,

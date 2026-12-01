@@ -19,7 +19,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/src/components/ui/popover";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Button } from "@/src/components/ui/button";
 import { type DatasetStepProps } from "@/src/features/experiments/types/stepProps";
 import { StepHeader } from "@/src/features/experiments/components/shared/StepHeader";

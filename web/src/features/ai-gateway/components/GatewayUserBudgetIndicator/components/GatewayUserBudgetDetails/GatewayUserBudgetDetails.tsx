@@ -1,11 +1,11 @@
-import { Progress } from "@/src/components/design-system/Progress/Progress";
+import { Progress } from "@/src/components/design-system/Progress/Progress.pure";
 import type { GatewaySpendBudgetInterval } from "@/src/features/ai-gateway/constants/gatewaySpendBudgetIntervalOptions";
 import { formatGatewaySpendBudgetResetsAt } from "@/src/features/ai-gateway/fns/formatGatewaySpendBudgetResetsAt";
 import {
   getGatewaySpendLimitWindowEnd,
   getGatewaySpendLimitWindowStart,
 } from "@/src/features/ai-gateway/fns/gatewaySpendLimitWindow";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 
 const BUDGET_TITLE_BY_INTERVAL: Record<GatewaySpendBudgetInterval, string> = {
   DAILY: "Daily budget",

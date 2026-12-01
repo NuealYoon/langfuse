@@ -1,8 +1,8 @@
 import { MAX_EXPERIMENT_CHARTS } from "../constants/charts";
 import { type ReactNode } from "react";
 import { Plus } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import {
   ResizableHandle,
   ResizablePanel,

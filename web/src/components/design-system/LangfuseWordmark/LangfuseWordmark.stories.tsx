@@ -1,6 +1,6 @@
 import React from "react";
 import preview from "../../../../.storybook/preview";
-import { LangfuseWordmark } from "./LangfuseWordmark";
+import { LangfuseWordmark } from "./LangfuseWordmark.pure";
 
 type ComponentProps = React.ComponentProps<typeof LangfuseWordmark>;
 type Size = NonNullable<ComponentProps["size"]>;

@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest";
 import {
   groupDataByTimeDimension,
   type TimeSeriesGroupedRow,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 import {
   prepareDenseSeries,
   prepareIsolatedPoints,
-} from "@/src/features/widgets/chart-library/prepareDenseSeries";
+} from "@/src/features/widgets/chart-library/prepareDenseSeries.pure";
 import { type DataPoint } from "@/src/features/widgets/chart-library/chart-props";
 
 const point = (

@@ -1,17 +1,17 @@
 /* eslint-disable react/no-unstable-nested-components */
 import { TableCard } from "@/src/components/TableCard/TableCard";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { type RouterOutputs } from "@/src/utils/api";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { ActionButton } from "@/src/components/ActionButton";
 import { DownloadIcon } from "@langfuse/icons";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { useMemo } from "react";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
 
 export type BatchExportRow =
   RouterOutputs["batchExport"]["all"]["exports"][number];

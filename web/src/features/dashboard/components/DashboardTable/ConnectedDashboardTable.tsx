@@ -14,8 +14,8 @@ import { EditDialogDashboardContent } from "@/src/features/dashboard/components/
 import { ConnectedCloneDashboardDialogController } from "@/src/features/dashboard/components/ConnectedCloneDashboardDialogController";
 import { useRouter } from "next/router";
 import { DialogController } from "@/src/components/ui/dialog";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
-import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { PaginationBar } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import { assertUnreachable } from "@/src/utils/types";
 import { DashboardTable, type DashboardTableRow } from "./DashboardTable";

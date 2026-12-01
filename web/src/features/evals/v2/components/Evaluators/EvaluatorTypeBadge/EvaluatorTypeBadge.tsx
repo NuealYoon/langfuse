@@ -1,6 +1,6 @@
 import { type EvalTemplateType } from "@langfuse/shared";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { evaluatorTypeLabel } from "@/src/features/evals/v2/fns/evaluators/evaluatorTypeLabel";
 
 /** Displays the evaluator execution type with consistent product wording. */

@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { type ComponentProps, useState } from "react";
 import preview from "../../../../.storybook/preview";
 import DiffViewer from "@/src/components/DiffViewer";

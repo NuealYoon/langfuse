@@ -1,7 +1,7 @@
 import {
   DropdownMenu,
   type DropdownMenuItemDefinition,
-} from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+} from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { Check } from "@langfuse/icons";
 import { type ScoreComparisonOperator } from "@/src/features/experiments/fns/scoreComparisonFilter";
 import { type ComponentProps } from "react";

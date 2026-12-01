@@ -2,14 +2,14 @@
 import {
   DataCard,
   type DataCardActions,
-} from "@/src/components/design-system/DataCard/DataCard";
+} from "@/src/components/design-system/DataCard/DataCard.pure";
 import {
   ObservationType,
   type FilterState,
   getGenerationLikeTypes,
 } from "@langfuse/shared";
 
-import { formatIntervalSeconds } from "@/src/utils/dates";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 
 import { cn } from "@/src/utils/tailwind";
 import { type QueryType, type ViewVersion } from "@langfuse/shared/query";

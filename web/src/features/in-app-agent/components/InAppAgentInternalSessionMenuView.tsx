@@ -12,7 +12,7 @@ import {
 import {
   DropdownMenu,
   type DropdownMenuItemDefinition,
-} from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+} from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { Button } from "@/src/components/ui/button";
 import { env } from "@/src/env.mjs";
 import { useCopyToClipboard } from "@/src/hooks/useCopyToClipboard";

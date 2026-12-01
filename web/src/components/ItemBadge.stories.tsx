@@ -1,6 +1,6 @@
 import { expect } from "storybook/test";
 import preview from "../../.storybook/preview";
-import { ItemBadge, type LangfuseItemType } from "./ItemBadge";
+import { ItemBadge, type LangfuseItemType } from "./ItemBadge.pure";
 
 const meta = preview.meta({
   component: ItemBadge,

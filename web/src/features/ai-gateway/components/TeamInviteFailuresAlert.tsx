@@ -1,4 +1,4 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import type { TeamInviteFailure } from "@/src/features/ai-gateway/types/teamInviteFailure";
 
 export type TeamInviteFailuresAlertProps = {

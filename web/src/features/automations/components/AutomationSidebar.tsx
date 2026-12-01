@@ -6,7 +6,7 @@ import {
   type AutomationDomain,
 } from "@langfuse/shared";
 import { cn } from "@/src/utils/tailwind";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { actionTypeLabel } from "@/src/features/automations/actionTypeLabels";
 
 interface AutomationSidebarProps {

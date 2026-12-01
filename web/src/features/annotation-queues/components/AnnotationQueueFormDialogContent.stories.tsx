@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { withOpenOverlay } from "@/.storybook/decorators/withOpenOverlay";
 import preview from "../../../../.storybook/preview";
 import { type ScoreConfigDomain } from "@langfuse/shared";

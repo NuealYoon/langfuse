@@ -2,7 +2,7 @@
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { type ReactNode, useState } from "react";
 import { CheckCircle, XCircle, Loader2 } from "@langfuse/icons";
-import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone";
+import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   Dialog,

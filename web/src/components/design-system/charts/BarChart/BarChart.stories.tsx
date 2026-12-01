@@ -1,8 +1,8 @@
 import preview from "../../../../../.storybook/preview";
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
 
-import { chartFillColors } from "../constants";
-import { BarChart } from "./BarChart";
+import { chartFillColors } from "../constants.pure";
+import { BarChart } from "./BarChart.pure";
 
 const data = [
   { label: "Alpha", value: 12 },

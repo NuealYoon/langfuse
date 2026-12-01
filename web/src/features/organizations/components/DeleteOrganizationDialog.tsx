@@ -3,9 +3,9 @@ import { useId, type ReactNode } from "react";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import * as z from "zod";
 
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import {
   Form,
   FormControl,

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import {
   api,
   reportNonTrpcError,

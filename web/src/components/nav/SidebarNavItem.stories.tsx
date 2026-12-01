@@ -1,10 +1,11 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useState } from "react";
 import { LifeBuoy } from "@langfuse/icons";
 import { expect, within } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { FeatureReleaseStatus } from "@/src/components/design-system/FeatureReleaseStatus/FeatureReleaseStatus.pure";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
 import { SidebarNavItem } from "./SidebarNavItem";
 
 const meta = preview.meta({ component: SidebarNavItem.Button });

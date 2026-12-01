@@ -3,10 +3,10 @@ import { useId, useMemo } from "react";
 import { Star } from "@langfuse/icons";
 import { EvalTargetObject, type FilterState } from "@langfuse/shared";
 
-import { Radio } from "@/src/components/design-system/Radio/Radio";
+import { Radio } from "@/src/components/design-system/Radio/Radio.pure";
 import type { LangfuseColumnDef } from "@/src/components/table/types";
 import type { AbsoluteTimeRange } from "@/src/utils/date-range-utils";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { useCanViewTraceTranscriptsEvals } from "@/src/features/evals/transcriptEvalsAccess";
 import {
   SampleObservationSelectorBase,

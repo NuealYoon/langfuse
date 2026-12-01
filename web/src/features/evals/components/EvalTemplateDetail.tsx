@@ -7,10 +7,10 @@ import { type EvalTemplate } from "@langfuse/shared";
 import { useRouter } from "next/router";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import Page from "@/src/components/layouts/Page";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { Command } from "@/src/components/ui/command";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import {
   SidePanel,
   SidePanelContent,

@@ -3,10 +3,10 @@ import { useForm } from "react-hook-form";
 import { expect, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { FormField } from "./FormField";
-import { Form } from "../Form/Form";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { FormField } from "./FormField.pure";
+import { Form } from "../Form/Form.pure";
 
 function FormFieldExample({
   description,

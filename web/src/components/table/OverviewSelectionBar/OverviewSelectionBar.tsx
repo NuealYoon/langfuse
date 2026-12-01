@@ -1,7 +1,7 @@
 /* eslint-disable @repo/no-null-render */
 import { X } from "@langfuse/icons";
 import { Button } from "@/src/components/ui/button";
-import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
 
 export function OverviewSelectionBar({
   selectedCount,

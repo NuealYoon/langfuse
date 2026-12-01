@@ -13,7 +13,7 @@
  */
 import { type CSSProperties } from "react";
 
-import { LAYER_ORDER } from "@/src/context/LayerContext/layers";
+import { LAYER_ORDER } from "@/src/context/LayerContext/layers.pure";
 
 import {
   CollapsedSection,

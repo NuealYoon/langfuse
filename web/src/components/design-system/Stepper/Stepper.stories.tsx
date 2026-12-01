@@ -1,7 +1,7 @@
 import { fn } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { Stepper } from "./Stepper";
+import { Stepper } from "./Stepper.pure";
 
 const meta = preview.meta({ component: Stepper });
 

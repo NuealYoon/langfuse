@@ -61,7 +61,7 @@ vi.mock("@/src/components/editor/CodeMirrorEditor", () => ({
   ),
 }));
 
-vi.mock("@/src/components/design-system/Switch/Switch", () => ({
+vi.mock("@/src/components/design-system/Switch/Switch.pure", () => ({
   Switch: () => null,
 }));
 

@@ -4,7 +4,7 @@ import { Copy, Filter, FilterX } from "@langfuse/icons";
 import { type ComponentProps } from "react";
 import { type JsonTableRow } from "@/src/components/table/utils/jsonExpansionUtils";
 import { getCopyValue } from "@/src/components/table/ValueCell";
-import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { type DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
 import {
   buildEventsTablePathForMetadataFilter,

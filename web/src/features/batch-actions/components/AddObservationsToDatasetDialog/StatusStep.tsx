@@ -1,7 +1,7 @@
 import { Button } from "@/src/components/ui/button";
-import { Progress } from "@/src/components/design-system/Progress/Progress";
+import { Progress } from "@/src/components/design-system/Progress/Progress.pure";
 import { api } from "@/src/utils/api";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { BatchActionStatus } from "@langfuse/shared";
 import {
   Card,
@@ -12,7 +12,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { Check, AlertCircle } from "@langfuse/icons";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 type StatusStepProps = {
   projectId: string;

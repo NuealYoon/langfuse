@@ -21,7 +21,7 @@ import {
 } from "@langfuse/shared/src/server";
 import { mapLegacyUiTableFilterToView } from "@/src/features/dashboard/lib/dashboardUiTableToViewMapping";
 import { clampToDataAccessDays } from "@/src/features/entitlements/server/hasEntitlementLimit";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 import { buildWidgetQuery } from "@/src/features/widgets/fns/buildWidgetQuery";
 import {
   normalizePublicDashboardWidgetInput,

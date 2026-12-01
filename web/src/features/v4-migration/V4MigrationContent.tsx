@@ -10,8 +10,8 @@ import { useIsInAppAgentLauncherVisible } from "@/src/features/in-app-agent/comp
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
 import { useSupportDrawer } from "@/src/features/support-chat/SupportDrawerProvider";
 import { Button } from "@/src/components/ui/button";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { RainbowButton } from "@/src/components/magicui/RainbowButton";
 import { Separator } from "@/src/components/ui/separator";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 import Page from "@/src/components/layouts/Page";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import {
   SidePanel,
   SidePanelContent,
@@ -19,7 +19,7 @@ import {
 import { getDatasetBreadcrumb } from "@/src/features/datasets/utils/getDatasetBreadcrumb";
 import { useExperimentAccess } from "@/src/features/experiments/hooks/useExperimentAccess";
 import { singleRunToExperimentsUrl } from "@/src/features/experiments/utils/experimentUrlTranslation";
-import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
+import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 
 function DatasetRunLegacy() {
   const router = useRouter();

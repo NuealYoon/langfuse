@@ -2,7 +2,7 @@ import motion from "./sidebarMotion.module.css";
 import { cn } from "@/src/utils/tailwind";
 import { type ComponentProps } from "react";
 import { ChevronsUpDown } from "@langfuse/icons";
-import { Avatar } from "@/src/components/design-system/Avatar/Avatar";
+import { Avatar } from "@/src/components/design-system/Avatar/Avatar.pure";
 import { VersionAttentionDot } from "@/src/components/nav/VersionAttentionDot";
 import {
   describeVersionState,

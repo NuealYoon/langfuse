@@ -3,7 +3,7 @@ import { type ChartProps } from "@/src/features/widgets/chart-library/chart-prop
 import {
   formatMetric,
   toFullMetricString,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 
 export function usePieChart({
   data,

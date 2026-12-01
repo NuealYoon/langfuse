@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { type HistogramChart as DesignSystemHistogramChart } from "@/src/components/design-system/charts/HistogramChart/HistogramChart";
+import { type HistogramChart as DesignSystemHistogramChart } from "@/src/components/design-system/charts/HistogramChart/HistogramChart.pure";
 import {
   type DataPoint,
   type MetricFormatterFunction,
@@ -8,7 +8,7 @@ import {
 import {
   formatMetric,
   toFullMetricString,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 
 export function useHistogramChart({
   data,

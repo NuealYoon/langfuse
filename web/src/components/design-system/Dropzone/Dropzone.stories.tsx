@@ -1,6 +1,6 @@
 import { expect, fn, userEvent } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Dropzone } from "./Dropzone";
+import { Dropzone } from "./Dropzone.pure";
 
 const meta = preview.meta({
   component: Dropzone,

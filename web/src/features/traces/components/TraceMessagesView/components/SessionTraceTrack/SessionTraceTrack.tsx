@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { cn } from "@/src/utils/tailwind";
 import { layoutSessionTracePieces } from "./fns/layoutSessionTracePieces";
 import { tracesFitHitTarget } from "./fns/tracesFitHitTarget";

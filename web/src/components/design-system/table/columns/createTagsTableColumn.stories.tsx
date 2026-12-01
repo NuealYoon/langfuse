@@ -1,9 +1,8 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
+import { Table, type AsyncTableData } from "../Table.pure";
 import { type RowHeight } from "@/src/components/table/data-table-row-height-switch";
-import { createTagsTableColumn } from "./createTagsTableColumn";
+import { createTagsTableColumn } from "./createTagsTableColumn.pure";
 
 type Row = {
   tags: string[];
@@ -28,12 +27,10 @@ function TagsTableColumnStory({
   // Inside a data table the row height decides wrapping. Large wraps; Small does not.
   const rowHeight: RowHeight = shouldWrap ? "l" : "s";
   return (
-    <DataTable
+    <Table
       tableName="tags-column-story"
       columns={columns}
       data={data}
-      hidePagination
-      cellPadding="comfortable"
       rowHeight={rowHeight}
     />
   );
@@ -49,8 +46,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ tags: ["production", "customer-facing"] }],
     },
     shouldWrap: true,
@@ -61,8 +57,7 @@ export const WithoutWrapping = meta.story({
   name: "Without Wrapping",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ tags: ["production", "customer-facing"] }],
     },
     shouldWrap: false,
@@ -73,8 +68,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ tags: [] }],
     },
     shouldWrap: true,
@@ -84,8 +78,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
     shouldWrap: true,
   },

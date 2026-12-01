@@ -1,6 +1,6 @@
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { type RouterOutputs } from "@/src/utils/api";
-import { costFormatter } from "@/src/utils/numbers";
+import { costFormatter } from "@/src/utils/numbers.pure";
 import {
   type TopicExecutionSummary,
   type TopicExecutionStatus,

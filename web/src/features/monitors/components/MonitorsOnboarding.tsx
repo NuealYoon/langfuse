@@ -1,6 +1,6 @@
 import { Github, Plus, Slack, Webhook } from "@langfuse/icons";
 import { SiPagerduty } from "@langfuse/icons/si";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 
 import { ActionButton } from "@/src/components/ActionButton";
 import { Button } from "@/src/components/ui/button";

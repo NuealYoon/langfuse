@@ -1,14 +1,14 @@
 /* eslint-disable @repo/component-file-structure, @typescript-eslint/no-use-before-define */
 /** Cost and token metrics for the trace, observation and session headers; breakdowns open on hover. */
 
-import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
 import { UsageCostWarningBadge } from "@/src/features/traces/components/UsageCostWarningBadge";
 import {
   BreakdownTooltip,
   type CostSource,
   type PriceSource,
-} from "@/src/features/traces/components/BreakdownTooltip";
-import { compactNumberFormatter, usdFormatter } from "@/src/utils/numbers";
+} from "@/src/features/traces/components/BreakdownTooltip.pure";
+import { compactNumberFormatter, usdFormatter } from "@/src/utils/numbers.pure";
 
 /** Header cost: short, with the exact value on hover. */
 export const formatMetricCost = (cost: number) => usdFormatter(cost, 2, 3);

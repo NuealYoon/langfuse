@@ -2,9 +2,12 @@
 import {
   DataCard,
   type DataCardActions,
-} from "@/src/components/design-system/DataCard/DataCard";
+} from "@/src/components/design-system/DataCard/DataCard.pure";
 import { type FilterState, getGenerationLikeTypes } from "@langfuse/shared";
-import { compactNumberFormatter, costFormatter } from "@/src/utils/numbers";
+import {
+  compactNumberFormatter,
+  costFormatter,
+} from "@/src/utils/numbers.pure";
 
 import { type QueryType, type ViewVersion } from "@langfuse/shared/query";
 import { mapLegacyUiTableFilterToView } from "@/src/features/dashboard/lib/dashboardUiTableToViewMapping";

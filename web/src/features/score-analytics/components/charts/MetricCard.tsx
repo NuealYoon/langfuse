@@ -1,7 +1,7 @@
 import { type ComponentProps } from "react";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { HelpCircle, AlertCircle } from "@langfuse/icons";
 import type { InterpretationResult } from "@/src/features/score-analytics/lib/statistics-utils";
 

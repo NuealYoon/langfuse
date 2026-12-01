@@ -1,7 +1,7 @@
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { RadioGroup } from "./RadioGroup";
+import { RadioGroup } from "./RadioGroup.pure";
 
 const meta = preview.meta({
   component: RadioGroup,

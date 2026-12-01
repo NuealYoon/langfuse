@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { SessionObservationStatusMessage } from "@/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionObservationStatusMessage/SessionObservationStatusMessage";
 
 type ToolStatus = Pick<

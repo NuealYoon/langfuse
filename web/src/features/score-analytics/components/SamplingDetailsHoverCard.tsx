@@ -1,4 +1,4 @@
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { Info } from "@langfuse/icons";
 
 interface SamplingMetadata {

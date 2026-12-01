@@ -3,8 +3,8 @@ import { type z } from "zod";
 
 import { api } from "@/src/utils/api";
 import { Card, CardContent } from "@/src/components/ui/card";
-import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries";
-import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame";
+import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries.pure";
+import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame.pure";
 import {
   useLargeDatasetGuard,
   LARGE_DATASET_CONFIRMATION,

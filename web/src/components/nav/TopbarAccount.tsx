@@ -4,7 +4,7 @@
 import Link from "next/link";
 import type { Session } from "next-auth";
 import { signOutCleanly } from "@/src/features/auth/lib/signOut";
-import { Avatar } from "@/src/components/design-system/Avatar/Avatar";
+import { Avatar } from "@/src/components/design-system/Avatar/Avatar.pure";
 import {
   DropdownMenu,
   DropdownMenuContent,

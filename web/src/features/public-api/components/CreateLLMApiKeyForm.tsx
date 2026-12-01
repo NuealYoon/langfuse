@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,8 +39,8 @@ import {
   OPENAI_DATA_RESIDENCY_HINT,
   openAiBaseUrlPresets,
 } from "@/src/constants/openAiBaseUrlPresets";
-import { Input as DesignSystemInput } from "@/src/components/design-system/Input/Input";
-import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput";
+import { Input as DesignSystemInput } from "@/src/components/design-system/Input/Input.pure";
+import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput.pure";
 import {
   Select,
   SelectContent,
@@ -48,12 +48,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { TypeSafeUpstreamCards } from "@/src/features/llm-api-key/components/TypeSafeUpstreamCards/TypeSafeUpstreamCards";
 import { AnthropicModelFamilyCheckbox } from "@/src/features/llm-api-key/components/AnthropicModelFamilyCheckbox/AnthropicModelFamilyCheckbox";
 import { BedrockRoleSetupInstructions } from "@/src/features/llm-api-key/components/BedrockRoleSetupInstructions/BedrockRoleSetupInstructions";
 import { useBedrockIamRoleAuth } from "@/src/features/llm-api-key/useBedrockIamRoleAuth";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import {
   api,
   reportTrpcErrorWithoutToast,

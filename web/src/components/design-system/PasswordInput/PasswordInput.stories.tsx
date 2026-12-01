@@ -1,6 +1,6 @@
 import { expect, userEvent, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { PasswordInput } from "./PasswordInput";
+import { PasswordInput } from "./PasswordInput.pure";
 
 const meta = preview.meta({
   component: PasswordInput,

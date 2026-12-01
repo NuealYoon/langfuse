@@ -14,7 +14,7 @@ import { MEDIA_REFERENCE_PATTERN } from "@langfuse/shared";
 import {
   classifyMediaValue,
   type MediaDescriptor,
-} from "@/src/components/ui/media/mediaUtils";
+} from "@/src/components/ui/media/mediaUtils.pure";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 
 type LangfuseRefDescriptor = Extract<MediaDescriptor, { kind: "langfuseRef" }>;

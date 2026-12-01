@@ -3,10 +3,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { FormField } from "@/src/components/design-system/FormField/FormField";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { FormField } from "@/src/components/design-system/FormField/FormField.pure";
 import type { AsyncAutocompleteOption } from "@/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput";
 import {
   GatewayGuardrailTargetsInput,

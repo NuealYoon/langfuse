@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { type RouterOutputs } from "@/src/utils/api";
 import { CreateLLMApiKeyForm } from "./CreateLLMApiKeyForm";
 

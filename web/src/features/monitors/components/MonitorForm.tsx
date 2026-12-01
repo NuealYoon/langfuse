@@ -6,7 +6,7 @@ import React, { useMemo, useRef } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { useRouter } from "next/router";
 import { type IconComponent, Plus } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -79,8 +79,8 @@ import { getMonitorFilterOptionsLookbackFrom } from "../helpers/monitorTimeRange
 import { MonitorAutomationsPanel } from "./MonitorAutomationsPanel";
 import { MonitorMetricDefinition } from "./MonitorMetricDefinition";
 import { MonitorSeverityBadge } from "./MonitorSeverityBadge";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import {
   operatorLabels,
   operatorSymbol,

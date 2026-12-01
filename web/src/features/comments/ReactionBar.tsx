@@ -1,5 +1,5 @@
 import { Button } from "@/src/components/ui/button";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { cn } from "@/src/utils/tailwind";
 import { api } from "@/src/utils/api";
 

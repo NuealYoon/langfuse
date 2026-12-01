@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 import {
   Form,
   FormControl,

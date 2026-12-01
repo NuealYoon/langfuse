@@ -2,7 +2,7 @@ import { BookOpen } from "@langfuse/icons";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Button } from "./Button";
+import { Button } from "./Button.pure";
 
 const meta = preview.meta({
   component: Button,

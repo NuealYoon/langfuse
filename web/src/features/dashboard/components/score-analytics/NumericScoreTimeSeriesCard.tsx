@@ -13,11 +13,11 @@ import {
   dashboardDateRangeAggregationSettings,
 } from "@/src/utils/date-range-utils";
 import React, { useMemo } from "react";
-import { DataCard } from "@/src/components/design-system/DataCard/DataCard";
+import { DataCard } from "@/src/components/design-system/DataCard/DataCard.pure";
 import { type QueryType, type ViewVersion } from "@langfuse/shared/query";
 import { mapLegacyUiTableFilterToView } from "@/src/features/dashboard/lib/dashboardUiTableToViewMapping";
 import { type DatabaseRow } from "@/src/server/api/services/sqlInterface";
-import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries";
+import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries.pure";
 import {
   useLargeDatasetGuard,
   LARGE_DATASET_CONFIRMATION,

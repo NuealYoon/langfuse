@@ -4,7 +4,7 @@ import {
   Plus,
   type IconComponent,
 } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { type TopicsActions } from "./prepare-topics-actions";
 
 type EntryPoint = { onSelect: () => void; disabledReason?: string };

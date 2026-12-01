@@ -2,7 +2,7 @@ import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { MultiSelectTagInput } from "./MultiSelectTagInput";
+import { MultiSelectTagInput } from "./MultiSelectTagInput.pure";
 
 const options = [
   { value: "option-1", label: "Option 1" },

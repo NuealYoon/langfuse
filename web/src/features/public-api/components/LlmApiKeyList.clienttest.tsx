@@ -3,7 +3,7 @@ import type { PropsWithChildren } from "react";
 import { QueryParamProvider } from "use-query-params";
 import { WindowHistoryAdapter } from "use-query-params/adapters/window";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
 import { api } from "@/src/utils/api";
 import { LlmApiKeyList } from "./LlmApiKeyList";

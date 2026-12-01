@@ -1,13 +1,13 @@
 import { useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { ZoomOut } from "@langfuse/icons";
-import { useElementSize } from "@/src/hooks/useElementSize";
+import { useElementSize } from "@/src/hooks/useElementSize.pure";
 import { usePanZoomGestures } from "@/src/hooks/usePanZoomGestures";
 import { type PanZoomAnchor } from "@/src/utils/panZoomGestures";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { cn } from "@/src/utils/tailwind";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import {
   type TopicDisplay,
   UNASSIGNED_TOPIC_ID,

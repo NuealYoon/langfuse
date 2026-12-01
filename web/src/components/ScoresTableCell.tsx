@@ -1,11 +1,11 @@
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
 import {
   type CategoricalAggregate,
   type AggregatedScoreData,
 } from "@langfuse/shared";
 
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 import { cn } from "@/src/utils/tailwind";
 import { BracesIcon, MessageCircleMore, Copy, Check } from "@langfuse/icons";
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";

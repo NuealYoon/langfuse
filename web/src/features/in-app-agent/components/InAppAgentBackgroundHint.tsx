@@ -1,7 +1,7 @@
 import { Minus } from "@langfuse/icons";
 
 import { Button } from "@/src/components/ui/button";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
 import { InAppAgentNotice } from "@/src/features/in-app-agent/components/InAppAgentNotice";
 import { HaloIcon } from "@/src/features/in-app-agent/components/HaloIcon";
 

@@ -1,4 +1,4 @@
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 import { areDestinationUrlsEquivalent } from "@/src/features/automations/destinationUrl";
 import { type UseFormReturn } from "react-hook-form";
 import { type GitHubDispatchActionFormData } from "./GitHubDispatchActionHandler";

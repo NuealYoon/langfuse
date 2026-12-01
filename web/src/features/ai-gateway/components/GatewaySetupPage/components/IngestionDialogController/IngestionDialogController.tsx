@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { IngestionDialog } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionDialogController/components/IngestionDialog/IngestionDialog";
 import { useSaveGatewayIngestion } from "@/src/features/ai-gateway/components/GatewaySetupPage/hooks/useSaveGatewayIngestion";
 import type {

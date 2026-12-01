@@ -2,7 +2,7 @@ import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { OverflowList } from "./OverflowList";
+import { OverflowList } from "./OverflowList.pure";
 
 const onItemClick = fn();
 

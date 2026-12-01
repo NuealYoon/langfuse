@@ -1,9 +1,9 @@
 import { useId, type ReactNode } from "react";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { Slider } from "@/src/components/ui/Slider";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { SectionHeader } from "@/src/features/evals/v2/components/Evaluators/Testing/components/SectionHeader/SectionHeader";
 
 /** A labelled block of a Topics slice dialog, e.g. "Traces" or "Facets". */

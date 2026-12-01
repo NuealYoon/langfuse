@@ -1,9 +1,8 @@
 /* eslint-disable @repo/no-length-as-boolean */
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createLinkListTableColumn } from "./createLinkListTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createLinkListTableColumn } from "./createLinkListTableColumn.pure";
 
 type Row = {
   isLinkListLoading?: boolean;
@@ -28,13 +27,7 @@ const columns = [
 
 function LinkListTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
   return (
-    <DataTable
-      tableName="link-list-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="link-list-column-story" columns={columns} data={data} />
   );
 }
 
@@ -48,8 +41,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ userIds: ["user-1", "user-2"] }],
     },
   },
@@ -58,8 +50,7 @@ export const Default = meta.story({
 export const Empty = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ userIds: null }],
     },
   },
@@ -69,8 +60,7 @@ export const CellLoading = meta.story({
   name: "Cell Loading",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ isLinkListLoading: true, userIds: null }],
     },
   },
@@ -79,8 +69,7 @@ export const CellLoading = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

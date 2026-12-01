@@ -37,8 +37,8 @@ import {
   type MigrationActionState,
   type MigrationCountState,
 } from "@/src/features/v4-migration/migrationData";
-import { numberFormatter } from "@/src/utils/numbers";
-import { formatCompactRelativeTime } from "@/src/utils/dates";
+import { numberFormatter } from "@/src/utils/numbers.pure";
+import { formatCompactRelativeTime } from "@/src/utils/dates.pure";
 import { encodeFiltersGeneric, type FilterState } from "@langfuse/shared";
 import {
   getApiMigrationGuidance,

@@ -1,6 +1,6 @@
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { Button } from "@/src/components/ui/button";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import { Download } from "@langfuse/icons";
 import {
   type BatchExportTableName,

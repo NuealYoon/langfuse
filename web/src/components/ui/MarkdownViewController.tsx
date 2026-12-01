@@ -15,7 +15,7 @@ import {
 import {
   classifyMediaValue,
   splitStringByMediaReferences,
-} from "./media/mediaUtils";
+} from "./media/mediaUtils.pure";
 
 export function MarkdownViewController({
   markdown,

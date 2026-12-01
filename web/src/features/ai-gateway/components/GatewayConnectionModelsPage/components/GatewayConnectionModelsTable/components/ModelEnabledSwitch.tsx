@@ -1,4 +1,4 @@
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 
 export type ModelEnabledSwitchProps = {
   model: string;

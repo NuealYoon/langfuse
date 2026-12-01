@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState, type ReactNode } from "react";
 import { MobileRightDrawer } from "@/src/components/layouts/app-layout/right-drawer/MobileRightDrawer";
 import { AppContentWithRightDrawer } from "@/src/components/layouts/app-layout/right-drawer/AppContentWithRightDrawer";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 const mocks = vi.hoisted(() => ({
   supportOpen: true,

@@ -8,9 +8,9 @@ import {
   type FormatMetricOptions,
 } from "../chart-library/chart-props";
 import { type WidgetChartConfig } from "../utils";
-import { formatMetric, parseMetricUnit } from "../chart-library/utils";
-import { useLineChartTimeSeries } from "../chart-library/useLineChartTimeSeries";
-import { useAreaChartTimeSeries } from "../chart-library/useAreaChartTimeSeries";
+import { formatMetric, parseMetricUnit } from "../chart-library/utils.pure";
+import { useLineChartTimeSeries } from "../chart-library/useLineChartTimeSeries.pure";
+import { useAreaChartTimeSeries } from "../chart-library/useAreaChartTimeSeries.pure";
 import { useVerticalBarChartTimeSeries } from "../chart-library/useVerticalBarChartTimeSeries";
 import { useTopListChart } from "../chart-library/useTopListChart";
 import { useVerticalBarChart } from "../chart-library/useVerticalBarChart";

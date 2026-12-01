@@ -2,7 +2,7 @@
 import { Filter } from "@langfuse/icons";
 
 import { useDataTableControls } from "@/src/components/table/data-table-controls";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { cn } from "@/src/utils/tailwind";
 import { type FilterState } from "@langfuse/shared";

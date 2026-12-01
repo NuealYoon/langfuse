@@ -1,5 +1,8 @@
 import type { GatewayUnpricedUsage } from "@/src/features/ai-gateway/components/GatewayAnalyticsPage/fns/summarizeUnpricedUsage";
-import { compactNumberFormatter, numberFormatter } from "@/src/utils/numbers";
+import {
+  compactNumberFormatter,
+  numberFormatter,
+} from "@/src/utils/numbers.pure";
 
 /** "12 requests (3.4K tokens)" */
 export function describeUnpricedUsage(usage: GatewayUnpricedUsage) {

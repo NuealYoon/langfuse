@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createTagTableColumn } from "./createTagTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createTagTableColumn } from "./createTagTableColumn.pure";
 
 type Row = {
   environment: string | null;
@@ -16,15 +15,7 @@ const columns = [
 ];
 
 function TagTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
-  return (
-    <DataTable
-      tableName="tag-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
-  );
+  return <Table tableName="tag-column-story" columns={columns} data={data} />;
 }
 
 const meta = preview.meta({
@@ -37,8 +28,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ environment: "production" }],
     },
   },
@@ -48,8 +38,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ environment: null }],
     },
   },
@@ -58,8 +47,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

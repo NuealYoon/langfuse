@@ -5,10 +5,10 @@ import {
   type SessionViewInputSchema,
   type TableViewPresetDomain,
 } from "@langfuse/shared";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { RadioCardGroup } from "@/src/components/design-system/RadioCardGroup/RadioCardGroup.pure";
 
 type SessionViewInput = z.infer<typeof SessionViewInputSchema>;
 

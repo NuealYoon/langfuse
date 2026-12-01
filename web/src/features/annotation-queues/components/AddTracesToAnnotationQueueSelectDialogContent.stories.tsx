@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 /* eslint-disable @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
 import preview from "../../../../.storybook/preview";
 import { Dialog, DialogContent } from "@/src/components/ui/dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { AnnotationQueueScoreConfigEditor } from "./AnnotationQueueScoreConfigEditor";
 import { AnnotationQueueFormDialogContent } from "@/src/features/annotation-queues/components/AnnotationQueueFormDialogContent";
 import { type CreateQueueWithAssignments } from "@langfuse/shared";

@@ -1,9 +1,9 @@
 import { expect, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Form } from "../Form/Form";
-import { Input } from "../Input/Input";
-import { FormCompositeField } from "./FormCompositeField";
+import { Form } from "../Form/Form.pure";
+import { Input } from "../Input/Input.pure";
+import { FormCompositeField } from "./FormCompositeField.pure";
 
 const meta = preview.meta({
   component: FormCompositeField,

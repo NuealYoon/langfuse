@@ -2,6 +2,8 @@
 // Must stay the first import: installs a `crypto.randomUUID` fallback for
 // non-secure (plain-HTTP) origins before any other module can call it
 // (LFE-10858).
+import { CopyTextContext } from "@/src/hooks/useCopyFeedback.pure";
+import { copyTextToClipboard } from "@/src/utils/clipboard";
 import "@/src/polyfills/crypto-random-uuid";
 
 import { type AppType } from "next/app";
@@ -96,7 +98,7 @@ import { InAppAiAgentProvider } from "@/src/features/in-app-agent/components/InA
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
 import { ScoreCacheProvider } from "@/src/features/scores/contexts/ScoreCacheProvider";
 import { CorrectionCacheProvider } from "@/src/features/corrections/contexts/CorrectionCacheProvider";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { V4_BETA_ENABLED_POSTHOG_PROPERTY } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import {
   getPostHogClientConfig,
@@ -193,51 +195,53 @@ const MyApp: AppType<{ session: Session | null }> = ({
       </Head>
       <DefaultHead />
       <LayerProvider>
-        <QueryParamProvider
-          adapter={NextAdapterPagesWithReadyGuard}
-          options={{ enableBatching: true }}
-        >
-          <TooltipProvider>
-            <CommandMenuProvider>
-              <PostHogProvider client={posthog}>
-                <SessionProvider
-                  session={session}
-                  refetchOnWindowFocus={true}
-                  refetchInterval={5 * 60} // 5 minutes
-                  basePath={authBasePath}
-                >
-                  <ResilientSessionProvider basePath={authBasePath}>
-                    <DetailPageListsProvider>
-                      <MarkdownRenderCharacterLimitProvider>
-                        <ThemeProvider
-                          attribute="class"
-                          enableSystem
-                          disableTransitionOnChange
-                        >
-                          <ScoreCacheProvider>
-                            <CorrectionCacheProvider>
-                              <SupportDrawerProvider defaultOpen={false}>
-                                <V4MigrationPanelProvider defaultOpen={false}>
-                                  <InAppAiAgentProvider defaultOpen={false}>
-                                    {skipAppLayout ? (
-                                      page
-                                    ) : (
-                                      <AppLayout>{page}</AppLayout>
-                                    )}
-                                  </InAppAiAgentProvider>
-                                </V4MigrationPanelProvider>
-                              </SupportDrawerProvider>
-                            </CorrectionCacheProvider>
-                          </ScoreCacheProvider>
-                        </ThemeProvider>
-                      </MarkdownRenderCharacterLimitProvider>
-                    </DetailPageListsProvider>
-                  </ResilientSessionProvider>
-                </SessionProvider>
-              </PostHogProvider>
-            </CommandMenuProvider>
-          </TooltipProvider>
-        </QueryParamProvider>
+        <CopyTextContext.Provider value={copyTextToClipboard}>
+          <QueryParamProvider
+            adapter={NextAdapterPagesWithReadyGuard}
+            options={{ enableBatching: true }}
+          >
+            <TooltipProvider>
+              <CommandMenuProvider>
+                <PostHogProvider client={posthog}>
+                  <SessionProvider
+                    session={session}
+                    refetchOnWindowFocus={true}
+                    refetchInterval={5 * 60} // 5 minutes
+                    basePath={authBasePath}
+                  >
+                    <ResilientSessionProvider basePath={authBasePath}>
+                      <DetailPageListsProvider>
+                        <MarkdownRenderCharacterLimitProvider>
+                          <ThemeProvider
+                            attribute="class"
+                            enableSystem
+                            disableTransitionOnChange
+                          >
+                            <ScoreCacheProvider>
+                              <CorrectionCacheProvider>
+                                <SupportDrawerProvider defaultOpen={false}>
+                                  <V4MigrationPanelProvider defaultOpen={false}>
+                                    <InAppAiAgentProvider defaultOpen={false}>
+                                      {skipAppLayout ? (
+                                        page
+                                      ) : (
+                                        <AppLayout>{page}</AppLayout>
+                                      )}
+                                    </InAppAiAgentProvider>
+                                  </V4MigrationPanelProvider>
+                                </SupportDrawerProvider>
+                              </CorrectionCacheProvider>
+                            </ScoreCacheProvider>
+                          </ThemeProvider>
+                        </MarkdownRenderCharacterLimitProvider>
+                      </DetailPageListsProvider>
+                    </ResilientSessionProvider>
+                  </SessionProvider>
+                </PostHogProvider>
+              </CommandMenuProvider>
+            </TooltipProvider>
+          </QueryParamProvider>
+        </CopyTextContext.Provider>
       </LayerProvider>
     </div>
   );

@@ -48,7 +48,7 @@ import { api } from "@/src/utils/api";
 import {
   buildLocalIsoDatePresentation,
   formatIntervalSeconds,
-} from "@/src/utils/dates";
+} from "@/src/utils/dates.pure";
 
 export interface ObservationDetailViewHeaderProps {
   observation: ObservationReturnTypeWithMetadata;

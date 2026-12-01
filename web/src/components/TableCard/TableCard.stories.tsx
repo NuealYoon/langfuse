@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { expect, fn } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
 import { TableCard } from "./TableCard";
 
 type Member = { id: string; name: string };

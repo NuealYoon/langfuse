@@ -1,7 +1,7 @@
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import { Codeblock } from "@/src/components/design-system/Codeblock/Codeblock";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { CliSetupAccordion } from "./CliSetupAccordion";
 import {
   SkillInstallationOptions,

@@ -1,15 +1,17 @@
-/* oxlint-disable default-param-last -- baseline before rule enablement */
 /* eslint-disable @repo/component-file-structure */
 import { Button } from "@/src/components/ui/button";
 import {
   DropdownMenu,
   type DropdownMenuItemDefinition,
-} from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+} from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import useLocalStorage from "@/src/components/useLocalStorage";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { Rows3, Rows2, Rows4 } from "@langfuse/icons";
 import { useCallback } from "react";
-import { useRowHeightRendering } from "./RowHeightRenderingProvider";
+export {
+  useCompactRows,
+  useBoundRowHeightIO,
+} from "./RowHeightRenderingProvider.pure";
 
 const ROW_HEIGHT_OPTIONS = [
   { id: "s", label: "Small", icon: <Rows4 size="base" /> },
@@ -249,39 +251,6 @@ export function resolveRowHeightRendering(
     heightPx,
     compact,
     expandedRead: !compact,
-  };
-}
-
-/**
- * Compact flag for cells that are not input/output. A drag still in
- * progress wins over the committed fallback.
- */
-export function useCompactRows(fallback: boolean): boolean {
-  const live = useRowHeightRendering();
-  return live ? live.compact : fallback;
-}
-
-/**
- * Input/output props after applying the live row height. Following is the
- * default inside a data table. Pass false to keep `singleLine` in charge.
- * Outside a data table, `singleLine` is used either way.
- * `enableExpandOnHover` is on only while the row is compact.
- */
-export function useBoundRowHeightIO(
-  followRowHeight = true,
-  singleLine: boolean | undefined,
-  enableExpandOnHover: boolean | undefined,
-): {
-  singleLine: boolean | undefined;
-  enableExpandOnHover: boolean | undefined;
-} {
-  const live = useRowHeightRendering();
-  if (followRowHeight === false || !live) {
-    return { singleLine, enableExpandOnHover };
-  }
-  return {
-    singleLine: live.compact,
-    enableExpandOnHover: Boolean(enableExpandOnHover) && live.compact,
   };
 }
 

@@ -1,6 +1,6 @@
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
 import { Button } from "@/src/components/ui/button";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { api } from "@/src/utils/api";
 import { useDatasetVersion } from "../hooks/useDatasetVersion";
 import {

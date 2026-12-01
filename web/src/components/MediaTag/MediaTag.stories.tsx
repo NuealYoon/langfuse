@@ -1,6 +1,6 @@
 import { fn } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { MediaTag } from "./MediaTag";
+import { MediaTag } from "./MediaTag.pure";
 
 // Inline SVG so the "ready" image preview renders without any network.
 const sampleImage =

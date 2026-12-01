@@ -3,27 +3,27 @@ import { Plus } from "@langfuse/icons";
 import { expect } from "storybook/test";
 
 import preview from "../preview";
-import { Button } from "../../src/components/design-system/Button/Button";
-import { Checkbox } from "../../src/components/design-system/Checkbox/Checkbox";
-import { CopyInput } from "../../src/components/design-system/CopyInput/CopyInput";
-import { DateRangeInput } from "../../src/components/design-system/DateRangeInput/DateRangeInput";
-import { IconButton } from "../../src/components/design-system/IconButton/IconButton";
-import { Input } from "../../src/components/design-system/Input/Input";
-import { AsyncSelectInput } from "../../src/components/design-system/AsyncSelectInput/AsyncSelectInput";
-import { MultiSelectInput } from "../../src/components/design-system/MultiSelectInput/MultiSelectInput";
-import { MultiSelectTagInput } from "../../src/components/design-system/MultiSelectTagInput/MultiSelectTagInput";
-import { PasswordInput } from "../../src/components/design-system/PasswordInput/PasswordInput";
+import { Button } from "../../src/components/design-system/Button/Button.pure";
+import { Checkbox } from "../../src/components/design-system/Checkbox/Checkbox.pure";
+import { CopyInput } from "../../src/components/design-system/CopyInput/CopyInput.pure";
+import { DateRangeInput } from "../../src/components/design-system/DateRangeInput/DateRangeInput.pure";
+import { IconButton } from "../../src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "../../src/components/design-system/Input/Input.pure";
+import { AsyncSelectInput } from "../../src/components/design-system/AsyncSelectInput/AsyncSelectInput.pure";
+import { MultiSelectInput } from "../../src/components/design-system/MultiSelectInput/MultiSelectInput.pure";
+import { MultiSelectTagInput } from "../../src/components/design-system/MultiSelectTagInput/MultiSelectTagInput.pure";
+import { PasswordInput } from "../../src/components/design-system/PasswordInput/PasswordInput.pure";
 import {
   QueryInput,
   useQueryInputController,
-} from "../../src/components/design-system/QueryInput/QueryInput";
-import { Radio } from "../../src/components/design-system/Radio/Radio";
-import { SearchInput } from "../../src/components/design-system/SearchInput/SearchInput";
-import { SelectInput } from "../../src/components/design-system/SelectInput/SelectInput";
-import { Switch } from "../../src/components/design-system/Switch/Switch";
-import { SwitchInput } from "../../src/components/design-system/SwitchInput/SwitchInput";
-import { Tabs } from "../../src/components/design-system/Tabs/Tabs";
-import { Toggle } from "../../src/components/design-system/Toggle/Toggle";
+} from "../../src/components/design-system/QueryInput/QueryInput.pure";
+import { Radio } from "../../src/components/design-system/Radio/Radio.pure";
+import { SearchInput } from "../../src/components/design-system/SearchInput/SearchInput.pure";
+import { SelectInput } from "../../src/components/design-system/SelectInput/SelectInput.pure";
+import { Switch } from "../../src/components/design-system/Switch/Switch.pure";
+import { SwitchInput } from "../../src/components/design-system/SwitchInput/SwitchInput.pure";
+import { Tabs } from "../../src/components/design-system/Tabs/Tabs.pure";
+import { Toggle } from "../../src/components/design-system/Toggle/Toggle.pure";
 
 const meta = preview.meta({
   // Docs-only backing stories for FormElements.mdx. Indexed for Canvas and

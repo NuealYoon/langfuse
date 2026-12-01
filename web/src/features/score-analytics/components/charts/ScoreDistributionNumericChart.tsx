@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { GroupedBarChart } from "@/src/components/design-system/charts/GroupedBarChart/GroupedBarChart";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { GroupedBarChart } from "@/src/components/design-system/charts/GroupedBarChart/GroupedBarChart.pure";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { buildNumericDistributionChartData } from "../../lib/score-analytics-transformers";
 
 interface NumericChartProps {

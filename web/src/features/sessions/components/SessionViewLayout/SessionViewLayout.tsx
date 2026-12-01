@@ -2,18 +2,18 @@ import { type ReactNode } from "react";
 import useSessionStorage from "@/src/components/useSessionStorage";
 import { PanelLeftClose, PanelLeftOpen, Search } from "@langfuse/icons";
 import { Button as IconButton } from "@/src/components/ui/button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { ResizableSplitLayout } from "@/src/components/ui/ResizableSplitLayout";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
   useDefaultLayout,
 } from "@/src/components/ui/resizable";
-import { useElementSize } from "@/src/hooks/useElementSize";
+import { useElementSize } from "@/src/hooks/useElementSize.pure";
 
 export function SessionViewLayout({
   renderSidebar,

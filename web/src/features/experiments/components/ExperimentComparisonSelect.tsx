@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { AsyncMultiSelectTagInput } from "@/src/components/design-system/AsyncMultiSelectTagInput/AsyncMultiSelectTagInput";
+import { AsyncMultiSelectTagInput } from "@/src/components/design-system/AsyncMultiSelectTagInput/AsyncMultiSelectTagInput.pure";
 import { MAX_SELECTED_EXPERIMENTS } from "@/src/features/experiments/constants/comparison";
 
 type TagInputProps = ComponentProps<typeof AsyncMultiSelectTagInput<string>>;

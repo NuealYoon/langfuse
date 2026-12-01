@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { ChevronDown, MoreVertical } from "@langfuse/icons";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import preview from "../../../../../../../../.storybook/preview";
 import { PromptVariableEditor } from "./PromptVariableEditor";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import {
   BUILD_INTENT_MAX_SELECTIONS,
   EXCLUSIVE_BUILD_INTENT,

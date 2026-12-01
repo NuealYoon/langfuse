@@ -1,6 +1,6 @@
 import { type ReactNode, useId, useState } from "react";
 
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
 
 export function RoleAuthSetupSection({ children }: { children: ReactNode }) {
   const [isExpanded, setIsExpanded] = useState(true);

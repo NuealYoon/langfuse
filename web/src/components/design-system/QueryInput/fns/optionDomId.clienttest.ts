@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { optionDomId } from "./optionDomId";
+import { optionDomId } from "./optionDomId.pure";
 
 describe("optionDomId", () => {
   it("produces a whitespace-free id for values that contain spaces", () => {

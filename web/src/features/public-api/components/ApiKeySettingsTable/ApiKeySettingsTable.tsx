@@ -2,9 +2,9 @@ import { useCallback, useMemo } from "react";
 import { Pencil, Trash } from "@langfuse/icons";
 
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
 import {
   TableCard,
   type TableCardProps,

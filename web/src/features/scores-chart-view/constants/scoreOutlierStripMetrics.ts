@@ -1,4 +1,4 @@
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 import {
   type ScoreOutlierAggKey,
   type ScoreOutlierMetricKey,

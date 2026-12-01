@@ -1,15 +1,15 @@
 import { useMemo } from "react";
 import { TableCard } from "@/src/components/TableCard/TableCard";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
 import { InfoIcon } from "@langfuse/icons";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
 import { BatchActionStatus } from "@langfuse/shared";
 import type { CellContext } from "@tanstack/react-table";
 

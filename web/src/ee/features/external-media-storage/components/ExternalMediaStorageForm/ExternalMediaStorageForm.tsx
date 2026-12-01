@@ -3,9 +3,9 @@ import { type ReactNode } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { STORAGE_ROLE_READ_ACTIONS } from "@langfuse/shared";
 
-import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { Card } from "@/src/components/ui/card";
 import {
   Form,

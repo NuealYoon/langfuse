@@ -1,7 +1,7 @@
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { DataCard } from "./DataCard";
-import { ControlledHoverCard } from "../ControlledHoverCard/ControlledHoverCard";
+import { DataCard } from "./DataCard.pure";
+import { ControlledHoverCard } from "../ControlledHoverCard/ControlledHoverCard.pure";
 import { useState, type ComponentProps } from "react";
 
 const numberComparisonHeights = [96, 160, 256];

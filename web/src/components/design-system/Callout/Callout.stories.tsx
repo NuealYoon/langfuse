@@ -2,7 +2,7 @@ import { Bot } from "@langfuse/icons";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Callout } from "./Callout";
+import { Callout } from "./Callout.pure";
 
 const meta = preview.meta({
   component: Callout,

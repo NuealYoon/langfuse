@@ -7,10 +7,10 @@ import {
   Table,
   type TableProps,
 } from "@/src/components/design-system/table/Table";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { dashboardWidgetChartTypeIcons } from "@/src/features/widgets/chart-library/chartTypeIcons";
 

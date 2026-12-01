@@ -1,7 +1,7 @@
 import preview from "../../../../.storybook/preview";
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
 import { themes } from "prism-react-renderer";
-import { Codeblock as CodeBlock } from "./Codeblock";
+import { Codeblock as CodeBlock } from "./Codeblock.pure";
 
 const meta = preview.meta({
   component: CodeBlock,

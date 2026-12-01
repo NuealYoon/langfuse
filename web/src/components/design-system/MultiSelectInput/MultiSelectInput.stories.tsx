@@ -9,7 +9,7 @@ import {
 } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { MultiSelectInput } from "./MultiSelectInput";
+import { MultiSelectInput } from "./MultiSelectInput.pure";
 
 const longOptionLabel =
   "This is a very long option label that should remain on a single line without wrapping";

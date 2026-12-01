@@ -5,7 +5,7 @@ import {
   type AggregatedScoreData,
 } from "@langfuse/shared";
 import { MessageCircleMore } from "@langfuse/icons";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import {
   Tooltip,
   TooltipContent,

@@ -29,7 +29,7 @@ import {
   isReservedPromptLabel,
   toPromptLabelListItems,
 } from "@/src/features/prompts/utils";
-import { LabelList } from "@/src/components/design-system/LabelList/LabelList";
+import { LabelList } from "@/src/components/design-system/LabelList/LabelList.pure";
 import { cn } from "@/src/utils/tailwind";
 
 export function SetPromptVersionLabels({

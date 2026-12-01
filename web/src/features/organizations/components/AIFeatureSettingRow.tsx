@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { LockIcon } from "@langfuse/icons";
 
 type AIFeatureSettingRowProps = {

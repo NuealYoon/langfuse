@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { AddCustomModelDialog } from "@/src/features/ai-gateway/components/GatewayConnectionModelsPage/components/AddCustomModelDialogController/components/AddCustomModelDialog/AddCustomModelDialog";
 import { useGatewayConnectionModels } from "@/src/features/ai-gateway/components/GatewayConnectionModelsPage/hooks/useGatewayConnectionModels";
 import { useAllGatewayConnections } from "@/src/features/ai-gateway/components/GatewayModelsPage/components/GatewayModelsTab/hooks/useAllGatewayConnections";

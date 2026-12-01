@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ErrorPage } from "@/src/components/ErrorPage";
 import Page from "@/src/components/layouts/Page";
 import { Trash2 } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { DeleteMonitorDialogController } from "@/src/features/monitors/components/DeleteMonitorDialogController/DeleteMonitorDialogController";
 import { MonitorForm } from "@/src/features/monitors/components/MonitorForm";
 import { MonitorPagePermissions } from "@/src/features/monitors/components/MonitorPagePermissions";

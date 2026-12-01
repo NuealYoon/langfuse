@@ -1,5 +1,5 @@
 import { type TableViewPresetDomain } from "@langfuse/shared";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
 export function SessionDeleteViewDialog({
   view,

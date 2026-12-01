@@ -1,10 +1,10 @@
 /* eslint-disable @repo/no-style-props, @repo/no-abstracted-overlay-trigger */
 import * as React from "react";
 import { Check, Loader2, Plus } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 
 import { cn } from "@/src/utils/tailwind";
-import { Tag } from "@/src/components/design-system/Tag/Tag";
+import { Tag } from "@/src/components/design-system/Tag/Tag.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   InputCommand,

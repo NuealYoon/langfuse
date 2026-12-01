@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import preview from "../../../../../.storybook/preview";
 import { expect, spyOn } from "storybook/test";
 import { ChatMlMessageSchema } from "@langfuse/shared";

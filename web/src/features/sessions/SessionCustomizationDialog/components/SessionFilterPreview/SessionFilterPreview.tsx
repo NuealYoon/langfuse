@@ -7,10 +7,10 @@ import {
   ChevronRight,
   MoreHorizontal,
 } from "@langfuse/icons";
-import { type LangfuseItemType } from "@/src/components/ItemBadge";
+import { type LangfuseItemType } from "@/src/components/ItemBadge.pure";
 import { VirtualizedTree } from "@/src/features/traces/components/VirtualizedTree";
 import { VirtualizedTreeNodeWrapper } from "@/src/features/traces/components/VirtualizedTreeNodeWrapper";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 
 type PreviewNode = Pick<
   RouterOutputs["sessions"]["previewTree"][number],

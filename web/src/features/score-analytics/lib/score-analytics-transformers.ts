@@ -5,7 +5,7 @@
  */
 
 import type { RouterOutputs } from "@/src/utils/api";
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 import {
   generateNumericHeatmapData,
   generateConfusionMatrixData,

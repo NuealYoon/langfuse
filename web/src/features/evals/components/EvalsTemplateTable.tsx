@@ -25,7 +25,7 @@ import {
 import {
   DropdownMenu,
   type DropdownMenuItemDefinition,
-} from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+} from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { DeleteEvalTemplateDialogController } from "@/src/features/evals/components/DeleteEvalTemplateDialogController";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { EvalTemplateForm } from "@/src/features/evals/components/EvalTemplateForm";
@@ -39,7 +39,7 @@ import { MaintainerTooltip } from "@/src/features/evals/components/MaintainerToo
 import { ActionButton } from "@/src/components/ActionButton";
 import { useEntitlementLimit } from "@/src/features/entitlements/hooks";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { getTemplateResultType } from "@/src/features/evals/utils/template-output";
 import {
   EvalTemplateSourceCodeLanguage,
@@ -52,9 +52,9 @@ import {
   shouldShowEvalTemplate,
 } from "@/src/features/evals/utils/code-eval-template-utils";
 import { SiPython, SiTypescript } from "@langfuse/icons/si";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
 
 type EvalsTemplateRow = {
   name: string;

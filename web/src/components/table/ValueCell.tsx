@@ -1,4 +1,4 @@
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
 import { memo, type ComponentProps, type JSX, useState } from "react";
 import { type Row } from "@tanstack/react-table";
 import { urlRegex } from "@langfuse/shared";
@@ -8,11 +8,11 @@ import {
   objectFitsInSingleRowPreview,
   type JsonTableRow,
 } from "@/src/components/table/utils/jsonExpansionUtils";
-import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils";
+import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils.pure";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
 import { Button } from "@/src/components/ui/button";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { cn } from "@/src/utils/tailwind";
 import { Copy, Check, EllipsisVertical } from "@langfuse/icons";
 

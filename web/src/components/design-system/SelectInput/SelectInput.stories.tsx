@@ -2,8 +2,8 @@ import { type ComponentProps, useState } from "react";
 import { BarChart3, LineChart } from "@langfuse/icons";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { MultiSelectTagInput } from "../MultiSelectTagInput/MultiSelectTagInput";
-import { SelectInput } from "./SelectInput";
+import { MultiSelectTagInput } from "../MultiSelectTagInput/MultiSelectTagInput.pure";
+import { SelectInput } from "./SelectInput.pure";
 
 const longOptionLabel =
   "This is a very long option label that should remain on a single line without wrapping";

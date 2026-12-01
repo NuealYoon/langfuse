@@ -17,7 +17,7 @@ import {
   classifyMediaValue,
   splitStringByMediaReferences,
   type MediaDescriptor,
-} from "@/src/components/ui/media/mediaUtils";
+} from "@/src/components/ui/media/mediaUtils.pure";
 import { cn } from "@/src/utils/tailwind";
 
 const MAX_CONCRETE_ENTRIES = 5;

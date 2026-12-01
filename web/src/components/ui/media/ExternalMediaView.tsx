@@ -2,7 +2,7 @@ import { useHasExternalMediaStorageAccess } from "@/src/ee/features/external-med
 import type { MediaContentType } from "@/src/features/media/validation";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import { MediaFileView } from "./MediaFileView";
-import { type MediaDescriptor } from "./mediaUtils";
+import { type MediaDescriptor } from "./mediaUtils.pure";
 import { useResolvedExternalMedia } from "./useResolvedExternalMedia";
 
 const PREVIEW_AUTO_EXPAND_MAX_BYTES = 50 * 1024 * 1024;

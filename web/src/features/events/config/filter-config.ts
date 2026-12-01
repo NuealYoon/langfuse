@@ -3,7 +3,7 @@ import {
   omitFilterFacets,
   type FilterConfig,
 } from "@/src/features/filters/lib/filter-config";
-import { renderFilterIcon } from "@/src/components/ItemBadge";
+import { renderFilterIcon } from "@/src/components/ItemBadge.pure";
 import { renderLevelIcon } from "@/src/components/ObservationLevelTag";
 
 // Helper function to get column name from eventsTableCols by ID

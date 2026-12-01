@@ -1,12 +1,12 @@
 import { type ComponentProps, useMemo } from "react";
 
-import { type BarChart as DesignSystemBarChart } from "@/src/components/design-system/charts/BarChart/BarChart";
+import { type BarChart as DesignSystemBarChart } from "@/src/components/design-system/charts/BarChart/BarChart.pure";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import { prepareCategoryBars } from "@/src/features/widgets/chart-library/prepareCategoryBars";
 import {
   formatMetric,
   toFullMetricString,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 
 export function useVerticalBarChart({
   data,

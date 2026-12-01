@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/components/ui/card";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { type ModelScope } from "@langfuse/shared";
 import { modelMaintainerByScope } from "@/src/features/models/modelMaintainer";
 

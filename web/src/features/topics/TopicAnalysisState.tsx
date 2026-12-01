@@ -1,6 +1,6 @@
 import { CircleAlert, Clock, Layers } from "@langfuse/icons";
 import { type TopicExecutionStatus } from "@langfuse/shared/topics";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { TopicsCenteredState } from "./TopicsCenteredState";
 import { busy } from "./topic-run-labels";
 

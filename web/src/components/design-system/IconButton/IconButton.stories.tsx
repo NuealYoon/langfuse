@@ -2,7 +2,7 @@ import { Copy, Trash2 } from "@langfuse/icons";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { IconButton } from "./IconButton";
+import { IconButton } from "./IconButton.pure";
 
 const onClick = fn();
 

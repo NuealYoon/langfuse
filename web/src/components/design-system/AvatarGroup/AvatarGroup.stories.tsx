@@ -2,7 +2,7 @@ import type React from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { AvatarGroup } from "./AvatarGroup";
+import { AvatarGroup } from "./AvatarGroup.pure";
 
 type ComponentProps = React.ComponentProps<typeof AvatarGroup>;
 

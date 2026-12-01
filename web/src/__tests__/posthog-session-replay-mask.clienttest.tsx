@@ -5,8 +5,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import {
   QueryInput,
   useQueryInputController,
-} from "@/src/components/design-system/QueryInput/QueryInput";
-import { LayerContainerProvider } from "@/src/context/LayerContext/LayerContext";
+} from "@/src/components/design-system/QueryInput/QueryInput.pure";
+import { LayerContainerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { ComposerWithPreview } from "@/src/features/search-bar/components/ComposerWithPreview";
 import { SearchComposer } from "@/src/features/search-bar/components/SearchComposer/SearchComposer";
 import { SearchBarStoreProvider } from "@/src/features/search-bar/store/SearchBarStoreProvider";

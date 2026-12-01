@@ -11,18 +11,18 @@ import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
 import { NumberParam, useQueryParams, withDefault } from "use-query-params";
 import { type RouterOutput } from "@/src/utils/types";
-import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { numberFormatter, usdFormatter } from "@/src/utils/numbers";
-import { formatIntervalSeconds } from "@/src/utils/dates";
+import { createLinkTableColumn } from "@/src/components/design-system/table/columns/createLinkTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { numberFormatter, usdFormatter } from "@/src/utils/numbers.pure";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
 import { default as useColumnOrder } from "@/src/features/column-visibility/hooks/useColumnOrder";
 import { type ScoreAggregate } from "@langfuse/shared";
 import Page from "@/src/components/layouts/Page";
 import { DetailPageNav } from "@/src/features/navigate-detail-pages/DetailPageNav";
 import { toPromptLabelListItems } from "@/src/features/prompts/utils";
-import { LabelList } from "@/src/components/design-system/LabelList/LabelList";
+import { LabelList } from "@/src/components/design-system/LabelList/LabelList.pure";
 import {
   getPromptTabs,
   PROMPT_TABS,

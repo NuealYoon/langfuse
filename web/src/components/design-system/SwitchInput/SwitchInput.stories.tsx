@@ -2,7 +2,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { SwitchInput } from "./SwitchInput";
+import { SwitchInput } from "./SwitchInput.pure";
 
 function SwitchInputExample() {
   const [checked, setChecked] = useState(true);

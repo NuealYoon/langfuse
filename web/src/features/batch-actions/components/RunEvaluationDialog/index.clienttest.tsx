@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { createStore } from "zustand/vanilla";
 import { vi } from "vitest";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { RunEvaluationDialog } from "./index";
 
 const { submit, submitted } = vi.hoisted(() => ({

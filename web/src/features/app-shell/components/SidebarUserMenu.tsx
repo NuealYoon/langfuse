@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Avatar } from "@/src/components/design-system/Avatar/Avatar";
+import { Avatar } from "@/src/components/design-system/Avatar/Avatar.pure";
 import {
   UserMenuItems,
   type UserNavigationItem,

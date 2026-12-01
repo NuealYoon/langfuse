@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from "react";
 
 import { Button } from "@/src/components/ui/button";
-import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
+import { KeyboardShortcut } from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
 import {
   useInAppAiAgent,
   type InAppAgentEntryPoint,

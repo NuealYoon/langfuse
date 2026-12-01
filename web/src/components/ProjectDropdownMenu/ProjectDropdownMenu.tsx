@@ -1,4 +1,4 @@
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { createProjectRoute } from "@/src/features/setup/setupRoutes";
 import { House, PlusIcon, Settings } from "@langfuse/icons";
 import { type Session } from "next-auth";

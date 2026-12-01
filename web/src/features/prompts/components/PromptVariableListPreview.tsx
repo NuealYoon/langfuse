@@ -1,4 +1,4 @@
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
 
 export const PromptVariableListPreview = ({
   variables,

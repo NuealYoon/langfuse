@@ -1,7 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 import { expect, within } from "storybook/test";
 
-import { HistogramChart } from "./HistogramChart";
+import { HistogramChart } from "./HistogramChart.pure";
 
 const data = [
   { label: "[0, 10]", value: 12 },

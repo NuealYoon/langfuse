@@ -1,10 +1,10 @@
 import { use } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import {
   Stepper,
   type RichDescription,
-} from "@/src/components/design-system/Stepper/Stepper";
+} from "@/src/components/design-system/Stepper/Stepper.pure";
 import { GatewaySecretKeyContext } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/contexts/gatewaySecretKeyContext";
 import { GATEWAY_KEY_PLACEHOLDER } from "@/src/features/ai-gateway/constants/agentSetupInstructions";
 import type {

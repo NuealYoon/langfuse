@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { vi } from "vitest";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import { AddObservationsToDatasetDialog } from "./AddObservationsToDatasetDialog";
 
 const { submit, submitted, previewQuery } = vi.hoisted(() => ({
@@ -62,7 +62,7 @@ vi.mock("@/src/utils/api", () => ({
 vi.mock("@/src/features/notifications/showErrorToast", () => ({
   showErrorToast: vi.fn(),
 }));
-vi.mock("@/src/components/design-system/SelectInput/SelectInput", () => ({
+vi.mock("@/src/components/design-system/SelectInput/SelectInput.pure", () => ({
   SelectInput: ({
     onValueChange,
   }: {

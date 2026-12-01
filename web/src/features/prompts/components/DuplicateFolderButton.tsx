@@ -1,5 +1,5 @@
 /* eslint-disable @repo/no-abstracted-overlay-trigger, @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Button } from "@/src/components/ui/button";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { api } from "@/src/utils/api";
@@ -23,8 +23,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/src/components/ui/form";
-import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import { useForm } from "react-hook-form";
 import { z } from "zod/v4";
 import { zodResolver } from "@hookform/resolvers/zod";

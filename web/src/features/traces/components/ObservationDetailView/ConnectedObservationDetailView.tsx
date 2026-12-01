@@ -23,9 +23,9 @@ import { useRefreshTraceScores } from "@/src/features/traces/hooks/useRefreshTra
 import { api } from "@/src/utils/api";
 import { cn } from "@/src/utils/tailwind";
 import { useCallback, useMemo, useState } from "react";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import {
   CommentDrawerController,
   getCommentDrawerInitialStateFromUrl,

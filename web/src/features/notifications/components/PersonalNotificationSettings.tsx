@@ -1,10 +1,10 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
 import Header from "@/src/components/layouts/header";
 import { Label } from "@/src/components/ui/label";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 
 export function PersonalNotificationSettings() {

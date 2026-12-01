@@ -1,4 +1,4 @@
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 
 type OrganizationFeaturePreviewIntroProps = {
   canOpenPersonalPreviews: boolean;

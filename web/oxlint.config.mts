@@ -2,6 +2,110 @@ import baseConfig from "@repo/oxlint-config/next";
 import { globSync } from "node:fs";
 import { defineConfig } from "oxlint";
 
+const pureTrustedImports = [
+  "react",
+  "react-dom",
+  "react/jsx-runtime",
+  "next/link",
+  "next/image",
+  "clsx",
+  "tailwind-merge",
+  "class-variance-authority",
+  "react-hook-form",
+  "@floating-ui/react",
+  "prism-react-renderer",
+  "@radix-ui/react-accordion",
+  "@radix-ui/react-avatar",
+  "@radix-ui/react-checkbox",
+  "@radix-ui/react-dialog",
+  "@radix-ui/react-dismissable-layer",
+  "@radix-ui/react-popover",
+  "@radix-ui/react-progress",
+  "@radix-ui/react-radio-group",
+  "@radix-ui/react-select",
+  "@radix-ui/react-slot",
+  "@radix-ui/react-switch",
+  "@radix-ui/react-tabs",
+  "@radix-ui/react-tooltip",
+  "@radix-ui/react-toggle",
+  "@tanstack/react-table",
+  "@tanstack/react-virtual",
+  "@dnd-kit/core",
+  "@dnd-kit/modifiers",
+  "@dnd-kit/sortable",
+  "@dnd-kit/utilities",
+  "@ferrucc-io/emoji-picker",
+  "cmdk",
+  "d3-scale",
+  "d3-shape",
+  "date-fns",
+  "react-day-picker",
+  "react-dropzone",
+  "highlight.js/lib/core",
+  "highlight.js/lib/languages/css",
+  "highlight.js/lib/languages/javascript",
+  "highlight.js/lib/languages/json",
+  "highlight.js/lib/languages/markdown",
+  "highlight.js/lib/languages/python",
+  "highlight.js/lib/languages/sql",
+  "highlight.js/lib/languages/typescript",
+  "highlight.js/lib/languages/xml",
+  "highlight.js/lib/languages/yaml",
+  "refractor/bash",
+  "refractor/toml",
+  "@radix-ui/react-dropdown-menu",
+  "@radix-ui/react-label",
+  "decimal.js",
+  "react18-json-view",
+  "react18-json-view/src/dark.css",
+];
+
+const pureFiles = "**/*.pure.{ts,tsx}";
+const storyFiles = "**/*.{story,stories}.{ts,tsx,js,jsx,mjs,cjs}";
+const trustedWorkspaceImports = ["@langfuse/icons"];
+const trustedStoryImports = ["storybook/test", "vitest/browser"];
+const purityPolicies = ["pure", "story"].map((category) => {
+  const isStory = category === "story";
+  const allowedCategories = [
+    "pure",
+    "css-module",
+    ...(isStory ? ["storybook-support"] : []),
+  ];
+  const trustedImports = [
+    ...pureTrustedImports,
+    ...trustedWorkspaceImports,
+    ...(isStory ? trustedStoryImports : []),
+  ];
+
+  return {
+    from: { file: { categories: category } },
+    disallow: [
+      {
+        // Workspace exports resolve to local paths. Only the configured entry
+        // points are exempt; a pure-looking file outside web is not linted here.
+        dependency: {
+          kind: "value",
+          source: `!${trustedWorkspaceImports[0]}`,
+        },
+        to: [
+          { module: { origin: "local" }, file: { isUnknown: true } },
+          { module: { origin: "local" }, file: { path: ["/**", "../**"] } },
+          {
+            module: { origin: "local" },
+            file: { categories: { noneOf: allowedCategories } },
+          },
+        ],
+      },
+      {
+        dependency: { kind: "value", source: `!{${trustedImports.join(",")}}` },
+        to: { module: { origin: ["external", "core"] } },
+      },
+    ],
+    message:
+      "Runtime dependencies must resolve to pure modules or approved entry points.",
+  };
+});
+
 // Component privacy. A PascalCase directory is a component (`Foo/`). Folders
 // named fns, hooks, utils, types, constants, contexts, stores, or lib under it
 // are private. A file placed directly in `components/` is private too. A
@@ -107,6 +211,8 @@ const componentPrivacyPolicies = [
       dependency: { relationship: { to: "parent" } },
     },
   },
+  // Privacy historically skips imports within the same element. Purity still checks them.
+  { allow: { dependency: { relationship: { to: "internal" } } } },
 ];
 
 export default defineConfig({
@@ -132,7 +238,45 @@ export default defineConfig({
       ...globSync("src/**/*.stories.{ts,tsx}", { cwd: import.meta.dirname }),
     ].sort(),
     tailwindcss: { cssConfigPath: "src/styles/globals.css" },
+    // A declaration with only inline type specifiers has no runtime dependency.
+    "boundaries/dependency-nodes": ["require", "dynamic-import"],
+    "boundaries/additional-dependency-nodes": [
+      {
+        selector:
+          "ImportDeclaration:matches([importKind=type], :has(ImportSpecifier):not(:has(ImportDefaultSpecifier, ImportNamespaceSpecifier, ImportSpecifier:not([importKind=type])))) > Literal",
+        name: "import",
+        kind: "type",
+      },
+      {
+        selector:
+          "ImportDeclaration:not([importKind=type], :has(ImportSpecifier):not(:has(ImportDefaultSpecifier, ImportNamespaceSpecifier, ImportSpecifier:not([importKind=type])))) > Literal",
+        name: "import",
+        kind: "value",
+      },
+      {
+        selector:
+          ":matches(ExportAllDeclaration, ExportNamedDeclaration):matches([exportKind=type], :has(ExportSpecifier):not(:has(ExportSpecifier:not([exportKind=type])))) > Literal",
+        name: "export",
+        kind: "type",
+      },
+      {
+        selector:
+          ":matches(ExportAllDeclaration, ExportNamedDeclaration):not([exportKind=type], :has(ExportSpecifier):not(:has(ExportSpecifier:not([exportKind=type])))) > Literal",
+        name: "export",
+        kind: "value",
+      },
+    ],
     "boundaries/files": [
+      { category: "pure", pattern: pureFiles },
+      { category: "story", pattern: storyFiles },
+      { category: "css-module", pattern: "**/*.module.css" },
+      {
+        category: "storybook-support",
+        pattern: [
+          ".storybook/preview.{ts,tsx}",
+          ".storybook/decorators/withOpenOverlay.tsx",
+        ],
+      },
       { category: "design-system", pattern: "src/components/design-system/**" },
       { category: "app-component", pattern: "src/components/**" },
       { category: "feature", pattern: "src/features/**" },
@@ -189,10 +333,7 @@ export default defineConfig({
       },
     },
     {
-      files: [
-        "**/*.stories.{ts,tsx,js,jsx,mjs,cjs}",
-        "**/*.story.{ts,tsx,js,jsx,mjs,cjs}",
-      ],
+      files: [storyFiles],
       jsPlugins: ["eslint-plugin-storybook"],
       rules: {
         "react/rules-of-hooks": "off",
@@ -213,6 +354,39 @@ export default defineConfig({
       jsPlugins: ["eslint-plugin-storybook"],
       rules: {
         "storybook/no-uninstalled-addons": "warn",
+      },
+    },
+    {
+      files: [pureFiles],
+      jsPlugins: ["@repo/eslint-plugin"],
+      rules: {
+        "@repo/no-computed-imports": "error",
+        "@repo/restrict-browser-apis": "error",
+        "no-restricted-globals": [
+          "error",
+          "fetch",
+          "XMLHttpRequest",
+          "WebSocket",
+          "WebTransport",
+          "EventSource",
+          "localStorage",
+          "sessionStorage",
+          "indexedDB",
+          "cookieStore",
+          "caches",
+          "location",
+          "history",
+          "require",
+          "module",
+        ],
+      },
+    },
+    {
+      files: [storyFiles],
+      jsPlugins: ["@repo/eslint-plugin"],
+      rules: {
+        "@repo/no-computed-imports": "error",
+        "no-restricted-globals": ["error", "require", "module"],
       },
     },
     {
@@ -511,14 +685,17 @@ export default defineConfig({
       },
     },
     {
-      files: ["src/**/*.{ts,tsx,js,jsx}"],
+      files: ["src/**/*.{ts,tsx,js,jsx}", pureFiles, storyFiles],
       jsPlugins: ["eslint-plugin-boundaries"],
       rules: {
         "boundaries/dependencies": [
           "error",
           {
             default: "allow",
-            policies: componentPrivacyPolicies,
+            checkAllOrigins: true,
+            checkUnknownLocals: true,
+            checkInternals: true,
+            policies: [...componentPrivacyPolicies, ...purityPolicies],
           },
         ],
       },
@@ -528,13 +705,16 @@ export default defineConfig({
       // privacy policies. The import ban stays on non-story design-system files.
       // Stories are excluded here and still get privacy from the override above.
       files: ["src/components/design-system/**/*.{ts,tsx}"],
-      excludeFiles: ["src/components/design-system/**/*.stories.tsx"],
+      excludeFiles: [storyFiles],
       jsPlugins: ["eslint-plugin-boundaries"],
       rules: {
         "boundaries/dependencies": [
           "error",
           {
             default: "allow",
+            checkAllOrigins: true,
+            checkUnknownLocals: true,
+            checkInternals: true,
             policies: [
               {
                 from: {
@@ -556,6 +736,7 @@ export default defineConfig({
                   "Design-system files must not import from the outer `src/components` tree or from `src/features`.",
               },
               ...componentPrivacyPolicies,
+              ...purityPolicies,
             ],
           },
         ],
@@ -635,11 +816,11 @@ export default defineConfig({
         "src/components/ui/sheet.tsx",
         "src/components/ui/drawer.tsx",
         "src/components/ui/popover.tsx",
-        "src/components/ui/dropdown-menu.tsx",
+        "src/components/ui/dropdown-menu.pure.tsx",
         "src/components/ui/select.tsx",
-        "src/components/design-system/HoverCardController/HoverCardController.tsx",
-        "src/components/design-system/ControlledHoverCard/ControlledHoverCard.tsx",
-        "src/components/ui/tooltip.tsx",
+        "src/components/design-system/HoverCardController/HoverCardController.pure.tsx",
+        "src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure.tsx",
+        "src/components/ui/tooltip.pure.tsx",
       ],
       jsPlugins: ["@repo/eslint-plugin"],
       rules: {

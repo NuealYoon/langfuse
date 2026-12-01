@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 import { Settings } from "@langfuse/icons";
 
 import preview from "../../../../.storybook/preview";
-import { Banner } from "./Banner";
+import { Banner } from "./Banner.pure";
 
 type Variant = NonNullable<React.ComponentProps<typeof Banner>["variant"]>;
 

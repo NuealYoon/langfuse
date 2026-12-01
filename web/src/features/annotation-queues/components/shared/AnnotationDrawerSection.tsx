@@ -1,5 +1,5 @@
 import { Card } from "@/src/components/ui/card";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { ScoreBadge } from "@/src/components/ScoreBadge/ScoreBadge";
 import { ScoreTag, scoreLevelFromScore } from "@/src/components/ScoreTag";
 import { selectReadOnlyItemScores } from "@/src/features/annotation-queues/lib/readOnlyItemScores";

@@ -1,5 +1,5 @@
 import React from "react";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
 import { api, reportTrpcErrorWithoutToast } from "@/src/utils/api";

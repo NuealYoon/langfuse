@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { cn } from "@/src/utils/tailwind";
 import { X } from "@langfuse/icons";
 import { Button } from "@/src/components/ui/button";
-import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
 import {
   formatBucketRange,
   OUTLIER_STRIP_METRICS,

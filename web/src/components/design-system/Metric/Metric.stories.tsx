@@ -3,7 +3,7 @@ import { TriangleAlert } from "@langfuse/icons";
 import { expect } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Metric } from "./Metric";
+import { Metric } from "./Metric.pure";
 
 const meta = preview.meta({
   component: Metric,

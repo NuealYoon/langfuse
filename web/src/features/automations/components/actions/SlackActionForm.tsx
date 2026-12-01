@@ -1,4 +1,4 @@
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 import { type UseFormReturn } from "react-hook-form";
 import { type SlackActionFormData } from "./SlackActionHandler";
 import { type ActionDomain, isSlackActionConfig } from "@langfuse/shared";

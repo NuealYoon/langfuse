@@ -1,7 +1,7 @@
 import { Check, Copy } from "@langfuse/icons";
 
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { useCopyToClipboard } from "@/src/hooks/useCopyToClipboard";
 import { formatGatewayModelSlug } from "@/src/features/ai-gateway/fns/formatGatewayModelSlug";
 

@@ -1,8 +1,9 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { fn } from "storybook/test";
 import { GATEWAY_BEDROCK_ROLE_PERMISSION_POLICY } from "@langfuse/shared";
 
 import preview from "@/.storybook/preview";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { GatewayBedrockRoleFields } from "./GatewayBedrockRoleFields";
 
 const CROSS_ACCOUNT_ROLE_ARN =

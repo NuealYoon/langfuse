@@ -5,8 +5,8 @@ import {
   latencyFormatter,
   numberFormatter,
   usdFormatter,
-} from "@/src/utils/numbers";
-import { parseChartTimestamp } from "@/src/features/widgets/chart-library/prepareTimeAxis";
+} from "@/src/utils/numbers.pure";
+import { parseChartTimestamp } from "@/src/features/widgets/chart-library/prepareTimeAxis.pure";
 
 /**
  * Preparer layer for the outlier strip (LFE-14451), following the charts

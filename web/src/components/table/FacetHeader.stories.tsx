@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useState } from "react";
 import { expect, fn, userEvent } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import { FacetHeader } from "./FacetHeader";
 
 const meta = preview.meta({ component: FacetHeader });

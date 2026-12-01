@@ -1,9 +1,9 @@
 import { type MouseEvent, useState } from "react";
 import { FileDiffIcon, PanelLeftClose, PanelLeftOpen } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Timeline } from "@/src/components/design-system/Timeline/Timeline";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Timeline } from "@/src/components/design-system/Timeline/Timeline.pure";
 import { cn } from "@/src/utils/tailwind";
 import { type SkillEditorStore } from "./skillEditorStore";
 import { SkillLabelsSelect } from "./SkillMetadataSelect";

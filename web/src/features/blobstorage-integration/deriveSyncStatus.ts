@@ -1,4 +1,4 @@
-import type { Status } from "@/src/components/ui/StatusBadge/StatusBadge";
+import type { Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import type { BlobStorageSyncStatus } from "@/src/features/blobstorage-integration/types";
 
 export const syncStatusToBadge: Record<BlobStorageSyncStatus, Status> = {

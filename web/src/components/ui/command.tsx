@@ -10,7 +10,7 @@ import { cn } from "@/src/utils/tailwind";
 import {
   KeyboardShortcut,
   type KeyboardShortcutProps,
-} from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut";
+} from "@/src/components/design-system/KeyboardShortcut/KeyboardShortcut.pure";
 import {
   Dialog,
   DialogBody,

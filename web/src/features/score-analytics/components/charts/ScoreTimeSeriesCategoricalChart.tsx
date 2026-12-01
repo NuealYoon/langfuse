@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { LineChart } from "@/src/components/design-system/charts/LineChart/LineChart";
+import { LineChart } from "@/src/components/design-system/charts/LineChart/LineChart.pure";
 
 export interface CategoricalTimeSeriesChartProps {
   data: Array<{ timestamp: Date; category: string; count: number }>;

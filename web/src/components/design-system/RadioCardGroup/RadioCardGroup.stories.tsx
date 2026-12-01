@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { expect, fn, waitFor } from "storybook/test";
 import preview from "@/.storybook/preview";
-import { RadioCardGroup } from "./RadioCardGroup";
+import { RadioCardGroup } from "./RadioCardGroup.pure";
 
 const meta = preview.meta({
   component: RadioCardGroup,

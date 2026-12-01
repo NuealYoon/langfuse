@@ -13,7 +13,7 @@ import {
   type views,
   type ViewVersion,
 } from "@langfuse/shared/query";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 
 /** The parts of a dashboard widget definition its query depends on. */
 type WidgetQueryDefinition = {

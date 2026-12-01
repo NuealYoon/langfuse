@@ -7,7 +7,7 @@ import {
   Sparkle,
 } from "@langfuse/icons";
 import { Button, type ButtonProps } from "@/src/components/ui/button";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import Link from "next/link";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 

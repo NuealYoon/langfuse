@@ -16,10 +16,10 @@ import {
   SelectValue,
 } from "@/src/components/ui/select";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import { Input } from "@/src/components/ui/input";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { useEffect, useState } from "react";
 
 /** Tracing lists accept a limit of 100. Other tables keep the 50 default. */

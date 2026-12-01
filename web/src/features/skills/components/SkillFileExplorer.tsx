@@ -44,7 +44,7 @@ import {
 } from "@langfuse/shared";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
 import {
   buildSkillFileTree,
@@ -57,7 +57,7 @@ import {
   type SkillEditorStore,
 } from "@/src/features/skills/components/skillEditorStore";
 import { cn } from "@/src/utils/tailwind";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 type PendingEntry = {
   kind: "file" | "folder";

@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   formatCompactRelativeTime,
   formatIntervalSeconds,
-} from "@/src/utils/dates";
+} from "@/src/utils/dates.pure";
 
 describe("formatCompactRelativeTime", () => {
   const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);

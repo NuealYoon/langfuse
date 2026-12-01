@@ -4,7 +4,7 @@ import { PrettyJsonView } from "@/src/components/ui/PrettyJsonView";
 import { ChevronDown, ChevronRight, Wrench } from "@langfuse/icons";
 import { cn } from "@/src/utils/tailwind";
 
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import useLocalStorage from "@/src/components/useLocalStorage";
 import { useState } from "react";
 import type { ToolCallInvocation } from "../../../hooks/useChatMLParser";

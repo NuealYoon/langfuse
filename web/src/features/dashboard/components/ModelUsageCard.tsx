@@ -1,11 +1,14 @@
 /* eslint-disable @repo/no-style-props */
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
 import {
   extractTimeSeriesData,
   fillMissingValuesAndTransform,
 } from "@/src/features/dashboard/components/hooks";
 import { useDashboardCardTabs } from "@/src/features/dashboard/hooks/useDashboardCardTabs";
-import { costFormatter, compactNumberFormatter } from "@/src/utils/numbers";
+import {
+  costFormatter,
+  compactNumberFormatter,
+} from "@/src/utils/numbers.pure";
 import { api } from "@/src/utils/api";
 import {
   type DashboardDateRangeAggregationOption,

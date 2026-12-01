@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput";
+import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput.pure";
 import {
   DataTableColumnVisibilityFilter,
   type ColumnGroupTogglePayload,

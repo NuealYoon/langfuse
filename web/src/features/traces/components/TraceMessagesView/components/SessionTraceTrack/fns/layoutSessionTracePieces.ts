@@ -1,4 +1,7 @@
-import { formatIntervalSeconds, formatLocalIsoDate } from "@/src/utils/dates";
+import {
+  formatIntervalSeconds,
+  formatLocalIsoDate,
+} from "@/src/utils/dates.pure";
 import { computeIdleGapSeconds } from "@/src/features/sessions/sessionIdleGap";
 
 const MIN_SEGMENT_PERCENT = 0.8;

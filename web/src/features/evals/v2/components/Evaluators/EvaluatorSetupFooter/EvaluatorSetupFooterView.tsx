@@ -1,5 +1,5 @@
 import { Button } from "@/src/components/ui/button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 export type EvaluatorSetupFooterViewProps = {
   closeLabel: string;

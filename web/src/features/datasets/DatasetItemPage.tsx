@@ -7,8 +7,8 @@ import { DatasetVersionWarningBanner } from "@/src/features/datasets/components/
 import { api } from "@/src/utils/api";
 import { useDatasetVersion } from "@/src/features/datasets/hooks/useDatasetVersion";
 import { toDatasetSchema } from "@/src/features/datasets/utils/datasetItemUtils";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { type DatasetItemRenderMode } from "@/src/features/datasets/components/DatasetItemField";
 import { Label } from "@/src/components/ui/label";
 import { Button } from "@/src/components/ui/button";

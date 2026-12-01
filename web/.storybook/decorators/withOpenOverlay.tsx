@@ -2,7 +2,7 @@
 "use client";
 
 import type { Decorator } from "@storybook/nextjs-vite";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 
 type OpenOverlayContext = {
   args: { isOverriding?: boolean };

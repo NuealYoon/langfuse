@@ -1,6 +1,6 @@
 import { CodeSection } from "@/src/components/design-system/CodeSection/CodeSection";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 
 export function TraceSkillDialog({
   skill,

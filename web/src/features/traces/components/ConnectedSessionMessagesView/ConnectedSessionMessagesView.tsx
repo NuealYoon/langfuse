@@ -3,7 +3,7 @@ import { useMemo, useState, type ComponentProps } from "react";
 import { useRouter } from "next/router";
 import { ErrorBoundary } from "@sentry/nextjs";
 import { useSessionMessageTraces } from "@/src/features/traces/hooks/useSessionMessageTraces";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { useSelection } from "@/src/features/traces/contexts/SelectionProvider";
 import { useTraceData } from "@/src/features/traces/contexts/TraceDataProvider";
 import { traceNodeId } from "@/src/features/traces/fns/treeBuilding";

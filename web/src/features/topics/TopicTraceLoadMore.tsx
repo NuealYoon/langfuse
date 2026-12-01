@@ -1,4 +1,4 @@
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { type TopicTracesResult } from "./facet-topics";
 
 /** Short server pages cannot scroll, so more results stay one click away. */

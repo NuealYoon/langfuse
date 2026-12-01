@@ -16,7 +16,7 @@ import { useHasEntitlement } from "@/src/features/entitlements/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { XIcon, Check } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { ActionButton } from "@/src/components/ActionButton";
 import { cn } from "@/src/utils/tailwind";
 import {
@@ -32,7 +32,7 @@ import {
   PopoverTrigger,
 } from "@/src/components/ui/popover";
 
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import {
   LATEST_PROMPT_LABEL,
   PRODUCTION_LABEL,

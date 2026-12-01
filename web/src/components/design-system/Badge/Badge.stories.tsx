@@ -3,7 +3,7 @@ import { Sparkles, X } from "@langfuse/icons";
 import { expect } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Badge } from "./Badge";
+import { Badge } from "./Badge.pure";
 
 type ComponentProps = React.ComponentProps<typeof Badge>;
 type Color = NonNullable<ComponentProps["color"]>;

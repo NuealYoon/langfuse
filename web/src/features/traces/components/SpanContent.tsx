@@ -23,8 +23,8 @@ import { GroupedScoreBadges } from "@/src/components/GroupedScoreBadges";
 import { ObservationLevelBadge } from "@/src/features/traces/components/ObservationLevelBadge";
 import { CommentCountIcon } from "@/src/features/comments/CommentCountIcon";
 import { cn } from "@/src/utils/tailwind";
-import { formatIntervalSeconds } from "@/src/utils/dates";
-import { usdFormatter, numberFormatter } from "@/src/utils/numbers";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
+import { usdFormatter, numberFormatter } from "@/src/utils/numbers.pure";
 import {
   isEmphasizedShare,
   type MetricEmphasisContext,

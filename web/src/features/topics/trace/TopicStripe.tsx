@@ -1,7 +1,7 @@
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
 import { useState } from "react";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
 import { DocPopupTrigger } from "@/src/components/layouts/doc-popup";
 import { useTopicsCapture } from "@/src/features/topics/useTopicsCapture";
 import {

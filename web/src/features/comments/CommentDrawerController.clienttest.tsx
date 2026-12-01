@@ -8,7 +8,7 @@ import {
 import { vi } from "vitest";
 import { useStore } from "zustand";
 
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import {
   TraceReviewPanelProvider,
   useTraceReviewPanel,

@@ -1,5 +1,8 @@
 /* eslint-disable @repo/no-style-props */
-import { ItemBadge, type LangfuseItemType } from "@/src/components/ItemBadge";
+import {
+  ItemBadge,
+  type LangfuseItemType,
+} from "@/src/components/ItemBadge.pure";
 import { useExtractVariables } from "@/src/features/evals/hooks/useExtractVariables";
 import { type VariableMapping } from "@/src/features/evals/utils/evaluator-form-utils";
 import { cn } from "@/src/utils/tailwind";

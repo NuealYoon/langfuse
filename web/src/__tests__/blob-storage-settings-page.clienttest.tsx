@@ -34,7 +34,7 @@ vi.mock("@/src/components/layouts/header", () => ({
   default: ({ title }: { title: string }) => <h2>{title}</h2>,
 }));
 
-vi.mock("@/src/components/ui/StatusBadge/StatusBadge", () => ({
+vi.mock("@/src/components/ui/StatusBadge/StatusBadge.pure", () => ({
   StatusBadge: () => null,
 }));
 

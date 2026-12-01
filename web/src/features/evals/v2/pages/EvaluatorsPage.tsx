@@ -30,7 +30,7 @@ import {
 } from "@/src/components/table/data-table-controls";
 import { SearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
 import type { LangfuseColumnDef } from "@/src/components/table/types";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { EvaluatorsEmptyState } from "../components/EvaluatorsEmptyState/EvaluatorsEmptyState";
 import { PopoverTrigger } from "@/src/components/ui/popover";
@@ -61,7 +61,7 @@ import {
   type EvaluatorsTableStore,
 } from "../store/evaluatorsTableStore";
 import { api, type RouterInputs, type RouterOutputs } from "@/src/utils/api";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 import { trpcErrorToast } from "@/src/utils/trpcErrorToast";
 import {
   evaluatorExecutionsUrl,
@@ -85,9 +85,9 @@ import {
 } from "../constants/tableFilterColumns";
 import type { GalleryTemplate } from "../types/templateGallery";
 import { V4MigrationUpdateRequiredBadge } from "@/src/features/v4-migration/V4MigrationDelayBadge";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
 import { useOrderByState } from "@/src/features/orderBy/hooks/useOrderByState";
-import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn";
+import { createUserTableColumn } from "@/src/components/design-system/table/columns/createUserTableColumn.pure";
 import { EvaluatorAlertButton } from "@/src/features/evals/v2/components/Evaluators/EvaluatorAlertButton/EvaluatorAlertButton";
 
 type EvaluatorRow = RouterOutputs["evalsV2"]["list"]["evaluators"][number];

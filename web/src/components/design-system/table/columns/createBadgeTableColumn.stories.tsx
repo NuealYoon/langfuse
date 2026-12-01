@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createBadgeTableColumn } from "./createBadgeTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createBadgeTableColumn } from "./createBadgeTableColumn.pure";
 
 type Row = {
   environment: string | null;
@@ -27,15 +26,7 @@ const columns = [
 ];
 
 function BadgeTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
-  return (
-    <DataTable
-      tableName="badge-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
-  );
+  return <Table tableName="badge-column-story" columns={columns} data={data} />;
 }
 
 const meta = preview.meta({
@@ -48,8 +39,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ environment: "production", status: "success" }],
     },
   },
@@ -59,8 +49,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ environment: null, status: "error" }],
     },
   },
@@ -69,8 +58,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

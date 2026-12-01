@@ -1,6 +1,6 @@
 import { Building2 } from "@langfuse/icons";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 /** Tells a project page where its organization models come from. */
 export function OrganizationModelsNotice({

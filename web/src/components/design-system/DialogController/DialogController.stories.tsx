@@ -2,9 +2,9 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState } from "react";
 
 import preview from "../../../../.storybook/preview";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
-import { DialogController } from "./DialogController";
+import { DialogController } from "./DialogController.pure";
 
 const meta = preview.meta({
   component: DialogController,

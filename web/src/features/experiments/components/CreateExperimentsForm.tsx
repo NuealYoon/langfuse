@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Button } from "@/src/components/ui/button";
 import { CheckIcon, Code2, Cog, Wand2 } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { api } from "@/src/utils/api";
 import {
   Card,

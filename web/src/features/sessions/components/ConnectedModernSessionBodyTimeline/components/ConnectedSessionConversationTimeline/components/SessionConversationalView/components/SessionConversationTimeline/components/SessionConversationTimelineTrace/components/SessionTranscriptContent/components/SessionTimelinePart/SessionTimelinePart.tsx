@@ -27,7 +27,7 @@ import { PrettyJsonViewContent } from "@/src/components/ui/PrettyJsonViewContent
 import {
   classifyMediaValue,
   type MediaDescriptor,
-} from "@/src/components/ui/media/mediaUtils";
+} from "@/src/components/ui/media/mediaUtils.pure";
 import { getSafeImageUrl, getSafeLinkUrl } from "@/src/components/ui/safe-url";
 import { cn } from "@/src/utils/tailwind";
 

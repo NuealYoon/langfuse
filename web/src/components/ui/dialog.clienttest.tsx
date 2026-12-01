@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { DialogController, DialogTitle } from "@/src/components/ui/dialog";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 describe("DialogController", () => {
   it.each([null, undefined])(

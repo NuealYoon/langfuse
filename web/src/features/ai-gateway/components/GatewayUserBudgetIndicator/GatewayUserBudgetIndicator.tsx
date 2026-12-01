@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Gauge } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
 import {
   GatewayUserBudgetDetails,
   type GatewayUserBudgetDetailsProps,
 } from "@/src/features/ai-gateway/components/GatewayUserBudgetIndicator/components/GatewayUserBudgetDetails/GatewayUserBudgetDetails";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 
 /** Remaining-budget pill in the Budgets header; opens the budget breakdown popover on click. */
 export function GatewayUserBudgetIndicator({

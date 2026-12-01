@@ -1,7 +1,7 @@
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { type ReactNode } from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { TransferProjectDialog } from "@/src/features/projects/components/TransferProjectDialog";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import {

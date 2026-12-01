@@ -3,7 +3,7 @@ import { type ReactNode } from "react";
 import { FileCode, Plug, type IconComponent } from "@langfuse/icons";
 
 import { CodeSection } from "@/src/components/design-system/CodeSection/CodeSection";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { Label } from "@/src/components/ui/label";
 import { MaskedGatewayKey } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/GeneratedKeyContent/components/MaskedGatewayKey";
 import { StepCodeSection } from "@/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/StepCodeSection";

@@ -1,5 +1,5 @@
 /* eslint-disable @repo/component-file-structure */
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import * as React from "react";
 
 interface PropertyHoverCardProps {

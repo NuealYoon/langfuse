@@ -2,7 +2,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Tooltip } from "./Tooltip";
+import { Tooltip } from "./Tooltip.pure";
 
 const meta = preview.meta({
   component: Tooltip,

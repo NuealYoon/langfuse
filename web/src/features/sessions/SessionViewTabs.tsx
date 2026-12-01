@@ -1,5 +1,5 @@
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
-import { TabBar } from "@/src/components/design-system/TabBar/TabBar";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { TabBar } from "@/src/components/design-system/TabBar/TabBar.pure";
 import { Copy, Pin, PinOff, Pencil, Save, Trash2 } from "@langfuse/icons";
 import { type RouterOutputs } from "@/src/utils/api";
 

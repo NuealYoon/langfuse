@@ -1,7 +1,7 @@
 import {
   Stepper,
   type RichDescription,
-} from "@/src/components/design-system/Stepper/Stepper";
+} from "@/src/components/design-system/Stepper/Stepper.pure";
 import { IngestionStepForm } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/GatewaySetupGuide/components/IngestionStep/components/IngestionStepForm";
 import type { getSetupStepStatus } from "@/src/features/ai-gateway/components/GatewaySetupPage/components/GatewaySetupGuide/fns/getSetupStepStatus";
 import { GATEWAY_SETUP } from "@/src/features/ai-gateway/components/GatewaySetupPage/constants/gatewaySetup";

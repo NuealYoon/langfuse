@@ -7,11 +7,11 @@ import {
   Sparkles,
   TriangleAlert,
 } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { forwardRef, type ReactNode } from "react";
 
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button, type ButtonProps } from "@/src/components/ui/button";
 import {
   Command,

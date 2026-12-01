@@ -1,8 +1,8 @@
 import { useId, useState, type ReactNode } from "react";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { PopoverTrigger } from "@/src/components/ui/popover";
 import {
   JudgeModelPicker,

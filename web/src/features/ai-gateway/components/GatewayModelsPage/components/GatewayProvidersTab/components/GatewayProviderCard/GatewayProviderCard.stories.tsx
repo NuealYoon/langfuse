@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { fn } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
 import { Pencil, RefreshCw, Trash2 } from "@langfuse/icons";
 import {
   GatewayProviderCard,

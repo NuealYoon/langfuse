@@ -13,7 +13,7 @@ import {
   DrawerController,
   DrawerTitle,
 } from "@/src/components/ui/drawer";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 
 describe("Drawer", () => {
   beforeEach(() => {

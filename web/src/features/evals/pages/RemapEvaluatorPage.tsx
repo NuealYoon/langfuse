@@ -9,12 +9,12 @@ import {
   isTraceTarget,
 } from "@/src/features/evals/utils/typeHelpers";
 import { type PartialConfig } from "@/src/features/evals/types";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Button } from "@/src/components/ui/button";
-import { Callout } from "@/src/components/design-system/Callout/Callout";
+import { Callout } from "@/src/components/design-system/Callout/Callout.pure";
 import { DismissController } from "@/src/components/DismissController";
 import { Separator } from "@/src/components/ui/separator";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { BotMessageSquare, Check, ChevronDown, Zap } from "@langfuse/icons";
 import { useEvalCapabilities } from "@/src/features/evals/hooks/useEvalCapabilities";
 import {

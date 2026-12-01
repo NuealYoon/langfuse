@@ -1,6 +1,6 @@
 import { MessageSquare, Pencil } from "@langfuse/icons";
 import { HeaderActionMenuRow } from "@/src/components/HeaderActionMenuRow";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { type TopicsActions } from "./prepare-topics-actions";
 
 export function TopicsActionsMenu({

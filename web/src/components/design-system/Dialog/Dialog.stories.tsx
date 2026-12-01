@@ -2,10 +2,10 @@ import * as React from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 
-import { Dialog } from "./Dialog";
+import { Dialog } from "./Dialog.pure";
 
 type Size = NonNullable<React.ComponentProps<typeof Dialog>["size"]>;
 

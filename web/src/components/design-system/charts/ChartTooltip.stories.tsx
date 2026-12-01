@@ -3,10 +3,10 @@ import { type ComponentProps } from "react";
 import preview from "../../../../.storybook/preview";
 import { expect, spyOn, userEvent, within } from "storybook/test";
 
-import { ChartTooltip } from "../internal/charts/ChartTooltip";
-import { chartFillColors } from "./constants";
+import { ChartTooltip } from "../internal/charts/ChartTooltip.pure";
+import { chartFillColors } from "./constants.pure";
 
-import { chartColors } from "./__tests__/chartStoryColors";
+import { chartColors } from "./__tests__/chartStoryColors.pure";
 
 type ChartTooltipController = Parameters<
   ComponentProps<typeof ChartTooltip>["children"]

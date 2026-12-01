@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { Button } from "@/src/components/ui/button";
 
 type TableViewPresetsButtonProps = Pick<

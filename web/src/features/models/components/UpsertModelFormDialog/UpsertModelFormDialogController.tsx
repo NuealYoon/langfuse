@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import {
   UpsertModelFormDialogContent,
   type UpsertModelFormProps,

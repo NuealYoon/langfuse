@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { Download } from "@langfuse/icons";
 import { Button } from "@/src/components/ui/button";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { LARGE_STRING_PREVIEW_CHARS } from "@/src/components/ui/constants";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
-import { decodeUnicodeInJson } from "@/src/utils/decodeUnicodeInJson";
+import { decodeUnicodeInJson } from "@/src/utils/decodeUnicodeInJson.pure";
 
 /**
  * Head slice bounded to `maxChars` UTF-16 units, backed off by one unit if the

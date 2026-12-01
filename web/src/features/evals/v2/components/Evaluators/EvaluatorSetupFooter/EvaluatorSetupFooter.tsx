@@ -9,7 +9,7 @@ import {
   selectHasValidModel,
   type EvaluatorSetupStore,
 } from "@/src/features/evals/v2/store/evaluatorSetupStore/evaluatorSetupStore";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import { EvaluatorSetupFooterView } from "./EvaluatorSetupFooterView";
 
 export function EvaluatorSetupFooter({

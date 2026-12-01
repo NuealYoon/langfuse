@@ -1,21 +1,21 @@
 import { type ComponentProps, useMemo } from "react";
 
-import { type StackedBarChart } from "@/src/components/design-system/charts/StackedBarChart/StackedBarChart";
-import type { LineChartLegend } from "@/src/components/design-system/charts/LineChart/LineChart";
+import { type StackedBarChart } from "@/src/components/design-system/charts/StackedBarChart/StackedBarChart.pure";
+import type { LineChartLegend } from "@/src/components/design-system/charts/LineChart/LineChart.pure";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import {
   formatMetric,
   getUniqueDimensions,
   groupDataByTimeDimension,
   toFullMetricString,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 import {
   parseChartTimestamp,
   prepareTimeAxis,
-} from "@/src/features/widgets/chart-library/prepareTimeAxis";
-import { prepareVisibleSeries } from "@/src/features/widgets/chart-library/prepareVisibleSeries";
-import { seriesFillColor } from "@/src/features/widgets/chart-library/seriesColors";
-import { getPlainTextFromReactNode } from "@/src/utils/react-node-plain-text";
+} from "@/src/features/widgets/chart-library/prepareTimeAxis.pure";
+import { prepareVisibleSeries } from "@/src/features/widgets/chart-library/prepareVisibleSeries.pure";
+import { seriesFillColor } from "@/src/features/widgets/chart-library/seriesColors.pure";
+import { getPlainTextFromReactNode } from "@/src/utils/react-node-plain-text.pure";
 
 export function useVerticalBarChartTimeSeries({
   data,

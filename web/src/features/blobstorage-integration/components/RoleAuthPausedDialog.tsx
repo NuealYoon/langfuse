@@ -1,4 +1,4 @@
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
 export function RoleAuthPausedDialog() {
   return (

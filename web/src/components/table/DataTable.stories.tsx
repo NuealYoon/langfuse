@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 /* eslint-disable @repo/storybook-play-no-implementation-detail-assertions, no-nested-ternary */
 import preview from "../../../.storybook/preview";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -20,28 +21,28 @@ import {
   type CustomHeights,
   type RowHeight,
 } from "@/src/components/table/data-table-row-height-switch";
-import { useRowHeightRendering } from "./RowHeightRenderingProvider";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { useRowHeightRendering } from "./RowHeightRenderingProvider.pure";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
-import { createTagsTableColumn } from "@/src/components/design-system/table/columns/createTagsTableColumn";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createFolderKeyTableColumn } from "@/src/components/design-system/table/columns/createFolderKeyTableColumn";
-import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
-import { createDropdownTableColumn } from "@/src/components/design-system/table/columns/createDropdownTableColumn";
-import { createTokenUsageTableColumn } from "@/src/components/design-system/table/columns/createTokenUsageTableColumn";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
-import { IdTableCell } from "@/src/components/design-system/table/components/IdTableCell/IdTableCell";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { createTagsTableColumn } from "@/src/components/design-system/table/columns/createTagsTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createFolderKeyTableColumn } from "@/src/components/design-system/table/columns/createFolderKeyTableColumn.pure";
+import { createIdTableColumn } from "@/src/components/design-system/table/columns/createIdTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn.pure";
+import { createDropdownTableColumn } from "@/src/components/design-system/table/columns/createDropdownTableColumn.pure";
+import { createTokenUsageTableColumn } from "@/src/components/design-system/table/columns/createTokenUsageTableColumn.pure";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
+import { IdTableCell } from "@/src/components/design-system/table/components/IdTableCell/IdTableCell.pure";
 import {
   buildLocalIsoDatePresentation,
   formatIntervalSeconds,
-} from "@/src/utils/dates";
-import { IOTableCell } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell";
-import { MediaTag } from "@/src/components/MediaTag/MediaTag";
-import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils";
+} from "@/src/utils/dates.pure";
+import { IOTableCell } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell.pure";
+import { MediaTag } from "@/src/components/MediaTag/MediaTag.pure";
+import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils.pure";
 import {
   LevelCountsDisplay,
   type LevelCount,
@@ -50,10 +51,10 @@ import {
   formatAsLabel,
   LevelSymbols,
 } from "@/src/components/ObservationLevelTag";
-import { default as TagList } from "@/src/features/tag/components/TagList";
-import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip";
+import { default as TagList } from "@/src/features/tag/components/TagList.pure";
+import { BreakdownTooltip } from "@/src/features/traces/components/BreakdownTooltip.pure";
 import { DropdownMenuItem } from "@/src/components/ui/dropdown-menu";
-import { numberFormatter, usdFormatter } from "@/src/utils/numbers";
+import { numberFormatter, usdFormatter } from "@/src/utils/numbers.pure";
 import {
   Copy,
   Folder,

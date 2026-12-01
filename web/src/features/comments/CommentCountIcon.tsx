@@ -1,6 +1,6 @@
 import { MessageSquareMore } from "@langfuse/icons";
 
-import { BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { BadgeShell } from "@/src/components/design-system/Badge/Badge.pure";
 
 export function CommentCountIcon({ count }: { count: number }) {
   return (

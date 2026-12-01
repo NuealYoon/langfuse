@@ -11,7 +11,7 @@ import { Button } from "@/src/components/ui/button";
 import { ChevronUp, ChevronDown, WrapText, Minus, Copy } from "@langfuse/icons";
 import { useJsonViewPreferences } from "@/src/features/traces/components/AdvancedJsonViewer/hooks/useJsonViewPreferences";
 import type { MediaReturnType } from "@/src/features/media/validation";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import {
   InlineCommentSelectionProvider,
   useInlineCommentSelectionOptional,
@@ -25,7 +25,7 @@ import { type Prisma, type ScoreDomain, deepParseJson } from "@langfuse/shared";
 import {
   decodeUnicodeInJson,
   DECODE_UNICODE_MAX_NODES,
-} from "@/src/utils/decodeUnicodeInJson";
+} from "@/src/utils/decodeUnicodeInJson.pure";
 import {
   CorrectedOutputSection,
   shouldShowCorrectedOutputSection,

@@ -2,8 +2,8 @@ import { useForm } from "react-hook-form";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { Form } from "./Form";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Form } from "./Form.pure";
 
 function FormExample({
   onCancel,

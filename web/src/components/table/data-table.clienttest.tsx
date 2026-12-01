@@ -6,7 +6,7 @@ import {
   type RowHeight,
   type CustomHeights,
 } from "@/src/components/table/data-table-row-height-switch";
-import { useRowHeightRendering } from "./RowHeightRenderingProvider";
+import { useRowHeightRendering } from "./RowHeightRenderingProvider.pure";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { type OrderByState } from "@langfuse/shared";
 

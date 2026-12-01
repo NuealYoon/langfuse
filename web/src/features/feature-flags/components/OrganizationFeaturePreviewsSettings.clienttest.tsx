@@ -73,7 +73,7 @@ vi.mock("@/src/features/notifications/showSuccessToast", () => ({
   showSuccessToast: vi.fn(),
 }));
 
-vi.mock("@/src/components/design-system/Switch/Switch", () => ({
+vi.mock("@/src/components/design-system/Switch/Switch.pure", () => ({
   Switch: ({
     checked,
     disabled,

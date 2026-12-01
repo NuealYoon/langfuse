@@ -3,10 +3,10 @@ import Image from "next/image";
 import { useId, useState, type SyntheticEvent } from "react";
 
 import { MediaFileCard } from "@/src/components/MediaFileCard/MediaFileCard";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
-import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils";
+import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils.pure";
 
 export function TestMediaObjectDialog({
   isPending,

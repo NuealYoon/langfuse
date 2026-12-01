@@ -1,7 +1,7 @@
 import { fn } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { AsyncMultiSelectTagInput } from "./AsyncMultiSelectTagInput";
+import { AsyncMultiSelectTagInput } from "./AsyncMultiSelectTagInput.pure";
 
 const meta = preview.meta({ component: AsyncMultiSelectTagInput });
 

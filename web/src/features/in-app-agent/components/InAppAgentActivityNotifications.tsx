@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Layer } from "@/src/components/design-system/Layer/Layer";
+import { Layer } from "@/src/components/design-system/Layer/Layer.pure";
 import {
   InAppAgentActivityCards,
   type InAppAgentActivityCard,

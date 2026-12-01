@@ -12,16 +12,16 @@ import {
   Lock,
   RefreshCw,
 } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { FormError } from "@/src/components/design-system/FormError/FormError";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { FormError } from "@/src/components/design-system/FormError/FormError.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { PopoverTrigger } from "@/src/components/ui/popover";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { JudgeModelPicker } from "@/src/features/evals/v2/components/Evaluators/JudgeModelPicker/JudgeModelPicker";
 import { type JudgeModel } from "@/src/features/evals/v2/judgeModel";
 import {

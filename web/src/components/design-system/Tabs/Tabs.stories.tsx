@@ -1,10 +1,10 @@
 import React from "react";
-import { cn } from "@/src/utils/tailwind";
+import { cn } from "@/src/utils/tailwind.pure";
 import { KeyRound, Lock, User } from "@langfuse/icons";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Tabs } from "./Tabs";
+import { Tabs } from "./Tabs.pure";
 
 const meta = preview.meta({
   component: Tabs,

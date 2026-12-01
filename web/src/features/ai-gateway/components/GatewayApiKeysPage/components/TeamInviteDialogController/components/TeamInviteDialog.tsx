@@ -1,6 +1,6 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import { TeamInviteFailuresAlert } from "@/src/features/ai-gateway/components/TeamInviteFailuresAlert";
 import { TeamInviteFields } from "@/src/features/ai-gateway/components/TeamInviteFields/TeamInviteFields";
 import { TEAM_NOTIFY_COPY } from "@/src/features/ai-gateway/constants/gatewayTeamInvites";

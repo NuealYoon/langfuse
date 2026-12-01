@@ -5,7 +5,7 @@
  * Following the pattern from ObservationDetailView/ObservationMetadataBadgesSimple.tsx
  */
 
-import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
 
 /** @internal */
 export function SessionBadge({

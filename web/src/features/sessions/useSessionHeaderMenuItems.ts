@@ -1,6 +1,6 @@
 import { CheckIcon, CopyIcon } from "@langfuse/icons";
 
-import { type DropdownMenuItemDefinition } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { type DropdownMenuItemDefinition } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { useShareMenuItems } from "@/src/components/useShareMenuItems";
 import { useInternalFeaturesEnabled } from "@/src/features/feature-flags/hooks/useInternalFeaturesEnabled";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";

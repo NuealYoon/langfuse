@@ -2,8 +2,8 @@ import { useState } from "react";
 import { type UseFormReturn } from "react-hook-form";
 import { SiSlack } from "@langfuse/icons/si";
 
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 import {
   ChannelSelectorView,
   type ChannelSelectorViewProps,

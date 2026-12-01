@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Trash2 } from "@langfuse/icons";
 
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
 
 type OptionalSectionProps = {
   /**

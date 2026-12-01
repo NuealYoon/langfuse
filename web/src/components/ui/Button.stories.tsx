@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import React from "react";
 import { PlusIcon } from "@langfuse/icons";
 import { expect, fn } from "storybook/test";

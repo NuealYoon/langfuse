@@ -2,7 +2,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { BreakdownTooltip } from "./BreakdownTooltip";
+import { BreakdownTooltip } from "./BreakdownTooltip.pure";
 
 const usageDetails = {
   input: 120,

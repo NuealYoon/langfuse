@@ -1,6 +1,6 @@
 import { fn } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Radio } from "./Radio";
+import { Radio } from "./Radio.pure";
 
 const meta = preview.meta({
   component: Radio,

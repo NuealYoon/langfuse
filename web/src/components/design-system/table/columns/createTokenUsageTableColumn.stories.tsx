@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createTokenUsageTableColumn } from "./createTokenUsageTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createTokenUsageTableColumn } from "./createTokenUsageTableColumn.pure";
 
 type Row = {
   isUsageLoading?: boolean;
@@ -60,13 +59,7 @@ function TokenUsageTableColumnStory({
   ];
 
   return (
-    <DataTable
-      tableName="token-usage-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="token-usage-column-story" columns={columns} data={data} />
   );
 }
 
@@ -84,8 +77,7 @@ export const Default = meta.story({
   args: {
     showBreakdown: true,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ usage, details }],
     },
   },
@@ -96,8 +88,7 @@ export const WithoutBreakdown = meta.story({
   args: {
     showBreakdown: false,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ usage }],
     },
   },
@@ -108,8 +99,7 @@ export const WithPricingTier = meta.story({
   args: {
     showBreakdown: true,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         {
           usage,
@@ -130,8 +120,7 @@ export const EmptyValue = meta.story({
   args: {
     showBreakdown: true,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ usage: { inputUsage: 0, outputUsage: 0, totalUsage: 0 } }],
     },
   },
@@ -142,8 +131,7 @@ export const CellLoading = meta.story({
   args: {
     showBreakdown: true,
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ isUsageLoading: true, usage: null }],
     },
   },
@@ -153,8 +141,7 @@ export const Loading = meta.story({
   args: {
     showBreakdown: true,
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

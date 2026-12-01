@@ -2,14 +2,14 @@ import { PrettyJsonView } from "@/src/components/ui/PrettyJsonView";
 import { type ReactNode } from "react";
 import { Clock, Coins } from "@langfuse/icons";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 
 import {
   DecisionModelResultView,
   type DecisionModelQuestionResult,
 } from "@/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelResultView/DecisionModelResultView";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 
 export type TestResultPanelState =
   | { status: "empty" }

@@ -2,7 +2,7 @@
 import { type DashboardWidgetChartType } from "@langfuse/shared";
 import { getResultUnit, type ViewVersion } from "@langfuse/shared/query";
 import { type DataPoint } from "@/src/features/widgets/chart-library/chart-props";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 import { toWidgetChartDataPoint } from "@/src/features/widgets/fns/toWidgetChartDataPoint";
 
 type WidgetMetric = { measure: string; agg: string };

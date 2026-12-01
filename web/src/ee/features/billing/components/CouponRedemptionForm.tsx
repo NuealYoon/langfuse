@@ -2,8 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 
 import { CouponCodeSchema } from "../utils/coupons";
 import { useCouponRedemption } from "./useCouponRedemption";

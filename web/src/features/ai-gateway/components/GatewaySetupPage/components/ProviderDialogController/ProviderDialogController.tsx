@@ -9,7 +9,7 @@ import {
   STORAGE_ROLE_ARN_REGEX,
 } from "@langfuse/shared";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   DialogBody,

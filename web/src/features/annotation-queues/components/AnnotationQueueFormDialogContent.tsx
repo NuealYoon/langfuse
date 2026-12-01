@@ -7,10 +7,10 @@ import {
   type CreateQueueWithAssignments,
 } from "@langfuse/shared";
 
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { Textarea } from "@/src/components/ui/textarea";
 import { AnnotationQueueSessionViewSettings } from "./AnnotationQueueSessionViewSettings/AnnotationQueueSessionViewSettings";
 import { UserAssignmentSection } from "./UserAssignmentSection";

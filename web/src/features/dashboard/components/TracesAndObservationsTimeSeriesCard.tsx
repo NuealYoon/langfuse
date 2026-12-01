@@ -1,7 +1,7 @@
 /* eslint-disable @repo/no-style-props */
 import { type FilterState } from "@langfuse/shared";
-import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { type DataCardActions } from "@/src/components/design-system/DataCard/DataCard.pure";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import {
   type DashboardDateRangeAggregationOption,
   dashboardDateRangeAggregationSettings,

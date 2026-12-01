@@ -2,7 +2,7 @@ import { api } from "@/src/utils/api";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import { getSignedUrlState } from "@/src/features/media/fns/getSignedUrlState";
 import { mediaUrlQueryOptions } from "@/src/features/media/constants/mediaUrlQueryOptions";
-import { type MediaDescriptor } from "./mediaUtils";
+import { type MediaDescriptor } from "./mediaUtils.pure";
 
 type LangfuseRefDescriptor = Extract<MediaDescriptor, { kind: "langfuseRef" }>;
 

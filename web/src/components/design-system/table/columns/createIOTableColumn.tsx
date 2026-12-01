@@ -1,26 +1,13 @@
 /* eslint-disable boundaries/dependencies */
-import { type CellContext, type RowData } from "@tanstack/react-table";
+import { type RowData } from "@tanstack/react-table";
 
-import {
-  IOTableCell,
-  type IOTableCellMediaRenderer,
-  type IOTableCellVariant,
-} from "@/src/components/design-system/table/components/IOTableCell/IOTableCell";
+import { IOTableCell } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
 import { useBoundRowHeightIO } from "@/src/components/table/data-table-row-height-switch";
-import { type DataTableCellBackground } from "@/src/components/table/types";
 import {
-  createTableColumn,
-  type TableColumnOptions,
-} from "./utils/createTableColumn";
-
-type IOTableColumnCell<TValue> = TValue | { type: "loading" } | undefined;
-
-const ioCellBackgrounds = {
-  default: undefined,
-  input: "gray",
-  output: "green",
-} satisfies Record<IOTableCellVariant, DataTableCellBackground | undefined>;
+  createIOTableColumn as createPureIOTableColumn,
+  type IOColumnCellProps,
+} from "./createIOTableColumn.pure";
 
 function IOColumnCell({
   compact = false,
@@ -30,15 +17,7 @@ function IOColumnCell({
   isLoading = false,
   renderMediaReference,
   singleLine = false,
-}: {
-  compact?: boolean;
-  data?: unknown;
-  enableExpandOnHover?: boolean;
-  followRowHeight?: boolean;
-  isLoading?: boolean;
-  renderMediaReference?: IOTableCellMediaRenderer;
-  singleLine?: boolean;
-}) {
+}: IOColumnCellProps) {
   // The column paints input/output color on the table cell. The inner preview
   // stays uncolored so the two backgrounds do not stack.
   const bound = useBoundRowHeightIO(
@@ -83,74 +62,8 @@ function IOColumnCell({
   );
 }
 
-export function createIOTableColumn<TData extends RowData, TValue = unknown>({
-  compact = false,
-  enableExpandOnHover = false,
-  followRowHeight = true,
-  getCell,
-  renderMediaReference,
-  singleLine = false,
-  variant = "default",
-  ...options
-}: TableColumnOptions<TData, TValue> & {
-  cellBackground?: never;
-  compact?: boolean;
-  enableExpandOnHover?: boolean;
-  /**
-   * Defaults to true: a data table's row height chooses text vs the JSON
-   * preview, including while a drag is in progress. Pass false to keep
-   * `singleLine` in charge inside a data table. Outside a data table,
-   * `singleLine` is used either way. `enableExpandOnHover` applies only
-   * while the row is compact.
-   */
-  followRowHeight?: boolean;
-  getCell?: (
-    value: TValue | null | undefined,
-    context: CellContext<TData, TValue | null | undefined>,
-  ) => IOTableColumnCell<TValue>;
-  renderMediaReference?: IOTableCellMediaRenderer;
-  /** Fallback when the cell is outside a data table, or when `followRowHeight` is false. */
-  singleLine?: boolean;
-  variant?: IOTableCellVariant;
-}) {
-  const cellProps = {
-    compact,
-    enableExpandOnHover,
-    followRowHeight,
-    renderMediaReference,
-    singleLine,
-  };
-
-  const loadingCell = <IOColumnCell {...cellProps} isLoading />;
-
-  return createTableColumn<TData, TValue>({
-    ...options,
-    cellPadding: "none",
-    cellBackground: ioCellBackgrounds[variant],
-    loadingCell,
-    renderCell: (value, context) => {
-      let cell: IOTableColumnCell<TValue>;
-      if (getCell) {
-        cell = getCell(value, context);
-      } else if (value === null || value === undefined) {
-        cell = undefined;
-      } else {
-        cell = value;
-      }
-
-      if (
-        typeof cell === "object" &&
-        cell !== null &&
-        "type" in cell &&
-        cell.type === "loading"
-      ) {
-        return loadingCell;
-      }
-
-      // An empty `cell` is passed through rather than short-circuited to a
-      // blank: the cell owns what "empty" looks like, so every table that uses
-      // it shows the same placeholder.
-      return <IOColumnCell {...cellProps} data={cell} />;
-    },
-  });
+export function createIOTableColumn<TData extends RowData, TValue = unknown>(
+  options: Parameters<typeof createPureIOTableColumn<TData, TValue>>[0],
+) {
+  return createPureIOTableColumn<TData, TValue>(options, IOColumnCell);
 }

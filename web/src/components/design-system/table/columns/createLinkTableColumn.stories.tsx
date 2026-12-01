@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createLinkTableColumn } from "./createLinkTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createLinkTableColumn } from "./createLinkTableColumn.pure";
 
 type Row = {
   id: string;
@@ -28,15 +27,7 @@ const columns = [
 ];
 
 function LinkTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
-  return (
-    <DataTable
-      tableName="link-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
-  );
+  return <Table tableName="link-column-story" columns={columns} data={data} />;
 }
 
 const meta = preview.meta({
@@ -49,8 +40,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "item-1", name: "Production generation" }],
     },
   },
@@ -60,8 +50,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "item-1", name: null }],
     },
   },
@@ -71,8 +60,7 @@ export const CellLoading = meta.story({
   name: "Cell Loading",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "item-1", isLinkLoading: true, name: null }],
     },
   },
@@ -81,8 +69,7 @@ export const CellLoading = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

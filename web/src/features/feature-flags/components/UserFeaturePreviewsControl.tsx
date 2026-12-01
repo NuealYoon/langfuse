@@ -3,9 +3,9 @@ import { showSuccessToast } from "@/src/features/notifications/showSuccessToast"
 import { useId, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
 
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { Button } from "@/src/components/ui/button";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { PopoverContent } from "@/src/components/ui/popover";
 import {
   featurePreviewLabels,

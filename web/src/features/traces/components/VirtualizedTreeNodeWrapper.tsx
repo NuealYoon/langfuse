@@ -19,7 +19,7 @@ import { Button } from "@/src/components/ui/button";
 import {
   ItemTypeIcon,
   type LangfuseItemType,
-} from "@/src/components/ItemBadge";
+} from "@/src/components/ItemBadge.pure";
 import { ChevronRight } from "@langfuse/icons";
 import { cn } from "@/src/utils/tailwind";
 

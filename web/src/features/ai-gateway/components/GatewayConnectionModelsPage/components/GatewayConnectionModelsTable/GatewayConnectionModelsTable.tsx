@@ -4,9 +4,9 @@ import type { OrderByState } from "@langfuse/shared";
 import type { OnChangeFn, PaginationState } from "@tanstack/react-table";
 import { useStore } from "zustand";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { DataTable } from "@/src/components/table/data-table";
 import type { CustomHeights } from "@/src/components/table/data-table-row-height-switch";
 import { createTableSelectionStore } from "@/src/components/table/table-selection-store";

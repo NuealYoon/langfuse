@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { compareSkillFiles } from "@/src/features/skills/utils/compareSkillFiles";
 import { SkillDraftChanges } from "./SkillDraftChanges";

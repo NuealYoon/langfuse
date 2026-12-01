@@ -104,7 +104,7 @@ const decodeMock = vi.hoisted(() => ({
   spy: vi.fn((value: unknown) => value),
   MAX_NODES: 10,
 }));
-vi.mock("@/src/utils/decodeUnicodeInJson", () => ({
+vi.mock("@/src/utils/decodeUnicodeInJson.pure", () => ({
   decodeUnicodeInJson: decodeMock.spy,
   DECODE_UNICODE_MAX_NODES: decodeMock.MAX_NODES,
 }));

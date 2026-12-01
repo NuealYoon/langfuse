@@ -2,20 +2,20 @@ import { Info, Pencil, Plus, X } from "@langfuse/icons";
 import { arrayMove } from "@dnd-kit/sortable";
 import { type ScoreConfigDomain } from "@langfuse/shared";
 import { formatScoreRange } from "@/src/features/scores/lib/helpers";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { DropdownMenu } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import { Button } from "@/src/components/ui/button";
-import { SortableList } from "@/src/components/design-system/SortableList/SortableList";
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { SortableList } from "@/src/components/design-system/SortableList/SortableList.pure";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { Textarea } from "@/src/components/ui/textarea";
 import { shouldUseCombobox } from "@/src/features/scores/components/CategoricalScoreInput";
 import { ScoreConfigDescription } from "@/src/features/scores/components/ScoreConfigDescription";
 import { ScoreConfigRowTooltip } from "@/src/features/scores/components/ScoreConfigRowTooltip";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 export function AnnotationQueueScoreConfigEditor({
   scoreConfigs,

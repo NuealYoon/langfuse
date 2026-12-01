@@ -16,7 +16,7 @@ import {
   SlidersHorizontal,
 } from "@langfuse/icons";
 import { HeaderActionMenuRow } from "../../web/src/components/HeaderActionMenuRow";
-import { Button } from "../../web/src/components/ui/button";
+import { Button } from "../../web/src/components/ui/button.pure";
 
 // Popover/PopoverTrigger come from the bundle so they share a context with the bundled MobilePageActionsContent.
 

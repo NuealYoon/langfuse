@@ -1,18 +1,18 @@
 /* eslint-disable no-nested-ternary -- Legacy UI usage retained during migration to design-system components. */
 import { useRouter } from "next/router";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
 import { CardDescription } from "@/src/components/ui/card";
 import {
   EvaluatorForm,
   useEvaluatorFormTemplate,
 } from "@/src/features/evals/components/EvaluatorForm";
 import { usePeekEvalConfigData } from "@/src/components/table/peek/hooks/usePeekEvalConfigData";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { UserCircle2Icon } from "@langfuse/icons";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { DeleteEvalConfigButton } from "@/src/components/deleteButton";
 import { DeactivateEvalConfig } from "@/src/features/evals/components/DeactivateEvalConfig";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { useState } from "react";
 import { cn } from "@/src/utils/tailwind";
@@ -27,7 +27,7 @@ import { useLazyEvaluatorExecutionCounts } from "@/src/features/evals/hooks/useL
 import { TablePeekView } from "@/src/components/table/peek";
 import { LangfuseIcon } from "@/src/components/design-system/LangfuseIcon/LangfuseIcon";
 import { useEvalCapabilities } from "@/src/features/evals/hooks/useEvalCapabilities";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 const PeekViewEvaluatorConfigDetail = ({
   projectId,

@@ -1,4 +1,5 @@
-import { Button } from "@/src/components/design-system/Button/Button";
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { fn } from "storybook/test";
 import { type ComponentProps } from "react";
 import preview from "../../../../.storybook/preview";

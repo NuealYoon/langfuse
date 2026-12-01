@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useStore } from "zustand";
 
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import type { AsyncTableData } from "@/src/components/design-system/table/Table";
 import { TableSelectionManager } from "@/src/features/table/components/TableSelectionManager";
 import {

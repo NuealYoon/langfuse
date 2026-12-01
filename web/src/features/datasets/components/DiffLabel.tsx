@@ -1,5 +1,8 @@
-import { Badge, BadgeShell } from "@/src/components/design-system/Badge/Badge";
-import { Metric } from "@/src/components/design-system/Metric/Metric";
+import {
+  Badge,
+  BadgeShell,
+} from "@/src/components/design-system/Badge/Badge.pure";
+import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
 import {
   type CategoricalDiff,
   type NumericDiff,

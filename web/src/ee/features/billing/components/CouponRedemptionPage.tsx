@@ -4,8 +4,8 @@
 import { useRouter } from "next/router";
 import { useSession } from "next-auth/react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import ContainerPage from "@/src/components/layouts/ContainerPage";
 import { useQueryOrganization } from "@/src/features/organizations/hooks";
 import { useHasOrganizationAccess } from "@/src/features/rbac/utils/checkOrganizationAccess";

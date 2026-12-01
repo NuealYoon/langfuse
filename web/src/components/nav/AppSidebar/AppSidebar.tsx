@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { isCloudPlan, planLabels, type Plan } from "@langfuse/shared";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { env } from "@/src/env.mjs";
 import type { OrganizationDropdownMenu } from "@/src/components/OrganizationDropdownMenu/OrganizationDropdownMenu";
 import { nextCompactPlanBadge } from "./compactPlanBadge";

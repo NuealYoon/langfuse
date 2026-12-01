@@ -9,7 +9,7 @@ import {
   DialogFooter,
   DialogClose,
 } from "@/src/components/ui/dialog";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { Button } from "@/src/components/ui/button";
 import { useInternalViewMode } from "../hooks/useInternalViewMode";
 

@@ -1,8 +1,8 @@
 import { cloneElement, type ReactElement, useState } from "react";
 import { type AggregatedScoreData } from "@langfuse/shared";
-import { EMPTY_VALUE_PLACEHOLDER } from "@/src/components/design-system/table/constants";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { EMPTY_VALUE_PLACEHOLDER } from "@/src/components/design-system/table/constants.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";
 import { type BaselineDiff } from "@/src/features/datasets/lib/calculateBaselineDiff";
 import { decomposeAggregateScoreKey } from "@/src/features/scores/lib/aggregateScores";

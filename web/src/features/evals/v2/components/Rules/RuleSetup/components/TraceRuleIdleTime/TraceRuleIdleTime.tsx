@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { TRPCClientError } from "@trpc/client";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { Button } from "@/src/components/ui/button";
 import { PopoverController } from "@/src/components/ui/popover";
 import { selectTriggerClassName } from "@/src/components/ui/select";

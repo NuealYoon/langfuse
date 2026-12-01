@@ -2,10 +2,10 @@ import { useMemo } from "react";
 import { TrashIcon } from "@langfuse/icons";
 import { TableCard } from "@/src/components/TableCard/TableCard";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
-import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
+import { createButtonTableColumn } from "@/src/components/design-system/table/columns/createButtonTableColumn.pure";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
 import {
   type AsyncTableData,
   type TableProps,

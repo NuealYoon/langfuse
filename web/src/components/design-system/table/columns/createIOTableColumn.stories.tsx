@@ -2,12 +2,11 @@
 import preview from "../../../../../.storybook/preview";
 import { expect } from "storybook/test";
 
-import { MediaTag } from "@/src/components/MediaTag/MediaTag";
-import { type IOTableCellVariant } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell";
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils";
-import { createIOTableColumn } from "./createIOTableColumn";
+import { MediaTag } from "@/src/components/MediaTag/MediaTag.pure";
+import { type IOTableCellVariant } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell.pure";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils.pure";
+import { createIOTableColumn } from "./createIOTableColumn.pure";
 
 type Row = {
   isCellLoading?: boolean;
@@ -59,12 +58,10 @@ function IOTableColumnStory({
   ];
 
   return (
-    <DataTable
+    <Table
       tableName={`io-column-${presentation}-story`}
       columns={columns}
       data={data}
-      hidePagination
-      cellPadding="none"
       // Inside a data table the row height decides single-line vs JSON.
       // Large is this table's expanded height, so the multi-line story stays a preview.
       rowHeight={config.singleLine ? "s" : "l"}
@@ -88,8 +85,7 @@ export const Default = meta.story({
   args: {
     presentation: "default",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ value: defaultValue }],
     },
   },
@@ -99,8 +95,7 @@ export const Input = meta.story({
   args: {
     presentation: "input",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ value: { prompt: "What is Langfuse?" } }],
     },
   },
@@ -110,8 +105,7 @@ export const Output = meta.story({
   args: {
     presentation: "output",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         { value: { response: "An open-source LLM engineering platform." } },
       ],
@@ -123,8 +117,7 @@ export const Compact = meta.story({
   args: {
     presentation: "compact",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ value: { model: "gpt-5" } }],
     },
   },
@@ -135,8 +128,7 @@ export const MultiLine = meta.story({
   args: {
     presentation: "multiLine",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ value: defaultValue }],
     },
   },
@@ -147,8 +139,7 @@ export const EmptyValue = meta.story({
   args: {
     presentation: "default",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ value: null }],
     },
   },
@@ -159,8 +150,7 @@ export const CellLoading = meta.story({
   args: {
     presentation: "default",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ isCellLoading: true, value: null }],
     },
   },
@@ -170,8 +160,7 @@ export const Loading = meta.story({
   args: {
     presentation: "default",
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });
@@ -181,8 +170,7 @@ export const MultiLineLoading = meta.story({
   args: {
     presentation: "multiLine",
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });
@@ -217,13 +205,7 @@ function BackgroundColumnsStory({
   tableName: string;
 }) {
   return (
-    <DataTable
-      tableName={tableName}
-      columns={backgroundColumns}
-      data={data}
-      hidePagination
-      cellPadding="none"
-    />
+    <Table tableName={tableName} columns={backgroundColumns} data={data} />
   );
 }
 
@@ -259,16 +241,13 @@ const falsyColumns = [
 export const TestCustomFalsyHandling = meta.story({
   name: "(Test) Custom Falsy Handling",
   render: () => (
-    <DataTable
+    <Table
       tableName="io-column-falsy-handling-story"
       columns={falsyColumns}
       data={{
-        isLoading: false,
-        isError: false,
+        status: "success",
         data: [{ fallback: false, omitted: false, preserved: false }],
       }}
-      hidePagination
-      cellPadding="none"
     />
   ),
   play: async ({ canvas }) => {
@@ -288,8 +267,7 @@ export const TestLoadedCellBackgrounds = meta.story({
     <BackgroundColumnsStory
       tableName="io-column-loaded-background-story"
       data={{
-        isLoading: false,
-        isError: false,
+        status: "success",
         data: [
           {
             input: { prompt: "What is Langfuse?" },
@@ -318,7 +296,7 @@ export const TestLoadingCellBackgrounds = meta.story({
   render: () => (
     <BackgroundColumnsStory
       tableName="io-column-loading-background-story"
-      data={{ isLoading: true, isError: false }}
+      data={{ status: "loading" }}
     />
   ),
   play: async ({ canvasElement }) => {

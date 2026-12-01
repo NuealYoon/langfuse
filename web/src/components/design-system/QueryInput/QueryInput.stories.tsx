@@ -6,12 +6,12 @@ import {
   QueryInput,
   useQueryInputController,
   type QueryCompletionPlan,
-} from "./QueryInput";
-import { WORD_JOINER } from "../QueryTokens/QueryTokens.constants";
-import { Dialog } from "../Dialog/Dialog";
-import { DialogController } from "../DialogController/DialogController";
-import { Button } from "../Button/Button";
-import { selectionOffsets } from "./fns/queryInputDom";
+} from "./QueryInput.pure";
+import { WORD_JOINER } from "../QueryTokens/QueryTokens.constants.pure";
+import { Dialog } from "../Dialog/Dialog.pure";
+import { DialogController } from "../DialogController/DialogController.pure";
+import { Button } from "../Button/Button.pure";
+import { selectionOffsets } from "./fns/queryInputDom.pure";
 
 const meta = preview.meta({
   component: (

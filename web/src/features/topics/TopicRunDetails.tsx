@@ -1,8 +1,8 @@
 import { format } from "date-fns";
 import { ChevronLeft } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { cn } from "@/src/utils/tailwind";
 import {
   orderByFacetIds,

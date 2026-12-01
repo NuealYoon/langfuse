@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
 type GeneratedKeyDialogProps = {
   children: ReactNode;

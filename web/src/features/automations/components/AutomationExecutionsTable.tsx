@@ -4,17 +4,17 @@ import { api } from "@/src/utils/api";
 import { DataTable } from "@/src/components/table/data-table";
 import { DataTableToolbar } from "@/src/components/table/data-table-toolbar";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
-import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
+import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn.pure";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import { useQueryParams, withDefault, NumberParam } from "use-query-params";
 import { formatDistanceToNow } from "date-fns";
-import { formatIntervalSeconds } from "@/src/utils/dates";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 import {
   customRowHeightMenu,
   useRowHeightLocalStorage,
 } from "@/src/components/table/data-table-row-height-switch";
 import { ActionExecutionStatus } from "@langfuse/shared";
-import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { type Status } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 
 const actionExecutionStatusToStatus = {
   [ActionExecutionStatus.COMPLETED]: "completed",

@@ -2,7 +2,7 @@ import type { ColumnDefinition, FilterState } from "@langfuse/shared";
 import type { ComponentProps } from "react";
 
 import { InlineFilterBuilder } from "@/src/features/filters/components/filter-builder";
-import { useElementSize } from "@/src/hooks/useElementSize";
+import { useElementSize } from "@/src/hooks/useElementSize.pure";
 import { cn } from "@/src/utils/tailwind";
 
 export function ObservationFilterBuilder({

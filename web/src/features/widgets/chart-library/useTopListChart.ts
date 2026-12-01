@@ -1,10 +1,10 @@
 import { type ComponentProps } from "react";
-import { type HorizontalBarChart } from "@/src/components/design-system/charts/HorizontalBarChart/HorizontalBarChart";
+import { type HorizontalBarChart } from "@/src/components/design-system/charts/HorizontalBarChart/HorizontalBarChart.pure";
 import { type ChartProps } from "@/src/features/widgets/chart-library/chart-props";
 import {
   formatMetric,
   toFullMetricString,
-} from "@/src/features/widgets/chart-library/utils";
+} from "@/src/features/widgets/chart-library/utils.pure";
 
 export function useTopListChart({
   data,

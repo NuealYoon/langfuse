@@ -1,5 +1,5 @@
 import React from "react";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 export interface StepHeaderProps {
   title: string;

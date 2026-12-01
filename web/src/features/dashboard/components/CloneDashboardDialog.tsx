@@ -1,5 +1,5 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 
 export function CloneDashboardDialog({
   dashboardName,

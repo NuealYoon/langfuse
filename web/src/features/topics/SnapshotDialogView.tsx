@@ -1,9 +1,9 @@
 import { useId, type ReactNode } from "react";
 import { Camera, Clock, Layers, Sparkles } from "@langfuse/icons";
 import { type TopicFacet } from "@langfuse/shared/topics";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { cn } from "@/src/utils/tailwind";
 import { TOPICS_BACKFILL_TRACE_LIMIT } from "./backfill-limit";
 import { TopicInlineSelect } from "./TopicInlineSelect";

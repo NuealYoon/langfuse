@@ -9,7 +9,7 @@ import {
 } from "react";
 import { type ExpandedState } from "@tanstack/react-table";
 import { deepParseJson, ChatMlArraySchema } from "@langfuse/shared";
-import { decodeUnicodeInJson } from "@/src/utils/decodeUnicodeInJson";
+import { decodeUnicodeInJson } from "@/src/utils/decodeUnicodeInJson.pure";
 import { type MediaReturnType } from "@/src/features/media/validation";
 import { copyTextToClipboard } from "@/src/utils/clipboard";
 import {

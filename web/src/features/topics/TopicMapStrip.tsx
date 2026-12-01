@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { cn } from "@/src/utils/tailwind";
 import {
   topicRuleFreshness,

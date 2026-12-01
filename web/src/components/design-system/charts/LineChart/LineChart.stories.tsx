@@ -6,8 +6,8 @@ import {
   LineChart,
   type LineChartLegend,
   type LineChartThreshold,
-} from "./LineChart";
-import { chartColors } from "../__tests__/chartStoryColors";
+} from "./LineChart.pure";
+import { chartColors } from "../__tests__/chartStoryColors.pure";
 
 type LineChartSeries = ComponentProps<typeof LineChart>["series"][number];
 

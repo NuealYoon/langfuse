@@ -1,8 +1,8 @@
 import { Play } from "@langfuse/icons";
 
-import { Button } from "@/src/components/design-system/Button/Button";
-import { DisabledActionTooltip } from "@/src/components/design-system/DisabledActionTooltip/DisabledActionTooltip";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { DisabledActionTooltip } from "@/src/components/design-system/DisabledActionTooltip/DisabledActionTooltip.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 const ENABLED_HINT = "Run the evaluator on the selected sample";
 

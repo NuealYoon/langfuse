@@ -1,5 +1,5 @@
-import { Accordion } from "@/src/components/design-system/Accordion/Accordion";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Accordion } from "@/src/components/design-system/Accordion/Accordion.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { Codeblock } from "@/src/components/design-system/Codeblock/Codeblock";
 import { shellQuote } from "../utils/shellQuote";
 

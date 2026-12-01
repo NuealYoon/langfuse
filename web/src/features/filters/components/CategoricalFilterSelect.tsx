@@ -1,11 +1,11 @@
 import { Fragment, useId, useRef, useState, type ReactNode } from "react";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
-import { Button as DsButton } from "@/src/components/design-system/Button/Button";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
+import { Button as DsButton } from "@/src/components/design-system/Button/Button.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { rankFacetOptions } from "../lib/facet-display";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { cn } from "@/src/utils/tailwind";
 
 export type CategoricalFilterSelectProps = {

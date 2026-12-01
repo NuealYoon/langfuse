@@ -37,10 +37,10 @@ describe("buildComponentRelationshipGraph", () => {
 
   it("builds component-level edges from alias and relative imports", () => {
     const graph = buildComponentRelationshipGraph({
-      "../../src/components/design-system/Button/Button.tsx": "export {}",
-      "../../src/components/design-system/Dialog/Dialog.tsx":
-        'import { Button } from "@/src/components/design-system/Button/Button";',
-      "../../src/components/design-system/Form/Form.tsx":
+      "../../src/components/design-system/Button/Button.pure.tsx": "export {}",
+      "../../src/components/design-system/Dialog/Dialog.pure.tsx":
+        'import { Button } from "@/src/components/design-system/Button/Button.pure";',
+      "../../src/components/design-system/Form/Form.pure.tsx":
         'export { Dialog } from "../Dialog/Dialog";',
       "../../src/components/design-system/Form/Form.stories.tsx":
         'import { Checkbox } from "../Checkbox/Checkbox";',
@@ -79,7 +79,7 @@ describe("buildComponentRelationshipGraph", () => {
 
   it("keeps every source path represented by a component node", () => {
     const graph = buildComponentRelationshipGraph({
-      "../../src/components/design-system/Button/Button.tsx": "export {};",
+      "../../src/components/design-system/Button/Button.pure.tsx": "export {};",
       "../../src/components/design-system/Button/components/ButtonIcon.tsx":
         "export {};",
     });
@@ -93,11 +93,11 @@ describe("buildComponentRelationshipGraph", () => {
 
   it("keeps nested design-system areas readable", () => {
     const graph = buildComponentRelationshipGraph({
-      "../../src/components/design-system/table/columns/createTextTableColumn.tsx":
+      "../../src/components/design-system/table/columns/createTextTableColumn.pure.tsx":
         'import { EmptyValue } from "../components/EmptyValue/EmptyValue";',
-      "../../src/components/design-system/table/components/EmptyValue/EmptyValue.tsx":
+      "../../src/components/design-system/table/components/EmptyValue/EmptyValue.pure.tsx":
         "export {};",
-      "../../src/components/design-system/internal/InputControl/InputControl.tsx":
+      "../../src/components/design-system/internal/InputControl/InputControl.pure.tsx":
         "export {};",
     });
 
@@ -122,9 +122,9 @@ describe("buildComponentRelationshipGraph", () => {
 
   it("excludes imports that leave the design-system directory", () => {
     const graph = buildComponentRelationshipGraph({
-      "../../src/components/design-system/Button/Button.tsx":
+      "../../src/components/design-system/Button/Button.pure.tsx":
         'import { Dialog } from "../../Dialog/Dialog";',
-      "../../src/components/design-system/Dialog/Dialog.tsx": "export {};",
+      "../../src/components/design-system/Dialog/Dialog.pure.tsx": "export {};",
     });
 
     expect(graph.edges).toEqual([]);
@@ -144,7 +144,7 @@ describe("buildComponentRelationshipGraph", () => {
 
   it("classifies constants files separately from components", () => {
     const graph = buildComponentRelationshipGraph({
-      "../../src/components/design-system/charts/constants.ts":
+      "../../src/components/design-system/charts/constants.pure.ts":
         "export const chartHeight = 200;",
     });
 

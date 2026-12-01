@@ -1,6 +1,6 @@
 // Langfuse Cloud only
 
-import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
+import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 
 import { useBillingInformation } from "@/src/ee/features/billing/components/useBillingInformation";
 

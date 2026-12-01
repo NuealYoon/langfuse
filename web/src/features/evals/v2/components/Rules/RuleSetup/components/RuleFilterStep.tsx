@@ -2,10 +2,10 @@ import { EvalTargetObject, TopicsTargetObject } from "@langfuse/shared";
 import { useId, useState } from "react";
 import { useStore } from "zustand";
 
-import { Radio } from "@/src/components/design-system/Radio/Radio";
+import { Radio } from "@/src/components/design-system/Radio/Radio.pure";
 import { useCanViewTraceTranscriptsEvals } from "@/src/features/evals/transcriptEvalsAccess";
 import { RuleSampleObservationSelector } from "@/src/features/evals/v2/components/Evaluators/Testing/components/RuleSampleObservationSelector/RuleSampleObservationSelector";
-import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
+import { Stepper } from "@/src/components/design-system/Stepper/Stepper.pure";
 import type { RuleSetupStore } from "@/src/features/evals/v2/types/rules";
 import { ruleScopeCopy } from "@/src/features/evals/v2/constants/ruleScopeCopy";
 import { env } from "@/src/env.mjs";

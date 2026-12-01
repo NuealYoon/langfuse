@@ -1,5 +1,5 @@
 import { Settings } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 interface NoModelConfiguredAlertProps {
   projectId: string;

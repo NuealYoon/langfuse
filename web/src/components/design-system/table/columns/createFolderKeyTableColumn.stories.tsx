@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createFolderKeyTableColumn } from "./createFolderKeyTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createFolderKeyTableColumn } from "./createFolderKeyTableColumn.pure";
 
 type Row = {
   id: string;
@@ -31,13 +30,7 @@ const columns = [
 
 function FolderKeyTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
   return (
-    <DataTable
-      tableName="folder-key-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="folder-key-column-story" columns={columns} data={data} />
   );
 }
 
@@ -51,8 +44,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         { id: "folder-1", name: "Production", type: "folder" },
         { id: "item-1", name: "Generation prompt", type: "item" },
@@ -65,8 +57,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "item-1", name: null, type: "item" }],
     },
   },
@@ -75,8 +66,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

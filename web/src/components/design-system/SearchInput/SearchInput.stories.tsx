@@ -4,8 +4,8 @@ import preview from "../../../../.storybook/preview";
 import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-} from "@/src/components/ui/dropdown-menu";
-import { SearchInput } from "./SearchInput";
+} from "@/src/components/ui/dropdown-menu.pure";
+import { SearchInput } from "./SearchInput.pure";
 
 function InteractiveSearchInput(props: ComponentProps<typeof SearchInput>) {
   const [value, setValue] = useState(props.value);

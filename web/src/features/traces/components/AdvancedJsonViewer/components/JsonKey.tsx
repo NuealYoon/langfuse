@@ -11,7 +11,7 @@ import {
   highlightTextWithComments,
   COMMENT_HIGHLIGHT_COLOR,
 } from "../utils/highlightText";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 
 export function JsonKey({
   keyName,

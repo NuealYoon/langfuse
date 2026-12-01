@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { WORD_JOINER } from "../../QueryTokens/QueryTokens.constants";
+import { WORD_JOINER } from "../../QueryTokens/QueryTokens.constants.pure";
 import {
   domPositionForLogicalOffset,
   expandRangeAcrossAtoms,
@@ -10,7 +10,7 @@ import {
   sourceAtomAtOffset,
   sourceAtomForNode,
   textFromRoot,
-} from "./queryInputDom";
+} from "./queryInputDom.pure";
 
 const source = "userId:(alice OR bob OR carol)";
 

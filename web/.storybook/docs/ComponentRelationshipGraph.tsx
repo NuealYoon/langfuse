@@ -5,9 +5,9 @@ import type { ElkNode } from "elkjs";
 import ELK from "elkjs/lib/elk.bundled.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { AsyncSelectInput } from "@/src/components/design-system/AsyncSelectInput/AsyncSelectInput";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { AsyncSelectInput } from "@/src/components/design-system/AsyncSelectInput/AsyncSelectInput.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 
 import {
   buildComponentRelationshipGraph,

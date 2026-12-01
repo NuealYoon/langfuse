@@ -1,5 +1,5 @@
 import preview from "../../../../../.storybook/preview";
-import { SelectControl } from "./SelectControl";
+import { SelectControl } from "./SelectControl.pure";
 
 const meta = preview.meta({
   component: SelectControl,

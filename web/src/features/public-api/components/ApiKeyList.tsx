@@ -1,6 +1,6 @@
 import startCase from "lodash/startCase";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { CodeSection } from "@/src/components/design-system/CodeSection/CodeSection";
 import Header from "@/src/components/layouts/header";
 import { CreateApiKeyButton } from "@/src/features/public-api/components/CreateApiKeyButton";

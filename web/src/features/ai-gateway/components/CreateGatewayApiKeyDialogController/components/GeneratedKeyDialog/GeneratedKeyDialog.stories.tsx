@@ -1,9 +1,10 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { withOpenOverlay } from "@/.storybook/decorators/withOpenOverlay";
 import type { ComponentProps } from "react";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import { GeneratedKeyDialog } from "./GeneratedKeyDialog";
 
 const SECRET_KEY = "sk-lf-test-secret";

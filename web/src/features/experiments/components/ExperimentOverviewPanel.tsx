@@ -1,5 +1,5 @@
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
-import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
+import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
 import { useState } from "react";
 import Link from "next/link";
 import { ExperimentMetadataSection } from "./ExperimentMetadataSection";

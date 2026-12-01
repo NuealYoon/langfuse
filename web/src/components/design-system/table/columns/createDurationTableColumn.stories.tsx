@@ -1,8 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createDurationTableColumn } from "./createDurationTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createDurationTableColumn } from "./createDurationTableColumn.pure";
 
 type Row = {
   latency: number | null;
@@ -18,13 +17,7 @@ const columns = [
 
 function DurationTableColumnStory({ data }: { data: AsyncTableData<Row[]> }) {
   return (
-    <DataTable
-      tableName="duration-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="duration-column-story" columns={columns} data={data} />
   );
 }
 
@@ -38,8 +31,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ latency: 5.25 }],
     },
   },
@@ -48,8 +40,7 @@ export const Default = meta.story({
 export const Zero = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ latency: 0 }],
     },
   },
@@ -59,8 +50,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ latency: null }],
     },
   },
@@ -69,8 +59,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });

@@ -2,10 +2,9 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { DropdownMenuItem } from "@/src/components/ui/dropdown-menu";
-import { createDropdownTableColumn } from "./createDropdownTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { DropdownMenuItem } from "@/src/components/ui/dropdown-menu.pure";
+import { createDropdownTableColumn } from "./createDropdownTableColumn.pure";
 
 type Row = {
   id: string | null;
@@ -34,13 +33,7 @@ function DropdownTableColumnStory({
   ];
 
   return (
-    <DataTable
-      tableName="dropdown-column-story"
-      columns={columns}
-      data={data}
-      hidePagination
-      cellPadding="comfortable"
-    />
+    <Table tableName="dropdown-column-story" columns={columns} data={data} />
   );
 }
 
@@ -54,8 +47,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "trace-1" }],
     },
     onDelete: fn(),
@@ -66,8 +58,7 @@ export const EmptyValue = meta.story({
   name: "Empty Value",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: null }],
     },
     onDelete: fn(),
@@ -77,8 +68,7 @@ export const EmptyValue = meta.story({
 export const Loading = meta.story({
   args: {
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
     onDelete: fn(),
   },
@@ -88,8 +78,7 @@ export const TestOpensMenu = meta.story({
   name: "(Test) Opens Menu",
   args: {
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ id: "trace-1" }],
     },
     onDelete: fn(),

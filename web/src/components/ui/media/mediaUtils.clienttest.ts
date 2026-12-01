@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classifyMediaValue,
   splitStringByMediaReferences,
-} from "@/src/components/ui/media/mediaUtils";
+} from "@/src/components/ui/media/mediaUtils.pure";
 
 describe("classifyMediaValue", () => {
   const ref =

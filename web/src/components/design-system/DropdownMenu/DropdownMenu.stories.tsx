@@ -3,7 +3,7 @@ import { type ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { DropdownMenu } from "./DropdownMenu";
+import { DropdownMenu } from "./DropdownMenu.pure";
 
 const items: ComponentProps<typeof DropdownMenu>["items"] = [
   {

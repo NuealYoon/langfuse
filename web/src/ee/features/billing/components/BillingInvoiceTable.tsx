@@ -2,14 +2,14 @@ import { useCallback, useMemo } from "react";
 import { Download, SquareArrowOutUpRight } from "@langfuse/icons";
 
 import { TableCard } from "@/src/components/TableCard/TableCard";
-import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarProps } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn";
-import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn";
-import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn";
+import { createDateTableColumn } from "@/src/components/design-system/table/columns/createDateTableColumn.pure";
+import { createBadgeTableColumn } from "@/src/components/design-system/table/columns/createBadgeTableColumn.pure";
+import { createNumberTableColumn } from "@/src/components/design-system/table/columns/createNumberTableColumn.pure";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
 import { type RouterOutputs } from "@/src/utils/api";
-import { costFormatter } from "@/src/utils/numbers";
+import { costFormatter } from "@/src/utils/numbers.pure";
 
 export type BillingInvoiceRow = Omit<
   RouterOutputs["cloudBilling"]["getInvoices"]["invoices"][number],

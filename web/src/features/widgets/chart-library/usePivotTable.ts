@@ -11,7 +11,7 @@ import {
   DEFAULT_ROW_LIMIT,
 } from "@/src/features/widgets/utils/pivot-table-utils";
 import { type ChartProps } from "./chart-props";
-import { valueFormatter } from "./utils";
+import { valueFormatter } from "./utils.pure";
 import { formatMetricName } from "@/src/features/widgets/utils";
 import { type OrderByState } from "@langfuse/shared";
 

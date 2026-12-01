@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
 import { EntityTitle } from "@/src/components/EntityTitle";
 import { EntityTitleTabs } from "@/src/components/EntityTitleTabs";
-import { type LangfuseItemType } from "@/src/components/ItemBadge";
+import { type LangfuseItemType } from "@/src/components/ItemBadge.pure";
 import { DetailPageNav } from "@/src/features/navigate-detail-pages/DetailPageNav";
 import type { ListEntry } from "@/src/features/navigate-detail-pages/DetailPageListsProvider";
 import {
@@ -15,7 +15,7 @@ import {
   MoreHorizontal,
   X,
 } from "@langfuse/icons";
-import { useElementSize } from "@/src/hooks/useElementSize";
+import { useElementSize } from "@/src/hooks/useElementSize.pure";
 import {
   planPeekHeaderLayout,
   type PeekHeaderPlan,

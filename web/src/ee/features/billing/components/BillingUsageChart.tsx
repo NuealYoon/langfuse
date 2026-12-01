@@ -1,7 +1,10 @@
 // Langfuse Cloud only
 
 import { Card } from "@/src/components/ui/card";
-import { numberFormatter, compactNumberFormatter } from "@/src/utils/numbers";
+import {
+  numberFormatter,
+  compactNumberFormatter,
+} from "@/src/utils/numbers.pure";
 import { type Plan } from "@langfuse/shared";
 import type { RouterOutput } from "@/src/utils/types";
 

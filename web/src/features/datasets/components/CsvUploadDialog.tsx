@@ -9,7 +9,7 @@ import {
 import { PreviewCsvImport } from "@/src/features/datasets/components/PreviewCsvImport";
 import { UploadDatasetCsv } from "@/src/features/datasets/components/UploadDatasetCsv";
 import type { CsvPreviewResult } from "@/src/features/datasets/lib/csv/types";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { File } from "@langfuse/icons";
 
 type CsvUploadDialogProps = {

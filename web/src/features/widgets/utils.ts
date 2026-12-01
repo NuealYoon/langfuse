@@ -7,7 +7,7 @@ import {
   views,
   type ViewVersion,
 } from "@langfuse/shared/query";
-import { formatMetric } from "@/src/features/widgets/chart-library/utils";
+import { formatMetric } from "@/src/features/widgets/chart-library/utils.pure";
 import {
   type FormatMetricOptions,
   type MetricFormatterFunction,

@@ -1,5 +1,5 @@
 import ContainerPage from "@/src/components/layouts/ContainerPage";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 import { AutomationButton } from "@/src/features/automations/components/AutomationButton";
 import { SlackConnectionCard } from "@/src/features/slack/components/SlackConnectionCard";
 import {
@@ -11,7 +11,7 @@ import { PrivateChannelsInfoTooltip } from "@/src/features/slack/components/Priv
 import { useSlackIntegration } from "@/src/features/slack/hooks/useSlackIntegration";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import {
   Card,

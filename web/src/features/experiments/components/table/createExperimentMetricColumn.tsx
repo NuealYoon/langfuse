@@ -3,7 +3,7 @@ import { type RowData } from "@tanstack/react-table";
 import {
   createTableColumn,
   type TableColumnOptions,
-} from "@/src/components/design-system/table/columns/utils/createTableColumn";
+} from "@/src/components/design-system/table/columns/utils/createTableColumn.pure";
 import { NotRecordedMetric } from "./NotRecordedMetric";
 
 type ExperimentMetric = "cost" | "latency";

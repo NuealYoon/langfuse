@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { EllipsisVertical } from "@langfuse/icons";
 
 import { Button } from "@/src/components/ui/button";

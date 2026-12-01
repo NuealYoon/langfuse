@@ -2,9 +2,9 @@
 import { Keyboard, Play } from "@langfuse/icons";
 import { expect, within } from "storybook/test";
 
-import { Button } from "@/src/components/ui/button";
+import { Button } from "@/src/components/ui/button.pure";
 import preview from "../../../../.storybook/preview";
-import { KeyboardShortcut } from "./KeyboardShortcut";
+import { KeyboardShortcut } from "./KeyboardShortcut.pure";
 
 const meta = preview.meta({
   component: KeyboardShortcut,

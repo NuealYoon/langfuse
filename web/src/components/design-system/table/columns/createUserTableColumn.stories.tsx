@@ -2,9 +2,8 @@ import { expect, within } from "storybook/test";
 
 import preview from "../../../../../.storybook/preview";
 
-import { DataTable } from "@/src/components/table/data-table";
-import type { AsyncTableData } from "@/src/components/table/types";
-import { createUserTableColumn } from "./createUserTableColumn";
+import { Table, type AsyncTableData } from "../Table.pure";
+import { createUserTableColumn } from "./createUserTableColumn.pure";
 
 type Row = {
   isUserLoading?: boolean;
@@ -46,12 +45,10 @@ function UserTableColumnStory({
   variant: "avatar" | "text";
 }) {
   return (
-    <DataTable
+    <Table
       tableName="user-column-story"
       columns={variant === "avatar" ? avatarColumns : textColumns}
       data={data}
-      hidePagination
-      cellPadding="comfortable"
     />
   );
 }
@@ -67,8 +64,7 @@ export const Default = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         {
           user: {
@@ -87,8 +83,7 @@ export const TextOnly = meta.story({
   args: {
     variant: "text",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [
         {
           user: {
@@ -107,8 +102,7 @@ export const EmptyValue = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ user: {} }],
     },
   },
@@ -119,8 +113,7 @@ export const AbsentUser = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ user: null }],
     },
   },
@@ -131,8 +124,7 @@ export const CellLoading = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ isUserLoading: true, user: null }],
     },
   },
@@ -142,8 +134,7 @@ export const Loading = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: true,
-      isError: false,
+      status: "loading",
     },
   },
 });
@@ -153,8 +144,7 @@ export const DefaultPlaceholders = meta.story({
   args: {
     variant: "avatar",
     data: {
-      isLoading: false,
-      isError: false,
+      status: "success",
       data: [{ user: null }, { user: {} }],
     },
   },

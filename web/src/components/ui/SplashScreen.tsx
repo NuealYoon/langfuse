@@ -4,9 +4,9 @@ import { cn } from "@/src/utils/tailwind";
 import Image from "next/image";
 import { type IconComponent } from "@langfuse/icons";
 import { ActionButton } from "@/src/components/ActionButton";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { InfoTooltip } from "@/src/components/ui/InfoTooltip/InfoTooltip";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
+import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge.pure";
 
 export interface ValueProposition {
   title: string;

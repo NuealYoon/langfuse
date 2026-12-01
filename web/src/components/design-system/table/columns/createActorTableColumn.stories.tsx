@@ -1,10 +1,10 @@
 import preview from "../../../../../.storybook/preview";
 
-import { Table } from "@/src/components/design-system/table/Table";
+import { Table } from "@/src/components/design-system/table/Table.pure";
 import {
   createActorTableColumn,
   type TableActor,
-} from "./createActorTableColumn";
+} from "./createActorTableColumn.pure";
 
 type Row = { actor: TableActor | null };
 

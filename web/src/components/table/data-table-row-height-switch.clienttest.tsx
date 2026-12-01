@@ -11,7 +11,7 @@ import {
   useAdjustableRowHeight,
   useBoundRowHeightIO,
 } from "@/src/components/table/data-table-row-height-switch";
-import { RowHeightRenderingProvider } from "./RowHeightRenderingProvider";
+import { RowHeightRenderingProvider } from "./RowHeightRenderingProvider.pure";
 
 const STORAGE_KEY = "experiment-items-compactHeight";
 

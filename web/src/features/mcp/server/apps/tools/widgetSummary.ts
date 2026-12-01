@@ -1,5 +1,5 @@
 import { type DashboardWidgetChartType } from "@langfuse/shared";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 
 /**
  * The text a `renderWidget` result gives the model: a summary of what the

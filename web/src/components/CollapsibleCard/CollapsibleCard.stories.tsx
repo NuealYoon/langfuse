@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 

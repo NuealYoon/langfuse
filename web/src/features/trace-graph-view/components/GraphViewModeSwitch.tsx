@@ -1,7 +1,7 @@
 import React from "react";
 import { Combine, Route, type IconComponent } from "@langfuse/icons";
 
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { type GraphViewMode } from "../types";
 
 /**

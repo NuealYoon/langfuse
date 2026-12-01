@@ -1,5 +1,5 @@
 import preview from "../../../../.storybook/preview";
-import { DropdownIndicator } from "./DropdownIndicator";
+import { DropdownIndicator } from "./DropdownIndicator.pure";
 
 const meta = preview.meta({
   component: DropdownIndicator,

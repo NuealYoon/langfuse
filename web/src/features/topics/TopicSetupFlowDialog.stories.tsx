@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { withOpenOverlay } from "@/.storybook/decorators/withOpenOverlay";
 import { useState, type ComponentProps } from "react";
 import type { FilterState } from "@langfuse/shared";

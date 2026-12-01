@@ -1,3 +1,5 @@
+import { CopyTextContext } from "@/src/hooks/useCopyFeedback.pure";
+import { copyTextToClipboard } from "@/src/utils/clipboard";
 import { definePreview } from "@storybook/nextjs-vite";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
@@ -13,7 +15,7 @@ import {
 } from "react";
 import { SessionProvider } from "next-auth/react";
 import { TooltipProvider } from "../src/components/ui/tooltip";
-import { LayerProvider } from "../src/context/LayerContext/LayerContext";
+import { LayerProvider } from "../src/context/LayerContext/LayerContext.pure";
 import { ThemeProvider } from "../src/features/theming/ThemeProvider";
 import { fontVariables } from "../src/styles/fonts";
 import { cn } from "../src/utils/tailwind";
@@ -156,7 +158,9 @@ export default definePreview({
               session resolves every flag to false (regular-user behavior). */}
           <SessionProvider session={null}>
             <TooltipProvider>
-              <Story />
+              <CopyTextContext.Provider value={copyTextToClipboard}>
+                <Story />
+              </CopyTextContext.Provider>
             </TooltipProvider>
           </SessionProvider>
         </StorybookThemeProvider>

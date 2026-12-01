@@ -2,7 +2,7 @@ import { useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import Link from "next/link";
 import { cva } from "class-variance-authority";
 import { ArrowUpRight } from "@langfuse/icons";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
 import { cn } from "@/src/utils/tailwind";
 import styles from "./SidebarNavItem.module.css";
 

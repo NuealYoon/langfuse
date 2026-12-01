@@ -1,6 +1,6 @@
 import preview from "../../../../../.storybook/preview";
 import { expect, userEvent, within } from "storybook/test";
-import { GroupedBarChart } from "./GroupedBarChart";
+import { GroupedBarChart } from "./GroupedBarChart.pure";
 
 const meta = preview.meta({
   component: GroupedBarChart,

@@ -12,9 +12,9 @@ import {
   DialogBody,
 } from "@/src/components/ui/dialog";
 import { Button } from "@/src/components/ui/button";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import startCase from "lodash/startCase";
-import { getChartTypeDisplayName } from "@/src/features/widgets/chart-library/utils";
+import { getChartTypeDisplayName } from "@/src/features/widgets/chart-library/utils.pure";
 import { ChartTypeIllustration } from "@/src/features/widgets/components/ChartTypeIllustration";
 import {
   HOME_DASHBOARD_PRESET_IDS,

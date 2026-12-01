@@ -1,14 +1,14 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-use-before-define */
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
 import { useActiveCell } from "@/src/features/datasets/contexts/ActiveCellProvider";
 import { useDatasetCompareFields } from "@/src/features/datasets/contexts/DatasetCompareFieldsProvider";
 import { api } from "@/src/utils/api";
-import { formatIntervalSeconds } from "@/src/utils/dates";
+import { formatIntervalSeconds } from "@/src/utils/dates.pure";
 import { cn } from "@/src/utils/tailwind";
 import { ClockIcon, ListTree } from "@langfuse/icons";
-import { usdFormatter } from "@/src/utils/numbers";
+import { usdFormatter } from "@/src/utils/numbers.pure";
 import { type EnrichedDatasetRunItem } from "@langfuse/shared/src/server";
 import type { ScoreColumn } from "@/src/features/scores/types";
 import { ScoreRow } from "@/src/features/scores/components/ScoreRow";

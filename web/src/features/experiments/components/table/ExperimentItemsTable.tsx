@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useExperimentResultsState } from "@/src/features/experiments/hooks/useExperimentResultsState";
 import { buildExperimentFilterContextId } from "@/src/features/experiments/lib/experiment-filter-context";
 import { DataTableToolbar } from "@/src/components/table/data-table-toolbar";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { DataTableControlsProvider } from "@/src/components/table/data-table-controls";
 import { ExperimentFilterSidebar } from "../filters/ExperimentFilterSidebar";
 import { SearchableTableFilterLayout } from "@/src/components/table/resizable-filter-layout";
@@ -49,8 +49,8 @@ import {
 } from "@/src/components/table/data-table-row-height-switch";
 import { default as useColumnOrder } from "@/src/features/column-visibility/hooks/useColumnOrder";
 import { default as useColumnVisibility } from "@/src/features/column-visibility/hooks/useColumnVisibility";
-import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
-import { usdFormatter, latencyFormatter } from "@/src/utils/numbers";
+import { buildLocalIsoDatePresentation } from "@/src/utils/dates.pure";
+import { usdFormatter, latencyFormatter } from "@/src/utils/numbers.pure";
 import { type RowSelectionState } from "@tanstack/react-table";
 import { createIOTableColumn } from "@/src/components/design-system/table/columns/createIOTableColumn";
 import { usePeekNavigation } from "@/src/components/table/peek/hooks/usePeekNavigation";
@@ -73,9 +73,9 @@ import {
   type ExperimentOutputData,
   getExperimentColorStyles,
 } from "./types";
-import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue";
+import { EmptyValue } from "@/src/components/design-system/table/components/EmptyValue/EmptyValue.pure";
 import { ConnectedIOTableCell } from "@/src/components/table/ConnectedIOTableCell";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { type DataTablePeekViewProps } from "@/src/components/table/peek";
 import { cn } from "@/src/utils/tailwind";
 import {

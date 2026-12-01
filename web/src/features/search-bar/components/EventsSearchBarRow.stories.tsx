@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { useState } from "react";
 import { useStore } from "zustand";
 import { type Session } from "next-auth";
@@ -10,7 +11,7 @@ import { PostHog } from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { type AppRouter } from "@/src/server/api/root";
 import { type RouterInputs } from "@/src/utils/api";
 import { type AiFilterResult } from "../lib/ai-filter-result";

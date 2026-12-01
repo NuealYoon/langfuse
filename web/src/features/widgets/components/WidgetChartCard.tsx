@@ -1,7 +1,7 @@
 import { type ComponentProps } from "react";
 import { usePreparedWidgetChart } from "./usePreparedWidgetChart";
 import { isChartDataEmpty } from "@/src/features/widgets/chart-library/isChartDataEmpty";
-import { DataCard } from "@/src/components/design-system/DataCard/DataCard";
+import { DataCard } from "@/src/components/design-system/DataCard/DataCard.pure";
 import { type ChartProps } from "../chart-library/chart-props";
 import { type DashboardWidgetChartType } from "@langfuse/shared/src/db";
 import { type OrderByState } from "@langfuse/shared";

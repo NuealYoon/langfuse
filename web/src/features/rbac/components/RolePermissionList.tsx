@@ -6,7 +6,7 @@ import {
   type SystemRolePolicy,
 } from "@langfuse/shared/rbac";
 import { type SystemRole } from "@langfuse/shared/src/db";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { cn } from "@/src/utils/tailwind";
 
 const resourceKindLabels: Record<ResourceKind, string> = {

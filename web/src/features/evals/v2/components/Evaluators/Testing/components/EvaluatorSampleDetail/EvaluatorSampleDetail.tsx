@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "@langfuse/icons";
 import { TopicsTargetObject } from "@langfuse/shared";
 import { StringParam, useQueryParam } from "use-query-params";
 
-import { Callout } from "@/src/components/design-system/Callout/Callout";
+import { Callout } from "@/src/components/design-system/Callout/Callout.pure";
 import { Button } from "@/src/components/ui/button";
 import { useTraceSampleTranscript } from "@/src/features/evals/v2/hooks/useEvaluatorTraceSample";
 import type { SampleObservation } from "@/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/SampleObservationSelectorBase";

@@ -3,9 +3,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 import { GatewaySpendBudgetField } from "@/src/features/ai-gateway/components/GatewaySpendBudgetField/GatewaySpendBudgetField";
 import {
   toGatewaySpendBudgetFormValue,

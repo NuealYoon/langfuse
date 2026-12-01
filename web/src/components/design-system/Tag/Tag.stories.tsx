@@ -3,7 +3,7 @@ import React from "react";
 import { fn } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Tag } from "./Tag";
+import { Tag } from "./Tag.pure";
 
 const meta = preview.meta({
   component: Tag,

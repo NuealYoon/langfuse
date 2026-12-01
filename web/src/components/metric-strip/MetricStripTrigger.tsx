@@ -1,6 +1,6 @@
 import { forwardRef, useRef } from "react";
 import type * as React from "react";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { cn } from "@/src/utils/tailwind";
 
 /**

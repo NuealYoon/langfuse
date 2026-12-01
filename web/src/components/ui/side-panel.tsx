@@ -7,8 +7,8 @@ import {
   PanelRightOpen,
   PanelRightClose,
 } from "@langfuse/icons";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { SubHeader } from "@/src/components/layouts/header";
 import { cn } from "@/src/utils/tailwind";
 import {

@@ -1,6 +1,6 @@
 import React from "react";
 import preview from "../../../../.storybook/preview";
-import { LangfuseIcon } from "./LangfuseIcon";
+import { LangfuseIcon } from "./LangfuseIcon.pure";
 
 type ComponentProps = React.ComponentProps<typeof LangfuseIcon>;
 type Size = NonNullable<ComponentProps["size"]>;

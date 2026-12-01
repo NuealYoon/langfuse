@@ -2,7 +2,7 @@
 import {
   DataCard,
   type DataCardActions,
-} from "@/src/components/design-system/DataCard/DataCard";
+} from "@/src/components/design-system/DataCard/DataCard.pure";
 import {
   type ScoreDataTypeType,
   type ScoreSourceType,
@@ -10,7 +10,7 @@ import {
 } from "@langfuse/shared";
 import { type ViewVersion } from "@langfuse/shared/query";
 import { api } from "@/src/utils/api";
-import { compactNumberFormatter } from "@/src/utils/numbers";
+import { compactNumberFormatter } from "@/src/utils/numbers.pure";
 import { cn } from "@/src/utils/tailwind";
 import { createTracesTimeFilter } from "@/src/features/dashboard/lib/dashboard-utils";
 import { getScoreDataTypeIcon } from "@/src/features/scores/lib/scoreColumns";

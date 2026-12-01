@@ -1,6 +1,6 @@
 import { type ComponentProps } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { JSONView } from "@/src/components/ui/CodeJsonViewer";
 import {
   InternalTranscriptDialogController,

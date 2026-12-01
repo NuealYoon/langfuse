@@ -1,9 +1,9 @@
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 
-import { ConfirmationDialogController } from "./ConfirmationDialogController";
+import { ConfirmationDialogController } from "./ConfirmationDialogController.pure";
 
 const meta = preview.meta({
   component: ConfirmationDialogController,

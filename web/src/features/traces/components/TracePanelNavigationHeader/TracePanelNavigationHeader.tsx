@@ -17,10 +17,10 @@ import { useTraceData } from "@/src/features/traces/contexts/TraceDataProvider";
 import { useTraceGraphData } from "@/src/features/traces/contexts/TraceGraphDataProvider";
 import { useTracePresentation } from "@/src/features/traces/contexts/TracePresentationProvider";
 import { type GraphUnavailableReason } from "@/src/features/traces/fns/graphAvailability";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { Command, CommandInput } from "@/src/components/ui/command";
 import { Button } from "@/src/components/ui/button";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import {
   ChevronDown,
   FoldVertical,
@@ -48,7 +48,7 @@ import { TracePanelNavigationButton } from "./components/TracePanelNavigationBut
 import { useDesktopLayoutContextOptional } from "../TraceLayoutDesktop";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { useTraceAnalyticsDimensions } from "@/src/features/traces/hooks/useTraceAnalyticsDimensions";
-import { useElementSize } from "@/src/hooks/useElementSize";
+import { useElementSize } from "@/src/hooks/useElementSize.pure";
 
 interface TracePanelNavigationHeaderProps {
   isPanelCollapsed: boolean;

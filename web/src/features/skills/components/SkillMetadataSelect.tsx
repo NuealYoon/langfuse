@@ -3,8 +3,11 @@ import { useId, useMemo, useState } from "react";
 import { CircleCheckIcon, CircleIcon, Plus, TagIcon, X } from "@langfuse/icons";
 import { PromptLabelSchema, SKILL_LATEST_LABEL } from "@langfuse/shared";
 import { toPromptLabelListItems } from "@/src/features/prompts/utils";
-import { LabelList } from "@/src/components/design-system/LabelList/LabelList";
-import { Badge, BadgeShell } from "@/src/components/design-system/Badge/Badge";
+import { LabelList } from "@/src/components/design-system/LabelList/LabelList.pure";
+import {
+  Badge,
+  BadgeShell,
+} from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { PopoverController } from "@/src/components/ui/popover";

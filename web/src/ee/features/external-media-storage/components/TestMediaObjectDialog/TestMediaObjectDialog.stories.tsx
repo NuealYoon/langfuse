@@ -1,7 +1,8 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "../../../../../../.storybook/preview";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 
 import { TestMediaObjectDialog } from "./TestMediaObjectDialog";
 

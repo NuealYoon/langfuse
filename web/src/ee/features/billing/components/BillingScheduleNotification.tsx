@@ -1,6 +1,6 @@
 // Langfuse Cloud only
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import type { UseBillingInformationResult } from "./useBillingInformation";
 
 type BillingScheduleNotificationProps =

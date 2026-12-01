@@ -1,5 +1,5 @@
 import preview from "../../../../.storybook/preview";
-import { Progress } from "./Progress";
+import { Progress } from "./Progress.pure";
 
 const meta = preview.meta({
   component: Progress,

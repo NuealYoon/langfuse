@@ -1,5 +1,5 @@
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
-import { TagShell } from "@/src/components/design-system/Tag/Tag";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { TagShell } from "@/src/components/design-system/Tag/Tag.pure";
 
 const descriptionBySubject = {
   key: "This key has no budget of its own, so the organization's default key budget applies. Set a budget on the key to replace it.",

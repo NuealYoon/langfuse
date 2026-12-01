@@ -6,7 +6,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import type { ComponentProps, ReactNode } from "react";
-import type { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import type { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 
 import { UserFeaturePreviewsControl } from "./UserFeaturePreviewsControl";
 import { userFeaturePreviewFlags } from "../available-flags";
@@ -56,7 +56,7 @@ vi.mock("@/src/components/ui/popover", () => ({
   ),
 }));
 
-vi.mock("@/src/components/design-system/HoverCard/HoverCard", () => ({
+vi.mock("@/src/components/design-system/HoverCard/HoverCard.pure", () => ({
   HoverCard: ({ children, content }: ComponentProps<typeof HoverCard>) => (
     <>
       {children({ getTriggerProps: () => ({}) })}
@@ -65,7 +65,7 @@ vi.mock("@/src/components/design-system/HoverCard/HoverCard", () => ({
   ),
 }));
 
-vi.mock("@/src/components/design-system/Switch/Switch", () => ({
+vi.mock("@/src/components/design-system/Switch/Switch.pure", () => ({
   Switch: ({
     checked,
     disabled,

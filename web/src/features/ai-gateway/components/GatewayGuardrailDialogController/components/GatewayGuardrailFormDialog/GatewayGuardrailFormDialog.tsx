@@ -17,20 +17,20 @@ import { z } from "zod";
 import {
   AsyncMultiSelectTagInput,
   type MultiSelectTagOption,
-} from "@/src/components/design-system/AsyncMultiSelectTagInput/AsyncMultiSelectTagInput";
+} from "@/src/components/design-system/AsyncMultiSelectTagInput/AsyncMultiSelectTagInput.pure";
 import {
   Banner,
   type BannerAction,
-} from "@/src/components/design-system/Banner/Banner";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { FormField } from "@/src/components/design-system/FormField/FormField";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { TextLink } from "@/src/components/design-system/TextLink/TextLink";
+} from "@/src/components/design-system/Banner/Banner.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { CustomTooltip } from "@/src/components/design-system/CustomTooltip/CustomTooltip.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { FormField } from "@/src/components/design-system/FormField/FormField.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { PasswordInput } from "@/src/components/design-system/PasswordInput/PasswordInput.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { TextLink } from "@/src/components/design-system/TextLink/TextLink.pure";
 import type { AsyncAutocompleteOption } from "@/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput";
 import type { RevealableExternalId } from "@/src/ee/features/storage-role-auth/components/types";
 import {

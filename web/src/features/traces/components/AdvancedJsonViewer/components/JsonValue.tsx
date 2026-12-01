@@ -12,8 +12,8 @@ import {
   COMMENT_HIGHLIGHT_COLOR,
 } from "../utils/highlightText";
 import { TruncatedString } from "./TruncatedString";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
-import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
+import { classifyMediaValue } from "@/src/components/ui/media/mediaUtils.pure";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 
 export function JsonValue({

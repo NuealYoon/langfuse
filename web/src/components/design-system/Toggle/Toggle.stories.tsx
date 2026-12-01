@@ -1,7 +1,7 @@
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { Toggle } from "./Toggle";
+import { Toggle } from "./Toggle.pure";
 
 const meta = preview.meta({
   component: Toggle,

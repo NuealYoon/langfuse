@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
-import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput";
+import { SearchInput } from "@/src/components/design-system/SearchInput/SearchInput.pure";
 import { getScoreDataTypeIcon } from "@/src/features/scores/lib/scoreColumns";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Metric } from "@/src/components/design-system/Metric/Metric";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
 import { type ScoreConfigDomain } from "@langfuse/shared";
 
 type ScoreField = Pick<

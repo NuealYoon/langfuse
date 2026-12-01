@@ -1,4 +1,4 @@
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 /** The gateway enforces no spend limits while ingestion records nothing. */
 export function IngestionSpendLimitsAlert() {

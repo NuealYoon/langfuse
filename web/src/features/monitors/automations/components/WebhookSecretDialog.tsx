@@ -1,5 +1,5 @@
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Form } from "@/src/components/design-system/Form/Form";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
 
 /** WebhookSecretDialog shows a just-created webhook automation's signing secret, which is never shown again. */
 export function WebhookSecretDialog({

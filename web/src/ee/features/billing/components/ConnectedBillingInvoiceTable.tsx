@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { type PaginationBarState } from "@/src/components/design-system/PaginationBar/PaginationBar";
+import { type PaginationBarState } from "@/src/components/design-system/PaginationBar/PaginationBar.pure";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import { api } from "@/src/utils/api";
 import { useBillingInformation } from "./useBillingInformation";

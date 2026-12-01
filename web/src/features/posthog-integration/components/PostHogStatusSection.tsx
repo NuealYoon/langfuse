@@ -1,5 +1,5 @@
 import Header from "@/src/components/layouts/header";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { type RouterOutputs } from "@/src/utils/api";
 
 type PostHogIntegrationConfig = NonNullable<

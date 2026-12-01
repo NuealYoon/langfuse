@@ -3,8 +3,8 @@
 
 import { useWatch } from "react-hook-form";
 import { Info, SquareArrowOutUpRight } from "@langfuse/icons";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 import {
   FormControl,
   FormDescription,

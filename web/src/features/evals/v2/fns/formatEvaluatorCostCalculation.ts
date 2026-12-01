@@ -1,5 +1,5 @@
 import { type EvalTemplateType, EvalTemplateTypeEnum } from "@langfuse/shared";
-import { numberFormatter, usdFormatter } from "@/src/utils/numbers";
+import { numberFormatter, usdFormatter } from "@/src/utils/numbers.pure";
 
 export function formatEvaluatorCostCalculation({
   matchingObservations,

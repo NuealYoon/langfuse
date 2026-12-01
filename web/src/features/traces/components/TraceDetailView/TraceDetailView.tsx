@@ -5,8 +5,8 @@
 import { type TraceDomain, type ScoreDomain } from "@langfuse/shared";
 import { type ObservationReturnTypeWithMetadata } from "@/src/server/api/routers/traces";
 import { type WithStringifiedMetadata } from "@/src/utils/clientSideDomainTypes";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { useCallback, useMemo, useState } from "react";
 import { cn } from "@/src/utils/tailwind";
 import { IO_STICKY_HEADERS_CLASS } from "@/src/features/traces/constants/ioSectionClasses";
@@ -18,7 +18,7 @@ import { useCommentedPaths } from "@/src/features/comments/hooks/useCommentedPat
 import { useRouter } from "next/router";
 import { useRefreshTraceScores } from "@/src/features/traces/hooks/useRefreshTraceScores";
 import { api } from "@/src/utils/api";
-import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard";
+import { HoverCard } from "@/src/components/design-system/HoverCard/HoverCard.pure";
 
 // Preview tab components
 import { IOPreview } from "@/src/features/traces/components/IOPreview/IOPreview";

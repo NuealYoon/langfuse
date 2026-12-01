@@ -1,6 +1,6 @@
 import { Braces, ListFilter } from "@langfuse/icons";
 
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import type { EvaluatorFilterExperience } from "@/src/features/evals/v2/types/evaluatorFilterExperience";
 
 export function FilterModeToggle({

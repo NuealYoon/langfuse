@@ -1,8 +1,8 @@
 import preview from "../../../../../.storybook/preview";
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
 
-import { HorizontalBarChart } from "./HorizontalBarChart";
-import { chartFillColors } from "../constants";
+import { HorizontalBarChart } from "./HorizontalBarChart.pure";
+import { chartFillColors } from "../constants.pure";
 
 const meta = preview.meta({
   component: HorizontalBarChart,

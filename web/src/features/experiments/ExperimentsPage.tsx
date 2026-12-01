@@ -16,7 +16,7 @@ import { api } from "@/src/utils/api";
 import { FlaskConical } from "@langfuse/icons";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 export default function ExperimentsPage() {
   const router = useRouter();

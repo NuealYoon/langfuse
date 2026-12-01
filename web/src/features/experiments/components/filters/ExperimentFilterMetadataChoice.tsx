@@ -1,6 +1,6 @@
 import { type ComponentProps } from "react";
 import { type FilterState } from "@langfuse/shared";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { PopoverController } from "@/src/components/ui/popover";
 import { ExperimentFilterChoiceLabel } from "./ExperimentFilterChoiceLabel";
 import { ExperimentFilterMetadataPopup } from "./ExperimentFilterMetadataPopup";

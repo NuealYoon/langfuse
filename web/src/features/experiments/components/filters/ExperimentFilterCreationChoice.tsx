@@ -1,4 +1,4 @@
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { ExperimentFilterChoiceLabel } from "./ExperimentFilterChoiceLabel";
 import { type ExperimentFilterCreationChoice as CreationChoice } from "./experimentFilterCreationChoices";
 

@@ -1,5 +1,5 @@
 import preview from "../../../../.storybook/preview";
-import { LabelList } from "./LabelList";
+import { LabelList } from "./LabelList.pure";
 
 const meta = preview.meta({
   component: LabelList,

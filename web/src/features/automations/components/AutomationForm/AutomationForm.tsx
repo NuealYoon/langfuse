@@ -5,15 +5,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/components/ui/card";
-import { Form } from "@/src/components/design-system/Form/Form";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Form } from "@/src/components/design-system/Form/Form.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { Separator } from "@/src/components/ui/separator";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import type { ComponentProps, ReactNode } from "react";
 import type { Control } from "react-hook-form";
 import { TriggerEventSource, type ActionTypes } from "@langfuse/shared";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { InlineFilterBuilder } from "@/src/features/filters/components/filter-builder";
 import { MultiSelect } from "@/src/features/filters/components/MultiSelect";
 import { actionTypeLabel } from "@/src/features/automations/actionTypeLabels";

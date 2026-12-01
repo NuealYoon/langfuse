@@ -11,9 +11,9 @@ import {
 } from "@/src/features/sessions/sessionMetadataJsonPath";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { Input } from "@/src/components/ui/input";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import { Label } from "@/src/components/ui/label";
-import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController";
+import { FloatingController } from "@/src/components/design-system/FloatingController/FloatingController.pure";
 
 function resolveAgainstSource(
   source: FirstVisibleObservationMetadataState,

@@ -21,7 +21,7 @@ import { usePreparedWidgetChart } from "./usePreparedWidgetChart";
 import {
   VisualizationFrame,
   type Visualization,
-} from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame";
+} from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame.pure";
 import { isChartDataEmpty } from "@/src/features/widgets/chart-library/isChartDataEmpty";
 import {
   type FormatMetricOptions,
@@ -33,7 +33,7 @@ import {
   getWidgetMissingBucketValue,
   type WidgetChartConfig,
 } from "@/src/features/widgets/utils";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";
 import { cn } from "@/src/utils/tailwind";
 import { getWidgetChartQueryState } from "../fns/getWidgetChartQueryState";

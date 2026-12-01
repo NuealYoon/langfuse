@@ -1,8 +1,8 @@
 import { type ComponentProps, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
-import { TabBar } from "./TabBar";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
+import { TabBar } from "./TabBar.pure";
 const onUnpin = fn();
 const onDiscard = fn();
 

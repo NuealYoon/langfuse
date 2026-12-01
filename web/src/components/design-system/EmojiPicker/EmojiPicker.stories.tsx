@@ -2,7 +2,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
 
-import { EmojiPicker } from "./EmojiPicker";
+import { EmojiPicker } from "./EmojiPicker.pure";
 
 function clipRootOf(node: Element | null) {
   let current = node?.parentElement ?? null;

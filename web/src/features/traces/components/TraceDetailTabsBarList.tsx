@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 
-import { SkeletonText } from "@/src/components/design-system/SkeletonText/SkeletonText";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { SkeletonText } from "@/src/components/design-system/SkeletonText/SkeletonText.pure";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 
 import type { DetailTab } from "../contexts/SelectionProvider";
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Separator } from "@/src/components/ui/separator";
-import { numberFormatter } from "@/src/utils/numbers";
+import { numberFormatter } from "@/src/utils/numbers.pure";
 
 export type LevelCount = {
   level: string;

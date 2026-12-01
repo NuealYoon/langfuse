@@ -3,10 +3,10 @@ import { useState } from "react";
 import preview from "../../../../.storybook/preview";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-import { Table } from "./Table";
-import { createBadgeTableColumn } from "./columns/createBadgeTableColumn";
-import { createDateTableColumn } from "./columns/createDateTableColumn";
-import { createTextTableColumn } from "./columns/createTextTableColumn";
+import { Table } from "./Table.pure";
+import { createBadgeTableColumn } from "./columns/createBadgeTableColumn.pure";
+import { createDateTableColumn } from "./columns/createDateTableColumn.pure";
+import { createTextTableColumn } from "./columns/createTextTableColumn.pure";
 
 type Row = {
   createdAt: Date;

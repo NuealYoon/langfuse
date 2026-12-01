@@ -1,6 +1,6 @@
 import { type ObservationLevelType } from "@langfuse/shared";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 
 type DisplayedObservationLevel = Exclude<ObservationLevelType, "DEFAULT">;
 

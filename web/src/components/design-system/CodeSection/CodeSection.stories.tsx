@@ -3,7 +3,7 @@ import { SquareArrowOutUpRight, RefreshCw } from "@langfuse/icons";
 import { expect, userEvent, within } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { CodeSection } from "./CodeSection";
+import { CodeSection } from "./CodeSection.pure";
 
 type Variant = NonNullable<React.ComponentProps<typeof CodeSection>["variant"]>;
 

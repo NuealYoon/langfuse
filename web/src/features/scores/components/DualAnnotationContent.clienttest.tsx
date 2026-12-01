@@ -17,7 +17,7 @@ import type {
   ScoreDomain,
 } from "@langfuse/shared";
 import type HeaderComponent from "@/src/components/layouts/header";
-import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+import { LayerProvider } from "@/src/context/LayerContext/LayerContext.pure";
 import {
   ScoreCacheProvider,
   useScoreCache,

@@ -1,9 +1,9 @@
 import { useId, useState, type ReactNode } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
-import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { RadioGroup } from "@/src/components/design-system/RadioGroup/RadioGroup.pure";
 import { isPromptExportLimitFailure } from "@/src/features/prompts/fns/promptExportLimit";
 import { showToast } from "@/src/features/notifications/showToast";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";

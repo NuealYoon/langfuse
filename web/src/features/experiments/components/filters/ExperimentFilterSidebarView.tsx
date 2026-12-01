@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
 import { type FilterState } from "@langfuse/shared";
 import { Filter, PanelLeftClose } from "@langfuse/icons";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Checkbox } from "@/src/components/design-system/Checkbox/Checkbox.pure";
 import { cn } from "@/src/utils/tailwind";
 import { AvailableExperimentFilters } from "./AvailableExperimentFilters";
 import { ExperimentFilterAddButton } from "./ExperimentFilterAddButton";

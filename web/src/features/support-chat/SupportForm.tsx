@@ -19,7 +19,7 @@ import {
 
 import { reportNonTrpcError } from "@/src/utils/api";
 
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   Form,
@@ -30,14 +30,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/src/components/ui/form";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 import { Textarea } from "@/src/components/ui/textarea";
 import { useEffect, useState } from "react";
 
-import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone";
+import { Dropzone } from "@/src/components/design-system/Dropzone/Dropzone.pure";
 import { Trash2 } from "@langfuse/icons";
 import { PYLON_MAX_FILE_SIZE_BYTES } from "./pylon/pylonConstants";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 
 /** Make RHF generics match the resolver (Zod defaults => input can be undefined) */
 type SupportFormInput = z.input<typeof SupportFormSchema>;

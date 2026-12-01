@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Hash } from "@langfuse/icons";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { AsyncSelectInput } from "./AsyncSelectInput";
+import { AsyncSelectInput } from "./AsyncSelectInput.pure";
 
 const meta = preview.meta({ component: AsyncSelectInput });
 

@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 /* eslint-disable @repo/storybook-play-no-implementation-detail-assertions */
 import { useState, type ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";

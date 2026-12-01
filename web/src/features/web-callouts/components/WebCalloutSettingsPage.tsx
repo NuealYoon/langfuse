@@ -7,8 +7,8 @@ import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Button } from "@/src/components/ui/button";
 import {
   DialogBody,
@@ -28,8 +28,8 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { Input } from "@/src/components/ui/input";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { areDestinationUrlsEquivalent } from "@/src/features/automations/destinationUrl";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import {

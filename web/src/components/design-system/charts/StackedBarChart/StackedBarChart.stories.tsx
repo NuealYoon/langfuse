@@ -1,7 +1,7 @@
 import preview from "../../../../../.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { StackedBarChart } from "./StackedBarChart";
+import { StackedBarChart } from "./StackedBarChart.pure";
 
 const meta = preview.meta({
   component: StackedBarChart,

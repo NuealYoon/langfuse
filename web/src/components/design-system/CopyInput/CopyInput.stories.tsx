@@ -2,14 +2,14 @@ import { type ComponentProps } from "react";
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
 
 import preview from "@/.storybook/preview";
-import { useCopyToClipboard } from "@/src/hooks/useCopyToClipboard";
-import { CopyInput } from "./CopyInput";
+import { useCopyFeedback } from "@/src/hooks/useCopyFeedback.pure";
+import { CopyInput } from "./CopyInput.pure";
 
 const meta = preview.meta({
   render: function Render(
     args: Omit<ComponentProps<typeof CopyInput>, "clipboard">,
   ) {
-    const clipboard = useCopyToClipboard();
+    const clipboard = useCopyFeedback();
     return <CopyInput {...args} clipboard={clipboard} />;
   },
 });

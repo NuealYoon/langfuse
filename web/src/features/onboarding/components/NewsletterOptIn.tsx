@@ -3,14 +3,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Info } from "@langfuse/icons";
 import { type ReactNode, useState } from "react";
 import { z } from "zod";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard";
-import { createForm } from "@/src/components/design-system/factories/createForm";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { ControlledHoverCard } from "@/src/components/design-system/ControlledHoverCard/ControlledHoverCard.pure";
+import { createForm } from "@/src/components/design-system/factories/createForm.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { LangfuseWordmark } from "@/src/components/design-system/LangfuseWordmark/LangfuseWordmark";
-import { Metric } from "@/src/components/design-system/Metric/Metric";
-import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
+import { Metric } from "@/src/components/design-system/Metric/Metric.pure";
+import { Spinner } from "@/src/components/design-system/Spinner/Spinner.pure";
 import { useWatchedPromiseCallback } from "@/src/hooks/useWatchedPromiseCallback";
 import {
   getNewsletterFallbackLinks,

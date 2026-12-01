@@ -3,7 +3,7 @@ import {
   filterAndValidateDbScoreList,
   parseJsonIfString,
 } from "@langfuse/shared";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
 import { JsonSkeleton } from "@/src/components/ui/CodeJsonViewer";
 import { getMostRecentCorrection } from "@/src/features/corrections/utils/getMostRecentCorrection";
 import { type EventSessionTrace } from "@/src/features/sessions/sessionDetailPageTypes";

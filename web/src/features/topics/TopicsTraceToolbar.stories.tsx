@@ -1,3 +1,4 @@
+/* eslint-disable boundaries/dependencies -- Legacy story; migrate its runtime imports to pure modules before removing this exception. */
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import { useState, type ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -7,7 +8,7 @@ import {
 } from "use-query-params";
 import preview from "../../../.storybook/preview";
 import { DataTable } from "@/src/components/table/data-table";
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { TopicsTraceToolbar } from "./TopicsTraceToolbar";
 import { filterTopicTraces } from "./topic-trace-filters";
 import { useTopicTraceFilters } from "./useTopicTraceFilters";

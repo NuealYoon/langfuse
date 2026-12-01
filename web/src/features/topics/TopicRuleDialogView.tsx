@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import type { FilterState } from "@langfuse/shared";
 import type { TopicFacet } from "@langfuse/shared/topics";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import { TopicTraceFilterSection } from "./TopicTraceFilterSection";
 import type { TopicTraceFilterModel } from "./useTopicTraceFilter";
 import { TopicSliceFields } from "./TopicSliceFields";

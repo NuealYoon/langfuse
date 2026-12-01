@@ -4,7 +4,7 @@ import { Link2, Plus, Unlink } from "@langfuse/icons";
 import { useRouter } from "next/router";
 import { useState, type ComponentProps } from "react";
 import { useDebounce } from "@/src/hooks/useDebounce";
-import { Badge } from "@/src/components/design-system/Badge/Badge";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
 import { Button } from "@/src/components/ui/button";
 import { PopoverTrigger } from "@/src/components/ui/popover";
 import {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { useVerticalBarChart } from "./useVerticalBarChart";
-import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame";
+import { VisualizationFrame } from "@/src/components/design-system/charts/internal/VisualizationFrame/VisualizationFrame.pure";
 
 function CompactBarChart() {
   const { visualization } = useVerticalBarChart({

@@ -1,8 +1,8 @@
 import { fn } from "storybook/test";
 import preview from "../../../../../.storybook/preview";
 
-import { Table } from "@/src/components/design-system/table/Table";
-import { createButtonTableColumn } from "./createButtonTableColumn";
+import { Table } from "@/src/components/design-system/table/Table.pure";
+import { createButtonTableColumn } from "./createButtonTableColumn.pure";
 
 const onVerify = fn();
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SquareArrowOutUpRight } from "@langfuse/icons";
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import Link from "next/link";
 
 type ValidationError = {

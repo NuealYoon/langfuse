@@ -1,5 +1,5 @@
 /* eslint-disable @repo/no-style-props */
-import { Tabs } from "@/src/components/design-system/Tabs/Tabs";
+import { Tabs } from "@/src/components/design-system/Tabs/Tabs.pure";
 import { cn } from "@/src/utils/tailwind";
 import { useRouter } from "next/router";
 import { type ParsedUrlQuery } from "querystring";

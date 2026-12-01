@@ -12,7 +12,7 @@ import {
 } from "@/src/components/ui/form";
 import { Input } from "@/src/components/ui/input";
 import { organizationFormSchema } from "@/src/features/organizations/utils/organizationNameSchema";
-import { Switch } from "@/src/components/design-system/Switch/Switch";
+import { Switch } from "@/src/components/design-system/Switch/Switch.pure";
 import { SquareArrowOutUpRight } from "@langfuse/icons";
 
 export const NewOrganizationForm = ({

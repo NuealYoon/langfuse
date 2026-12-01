@@ -37,17 +37,17 @@ import {
   type Resolver,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
 import { Label } from "@/src/components/ui/label";
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 
 import { type z } from "zod";
 
 import { useReadPath } from "@/src/features/events/hooks/useReadPath";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { FormField } from "@/src/components/design-system/FormField/FormField";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { FormField } from "@/src/components/design-system/FormField/FormField.pure";
 import startCase from "lodash/startCase";
-import { DateRangeInput } from "@/src/components/design-system/DateRangeInput/DateRangeInput";
+import { DateRangeInput } from "@/src/components/design-system/DateRangeInput/DateRangeInput.pure";
 import { useEntitlementLimit } from "@/src/features/entitlements/hooks";
 import { addMinutes } from "date-fns";
 import { MetricsFilterBuilder } from "@/src/features/metrics/components/MetricsFilterBuilder";
@@ -65,7 +65,7 @@ import { Button } from "@/src/components/ui/button";
 import { type DashboardWidgetChartType } from "@langfuse/shared/src/db";
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
 import { type FilterState } from "@langfuse/shared";
-import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils";
+import { isTimeSeriesChart } from "@/src/features/widgets/chart-library/utils.pure";
 import { Plus, X, Sparkles, type IconComponent } from "@langfuse/icons";
 import { dashboardWidgetChartTypeIcons } from "@/src/features/widgets/chart-library/chartTypeIcons";
 import {

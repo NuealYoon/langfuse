@@ -1,4 +1,4 @@
-import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput";
+import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput.pure";
 import type { ApiFormat } from "@/src/features/ai-gateway/fns/getGatewayModelApiFormats";
 
 export type ApiFormatFilterProps = {

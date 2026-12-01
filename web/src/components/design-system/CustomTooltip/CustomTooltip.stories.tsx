@@ -1,5 +1,5 @@
 import preview from "../../../../.storybook/preview";
-import { CustomTooltip } from "./CustomTooltip";
+import { CustomTooltip } from "./CustomTooltip.pure";
 
 const meta = preview.meta({
   component: CustomTooltip,

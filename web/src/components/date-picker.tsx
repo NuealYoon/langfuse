@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import { Calendar as CalendarIcon, X } from "@langfuse/icons";
-import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator";
+import { DropdownIndicator } from "@/src/components/design-system/DropdownIndicator/DropdownIndicator.pure";
 import { addMinutes, format } from "date-fns";
 import { Button } from "@/src/components/ui/button";
 import { Calendar } from "@/src/components/ui/Calendar";
@@ -16,7 +16,7 @@ import {
 import { cn } from "@/src/utils/tailwind";
 import { type DateRange as RDPDateRange } from "react-day-picker";
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { setBeginningOfDay, setEndOfDay } from "@/src/utils/dates";
+import { setBeginningOfDay, setEndOfDay } from "@/src/utils/dates.pure";
 import { TimePicker } from "@/src/components/ui/TimePicker";
 import {
   TIME_RANGES,

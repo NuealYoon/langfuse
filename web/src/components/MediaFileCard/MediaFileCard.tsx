@@ -5,7 +5,7 @@ import {
   Volume2,
   type IconComponent,
 } from "@langfuse/icons";
-import { getMappedMediaLabel } from "@/src/fns/getMappedMediaLabel";
+import { getMappedMediaLabel } from "@/src/fns/getMappedMediaLabel.pure";
 
 export type MediaFileCardProps = {
   contentType: string;

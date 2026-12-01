@@ -1,8 +1,8 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { Button } from "@/src/components/ui/button";
-import { Input } from "@/src/components/design-system/Input/Input";
-import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput";
-import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
+import { SelectInput } from "@/src/components/design-system/SelectInput/SelectInput.pure";
+import { MultiSelectInput } from "@/src/components/design-system/MultiSelectInput/MultiSelectInput.pure";
 import {
   Popover,
   PopoverAnchor,

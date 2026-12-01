@@ -1,7 +1,7 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../../.storybook/preview";
-import { FeatureReleaseStatus } from "./FeatureReleaseStatus";
+import { FeatureReleaseStatus } from "./FeatureReleaseStatus.pure";
 
 const meta = preview.meta({
   component: FeatureReleaseStatus,

@@ -8,7 +8,7 @@ import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
 import {
   classifyMediaValue,
   splitStringByMediaReferences,
-} from "@/src/components/ui/media/mediaUtils";
+} from "@/src/components/ui/media/mediaUtils.pure";
 import type {
   ActiveVariableMapping,
   VariableFieldState,

@@ -1,6 +1,6 @@
 import { Globe, Link, Share2 } from "@langfuse/icons";
 
-import { type DropdownMenuItemDefinition } from "@/src/components/design-system/DropdownMenu/DropdownMenu";
+import { type DropdownMenuItemDefinition } from "@/src/components/design-system/DropdownMenu/DropdownMenu.pure";
 import {
   getShareUrl,
   usePublishObject,

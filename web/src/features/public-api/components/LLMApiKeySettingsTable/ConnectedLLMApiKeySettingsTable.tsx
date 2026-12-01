@@ -3,7 +3,7 @@ import { StringParam, useQueryParam, useQueryParams } from "use-query-params";
 import { z } from "zod";
 import { LLMAdapter } from "@langfuse/shared";
 
-import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController";
+import { ConfirmationDialogController } from "@/src/components/design-system/ConfirmationDialogController/ConfirmationDialogController.pure";
 import { type AsyncTableData } from "@/src/components/design-system/table/Table";
 import { CreateLLMApiKeyDialogController } from "@/src/features/public-api/components/CreateLLMApiKeyDialogController";
 import { UpdateLLMApiKeyDialog } from "@/src/features/public-api/components/UpdateLLMApiKeyDialog";

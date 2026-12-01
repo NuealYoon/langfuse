@@ -4,10 +4,10 @@ import { Pencil, PlusIcon, Route, Trash } from "@langfuse/icons";
 import { SiAnthropic, SiOpenai } from "@langfuse/icons/si";
 import { LLMAdapter } from "@langfuse/shared";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip.pure";
 import { type TableProps } from "@/src/components/design-system/table/Table";
-import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn";
+import { createTextTableColumn } from "@/src/components/design-system/table/columns/createTextTableColumn.pure";
 import {
   TableCard,
   type TableCardProps,

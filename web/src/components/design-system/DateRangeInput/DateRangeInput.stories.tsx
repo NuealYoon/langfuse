@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 import preview from "../../../../.storybook/preview";
-import { DateRangeInput } from "./DateRangeInput";
+import { DateRangeInput } from "./DateRangeInput.pure";
 
 const meta = preview.meta({ component: DateRangeInput });
 

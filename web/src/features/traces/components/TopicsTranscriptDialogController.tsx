@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
 
-import { Banner } from "@/src/components/design-system/Banner/Banner";
+import { Banner } from "@/src/components/design-system/Banner/Banner.pure";
 import { Codeblock } from "@/src/components/design-system/Codeblock/Codeblock";
-import { Dialog } from "@/src/components/design-system/Dialog/Dialog";
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { Dialog } from "@/src/components/design-system/Dialog/Dialog.pure";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { useLangfuseV4WriteMode } from "@/src/features/organizations/hooks";
 import { useCanViewTopics } from "@/src/features/topics/topicsAccess";
 import { type TranscriptSource } from "@/src/features/traces/components/InternalTranscriptDialogController";

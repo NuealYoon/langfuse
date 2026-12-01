@@ -2,10 +2,10 @@ import { useState, type ChangeEvent } from "react";
 import { PlusIcon, TrashIcon } from "@langfuse/icons";
 
 import { BaseUrlPicker } from "@/src/components/BaseUrlPicker/BaseUrlPicker";
-import { Button } from "@/src/components/design-system/Button/Button";
-import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle";
-import { IconButton } from "@/src/components/design-system/IconButton/IconButton";
-import { Input } from "@/src/components/design-system/Input/Input";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
+import { ExpandToggle } from "@/src/components/design-system/ExpandToggle/ExpandToggle.pure";
+import { IconButton } from "@/src/components/design-system/IconButton/IconButton.pure";
+import { Input } from "@/src/components/design-system/Input/Input.pure";
 import {
   OPENAI_DATA_RESIDENCY_HINT,
   openAiBaseUrlPresets,

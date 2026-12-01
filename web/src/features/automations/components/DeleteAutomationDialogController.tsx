@@ -1,7 +1,7 @@
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import type * as React from "react";
 
-import { DialogController } from "@/src/components/design-system/DialogController/DialogController";
+import { DialogController } from "@/src/components/design-system/DialogController/DialogController.pure";
 import { api } from "@/src/utils/api";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
 import { DeleteAutomationDialog } from "./DeleteAutomationDialog";

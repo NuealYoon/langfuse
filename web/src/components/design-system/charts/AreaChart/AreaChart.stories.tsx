@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import preview from "../../../../../.storybook/preview";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
-import { AreaChart } from "./AreaChart";
-import { LineChart, type LineChartLegend } from "../LineChart/LineChart";
-import { chartFillColors } from "../constants";
-import { chartColors } from "../__tests__/chartStoryColors";
-import { useAreaChartTimeSeries } from "@/src/features/widgets/chart-library/useAreaChartTimeSeries";
-import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries";
+import { AreaChart } from "./AreaChart.pure";
+import { LineChart, type LineChartLegend } from "../LineChart/LineChart.pure";
+import { chartFillColors } from "../constants.pure";
+import { chartColors } from "../__tests__/chartStoryColors.pure";
+import { useAreaChartTimeSeries } from "@/src/features/widgets/chart-library/useAreaChartTimeSeries.pure";
+import { useLineChartTimeSeries } from "@/src/features/widgets/chart-library/useLineChartTimeSeries.pure";
 
 const series = [
   {

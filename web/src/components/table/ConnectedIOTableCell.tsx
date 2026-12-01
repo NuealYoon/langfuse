@@ -3,7 +3,7 @@ import { memo } from "react";
 import { IOTableCell } from "@/src/components/design-system/table/components/IOTableCell/IOTableCell";
 import { useBoundRowHeightIO } from "@/src/components/table/data-table-row-height-switch";
 import { MediaReferenceTag } from "@/src/components/ui/media/MediaReferenceTag";
-import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils";
+import { type MediaDescriptor } from "@/src/components/ui/media/mediaUtils.pure";
 
 type WithoutMediaRenderer<Props> = Props extends unknown
   ? Omit<Props, "renderMediaReference">

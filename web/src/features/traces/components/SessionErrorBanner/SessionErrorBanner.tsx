@@ -1,4 +1,4 @@
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 
 export function SessionErrorBanner({ onRetry }: { onRetry: () => void }) {
   return (

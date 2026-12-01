@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { Badge } from "@/src/components/design-system/Badge/Badge";
-import { Button } from "@/src/components/design-system/Button/Button";
+import { Badge } from "@/src/components/design-system/Badge/Badge.pure";
+import { Button } from "@/src/components/design-system/Button/Button.pure";
 import type { GatewayEnabledModel } from "@/src/features/ai-gateway/types/gatewayEnabledModel";
 
 const COLLAPSED_COUNT = 8;
