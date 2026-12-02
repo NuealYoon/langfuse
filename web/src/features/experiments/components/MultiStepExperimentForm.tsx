@@ -134,11 +134,11 @@ export const MultiStepExperimentForm = ({
   );
 
   const steps = [
-    { id: "prompt", label: "Prompt & Model" },
-    { id: "dataset", label: "Dataset" },
-    { id: "evaluators", label: "Evaluators" },
-    { id: "details", label: "Experiment run details" },
-    { id: "review", label: "Review" },
+    { id: "prompt", label: "프롬프트와 모델" },
+    { id: "dataset", label: "데이터셋" },
+    { id: "evaluators", label: "평가자" },
+    { id: "details", label: "평가 한 번의 정보" },
+    { id: "review", label: "확인" },
   ];
 
   const hasEvalReadAccess = useHasProjectAccess({
@@ -589,18 +589,17 @@ export const MultiStepExperimentForm = ({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Run Experiment</DialogTitle>
+        <DialogTitle>평가 한 번 돌리기</DialogTitle>
         <DialogDescription>
-          Run an experiment to evaluate prompts and model configurations against
-          a dataset. See{" "}
+          데이터셋으로 프롬프트와 모델 설정을 평가합니다. 더 알아보려면{" "}
           <Link
             href="https://langfuse.com/docs/evaluation/dataset-runs/native-run"
             target="_blank"
             className="underline"
           >
-            documentation
-          </Link>{" "}
-          to learn more.
+            문서
+          </Link>
+          를 보세요.
         </DialogDescription>
       </DialogHeader>
       {enableLegacyNameValidation && (
@@ -716,7 +715,7 @@ export const MultiStepExperimentForm = ({
                   color="default"
                   __rawClassName="mr-2"
                 />
-                Previous
+                이전
               </Button>
 
               <div className="flex gap-2">
@@ -736,7 +735,7 @@ export const MultiStepExperimentForm = ({
                         v2EvaluatorSelection.isUpdating)
                     }
                   >
-                    Next
+                    다음
                     <ChevronRight size="base" __rawClassName="ml-2" />
                   </Button>
                 ) : (
@@ -744,9 +743,7 @@ export const MultiStepExperimentForm = ({
                     type="submit"
                     disabled={!isStepValid("review")}
                     loading={form.formState.isSubmitting}
-                  >
-                    Run Experiment
-                  </Button>
+                  >평가 한 번 돌리기</Button>
                 )}
               </div>
             </div>

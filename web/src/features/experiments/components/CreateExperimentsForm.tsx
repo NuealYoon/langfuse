@@ -134,12 +134,12 @@ export const CreateExperimentsForm = ({
     existingRemoteExperiment.data?.enabled !== false;
   const webhookActionLabel = (() => {
     if (isRemoteExperimentLoading) {
-      return "Loading...";
+      return "불러오는 중...";
     }
     if (hasRemoteExperiment) {
-      return "Run";
+      return "돌리기";
     }
-    return "Configure";
+    return "설정하기";
   })();
 
   if (!hasExperimentWriteAccess) {
@@ -163,18 +163,17 @@ export const CreateExperimentsForm = ({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>Run Experiment</DialogTitle>
+          <DialogTitle>평가 한 번 돌리기</DialogTitle>
           <DialogDescription>
-            Experiments allow you to test iterations of your application or
-            prompt on a dataset. Learn more about experiments{" "}
+            평가 한 번은 데이터셋으로 앱이나 프롬프트를 고친 판들을 시험해 보는 것입니다. 평가 한 번에 대해 더 알아보려면{" "}
             <Link
               href="https://langfuse.com/docs/evaluation/dataset-runs/datasets"
               target="_blank"
               className="underline"
             >
-              here
+              여기
             </Link>
-            .
+            를 보세요.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="pb-8">
@@ -183,17 +182,17 @@ export const CreateExperimentsForm = ({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Wand2 size="base" />
-                  via User Interface
+                  화면에서 하기
                 </CardTitle>
                 <CardDescription>
-                  Test single prompts and model configurations via Langfuse UI.
+                  Langfuse 화면에서 프롬프트 하나와 모델 설정을 시험합니다.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="text-muted-foreground list-disc space-y-2 pl-4 text-sm">
-                  <li>Compare prompt versions</li>
-                  <li>Compare model configurations</li>
-                  <li>No code required</li>
+                  <li>프롬프트 버전 견주기</li>
+                  <li>모델 설정 견주기</li>
+                  <li>코드가 필요 없음</li>
                 </ul>
               </CardContent>
               <CardFooter className="mt-auto flex flex-row gap-2">
@@ -204,9 +203,7 @@ export const CreateExperimentsForm = ({
                     setShowRemoteExperimentUpsertForm(false);
                     setShowRemoteExperimentTriggerModal(false);
                   }}
-                >
-                  Configure
-                </Button>
+                >설정하기</Button>
                 <Button
                   variant="outline"
                   className="w-full"
@@ -215,9 +212,7 @@ export const CreateExperimentsForm = ({
                     capture("dataset_run:view_prompt_experiment_docs")
                   }
                 >
-                  <Link href="https://langfuse.com/docs/evaluation/dataset-runs/native-run">
-                    View Docs
-                  </Link>
+                  <Link href="https://langfuse.com/docs/evaluation/dataset-runs/native-run">문서 보기</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -226,22 +221,20 @@ export const CreateExperimentsForm = ({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Code2 size="base" />
-                  via Webhook
+                  웹훅으로 하기
                 </CardTitle>
                 <CardDescription>
-                  Set up an experiment webhook to start remote experiments from
-                  Langfuse. Your service receives the selected dataset and run
-                  config, executes the experiment, and posts results back.
+                  웹훅을 설정해 두면 Langfuse에서 바깥 서비스의 평가를 시작할 수 있습니다. 서비스는 고른 데이터셋과 실행 설정을 받아 평가를 돌리고, 결과를 Langfuse로 돌려보냅니다.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="text-muted-foreground list-disc space-y-2 pl-4 text-sm">
-                  <li>Run custom evaluation logic in your service</li>
-                  <li>Keep experiment results in Langfuse</li>
+                  <li>우리 서비스에서 우리만의 채점 방식으로 평가하기</li>
+                  <li>평가 결과는 Langfuse에 남기기</li>
                 </ul>
                 {!fixedDatasetId ? (
                   <div className="mt-4 space-y-2">
-                    <div className="text-sm font-bold">Dataset</div>
+                    <div className="text-sm font-bold">데이터셋</div>
                     <Popover
                       open={datasetPopoverOpen}
                       onOpenChange={setDatasetPopoverOpen}
@@ -339,9 +332,7 @@ export const CreateExperimentsForm = ({
                           return;
                         setShowRemoteExperimentTriggerModal(true);
                       }}
-                    >
-                      Run
-                    </Button>
+                    >돌리기</Button>
                     <Button
                       aria-label="Edit remote trigger settings"
                       className="rounded-l-none rounded-r-md border-l-2 px-2"
@@ -374,9 +365,7 @@ export const CreateExperimentsForm = ({
                   <Link
                     href="https://langfuse.com/docs/evaluation/dataset-runs/remote-run"
                     target="_blank"
-                  >
-                    View Docs
-                  </Link>
+                  >문서 보기</Link>
                 </Button>
               </CardFooter>
             </Card>

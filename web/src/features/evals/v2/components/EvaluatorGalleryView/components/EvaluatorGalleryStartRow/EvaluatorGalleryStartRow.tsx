@@ -11,18 +11,18 @@ const EVALUATOR_START_OPTIONS = [
   {
     type: EvalTemplateTypeEnum.LLM_AS_JUDGE,
     title: "LLM-as-a-judge",
-    description: "Explains each score, for nuanced inputs.",
+    description: "점수마다 까닭을 붙입니다. 미묘한 입력에 알맞습니다.",
   },
   {
     type: EvalTemplateTypeEnum.DECISION_MODEL,
     title: "Decision model",
     isNew: true,
-    description: "Fast and cheap for simple questions.",
+    description: "빠르고 쌉니다. 단순한 물음에 알맞습니다.",
   },
   {
     type: EvalTemplateTypeEnum.CODE,
     title: "Code",
-    description: "Exact rules, no model call.",
+    description: "정해 둔 규칙으로 잽니다. 모델을 부르지 않습니다.",
   },
 ] as const;
 
@@ -36,7 +36,7 @@ export function EvaluatorGalleryStartRow({
 }: EvaluatorGalleryStartRowProps) {
   return (
     <section className="flex flex-col gap-3">
-      <EvaluatorGallerySectionHeader label="Start from scratch" />
+      <EvaluatorGallerySectionHeader label="처음부터 만들기" />
       <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-3">
         {EVALUATOR_START_OPTIONS.map((option) => (
           <StartOptionCard

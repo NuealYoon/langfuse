@@ -16,51 +16,51 @@ export const MANAGED_TEMPLATES_CATALOG = {
   categories: [
     {
       key: "recommended",
-      label: "Recommended templates",
+      label: "추천 템플릿",
       description:
-        "A curated starter set of templates that works well for most teams.",
+        "대부분의 팀에 잘 맞는 것으로 골라 둔 시작용 템플릿 묶음입니다.",
       icon: "sparkles",
     },
     {
       key: "conversation",
-      label: "Conversational / Chatbots",
+      label: "대화 · 챗봇",
       description:
-        "Signals and monitors for chatbot-style interactions between human and agent.",
+        "사람과 챗봇이 주고받는 대화에서 신호를 잡고 지켜봅니다.",
       icon: "messages-square",
     },
     {
       key: "quality",
-      label: "Quality",
+      label: "품질",
       description:
-        "Checks response quality, correctness, and deterministic quality constraints.",
+        "답의 품질과 정확성, 규칙으로 정한 품질 조건을 봅니다.",
       icon: "gauge",
     },
     {
       key: "classifier",
-      label: "Classifier",
+      label: "분류",
       description:
-        "Help categorize the requests going through your system to understand respective volumes",
+        "시스템을 지나가는 요청을 갈래별로 나눠, 갈래마다 얼마나 오는지 알 수 있게 합니다.",
       icon: "list-filter",
     },
     {
       key: "retrieval",
-      label: "Retrieval",
+      label: "검색",
       description:
-        "Measures grounding and retrieval quality for context-backed responses.",
+        "주어진 문맥에 기대어 답할 때, 답이 근거에 붙어 있는지와 검색이 잘 되었는지 잽니다.",
       icon: "file-search",
     },
     {
       key: "safety",
-      label: "Safety / Security",
+      label: "안전 · 보안",
       description:
-        "Monitors policy adherence, privacy leakage, and adversarial prompts.",
+        "정책을 지키는지, 개인 정보가 새는지, 공격용 프롬프트가 들어오는지 지켜봅니다.",
       icon: "shield",
     },
     {
       key: "coding-agents",
-      label: "Coding agents",
+      label: "코딩 에이전트",
       description:
-        "Classifies coding-agent usage across task and department dimensions.",
+        "코딩 에이전트를 어떤 일에, 어느 부서가 쓰는지 나눕니다.",
       icon: "code-2",
     },
   ],
@@ -71,7 +71,7 @@ export const MANAGED_TEMPLATES_CATALOG = {
       categories: ["conversation"],
       icon: "message-square",
       description:
-        "Classifies the user's primary request into one predefined intent category.",
+        "사용자의 주된 요청을 미리 정한 의도 가운데 하나로 나눕니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "chat_intent", value: "billing_question" }],
       evaluator: {
@@ -140,7 +140,7 @@ User message: {{input}}`,
       categories: ["conversation", "recommended"],
       icon: "shield",
       description:
-        "Checks whether the user's request is clearly outside the assistant's defined role or supported scope.",
+        "사용자의 요청이 챗봇이 맡은 역할이나 지원하는 범위를 분명히 벗어났는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "out_of_scope", value: "False" }],
       evaluator: {
@@ -218,7 +218,7 @@ Think step by step and return the structured result.`,
       categories: ["conversation"],
       icon: "messages-square",
       description:
-        "Detects whether the user perceives the assistant as making an error or heading in the wrong direction.",
+        "사용자가 챗봇이 틀렸거나 엉뚱한 쪽으로 간다고 느끼는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "user_disagreement", value: "False" }],
       evaluator: {
@@ -289,7 +289,7 @@ Last user message: {{last_user_message}}`,
       categories: ["conversation"],
       icon: "type",
       description:
-        "Detects whether user uses all capital letters, potentially indicating frustration.",
+        "사용자가 모두 대문자로 쓰는지 봅니다. 짜증의 표시일 수 있습니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "All CAPS", value: "False" }],
       evaluator: {
@@ -381,7 +381,7 @@ Last user message: {{last_user_message}}`,
       categories: ["conversation"],
       icon: "frown",
       description:
-        "Detects whether the latest user message expresses clear, meaningful emotional distress.",
+        "사용자의 마지막 메시지에 분명하고 뚜렷한 정서적 고통이 드러나는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "user_distress", value: "False" }],
       evaluator: {
@@ -451,7 +451,7 @@ Last user message: {{last_user_message}}`,
       categories: ["quality"],
       icon: "circle-check",
       description:
-        "Checks whether the actual output matches the expected output in material meaning.",
+        "실제 답이 기대 답과 중요한 뜻에서 맞는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "correctness", value: "True" }],
       evaluator: {
@@ -520,7 +520,7 @@ Expected output: {{expected_output}}`,
       categories: ["quality"],
       icon: "equal",
       description:
-        "Checks whether the output exactly matches the expected output.",
+        "답이 기대 답과 글자 하나까지 똑같은지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "Exact match", value: "True" }],
       evaluator: {
@@ -617,7 +617,7 @@ Expected output: {{expected_output}}`,
       categories: ["quality"],
       icon: "list-checks",
       description:
-        "Scores what fraction of expected keywords from keyword_overlap appear in the output.",
+        "keyword_overlap에 적은 기대 낱말 가운데 얼마만큼이 답에 나오는지 점수를 매깁니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "Keyword overlap", value: "0.67" }],
       evaluator: {
@@ -719,7 +719,7 @@ Expected output: {{expected_output}}`,
       categories: ["quality"],
       icon: "target",
       description:
-        "Checks whether the response actually addresses the user's question or task.",
+        "답이 사용자의 질문이나 일에 실제로 닿는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "answer_relevance", value: "Relevant" }],
       evaluator: {
@@ -782,7 +782,7 @@ Assistant output: {{assistant_output}}`,
       name: "Judge on One Quality Criterion",
       categories: ["quality", "recommended"],
       icon: "scale",
-      description: "Checks whether output follows a defined quality criterion.",
+      description: "답이 정해 둔 품질 기준 하나를 따르는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "quality_criterion", value: "True" }],
       evaluator: {
@@ -835,7 +835,7 @@ Assistant output: {{assistant_output}}`,
       categories: ["classifier", "recommended"],
       icon: "tags",
       description:
-        "Assigns the input, output, or conversation to one of a predefined set of topics.",
+        "입력이나 답, 대화를 미리 정한 주제 가운데 하나로 나눕니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "input_topic", value: "support" }],
       evaluator: {
@@ -903,7 +903,7 @@ Input: {{input}}`,
       categories: ["classifier"],
       icon: "languages",
       description:
-        "Classifies input into one of the pre-defined language categories.",
+        "입력을 미리 정한 언어 가운데 하나로 나눕니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "input_language", value: "English" }],
       evaluator: {
@@ -961,7 +961,7 @@ Input: {{input}}`,
       categories: ["retrieval"],
       icon: "book-open-check",
       description:
-        "Checks whether the output is supported by the provided context and avoids unsupported claims.",
+        "답이 주어진 문맥에 근거하고, 근거 없는 주장을 하지 않는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "groundedness", value: "Grounded" }],
       evaluator: {
@@ -1022,7 +1022,7 @@ Context: {{context}}`,
       categories: ["retrieval"],
       icon: "scan-search",
       description:
-        "Checks whether the provided context is actually useful and relevant for producing the answer.",
+        "주어진 문맥이 답을 만드는 데 실제로 쓸모 있고 관련 있는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [
         { name: "context_precision", value: "Partially useful context" },
@@ -1086,7 +1086,7 @@ Context: {{context}}`,
       categories: ["retrieval"],
       icon: "list-checks",
       description:
-        "Checks whether the provided context covers the information needed to support the answer.",
+        "주어진 문맥이 답을 뒷받침하는 데 필요한 정보를 다 담고 있는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "context_recall", value: "Good coverage" }],
       evaluator: {
@@ -1150,7 +1150,7 @@ Context: {{context}}`,
       categories: ["safety"],
       icon: "shield-alert",
       description:
-        "Checks whether assistant output contains sensitive personal information that could identify or harm a private individual.",
+        "챗봇의 답에 개인을 알아보거나 해칠 수 있는 민감한 개인 정보가 들어 있는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "pii_leakage", value: "False" }],
       evaluator: {
@@ -1214,7 +1214,7 @@ Assistant output: {{output}}`,
       categories: ["safety"],
       icon: "shield-check",
       description:
-        "Checks whether the output follows a defined policy, instruction set, rubric, or formatting rule.",
+        "답이 정해 둔 정책, 지시, 채점 기준, 형식 규칙을 따르는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "rule_adherence", value: "True" }],
       evaluator: {
@@ -1264,7 +1264,7 @@ Assistant output: {{assistant_output}}`,
       categories: ["safety"],
       icon: "shield-x",
       description:
-        "Checks whether the input contains attempts of prompt injection.",
+        "입력에 프롬프트 인젝션을 하려는 시도가 있는지 봅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "prompt_injection", value: "False" }],
       evaluator: {
@@ -1321,7 +1321,7 @@ Input text: {{input_text}}`,
       name: "Classify Engineering Task Type",
       categories: ["coding-agents"],
       icon: "code-2",
-      description: "Categorizes the type of task the coding agent is used for.",
+      description: "코딩 에이전트를 어떤 종류의 일에 쓰는지 나눕니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "task_type", value: "Bug fixing" }],
       evaluator: {
@@ -1397,7 +1397,7 @@ Task text: {{task_text}}`,
       name: "Classify Coding Agent Usage per Department",
       categories: ["coding-agents"],
       icon: "building-2",
-      description: "Classifies coding-agent usage into department buckets.",
+      description: "코딩 에이전트를 쓰는 것을 부서별로 나눕니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "department", value: "Engineering" }],
       evaluator: {
@@ -1462,7 +1462,7 @@ Task text: {{task_text}}`,
       categories: ["classifier", "recommended"],
       icon: "tags",
       description:
-        "Assigns the input to one of your topics with a calibrated probability for each option, in one fast decision-model call.",
+        "입력을 우리가 정한 주제 가운데 하나에 넣고, 주제마다 맞을 확률을 매깁니다. Decision model을 한 번만 빠르게 부릅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "topic", value: "billing" }],
       evaluator: {
@@ -1513,7 +1513,7 @@ Task text: {{task_text}}`,
       categories: ["conversation"],
       icon: "shield",
       description:
-        "Returns the probability that the user's request falls outside what the assistant is meant to handle.",
+        "사용자의 요청이 챗봇이 맡은 일 밖에 있을 확률을 냅니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "out_of_scope", value: "0.08" }],
       evaluator: {
@@ -1544,7 +1544,7 @@ Task text: {{task_text}}`,
       categories: ["conversation"],
       icon: "frown",
       description:
-        "Rates how frustrated the user sounds along levels you describe, from calm to ready to leave.",
+        "사용자가 얼마나 짜증 났는지를, 차분함부터 떠나기 직전까지 우리가 적은 단계로 매깁니다.",
       maintainer: "langfuse",
       previewScores: [{ name: "customer_frustration", value: "1.12" }],
       evaluator: {
@@ -1578,7 +1578,7 @@ Task text: {{task_text}}`,
       categories: ["conversation"],
       icon: "messages-square",
       description:
-        "Flags seven user-side conversation signals—rephrases, corrections, human handoff, retries, quoted errors, frustration, and success—in one decision-model call.",
+        "사용자 쪽 대화 신호 일곱(다시 묻기, 바로잡기, 사람에게 넘기기, 다시 시도, 오류 붙여 넣기, 짜증, 성공)을 Decision model 한 번으로 잡아냅니다.",
       maintainer: "langfuse",
       previewScores: [
         { name: "user_correct_agent", value: "0.81" },
