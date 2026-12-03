@@ -155,10 +155,10 @@ export const TracesAndObservationsTimeSeriesCard = ({
   const data = isV2
     ? ([
         {
-          tabTitle: "Observations by Level",
+          tabTitle: "수준별 Observation",
           data: transformedObservations,
           totalMetric: totalObservations,
-          metricDescription: `Observations tracked`,
+          metricDescription: `기록한 Observation 수`,
           chartMetricLabel: "Observations",
         },
       ] as const)
@@ -167,14 +167,14 @@ export const TracesAndObservationsTimeSeriesCard = ({
           tabTitle: "Traces",
           data: transformedTraces,
           totalMetric: total,
-          metricDescription: `Traces tracked`,
+          metricDescription: `기록한 Trace 수`,
           chartMetricLabel: "Traces",
         },
         {
-          tabTitle: "Observations by Level",
+          tabTitle: "수준별 Observation",
           data: transformedObservations,
           totalMetric: totalObservations,
-          metricDescription: `Observations tracked`,
+          metricDescription: `기록한 Observation 수`,
           chartMetricLabel: "Observations",
         },
       ] as const);
@@ -187,7 +187,7 @@ export const TracesAndObservationsTimeSeriesCard = ({
       <WidgetChartCard
         chartType="LINE_TIME_SERIES"
         actions={actions}
-        title={isV2 ? "Observations by time" : "Traces by time"}
+        title={isV2 ? "시간별 Observation" : "시간별 Trace"}
         tabs={tabs}
         content={(() => {
           if (
@@ -205,7 +205,7 @@ export const TracesAndObservationsTimeSeriesCard = ({
             return {
               type: "empty",
               description:
-                "Traces contain details about LLM applications and can be created using the SDK.",
+                "Trace에는 LLM 앱이 한 일이 자세히 남습니다. SDK로 만들 수 있습니다.",
               href: "https://langfuse.com/docs/observability/overview",
             };
           return undefined;

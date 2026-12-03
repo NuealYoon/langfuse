@@ -10,8 +10,8 @@ import type { CompareOp } from "@/src/features/search-bar/lib/ast";
 export function composerPlaceholder(registry: FieldRegistry): string {
   if (registry.searchPlaceholder) return registry.searchPlaceholder;
   return registry.searchExamples.length > 0
-    ? `Search — e.g. ${registry.searchExamples.join(", ")}`
-    : "Search";
+    ? `찾기 — 예: ${registry.searchExamples.join(", ")}`
+    : "찾기";
 }
 
 /** DOM id for an option row — referenced by aria-activedescendant. Option ids

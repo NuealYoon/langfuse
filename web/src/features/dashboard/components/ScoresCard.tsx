@@ -112,8 +112,8 @@ export function ScoresCard(props: {
       <WidgetChartCard
         chartType="LINE_TIME_SERIES"
         actions={props.actions}
-        title="Scores"
-        description="Moving average per score"
+        title="점수"
+        description="점수별 이동 평균"
         content={(() => {
           if (props.isLoading || scores.isPending)
             return { type: "loading", progress: { type: "spinner" } };
@@ -121,7 +121,7 @@ export function ScoresCard(props: {
             return {
               type: "empty",
               description:
-                "Scores evaluate LLM quality and can be created manually or using the SDK.",
+                "점수는 LLM의 품질을 나타냅니다. 직접 매기거나 SDK로 만들 수 있습니다.",
               href: "https://langfuse.com/docs/evaluation/overview",
             };
           return undefined;

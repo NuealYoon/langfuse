@@ -36,9 +36,9 @@ const LATENCY_TABLE_KINDS: Record<
   traces: {
     title: (metricsVersion) =>
       metricsVersion === "v2"
-        ? "Root observation latency percentiles"
-        : "Trace latency percentiles",
-    nameHeader: "Trace Name",
+        ? "맨 위 Observation이 걸린 시간"
+        : "Trace가 걸린 시간",
+    nameHeader: "Trace 이름",
     nameField: (metricsVersion) =>
       metricsVersion === "v2" ? "traceName" : "name",
     buildQuery: (
@@ -86,8 +86,8 @@ const LATENCY_TABLE_KINDS: Record<
     }),
   },
   generations: {
-    title: () => "Generation latency percentiles",
-    nameHeader: "Generation Name",
+    title: () => "Generation이 걸린 시간",
+    nameHeader: "Generation 이름",
     nameField: () => "name",
     buildQuery: (globalFilterState, fromTimestamp, toTimestamp) => ({
       view: "observations",
@@ -115,7 +115,7 @@ const LATENCY_TABLE_KINDS: Record<
     }),
   },
   observations: {
-    title: () => "Observation latency percentiles",
+    title: () => "Observation이 걸린 시간",
     nameHeader: "Observation",
     nameField: () => "name",
     buildQuery: (globalFilterState, fromTimestamp, toTimestamp) => ({

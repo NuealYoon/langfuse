@@ -140,7 +140,7 @@ export const UserConsumptionCard = ({
         .filter((item) => item.userId !== undefined)
         .map((item) => {
           return {
-            dimension: (item.userId as string | null | undefined) ?? "Unknown",
+            dimension: (item.userId as string | null | undefined) ?? "모름",
             metric: item.sum_totalCost ? Number(item.sum_totalCost) : 0,
             time_dimension: undefined,
           };
@@ -159,20 +159,20 @@ export const UserConsumptionCard = ({
 
   const data = [
     {
-      tabTitle: "Token cost",
+      tabTitle: "Token 비용",
       data: transformedCost,
       totalMetric: costFormatter(totalCost),
-      metricDescription: "Total cost",
+      metricDescription: "전체 비용",
       chartMetricLabel: "USD",
       chartUnit: "USD",
     },
     {
-      tabTitle: "Count of Traces",
+      tabTitle: "Trace 수",
       data: transformedNumberOfTraces,
       totalMetric: totalTraces
         ? compactNumberFormatter(totalTraces)
         : compactNumberFormatter(0),
-      metricDescription: "Total traces",
+      metricDescription: "전체 Trace 수",
       chartMetricLabel: "Traces",
       chartUnit: "traces",
     },
@@ -190,7 +190,7 @@ export const UserConsumptionCard = ({
       <WidgetChartCard
         chartType="HORIZONTAL_BAR"
         actions={actions}
-        title="User consumption"
+        title="사용자별 사용량"
         tabs={tabs}
         content={(() => {
           if (
@@ -202,7 +202,7 @@ export const UserConsumptionCard = ({
             return {
               type: "empty",
               description:
-                "Consumption per user is tracked by passing their ids on traces.",
+                "Trace에 사용자 ID를 넣으면 사용자별 사용량을 기록합니다.",
               href: "https://langfuse.com/docs/observability/features/users",
             };
           return undefined;

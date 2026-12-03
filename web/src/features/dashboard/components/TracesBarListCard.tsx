@@ -103,7 +103,7 @@ export const TracesBarListCard = ({
       return {
         dimension: item[traceNameField]
           ? (item[traceNameField] as string)
-          : "Unknown",
+          : "모름",
         metric: Number(item[countField]),
         time_dimension: undefined,
       };
@@ -123,7 +123,7 @@ export const TracesBarListCard = ({
             return {
               type: "empty",
               description:
-                "Traces contain details about LLM applications and can be created using the SDK.",
+                "Trace에는 LLM 앱이 한 일이 자세히 남습니다. SDK로 만들 수 있습니다.",
               href: "https://langfuse.com/docs/get-started",
             };
           return undefined;
@@ -134,7 +134,7 @@ export const TracesBarListCard = ({
               ? Number(totalTraces.data[0][countField])
               : 0,
           ),
-          description: "Total traces tracked",
+          description: "기록한 Trace 수",
         }}
         data={transformedTraces}
         rowLimit={MAX_BARS}

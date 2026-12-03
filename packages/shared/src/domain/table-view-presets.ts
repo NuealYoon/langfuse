@@ -38,12 +38,12 @@ export const SYSTEM_TABLE_VIEW_PRESET_CATEGORY_META: Record<
   // The Errors category is surfaced to users as "Quality" — it groups error,
   // output-review, and (coming-soon) eval-score / feedback presets.
   [SystemTableViewPresetCategory.Errors]: {
-    label: "Quality",
+    label: "품질",
     order: 1,
   },
-  [SystemTableViewPresetCategory.SlowCalls]: { label: "Slow", order: 2 },
+  [SystemTableViewPresetCategory.SlowCalls]: { label: "느림", order: 2 },
   [SystemTableViewPresetCategory.CostRegression]: {
-    label: "Cost",
+    label: "비용",
     order: 3,
   },
 };

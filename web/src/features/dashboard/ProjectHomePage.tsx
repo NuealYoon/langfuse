@@ -357,8 +357,8 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
           actionButtonsLeft: (
             <>
               <MultiSelect
-                title="Environment"
-                label="Env"
+                title="환경"
+                label="환경"
                 values={selectedEnvironments}
                 onValueChange={setSelectedEnvironmentsDebounced}
                 options={environmentOptions.map((env) => ({
@@ -390,16 +390,16 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                 <Button
                   variant="outline"
                   loading={setHomeDashboard.isPending}
-                  title="Show this dashboard on Home for everyone in this project"
+                  title="이 프로젝트의 모든 사람의 홈에 이 대시보드를 보입니다"
                   onClick={handleSetDefaultDashboard}
                 >
-                  Set default
+                  기본으로 정하기
                 </Button>
               )}
               <Button
                 variant="outline"
                 size="icon"
-                title="Edit this dashboard in Dashboards"
+                title="대시보드에서 고치기"
                 asChild
               >
                 <Link
@@ -407,9 +407,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                   onClick={handleEditDashboard}
                 >
                   <PencilIcon size="base" color="default" />
-                  <span className="sr-only">
-                    Edit this dashboard in Dashboards
-                  </span>
+                  <span className="sr-only">대시보드에서 고치기</span>
                 </Link>
               </Button>
               {!isTracingCheckLoading &&
@@ -507,7 +505,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                   Data
                 </span>
                 <MultiSelect
-                  title="Environment"
+                  title="환경"
                   label="Environment"
                   values={selectedEnvironments}
                   onValueChange={setSelectedEnvironmentsDebounced}

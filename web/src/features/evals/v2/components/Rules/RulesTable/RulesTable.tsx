@@ -1,6 +1,7 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-deprecated, react/no-unstable-nested-components -- Legacy UI usage retained during migration to design-system components. */
 import { useMemo, useRef, useState } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
+import { ko } from "date-fns/locale";
 import {
   Copy,
   ExternalLink,
@@ -79,7 +80,7 @@ import { createUserTableColumn } from "@/src/components/design-system/table/colu
 function RelativeDate({ date }: { date: Date }) {
   return (
     <span className="text-muted-foreground" title={date.toLocaleString()}>
-      {formatDistanceToNowStrict(date, { addSuffix: true })}
+      {formatDistanceToNowStrict(date, { addSuffix: true, locale: ko })}
     </span>
   );
 }

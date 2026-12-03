@@ -452,7 +452,7 @@ describe("CategoricalFacet", () => {
 
     // The list is long enough to be capped...
     expect(
-      screen.getByRole("button", { name: "Show more values" }),
+      screen.getByRole("button", { name: "값 더 보기" }),
     ).toBeInTheDocument();
 
     // ...yet the selected value is shown despite sitting at position 19,
@@ -490,24 +490,24 @@ describe("CategoricalFacet", () => {
       { wrapper: TooltipProvider },
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Show more values" }));
+    fireEvent.click(screen.getByRole("button", { name: "값 더 보기" }));
     // One portion revealed (12 + 50 = 62 values)…
     expect(screen.getByText("opt-61")).toBeInTheDocument();
     // …but NOT the whole list…
     expect(screen.queryByText("opt-62")).not.toBeInTheDocument();
     // …and both continue and collapse affordances are offered.
     expect(
-      screen.getByRole("button", { name: "Show more values" }),
+      screen.getByRole("button", { name: "값 더 보기" }),
     ).toBeInTheDocument();
     const collapse = screen.getByRole("button", {
-      name: "Show fewer values",
+      name: "값 줄이기",
     });
     // Collapsing re-applies the cap.
     fireEvent.click(collapse);
     expect(screen.queryByText("opt-61")).not.toBeInTheDocument();
     expect(screen.queryByText("opt-12")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Show fewer values" }),
+      screen.queryByRole("button", { name: "값 줄이기" }),
     ).not.toBeInTheDocument();
   });
 
@@ -539,7 +539,7 @@ describe("CategoricalFacet", () => {
 
     // The cap is preserved: "Show more" still renders and a deep value stays hidden.
     expect(
-      screen.getByRole("button", { name: "Show more values" }),
+      screen.getByRole("button", { name: "값 더 보기" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("opt-19")).not.toBeInTheDocument();
   });
@@ -571,7 +571,7 @@ describe("CategoricalFacet", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Show more values" }),
+      screen.getByRole("button", { name: "값 더 보기" }),
     ).toBeInTheDocument();
     // Only the capped number of rows render, not all 18 selected.
     expect(screen.getAllByRole("checkbox").length).toBeLessThanOrEqual(12);
@@ -609,7 +609,7 @@ describe("CategoricalFacet", () => {
 
     // The cap still applies...
     expect(
-      screen.getByRole("button", { name: "Show more values" }),
+      screen.getByRole("button", { name: "값 더 보기" }),
     ).toBeInTheDocument();
 
     // ...yet the excluded value is visible despite sitting at position 19,
@@ -933,8 +933,8 @@ describe("DataTableControls facet ordering", () => {
 
     // Facet mode tab -> one facet_mode_switched carrying the column.
     // (Radix Tabs activate on mousedown, not click.)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Text" }));
-    fireEvent.click(screen.getByRole("tab", { name: "Text" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "글" }));
+    fireEvent.click(screen.getByRole("tab", { name: "글" }));
     const switched = captureSpy.mock.calls.filter(
       ([event]) => event === "filters:facet_mode_switched",
     );
@@ -1512,8 +1512,8 @@ describe("DataTableControls facet-name search", () => {
       </TooltipProvider>,
     );
     // Radix Tabs commit on mouse-down; jsdom needs both events.
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Text" }));
-    fireEvent.click(screen.getByRole("tab", { name: "Text" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "글" }));
+    fireEvent.click(screen.getByRole("tab", { name: "글" }));
     const draft = screen.getByPlaceholderText("Enter value...");
     fireEvent.change(draft, { target: { value: "half-typed" } });
 

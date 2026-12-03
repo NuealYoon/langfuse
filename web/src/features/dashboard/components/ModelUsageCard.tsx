@@ -314,38 +314,38 @@ export const ModelUsageCard = ({
 
   const data = [
     {
-      tabTitle: "Cost by model",
+      tabTitle: "모델별 비용",
       data: costByModel,
       totalMetric: costFormatter(totalCost),
-      metricDescription: `Cost`,
+      metricDescription: `비용`,
       chartMetricLabel: "USD",
       chartUnit: "USD",
     },
     {
-      tabTitle: "Cost by type",
+      tabTitle: "종류별 비용",
       data: costByType,
       totalMetric: costFormatter(totalCost),
-      metricDescription: `Cost`,
+      metricDescription: `비용`,
       chartMetricLabel: "USD",
       chartUnit: "USD",
     },
     {
-      tabTitle: "Usage by model",
+      tabTitle: "모델별 사용량",
       data: unitsByModel,
       totalMetric: totalTokens
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
-      metricDescription: `Units`,
+      metricDescription: `사용량`,
       chartMetricLabel: "Tokens",
       chartUnit: "tokens",
     },
     {
-      tabTitle: "Usage by type",
+      tabTitle: "종류별 사용량",
       data: unitsByType,
       totalMetric: totalTokens
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
-      metricDescription: `Units`,
+      metricDescription: `사용량`,
       chartMetricLabel: "Tokens",
       chartUnit: "tokens",
     },
@@ -362,7 +362,7 @@ export const ModelUsageCard = ({
       <WidgetChartCard
         chartType="LINE_TIME_SERIES"
         actions={actions}
-        title="Model Usage"
+        title="모델 사용량"
         tabs={tabs}
         content={
           isLoading ||
@@ -375,17 +375,17 @@ export const ModelUsageCard = ({
           {
             type: "multiselect",
             id: "models",
-            label: "Models",
+            label: "모델",
             value: selectedModels,
             options: allModels.map(({ model }) => ({
               value: model,
               label: model || "none",
             })),
             onValueChange: setSelectedModels,
-            placeholder: "Select models",
-            searchPlaceholder: "Search models...",
-            emptyMessage: "No model found.",
-            selectAllLabel: "Select All",
+            placeholder: "모델 고르기",
+            searchPlaceholder: "모델 찾기...",
+            emptyMessage: "모델이 없습니다.",
+            selectAllLabel: "모두 고르기",
           },
         ]}
         metric={{

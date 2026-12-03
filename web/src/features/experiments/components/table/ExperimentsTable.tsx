@@ -22,7 +22,6 @@ import { TableSearchBar } from "@/src/features/search-bar/components/TableSearch
 import { toObservedOptions } from "@/src/features/search-bar/lib/observed-options";
 import {
   getExperimentsFilterConfig,
-  getExperimentsColumnName,
   isExperimentsOmittableFilterColumn,
 } from "./filter-config";
 import { type LangfuseColumnDef } from "@/src/components/table/types";
@@ -640,7 +639,7 @@ export default function ExperimentsTable({
       // resize handle sat flush against the table edge and could not be dragged
       // wider in a maximized browser (LFE-10460).
       accessorKey: "metadata",
-      header: getExperimentsColumnName("metadata"),
+      header: "덧붙인 정보",
       size: 100,
       enableHiding: true,
       defaultHidden: true,
@@ -723,7 +722,7 @@ export default function ExperimentsTable({
     {
       accessorKey: "prompts",
       id: "prompts",
-      header: getExperimentsColumnName("prompts"),
+      header: "Prompt",
       size: 100,
       enableHiding: true,
       cell: ({ row }) => {
@@ -740,11 +739,11 @@ export default function ExperimentsTable({
     createExperimentMetricColumn<ExperimentsTableRow>({
       metric: "latency",
       accessorKey: "latencyAvg",
-      header: getExperimentsColumnName("latencyAvg"),
+      header: "걸린 시간",
       size: 100,
       enableHiding: true,
       headerTooltip: {
-        description: "Average duration of the root span per experiment item.",
+        description: "문항 하나에 걸린 시간의 평균입니다.",
       },
       formatter: (value) => `Ø ${numberFormatter(value / 1000, 4)}s`,
       metricsLoading,
@@ -752,7 +751,7 @@ export default function ExperimentsTable({
     createExperimentMetricColumn<ExperimentsTableRow>({
       metric: "cost",
       accessorKey: "totalCost",
-      header: getExperimentsColumnName("totalCost"),
+      header: "전체 비용",
       size: 100,
       enableHiding: true,
       formatter: (value) => `$${numberFormatter(value, 6)}`,
@@ -760,7 +759,7 @@ export default function ExperimentsTable({
     }),
     {
       accessorKey: "traceItemScores",
-      header: "Trace Scores",
+      header: "Trace 점수",
       id: "traceItemScores",
       enableHiding: true,
       cell: () => {
@@ -772,7 +771,7 @@ export default function ExperimentsTable({
     },
     {
       accessorKey: "observationItemScores",
-      header: "Observation Scores",
+      header: "Observation 점수",
       id: "observationItemScores",
       enableHiding: true,
       cell: () => {
@@ -784,7 +783,7 @@ export default function ExperimentsTable({
     },
     {
       accessorKey: "experimentScores",
-      header: "Experiment Scores",
+      header: "평가 실행 점수",
       id: "experimentScores",
       enableHiding: true,
       cell: () => {

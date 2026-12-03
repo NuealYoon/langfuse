@@ -1,6 +1,7 @@
 /* eslint-disable no-nested-ternary, react/no-unstable-nested-components */
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { formatDistanceToNowStrict } from "date-fns";
+import { ko } from "date-fns/locale";
 import {
   type OrderByState,
   TableViewPresetTableName,
@@ -93,7 +94,7 @@ function evaluatorCreateHref(projectId: string, template: GalleryTemplate) {
 function RelativeDate({ date }: { date: Date }) {
   return (
     <span className="text-muted-foreground" title={date.toLocaleString()}>
-      {formatDistanceToNowStrict(date, { addSuffix: true })}
+      {formatDistanceToNowStrict(date, { addSuffix: true, locale: ko })}
     </span>
   );
 }

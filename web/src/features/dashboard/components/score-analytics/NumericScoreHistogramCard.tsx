@@ -75,9 +75,8 @@ export function NumericScoreHistogramCard(props: {
         : [],
   });
   const card = {
-    title: "Total aggregate scores",
-    description:
-      version === "v1" ? "Aggregate of up to 10,000 scores" : undefined,
+    title: "전체 점수",
+    description: version === "v1" ? "점수 10,000개까지 모은 값" : undefined,
   };
 
   if (histogram.isLoading)

@@ -103,7 +103,7 @@ export function ScoreAnalytics(props: {
       <div className="group flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold">Scores Analytics</h3>
+            <h3 className="text-base font-bold">점수 분석</h3>
             <p className="text-muted-foreground text-sm">
               Aggregate scores and averages over time
             </p>
@@ -154,13 +154,13 @@ export function ScoreAnalytics(props: {
           Boolean(scoreSelectorOptions.length) && (
             <div className="w-full max-w-80">
               <MultiSelectTagInput
-                aria-label="Scores"
+                aria-label="점수"
                 value={scoreAnalyticsValues.map(({ key }) => key)}
                 options={scoreSelectorOptions}
                 onValueChange={setSelectedDashboardScoreKeys}
-                placeholder="Select scores"
-                searchPlaceholder="Search scores..."
-                emptyMessage="No scores found."
+                placeholder="점수 고르기"
+                searchPlaceholder="점수 찾기..."
+                emptyMessage="점수가 없습니다."
               />
             </div>
           )}
@@ -187,8 +187,8 @@ export function ScoreAnalytics(props: {
               content={{
                 type: "empty",
                 message: scoreSelectorOptions.length
-                  ? "Select a score to view analytics"
-                  : "No data",
+                  ? "점수를 고르면 분석을 볼 수 있습니다"
+                  : "자료가 없습니다",
               }}
             />
           )}

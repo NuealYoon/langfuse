@@ -110,16 +110,16 @@ export const ModelCostTableCard = ({
   return (
     <div className={cn(className, "h-full")}>
       <DocPopup
-        description="Calculated multiplying the number of tokens with cost per token for each model."
+        description="모델마다 Token 수에 Token 하나의 값을 곱한 비용입니다."
         href="https://langfuse.com/docs/model-usage-and-cost"
       >
         {({ getTriggerProps }) => (
           <DataCard
             actions={actions}
-            title="Model costs"
+            title="모델 비용"
             content={(() => {
               const columns = [
-                { id: "model", label: "Model" },
+                { id: "model", label: "모델" },
                 { id: "tokens", label: "Tokens", align: "right" as const },
                 { id: "cost", label: "USD", align: "right" as const },
               ];
@@ -141,7 +141,7 @@ export const ModelCostTableCard = ({
             })()}
             metric={{
               value: costFormatter(totalTokenCost),
-              description: "Total cost",
+              description: "전체 비용",
               documentation: getTriggerProps(),
             }}
           />

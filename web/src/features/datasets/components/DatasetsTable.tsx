@@ -401,7 +401,7 @@ export function DatasetsTable(props: { projectId: string }) {
     }),
     {
       accessorKey: "inputSchema",
-      header: "Input Schema",
+      header: "입력 형식",
       id: "inputSchema",
       enableHiding: true,
       size: 80,
@@ -418,7 +418,7 @@ export function DatasetsTable(props: { projectId: string }) {
     },
     {
       accessorKey: "expectedOutputSchema",
-      header: "Expected Output Schema",
+      header: "기대 답 형식",
       id: "expectedOutputSchema",
       enableHiding: true,
       size: 90,
@@ -438,7 +438,7 @@ export function DatasetsTable(props: { projectId: string }) {
     },
     createIOTableColumn<DatasetTableRow>({
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       enableHiding: true,
       size: 300,
       getCell: (value) => value || undefined,

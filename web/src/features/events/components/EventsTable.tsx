@@ -1329,32 +1329,32 @@ export default function ObservationsEventsTable({
     ...(showToolbar && !isMobile ? [selectActionColumn] : []),
     createDateTableColumn<EventsTableRow>({
       accessorKey: "startTime",
-      header: getEventsColumnName("startTime"),
+      header: "시작 시각",
       size: 150,
       enableHiding: true,
       enableSorting,
     }),
     createItemBadgeTableColumn<EventsTableRow>({
       accessorKey: "type",
-      header: getEventsColumnName("type"),
+      header: "종류",
       size: 50,
       enableSorting,
     }),
     createTextTableColumn<EventsTableRow>({
       accessorKey: "name",
-      header: getEventsColumnName("name"),
+      header: "이름",
       size: 150,
       enableSorting,
     }),
     createTextTableColumn<EventsTableRow>({
       accessorKey: "traceName",
-      header: getEventsColumnName("traceName"),
+      header: "Trace 이름",
       size: 150,
       enableSorting: true,
     }),
     createIOTableColumn<EventsTableRow>({
       accessorKey: "input",
-      header: getEventsColumnName("input"),
+      header: "입력",
       size: 300,
       getCell: (value, { row }) =>
         isIoPending(row.original.id) ? { type: "loading" } : value || undefined,
@@ -1363,7 +1363,7 @@ export default function ObservationsEventsTable({
     }),
     createIOTableColumn<EventsTableRow>({
       accessorKey: "output",
-      header: getEventsColumnName("output"),
+      header: "출력",
       size: 300,
       getCell: (value, { row }) =>
         isIoPending(row.original.id) ? { type: "loading" } : value || undefined,
@@ -1373,10 +1373,10 @@ export default function ObservationsEventsTable({
     }),
     createIOTableColumn<EventsTableRow>({
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       size: 300,
       headerTooltip: {
-        description: "Add metadata to traces to track additional information.",
+        description: "Trace에 덧붙인 정보입니다.",
         href: "https://langfuse.com/docs/observability/features/metadata",
       },
       getCell: (value, { row }) =>
@@ -1386,11 +1386,11 @@ export default function ObservationsEventsTable({
     }),
     createTableColumn<EventsTableRow, ObservationLevelType>({
       accessorKey: "level",
-      header: getEventsColumnName("level"),
+      header: "상태",
       size: 100,
       headerTooltip: {
         description:
-          "You can differentiate the importance of observations with the level attribute to control the verbosity of your traces and highlight errors and warnings.",
+          "Observation이 얼마나 중요한지 나타냅니다. 오류와 경고를 눈에 띄게 합니다.",
         href: "https://langfuse.com/docs/observability/features/log-levels",
       },
       enableHiding: true,
@@ -1401,11 +1401,10 @@ export default function ObservationsEventsTable({
     }),
     createIOTableColumn<EventsTableRow>({
       accessorKey: "statusMessage",
-      header: getEventsColumnName("statusMessage"),
+      header: "상태 설명",
       size: 150,
       headerTooltip: {
-        description:
-          "Use a statusMessage to e.g. provide additional information on a status such as level=ERROR.",
+        description: "상태를 더 설명하는 글입니다. 예: level=ERROR인 까닭",
         href: "https://langfuse.com/docs/observability/features/log-levels",
       },
       enableHiding: true,
@@ -1415,14 +1414,14 @@ export default function ObservationsEventsTable({
     }),
     createDurationTableColumn<EventsTableRow>({
       accessorKey: "latency",
-      header: getEventsColumnName("latency"),
+      header: "걸린 시간(초)",
       size: 100,
       enableHiding: true,
       enableSorting,
     }),
     {
       accessorKey: "totalCost",
-      header: getEventsColumnName("totalCost"),
+      header: "비용($)",
       id: "totalCost",
       size: 120,
       cell: ({ row }) => {
@@ -1451,7 +1450,7 @@ export default function ObservationsEventsTable({
     },
     {
       accessorKey: "cost",
-      header: "Cost",
+      header: "비용",
       id: "cost",
       enableHiding: true,
       defaultHidden: true,
@@ -1465,7 +1464,7 @@ export default function ObservationsEventsTable({
           accessorFn: (row) =>
             formatObservationCost(row.cost.inputCost, row.type),
           id: "inputCost",
-          header: getEventsColumnName("inputCost"),
+          header: "입력 비용($)",
           size: 120,
           enableHiding: true,
           defaultHidden: true,
@@ -1474,7 +1473,7 @@ export default function ObservationsEventsTable({
         createNumberTableColumn<EventsTableRow>({
           accessorFn: (row) => getCachedInputCost(row.costDetails),
           id: "cachedInputCost",
-          header: getEventsColumnName("cachedInputCost"),
+          header: "캐시한 입력 비용($)",
           size: 140,
           enableHiding: true,
           defaultHidden: true,
@@ -1485,7 +1484,7 @@ export default function ObservationsEventsTable({
           accessorFn: (row) =>
             formatObservationCost(row.cost.outputCost, row.type),
           id: "outputCost",
-          header: getEventsColumnName("outputCost"),
+          header: "출력 비용($)",
           size: 120,
           enableHiding: true,
           defaultHidden: true,
@@ -1495,7 +1494,7 @@ export default function ObservationsEventsTable({
     },
     createNumberTableColumn<EventsTableRow>({
       accessorKey: "toolDefinitions",
-      header: getEventsColumnName("toolDefinitions"),
+      header: "쓸 수 있는 도구",
       size: 120,
       enableHiding: true,
       enableSorting,
@@ -1504,7 +1503,7 @@ export default function ObservationsEventsTable({
     }),
     createNumberTableColumn<EventsTableRow>({
       accessorKey: "toolCalls",
-      header: getEventsColumnName("toolCalls"),
+      header: "도구 호출",
       size: 100,
       enableHiding: true,
       enableSorting,
@@ -1514,7 +1513,7 @@ export default function ObservationsEventsTable({
     {
       accessorKey: "timeToFirstToken",
       id: "timeToFirstToken",
-      header: getEventsColumnName("timeToFirstToken"),
+      header: "첫 Token까지(초)",
       size: 150,
       enableHiding: true,
       enableSorting,
@@ -1535,7 +1534,7 @@ export default function ObservationsEventsTable({
     },
     {
       accessorKey: "usage",
-      header: "Usage",
+      header: "사용량",
       id: "usage",
       enableHiding: true,
       defaultHidden: true,
@@ -1556,7 +1555,7 @@ export default function ObservationsEventsTable({
             return Number((usage.outputUsage / latency).toFixed(1));
           },
           id: "tokensPerSecond",
-          header: "Tokens per second",
+          header: "초당 Token",
           size: 200,
           formatter: (value) => String(value),
           defaultHidden: true,
@@ -1566,7 +1565,7 @@ export default function ObservationsEventsTable({
         createNumberTableColumn<EventsTableRow>({
           id: "inputTokens",
           accessorFn: (row) => row.usage.inputUsage,
-          header: getEventsColumnName("inputTokens"),
+          header: "입력 Token",
           size: 100,
           enableHiding: true,
           defaultHidden: true,
@@ -1576,7 +1575,7 @@ export default function ObservationsEventsTable({
         createNumberTableColumn<EventsTableRow>({
           accessorFn: (row) => getCachedInputMetric(row.usageDetails),
           id: "cachedInputTokens",
-          header: getEventsColumnName("cachedInputTokens"),
+          header: "캐시한 입력 Token",
           size: 140,
           enableHiding: true,
           defaultHidden: true,
@@ -1586,7 +1585,7 @@ export default function ObservationsEventsTable({
         createNumberTableColumn<EventsTableRow>({
           id: "outputTokens",
           accessorFn: (row) => row.usage.outputUsage,
-          header: getEventsColumnName("outputTokens"),
+          header: "출력 Token",
           size: 100,
           enableHiding: true,
           defaultHidden: true,
@@ -1596,7 +1595,7 @@ export default function ObservationsEventsTable({
         createNumberTableColumn<EventsTableRow>({
           id: "totalTokens",
           accessorFn: (row) => row.usage.totalUsage,
-          header: getEventsColumnName("totalTokens"),
+          header: "전체 Token",
           size: 100,
           enableHiding: true,
           defaultHidden: true,
@@ -1608,7 +1607,7 @@ export default function ObservationsEventsTable({
     {
       accessorKey: "providedModelName",
       id: "providedModelName",
-      header: getEventsColumnName("providedModelName"),
+      header: "모델 이름",
       size: 150,
       enableHiding: true,
       enableSorting,
@@ -1631,9 +1630,9 @@ export default function ObservationsEventsTable({
     },
     createIdTableColumn<EventsTableRow>({
       accessorKey: "promptName",
-      header: getEventsColumnName("promptName"),
+      header: "Prompt 이름",
       headerTooltip: {
-        description: "Link to prompt version in Langfuse prompt management.",
+        description: "Langfuse 프롬프트 관리에 있는 Prompt 버전입니다.",
         href: "https://langfuse.com/docs/prompt-management/get-started",
       },
       size: 200,
@@ -1649,20 +1648,20 @@ export default function ObservationsEventsTable({
     }),
     createTagTableColumn<EventsTableRow>({
       accessorKey: "environment",
-      header: getEventsColumnName("environment"),
+      header: "환경",
       size: 150,
       enableHiding: true,
     }),
     createTagsTableColumn<EventsTableRow>({
       accessorKey: "traceTags",
-      header: getEventsColumnName("traceTags"),
+      header: "Trace 태그",
       size: 250,
       enableHiding: true,
       shouldWrap: !compactRows,
     }),
     {
       accessorKey: "scores",
-      header: "Scores",
+      header: "점수",
       id: "scores",
       enableHiding: true,
       defaultHidden: true,
@@ -1673,7 +1672,7 @@ export default function ObservationsEventsTable({
     },
     createDateTableColumn<EventsTableRow>({
       accessorKey: "endTime",
-      header: getEventsColumnName("endTime"),
+      header: "끝난 시각",
       size: 150,
       enableHiding: true,
       enableSorting,
@@ -1689,17 +1688,17 @@ export default function ObservationsEventsTable({
     }),
     createIdTableColumn<EventsTableRow>({
       accessorKey: "modelId",
-      header: getEventsColumnName("modelId"),
+      header: "모델 ID",
       size: 100,
       enableHiding: true,
       defaultHidden: true,
     }),
     createTextTableColumn<EventsTableRow>({
       accessorKey: "version",
-      header: getEventsColumnName("version"),
+      header: "버전",
       size: 100,
       headerTooltip: {
-        description: "Track changes via the version tag.",
+        description: "버전으로 바뀐 것을 살펴봅니다.",
         href: "https://langfuse.com/docs/experimentation",
       },
       enableHiding: true,
@@ -1708,10 +1707,10 @@ export default function ObservationsEventsTable({
     }),
     createTextTableColumn<EventsTableRow>({
       accessorKey: "release",
-      header: getEventsColumnName("release"),
+      header: "릴리스",
       size: 100,
       headerTooltip: {
-        description: "Track changes to your application via the release tag.",
+        description: "릴리스로 앱이 바뀐 것을 살펴봅니다.",
         href: "https://langfuse.com/docs/observability/features/releases-and-versioning",
       },
       enableHiding: true,
@@ -1720,7 +1719,7 @@ export default function ObservationsEventsTable({
     }),
     createIdTableColumn<EventsTableRow>({
       accessorKey: "userId",
-      header: getEventsColumnName("userId"),
+      header: "사용자 ID",
       size: 150,
       enableHiding: true,
       defaultHidden: true,

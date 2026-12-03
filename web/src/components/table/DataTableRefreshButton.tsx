@@ -80,7 +80,9 @@ export function DataTableRefreshButton({
               )
             ) : (
               <span className="ml-1 text-sm">
-                {activeInterval?.label ?? "Off"}
+                {activeInterval?.label === "Off" || !activeInterval
+                  ? "끔"
+                  : activeInterval.label}
               </span>
             )}
           </Button>
@@ -100,8 +102,8 @@ export function DataTableRefreshButton({
                 value={String(option.value)}
               >
                 {option.label === "Off"
-                  ? "Auto-refresh off"
-                  : `Every ${option.label}`}
+                  ? "자동 새로 고침 끔"
+                  : `${option.label}마다`}
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>

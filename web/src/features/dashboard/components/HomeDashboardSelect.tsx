@@ -48,7 +48,7 @@ export function HomeDashboardSelect({
       value: d.id,
       label: d.name,
       ...(d.owner === "LANGFUSE" ? { icon: <LangfuseIcon size={14} /> } : {}),
-      ...(d.id === defaultDashboardId ? { badge: "default" } : {}),
+      ...(d.id === defaultDashboardId ? { badge: "기본" } : {}),
     });
     const curated = items.filter((d) => d.owner === "LANGFUSE");
     const project = items.filter((d) => d.owner === "PROJECT");
@@ -56,13 +56,13 @@ export function HomeDashboardSelect({
       ...(project.length > 0
         ? [
             {
-              heading: "This project",
+              heading: "이 프로젝트",
               options: project.map(toOption),
             },
           ]
         : []),
       {
-        heading: "Langfuse-maintained",
+        heading: "Langfuse가 만든 것",
         options: curated.map(toOption),
       },
     ];
@@ -73,7 +73,7 @@ export function HomeDashboardSelect({
       <Button
         variant="ghost"
         disabled
-        title="The dashboard shown on this project's home page"
+        title="이 프로젝트의 홈에 보이는 대시보드"
         className="text-muted-foreground my-0"
       >
         <LayoutDashboard size="base" color="default" __rawClassName="mr-1" />
@@ -91,8 +91,8 @@ export function HomeDashboardSelect({
         onValueChange(id);
       }}
       placeholder={currentDashboardName}
-      searchPlaceholder="Search dashboards..."
-      emptyText="No dashboards found"
+      searchPlaceholder="대시보드 찾기..."
+      emptyText="대시보드가 없습니다"
       className="my-0 w-auto max-w-60"
       name="home-dashboard"
     />

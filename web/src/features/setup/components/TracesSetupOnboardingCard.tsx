@@ -38,7 +38,7 @@ function CopyableSnippet({
     } catch {
       showToast({
         type: "ERROR",
-        title: "Failed to copy to clipboard",
+        title: "복사하지 못했습니다",
         analytics: {
           operation: "onboarding_prompt.copy",
           errorOrigin: "frontend",
@@ -64,7 +64,7 @@ function CopyableSnippet({
         ) : (
           <Copy size="base" color="default" />
         )}
-        {copied ? "Copied" : "Copy prompt"}
+        {copied ? "복사했습니다" : "프롬프트 복사"}
       </Button>
     </div>
   );
@@ -101,7 +101,7 @@ export function TracesSetupOnboardingCard({
       reportNonTrpcError(error, "setup");
       showToast({
         type: "ERROR",
-        title: "Failed to create API key",
+        title: "API 키를 만들지 못했습니다",
         analytics: classifyTrpcToastError(error, "project_api_key.create"),
       });
     }
@@ -109,16 +109,16 @@ export function TracesSetupOnboardingCard({
 
   return (
     <SplashScreen
-      waitingFor="Waiting for first trace"
-      title="Time to log your first trace, it only takes a minute"
-      description="Get your API keys first, then ask your coding agent to add observability with Langfuse to your application."
+      waitingFor="첫 Trace를 기다리는 중"
+      title="첫 Trace를 남겨 보세요. 1분이면 됩니다"
+      description="먼저 API 키를 만들고, 코딩 에이전트에게 앱에 Langfuse 기록을 넣으라고 시키세요."
       videoSrc="https://static.langfuse.com/prod-assets/onboarding/traces-overview-v1.mp4"
       videoPosition="bottom"
       steps={[
         {
-          title: "Create API keys",
+          title: "API 키 만들기",
           description:
-            "Your application needs API keys to send traces to Langfuse.",
+            "앱이 Langfuse에 Trace를 보내려면 API 키가 있어야 합니다.",
           content: apiKeys ? (
             <ApiKeyDetailContent
               scope="project"
@@ -158,12 +158,10 @@ export function TracesSetupOnboardingCard({
           ),
         },
         {
-          title: "Add tracing with your coding agent",
-          badge: (
-            <Badge color="filled" leadingIcon={Sparkles} text="Recommended" />
-          ),
+          title: "코딩 에이전트로 기록 넣기",
+          badge: <Badge color="filled" leadingIcon={Sparkles} text="권함" />,
           description:
-            "Paste this prompt into Claude, Cursor, Copilot, or another coding agent.",
+            "이 글을 Claude, Cursor, Copilot 같은 코딩 에이전트에 붙여 넣으세요.",
           content: (
             <>
               <CopyableSnippet
@@ -194,9 +192,8 @@ export function TracesSetupOnboardingCard({
           ),
         },
         {
-          title: "Run your app — traces will appear here",
-          description:
-            "Once your app makes an LLM call, traces show up within seconds.",
+          title: "앱을 실행하면 여기에 Trace가 나옵니다",
+          description: "앱이 LLM을 부르면 몇 초 안에 Trace가 나옵니다.",
         },
       ]}
     />

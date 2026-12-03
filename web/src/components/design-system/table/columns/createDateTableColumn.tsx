@@ -1,6 +1,7 @@
 /* eslint-disable boundaries/dependencies */
 import { type CellContext, type RowData } from "@tanstack/react-table";
 import { formatDistanceToNow } from "date-fns";
+import { ko } from "date-fns/locale";
 import type { ReactNode } from "react";
 
 import { buildLocalIsoDatePresentation } from "@/src/utils/dates";
@@ -49,7 +50,10 @@ export function createDateTableColumn<TData extends RowData>({
         <span className="block w-full truncate" title={preparedDate.title}>
           {getPrefix?.(resolvedValue)}
           {mode === "relative"
-            ? formatDistanceToNow(resolvedValue, { addSuffix: true })
+            ? formatDistanceToNow(resolvedValue, {
+                addSuffix: true,
+                locale: ko,
+              })
             : preparedDate.display}
         </span>
       ) : null;

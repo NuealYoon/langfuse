@@ -625,7 +625,7 @@ export default function SessionsTable({
     }),
     createTagTableColumn<SessionTableRow>({
       accessorKey: "environment",
-      header: "Environment",
+      header: "환경",
       size: 150,
       enableHiding: true,
     }),
@@ -643,7 +643,7 @@ export default function SessionsTable({
     createLinkListTableColumn<SessionTableRow>({
       accessorKey: "userIds",
       enableColumnFilter: !omittedFilter.includes("userIds"),
-      header: "User IDs",
+      header: "사용자 ID",
       size: 200,
       enableHiding: true,
       getCell: (userIds) => {
@@ -658,10 +658,10 @@ export default function SessionsTable({
     }),
     createNumberTableColumn<SessionTableRow>({
       accessorKey: "countTraces",
-      header: "Traces",
+      header: "Trace 수",
       size: 100,
       headerTooltip: {
-        description: "The number of traces in the session.",
+        description: "Session 안에 있는 Trace의 수입니다.",
       },
       enableHiding: true,
       enableSorting: true,
@@ -676,7 +676,7 @@ export default function SessionsTable({
     createNumberTableColumn<SessionTableRow>({
       accessorFn: (row) => row.inputCost?.toNumber(),
       id: "inputCost",
-      header: "Input Cost",
+      header: "입력 비용",
       size: 110,
       enableHiding: true,
       defaultHidden: true,
@@ -692,7 +692,7 @@ export default function SessionsTable({
     createNumberTableColumn<SessionTableRow>({
       accessorFn: (row) => row.outputCost?.toNumber(),
       id: "outputCost",
-      header: "Output Cost",
+      header: "출력 비용",
       size: 110,
       enableHiding: true,
       enableSorting: true,
@@ -708,7 +708,7 @@ export default function SessionsTable({
     createNumberTableColumn<SessionTableRow>({
       accessorFn: (row) => row.totalCost?.toNumber(),
       id: "totalCost",
-      header: "Total Cost",
+      header: "전체 비용",
       size: 110,
       enableHiding: true,
       enableSorting: true,
@@ -722,7 +722,7 @@ export default function SessionsTable({
     }),
     createNumberTableColumn<SessionTableRow>({
       accessorKey: "inputTokens",
-      header: "Input Tokens",
+      header: "입력 Token",
       size: 110,
       enableHiding: true,
       defaultHidden: true,
@@ -737,7 +737,7 @@ export default function SessionsTable({
     }),
     createNumberTableColumn<SessionTableRow>({
       accessorKey: "outputTokens",
-      header: "Output Tokens",
+      header: "출력 Token",
       size: 110,
       enableHiding: true,
       defaultHidden: true,
@@ -752,7 +752,7 @@ export default function SessionsTable({
     }),
     createNumberTableColumn<SessionTableRow>({
       accessorKey: "totalTokens",
-      header: "Total Tokens",
+      header: "전체 Token",
       size: 110,
       enableHiding: true,
       defaultHidden: true,
@@ -786,7 +786,7 @@ export default function SessionsTable({
     {
       accessorKey: "traceTags",
       id: "traceTags",
-      header: "Trace Tags",
+      header: "Trace 태그",
       size: 250,
       enableHiding: true,
       defaultHidden: true,

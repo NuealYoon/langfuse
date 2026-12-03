@@ -162,8 +162,8 @@ export const GenerationLatencyCard = ({
       <WidgetChartCard
         chartType="LINE_TIME_SERIES"
         actions={actions}
-        title="Model latencies"
-        description="Latencies (seconds) per LLM generation"
+        title="모델이 걸린 시간"
+        description="LLM Generation 하나가 걸린 시간(초)"
         tabs={tabs}
         content={
           isLoading ||
@@ -176,21 +176,21 @@ export const GenerationLatencyCard = ({
           {
             type: "multiselect",
             id: "models",
-            label: "Models",
+            label: "모델",
             value: selectedModels,
             options: allModels.map(({ model }) => ({
               value: model,
               label: model || "none",
             })),
             onValueChange: setSelectedModels,
-            placeholder: "Select models",
-            searchPlaceholder: "Search models...",
-            emptyMessage: "No model found.",
-            selectAllLabel: "Select All",
+            placeholder: "모델 고르기",
+            searchPlaceholder: "모델 찾기...",
+            emptyMessage: "모델이 없습니다.",
+            selectAllLabel: "모두 고르기",
           },
         ]}
         data={chartData}
-        label="Latency"
+        label="걸린 시간"
         unit="milliseconds"
         syncId={syncId}
         sync={sync}

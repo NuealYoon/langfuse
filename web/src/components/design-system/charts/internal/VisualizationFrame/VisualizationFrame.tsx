@@ -103,7 +103,7 @@ function ChartStatusState({
   const title = (() => {
     if (content.type === "confirmation") return content.title;
     if (content.type === "error") return "Query needs attention";
-    return content.message ?? "No data";
+    return content.message ?? "자료가 없습니다";
   })();
   const description =
     content.type === "error" ? content.message : content.description;
@@ -605,10 +605,10 @@ function DataTableContent({
             onExpandedChange={setExpanded}
             label={
               rows.length > expandedCount
-                ? `Show top ${expandedCount}`
-                : "Show all"
+                ? `위 ${expandedCount}개 보기`
+                : "모두 보기"
             }
-            expandedLabel="See less"
+            expandedLabel="줄이기"
           />
         </div>
       )}

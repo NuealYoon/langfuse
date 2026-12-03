@@ -7,42 +7,39 @@ import { FileText, GitBranch, Zap, BarChart4 } from "@langfuse/icons";
 export function PromptsOnboarding({ projectId }: { projectId: string }) {
   const valuePropositions: ValueProposition[] = [
     {
-      title: "Decoupled from code",
-      description:
-        "Deploy new prompts without application redeployment, making updates faster and easier",
+      title: "코드와 따로 관리하기",
+      description: "앱을 다시 배포하지 않고 새 Prompt를 쉽고 빠르게 적용합니다",
       icon: FileText,
     },
     {
-      title: "Edit in UI or programmatically",
+      title: "화면이나 코드로 고치기",
       description:
-        "Non-technical users can easily edit prompts in the UI. Developers can optionally update prompts programmatically via the API and SDKs",
+        "개발자가 아니어도 화면에서 쉽게 고칠 수 있고, 개발자는 API와 SDK로도 고칠 수 있습니다",
       icon: GitBranch,
     },
     {
-      title: "Performance optimized",
-      description:
-        "Client-side caching prevents latency or availability issues for your applications",
+      title: "빠르고 안정적으로 쓰기",
+      description: "앱 쪽에 저장해 두고 써서 느려지거나 끊기는 일을 막습니다",
       icon: Zap,
     },
     {
-      title: "Compare metrics",
-      description:
-        "Track latency, cost, and evaluation metrics across different prompt versions",
+      title: "지표 견주기",
+      description: "Prompt 버전마다 걸린 시간, 비용, 평가 지표를 살펴봅니다",
       icon: BarChart4,
     },
   ];
 
   return (
     <SplashScreen
-      title="Get Started with Prompt Management"
-      description="Langfuse Prompt Management helps you centrally manage, version control, and collaboratively iterate on your prompts. Start using prompt management to improve your LLM application's performance and maintainability."
+      title="프롬프트 관리 시작하기"
+      description="Prompt를 한곳에서 관리하고, 버전을 남기고, 함께 고칠 수 있습니다. LLM 앱의 성능이 좋아지고 관리가 쉬워집니다."
       valuePropositions={valuePropositions}
       primaryAction={{
-        label: "Create Prompt",
+        label: "새 Prompt",
         href: `/project/${projectId}/prompts/new`,
       }}
       secondaryAction={{
-        label: "Learn More",
+        label: "더 알아보기",
         href: "https://langfuse.com/docs/prompt-management/get-started",
       }}
     />

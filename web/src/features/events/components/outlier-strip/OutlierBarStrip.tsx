@@ -382,7 +382,7 @@ export function OutlierBarStrip({
         width={widthPx}
         height={heightPx + labelHeight}
         role="img"
-        aria-label={`${metricSpec.shortLabel} per bucket`}
+        aria-label={`구간별 ${metricSpec.shortLabel}`}
         // pan-y: horizontal touch drags select a range; vertical stays with
         // the page scroll (LF-34 mobile gesture requirement). select-none +
         // the pointerdown preventDefault keep a range-drag from ALSO
@@ -558,8 +558,8 @@ export function OutlierBarStrip({
           style={{ height: heightPx }}
         >
           {hasActivity
-            ? `No ${metricSpec.shortLabel.toLowerCase()} data`
-            : "No data"}
+            ? `${metricSpec.shortLabel} 자료가 없습니다`
+            : "자료가 없습니다"}
         </span>
       )}
 

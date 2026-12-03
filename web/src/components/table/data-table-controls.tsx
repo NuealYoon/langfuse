@@ -1900,7 +1900,7 @@ function CategoricalSelectContent({
                   __rawClassName="absolute top-1/2 left-2 -translate-y-1/2"
                 />
                 <Input
-                  placeholder="Filter values"
+                  placeholder="값 찾기"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="h-8 pl-7 font-mono text-xs"
@@ -1937,7 +1937,7 @@ function CategoricalSelectContent({
                     <DsButton
                       variant="text"
                       size="sm"
-                      text="Show fewer values"
+                      text="값 줄이기"
                       onClick={handleShowFewerValues}
                     />
                   )}
@@ -1945,7 +1945,7 @@ function CategoricalSelectContent({
                     <DsButton
                       variant="text"
                       size="sm"
-                      text="Show more values"
+                      text="값 더 보기"
                       onClick={handleShowMoreValues}
                     />
                   )}
@@ -2475,8 +2475,8 @@ function FilterModeTabs({ mode, onModeChange }: FilterModeTabsProps) {
         onValueChange={(newMode) => onModeChange(newMode as "select" | "text")}
       >
         <Tabs.List variant="inset" layout="full" size="sm">
-          <Tabs.Trigger value="select" label="Select" />
-          <Tabs.Trigger value="text" label="Text" />
+          <Tabs.Trigger value="select" label="고르기" />
+          <Tabs.Trigger value="text" label="글" />
         </Tabs.List>
       </Tabs>
     </div>

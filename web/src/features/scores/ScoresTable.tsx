@@ -642,7 +642,7 @@ export default function ScoresTable({
     createIdTableColumn<ScoresTableRow>({
       accessorKey: "id",
       enableColumnFilter: false,
-      header: "Score ID",
+      header: "점수 ID",
       size: 100,
       enableSorting: false,
       defaultHidden: true,
@@ -680,7 +680,7 @@ export default function ScoresTable({
     },
     createTextTableColumn<ScoresTableRow>({
       accessorKey: "dataType",
-      header: "Data Type",
+      header: "자료 종류",
       enableHiding: true,
       enableSorting: true,
       defaultHidden: true,
@@ -688,7 +688,7 @@ export default function ScoresTable({
     }),
     {
       accessorKey: "source",
-      header: "Source",
+      header: "매긴 곳",
       id: "source",
       enableHiding: true,
       enableSorting: true,
@@ -697,7 +697,7 @@ export default function ScoresTable({
     },
     {
       accessorKey: "level",
-      header: "Level",
+      header: "수준",
       id: "level",
       enableHiding: true,
       defaultHidden: true,
@@ -722,7 +722,7 @@ export default function ScoresTable({
     }),
     createTagTableColumn<ScoresTableRow>({
       accessorKey: "environment",
-      header: "Environment",
+      header: "환경",
       size: 150,
       enableHiding: true,
       defaultHidden: true,
@@ -730,7 +730,7 @@ export default function ScoresTable({
     {
       accessorKey: "traceTags",
       id: "traceTags",
-      header: "Trace Tags",
+      header: "Trace 태그",
       size: 250,
       enableHiding: true,
       defaultHidden: true,
@@ -750,14 +750,14 @@ export default function ScoresTable({
     },
     {
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       id: "metadata",
       size: 400,
       loadingCell: () => (
         <ConnectedIOTableCell isLoading singleLine={compactRows} />
       ),
       headerTooltip: {
-        description: "Add metadata to scores to track additional information.",
+        description: "점수에 덧붙인 정보입니다.",
         // TODO: docs for metadata on scores
         href: "https://langfuse.com/docs/observability/features/metadata",
       },
@@ -776,7 +776,7 @@ export default function ScoresTable({
     },
     createLinkTableColumn<ScoresTableRow>({
       accessorKey: "traceName",
-      header: "Trace Name",
+      header: "Trace 이름",
       enableHiding: true,
       enableSorting: true,
       defaultHidden: true,
@@ -863,7 +863,7 @@ export default function ScoresTable({
     }),
     createLinkTableColumn<ScoresTableRow>({
       accessorKey: "executionTraceId",
-      header: "Execution Trace",
+      header: "평가한 Trace",
       enableSorting: false,
       enableHiding: true,
       defaultHidden: true,
@@ -900,9 +900,9 @@ export default function ScoresTable({
     }),
     createLinkTableColumn<ScoresTableRow>({
       accessorKey: "userId",
-      header: "User",
+      header: "사용자",
       headerTooltip: {
-        description: "The user ID associated with the trace.",
+        description: "Trace에 적힌 사용자 ID입니다.",
         href: "https://langfuse.com/docs/observability/features/users",
       },
       enableHiding: true,
@@ -924,7 +924,7 @@ export default function ScoresTable({
     }),
     createUserTableColumn<ScoresTableRow, ScoresTableRow["author"]>({
       accessorKey: "author",
-      header: "Author",
+      header: "매긴 사람",
       enableHiding: true,
       defaultHidden: true,
       size: 150,
@@ -942,11 +942,11 @@ export default function ScoresTable({
     }),
     createLinkTableColumn<ScoresTableRow>({
       accessorKey: "jobConfigurationId",
-      header: isV4 ? "Evaluator" : "Eval Configuration ID",
+      header: isV4 ? "평가자" : "평가 설정 ID",
       headerTooltip: {
         description: isV4
-          ? "The evaluator associated with the score."
-          : "The Job Configuration ID associated with the score.",
+          ? "점수를 매긴 평가자입니다."
+          : "점수를 매긴 평가 설정의 ID입니다.",
         href: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
       },
       enableHiding: true,

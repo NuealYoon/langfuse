@@ -99,7 +99,7 @@ describe("mobile sidebar sheet", () => {
       { wrapper: LayerProvider },
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Toggle Sidebar" }));
+    fireEvent.click(screen.getByRole("button", { name: "메뉴 열고 닫기" }));
 
     expect(screen.getByRole("dialog", { name: "Sidebar" })).toBeInTheDocument();
     expect(titleWarnings()).toEqual([]);

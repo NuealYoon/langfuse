@@ -109,7 +109,7 @@ export function CategoricalScoreCard(props: {
         : [],
   });
   const card = {
-    title: props.agg ? "Scores over time" : "Total aggregate scores",
+    title: props.agg ? "시간별 점수" : "전체 점수",
   };
 
   if (scores.isPending)
@@ -125,7 +125,7 @@ export function CategoricalScoreCard(props: {
         {...card}
         content={{
           type: "error",
-          message: scores.error ?? "Failed to load scores",
+          message: scores.error ?? "점수를 불러오지 못했습니다",
         }}
       />
     );

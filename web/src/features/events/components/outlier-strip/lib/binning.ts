@@ -204,7 +204,7 @@ export const OUTLIER_STRIP_METRICS: Record<
   OutlierStripMetricDef
 > = {
   count: {
-    shortLabel: "Count",
+    shortLabel: "개수",
     measure: "count",
     aggregations: [{ key: "count", queryAggregation: "count" }],
     fromRaw: (raw) => raw,
@@ -212,7 +212,7 @@ export const OUTLIER_STRIP_METRICS: Record<
     formatTick: (value) => compactNumberFormatter(value, 1),
   },
   cost: {
-    shortLabel: "Cost",
+    shortLabel: "비용",
     measure: "totalCost",
     aggregations: [{ key: "sum", queryAggregation: "sum" }],
     fromRaw: (raw) => raw,
@@ -224,7 +224,7 @@ export const OUTLIER_STRIP_METRICS: Record<
     format: (value) => usdFormatter(value, 0, usdMaxFractionDigits(value)),
   },
   latency: {
-    shortLabel: "Latency",
+    shortLabel: "걸린 시간",
     measure: "latency",
     aggregations: [
       { key: "p95", queryAggregation: "p95" },

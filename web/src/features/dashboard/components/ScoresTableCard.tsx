@@ -148,7 +148,7 @@ export const ScoresTableCard = ({
 
   if (!zeroValueScores || !oneValueScores) {
     return (
-      <DataCard content={{ type: "empty" }} title="Scores" actions={actions} />
+      <DataCard content={{ type: "empty" }} title="점수" actions={actions} />
     );
   }
 
@@ -200,12 +200,12 @@ export const ScoresTableCard = ({
     <div className={cn(className, "h-full")}>
       <DataCard
         actions={actions}
-        title="Scores"
+        title="점수"
         content={(() => {
           const columns = [
-            { id: "name", label: "Name" },
+            { id: "name", label: "이름" },
             { id: "count", label: "#", align: "right" as const },
-            { id: "average", label: "Avg", align: "right" as const },
+            { id: "average", label: "평균", align: "right" as const },
             { id: "zero", label: "0", align: "right" as const },
             { id: "one", label: "1", align: "right" as const },
           ];
@@ -221,7 +221,7 @@ export const ScoresTableCard = ({
             return {
               type: "empty",
               description:
-                "Scores evaluate LLM quality and can be created manually or using the SDK.",
+                "점수는 LLM의 품질을 나타냅니다. 직접 매기거나 SDK로 만들 수 있습니다.",
               href: "https://langfuse.com/docs/evaluation/overview",
             };
           return {
@@ -270,7 +270,7 @@ export const ScoresTableCard = ({
         })()}
         metric={{
           value: totalScores ? compactNumberFormatter(totalScores) : "0",
-          description: "Total scores tracked",
+          description: "기록한 점수 수",
         }}
       />
     </div>

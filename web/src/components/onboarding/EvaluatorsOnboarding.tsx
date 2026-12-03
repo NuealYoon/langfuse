@@ -16,10 +16,10 @@ export function EvaluatorsOnboarding({
   const { enabled, supportedSourceCodeLanguages } = useIsCodeEvalEnabled();
   const codeEvaluatorLanguageDescription =
     supportedSourceCodeLanguages.includes(EvalTemplateSourceCodeLanguage.PYTHON)
-      ? "TypeScript or Python"
+      ? "TypeScript 또는 Python"
       : "TypeScript";
   const primaryAction = createEvaluatorAction ?? {
-    label: "Create Evaluator",
+    label: "새 평가자",
     href: `/project/${projectId}/evals/new`,
   };
 

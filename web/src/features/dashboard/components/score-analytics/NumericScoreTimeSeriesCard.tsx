@@ -127,10 +127,7 @@ export function NumericScoreTimeSeriesCard(props: {
     showDataPointDots: false,
   });
   const card = {
-    title:
-      props.dataType === "NUMERIC"
-        ? "Moving average over time"
-        : "Scores over time",
+    title: props.dataType === "NUMERIC" ? "시간별 이동 평균" : "시간별 점수",
   };
   if (scores.isPending)
     return (
@@ -145,7 +142,7 @@ export function NumericScoreTimeSeriesCard(props: {
         {...card}
         content={{
           type: "error",
-          message: scores.error ?? "Failed to load scores",
+          message: scores.error ?? "점수를 불러오지 못했습니다",
         }}
       />
     );
