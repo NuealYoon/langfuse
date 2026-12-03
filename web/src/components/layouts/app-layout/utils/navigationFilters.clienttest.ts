@@ -197,4 +197,5 @@ it("hides the AI Gateway pages from the organization routes", () => {
   ).toEqual(["Projects", "Settings"]);
   expect(ROUTES.map((route) => route.title)).not.toContain("AI Gateway");
   expect(ROUTES.map((route) => route.title)).not.toContain("Book a call");
+  expect(ROUTES.map((route) => route.title)).not.toContain("Support");
 });

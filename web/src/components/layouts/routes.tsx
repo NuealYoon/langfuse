@@ -4,7 +4,6 @@ import {
   BellRing,
   Database,
   LayoutDashboard,
-  LifeBuoy,
   ListTree,
   type IconComponent,
   Settings,
@@ -27,7 +26,6 @@ import { type Entitlement } from "@/src/features/entitlements/constants/entitlem
 import { type Session } from "next-auth";
 import { hasOrganizationAccess } from "@/src/features/rbac/utils/checkOrganizationAccess";
 import { type OrganizationScope } from "@langfuse/shared/rbac";
-import { SupportButton } from "@/src/components/nav/SupportButton";
 import { V4SidebarToggle } from "@/src/features/events/components/V4SidebarToggle";
 import { V4_PREVIEW_LABEL } from "@/src/features/events/lib/v4PreviewLabel";
 import { SidebarMenuButton } from "@/src/components/ui/sidebar";
@@ -304,13 +302,6 @@ export const ROUTES: Route[] = [
     icon: Settings,
     section: RouteSection.Secondary,
     show: ({ organization }) => showsOrganizationSettings(organization),
-  },
-  {
-    title: "Support",
-    icon: LifeBuoy,
-    section: RouteSection.Secondary,
-    href: "", // Empty pathname since this is a dropdown
-    menuNode: <SupportButton />,
   },
 ];
 
