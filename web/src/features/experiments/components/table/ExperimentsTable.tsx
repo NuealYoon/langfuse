@@ -620,13 +620,13 @@ export default function ExperimentsTable({
     selectActionColumn,
     createIdTableColumn<ExperimentsTableRow>({
       accessorKey: "name",
-      header: getExperimentsColumnName("name"),
+      header: "이름",
       size: 200,
       isPinnedLeft: true,
     }),
     createIOTableColumn<ExperimentsTableRow>({
       accessorKey: "description",
-      header: getExperimentsColumnName("description"),
+      header: "설명",
       size: 300,
       enableHiding: true,
       // Off by default: 300px of mostly boilerplate ahead of the score columns.
@@ -648,14 +648,14 @@ export default function ExperimentsTable({
     }),
     createNumberTableColumn<ExperimentsTableRow>({
       accessorKey: "itemCount",
-      header: getExperimentsColumnName("itemCount"),
+      header: "문항 수",
       size: 100,
       formatter: (value) => numberFormatter(value, 0, 0),
     }),
     {
       accessorKey: "errorCount",
       id: "errorCount",
-      header: getExperimentsColumnName("errorCount"),
+      header: "오류 수",
       size: 100,
       cell: ({ row }) => {
         const value: number = row.getValue("errorCount");
@@ -689,7 +689,7 @@ export default function ExperimentsTable({
     },
     createDateTableColumn<ExperimentsTableRow>({
       accessorKey: "startTime",
-      header: getExperimentsColumnName("startTime"),
+      header: "시작한 때",
       size: 150,
       enableHiding: true,
       enableSorting: true,
@@ -697,7 +697,7 @@ export default function ExperimentsTable({
     {
       accessorKey: "datasetId",
       id: "datasetId",
-      header: getExperimentsColumnName("experimentDatasetName"),
+      header: "데이터셋",
       size: 150,
       cell: ({ row }) => {
         const datasetId: string | undefined = row.getValue("datasetId");

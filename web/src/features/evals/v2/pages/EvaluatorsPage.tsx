@@ -373,7 +373,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "name",
         id: "name",
-        header: "Name",
+        header: "이름",
         size: 240,
         isFixedPosition: true,
         enableSorting: true,
@@ -386,7 +386,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "status",
         id: "status",
-        header: "Status",
+        header: "상태",
         size: 100,
         enableHiding: true,
         cell: ({ row }) => {
@@ -421,7 +421,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "type",
         id: "type",
-        header: "Type",
+        header: "종류",
         size: 130,
         enableHiding: true,
         enableSorting: true,
@@ -430,7 +430,7 @@ export default function EvaluatorsPage() {
       createNumberTableColumn<EvaluatorRow>({
         accessorFn: (row) => costs.data?.[row.id],
         id: "totalCost",
-        header: "Cost (7d)",
+        header: "비용 (7일)",
         size: 110,
         enableHiding: true,
         formatter: (value) => usdFormatter(value, 2, 4),
@@ -446,7 +446,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "model",
         id: "model",
-        header: "Model",
+        header: "모델",
         size: 180,
         enableHiding: true,
         cell: ({ row }) => {
@@ -462,7 +462,7 @@ export default function EvaluatorsPage() {
       },
       createUserTableColumn<EvaluatorRow>({
         accessorKey: "createdByUser",
-        header: "Created by",
+        header: "만든 사람",
         size: 90,
         enableHiding: true,
         variant: "text",
@@ -471,7 +471,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "createdAt",
         id: "createdAt",
-        header: "Created at",
+        header: "만든 때",
         size: 180,
         enableHiding: true,
         defaultHidden: true,
@@ -481,7 +481,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "updatedAt",
         id: "updatedAt",
-        header: "Updated at",
+        header: "고친 때",
         size: 180,
         enableHiding: true,
         enableSorting: true,
@@ -490,7 +490,7 @@ export default function EvaluatorsPage() {
       {
         accessorKey: "actions",
         id: "actions",
-        header: "Actions",
+        header: "할 일",
         size: 130,
         isFixedPosition: true,
         isPinnedRight: true,
@@ -613,7 +613,7 @@ export default function EvaluatorsPage() {
   return (
     <Page
       headerProps={{
-        title: "Evaluators",
+        title: "평가자",
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
           description:
@@ -622,7 +622,7 @@ export default function EvaluatorsPage() {
         mobileActionButtons: showOnboarding ? (
           <Button size="sm" onClick={openGalleryFromNewEvaluatorButton}>
             <Plus size="base" __rawClassName="mr-2" />
-            New evaluator
+            새 평가자
           </Button>
         ) : undefined,
         actionButtonsRight: (
@@ -657,7 +657,7 @@ export default function EvaluatorsPage() {
                     mode="default"
                     defaultModel={projectDefaultModel.defaultModel}
                     selectedModel={null}
-                    missingDefaultLabel="Set project default model"
+                    missingDefaultLabel="기본 모델 정하기"
                     loading={projectDefaultModel.update.isPending}
                     loadingText="Setting model..."
                     disabled={
@@ -680,7 +680,7 @@ export default function EvaluatorsPage() {
             )}
             <Button onClick={openGalleryFromNewEvaluatorButton}>
               <Plus size="base" color="default" __rawClassName="mr-2" />
-              New evaluator
+              새 평가자
             </Button>
           </div>
         ),

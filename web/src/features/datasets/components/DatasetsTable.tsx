@@ -343,7 +343,7 @@ export function DatasetsTable(props: { projectId: string }) {
     selectActionColumn,
     createFolderKeyTableColumn<DatasetTableRow, DatasetTableRow["key"]>({
       accessorKey: "key",
-      header: "Name",
+      header: "이름",
       size: 150,
       isFixedPosition: true,
       getCell: (key, { row }) => {
@@ -369,33 +369,33 @@ export function DatasetsTable(props: { projectId: string }) {
     }),
     createTextTableColumn<DatasetTableRow>({
       accessorKey: "description",
-      header: "Description",
+      header: "설명",
       enableHiding: true,
       size: 200,
     }),
     createNumberTableColumn<DatasetTableRow>({
       accessorKey: "countItems",
-      header: "Items",
+      header: "문항",
       enableHiding: true,
       size: 60,
       formatter: (value) => String(value),
     }),
     createNumberTableColumn<DatasetTableRow>({
       accessorKey: "countRuns",
-      header: "Experiments",
+      header: "평가 실행",
       enableHiding: true,
       size: 60,
       formatter: (value) => String(value),
     }),
     createDateTableColumn<DatasetTableRow>({
       accessorKey: "createdAt",
-      header: "Created",
+      header: "만든 때",
       enableHiding: true,
       size: 150,
     }),
     createDateTableColumn<DatasetTableRow>({
       accessorKey: "lastRunAt",
-      header: "Last Run",
+      header: "마지막 실행",
       enableHiding: true,
       size: 150,
     }),
@@ -447,7 +447,7 @@ export function DatasetsTable(props: { projectId: string }) {
     {
       id: "actions",
       accessorKey: "actions",
-      header: "Actions",
+      header: "할 일",
       size: 70,
       cell: ({ row }) => {
         const key: DatasetTableRow["key"] = row.getValue("key");

@@ -835,7 +835,7 @@ export function DataTableControls({
             <PopoverContent align="start" className="w-56 p-0">
               <InputCommand shouldFilter={false}>
                 <InputCommandInput
-                  placeholder="Search filters"
+                  placeholder="필터 찾기"
                   variant="bottom"
                   value={addFilterSearch}
                   onValueChange={(query) => {
@@ -902,13 +902,13 @@ export function DataTableControls({
                   setOpen(true);
                   emitSidebarToggled(true, "rail");
                 }}
-                aria-label="Show filters"
+                aria-label="필터 보기"
                 className="h-6 w-6"
               >
                 <PanelLeftOpen size="base" color="default" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">Show filters</TooltipContent>
+            <TooltipContent side="right">필터 보기</TooltipContent>
           </Tooltip>
         </div>
         {activeFilterCount > 0 && (
@@ -1002,17 +1002,17 @@ export function DataTableControls({
                       setOpen(false);
                       emitSidebarToggled(false, "header");
                     }}
-                    aria-label="Hide filters"
+                    aria-label="필터 숨기기"
                     className="-ml-1 h-6 w-6"
                   >
                     <PanelLeftClose size="base" color="default" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>Hide filters</TooltipContent>
+                <TooltipContent>필터 숨기기</TooltipContent>
               </Tooltip>
             )}
             {layout !== "inline" && (
-              <span className="text-sm font-bold">Filters</span>
+              <span className="text-sm font-bold">필터</span>
             )}
             {/* Inline: the count already shows on the sheet's Filters trigger
                 and footer, so a bare number here (title hidden) is just noise. */}
@@ -1207,8 +1207,8 @@ export function DataTableControls({
                 __rawClassName="absolute top-1/2 left-2 -translate-y-1/2"
               />
               <Input
-                placeholder="Search filters"
-                aria-label="Search filters"
+                placeholder="필터 찾기"
+                aria-label="필터 찾기"
                 value={facetSearch}
                 onChange={(event) => {
                   setFacetSearch(event.target.value);

@@ -75,7 +75,7 @@ export const CreateOrEditAnnotationQueueButton = ({
             size={size}
           >
             <span className="ml-1 text-sm font-normal">
-              {queueId ? "Edit" : "New queue"}
+              {queueId ? "고치기" : "새 목록"}
             </span>
           </ActionButton>
         )

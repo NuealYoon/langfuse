@@ -35,6 +35,15 @@ const colors = {
   Unknown: "filled",
 } as const;
 
+const labels = {
+  Blocked: "막힘",
+  Inactive: "꺼짐",
+  Healthy: "정상",
+  Degraded: "일부 실패",
+  Failing: "실패",
+  Unknown: "—",
+} as const;
+
 /** Displays evaluator health from the most recent execution traces of the last seven days. */
 export function EvaluatorStatusBadge({
   ruleCount,
@@ -80,7 +89,7 @@ export function EvaluatorStatusBadge({
 
   const badge = (
     <BadgeShell color={colors[status]}>
-      <span className="uppercase">{status === "Unknown" ? "—" : status}</span>
+      <span className="uppercase">{labels[status]}</span>
     </BadgeShell>
   );
 

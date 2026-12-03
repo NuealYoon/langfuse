@@ -269,7 +269,7 @@ describe("mobile searchable filter layout", () => {
       screen.queryByRole("button", { name: "Past 30 days" }),
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터" }));
 
     expect(
       screen.getByRole("button", { name: "Past 30 days" }),
@@ -290,13 +290,13 @@ describe("mobile searchable filter layout", () => {
     );
     const { rerender } = render(layout("initial"));
 
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터" }));
     fireEvent.change(
       screen.getByRole("textbox", { name: "Mobile grammar search" }),
       { target: { value: "level:ERROR" } },
     );
     fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터" }));
 
     expect(
       screen.getByRole("textbox", { name: "Mobile grammar search" }),
@@ -304,7 +304,7 @@ describe("mobile searchable filter layout", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
     rerender(layout("new-search-scope"));
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터" }));
 
     expect(
       screen.getByRole("textbox", { name: "Mobile grammar search" }),
@@ -920,7 +920,7 @@ describe("DataTableControls facet ordering", () => {
     );
 
     // Header hide button -> one sidebar_toggled with trigger + dimension.
-    fireEvent.click(screen.getByRole("button", { name: "Hide filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 숨기기" }));
     const toggled = captureSpy.mock.calls.filter(
       ([event]) => event === "filters:sidebar_toggled",
     );
@@ -1427,7 +1427,7 @@ describe("DataTableControls facet-name search", () => {
   );
 
   const searchFor = (query: string) =>
-    fireEvent.change(screen.getByLabelText("Search filters"), {
+    fireEvent.change(screen.getByLabelText("필터 찾기"), {
       target: { value: query },
     });
 
@@ -1567,7 +1567,7 @@ describe("DataTableControls facet-name search", () => {
   it("leaves a short sidebar without search chrome", () => {
     render(controls(catalog().slice(0, 3)));
 
-    expect(screen.queryByLabelText("Search filters")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("필터 찾기")).not.toBeInTheDocument();
   });
 
   it("searches the Add filter picker over the whole catalog", () => {
@@ -1577,10 +1577,10 @@ describe("DataTableControls facet-name search", () => {
 
       // Active-only mode hands the catalog to the picker, so the list's own
       // search box steps aside.
-      expect(screen.queryByLabelText("Search filters")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("필터 찾기")).not.toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: /Add filter/ }));
 
-      const pickerSearch = screen.getByPlaceholderText("Search filters");
+      const pickerSearch = screen.getByPlaceholderText("필터 찾기");
       fireEvent.change(pickerSearch, { target: { value: "token" } });
       expect(
         screen.getByRole("option", { name: "Total Tokens" }),

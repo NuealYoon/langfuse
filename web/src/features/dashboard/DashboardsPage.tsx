@@ -20,7 +20,7 @@ export default function DashboardsPage() {
   return (
     <Page
       headerProps={{
-        title: "Dashboards",
+        title: "대시보드",
         help: {
           description: "Manage and create dashboards for your project.",
           href: "https://langfuse.com/docs/metrics/features/custom-dashboards",
@@ -37,7 +37,7 @@ export default function DashboardsPage() {
             trackingEventName="dashboard:new_dashboard_form_open"
             variant="default"
           >
-            New dashboard
+            새 대시보드
           </ActionButton>
         ),
       }}

@@ -12,35 +12,35 @@ export function AnnotationQueuesOnboarding({
 }) {
   const valuePropositions: ValueProposition[] = [
     {
-      title: "Manage scoring workflows",
+      title: "점수 매기는 일 관리",
       description:
-        "Create and manage annotation queues to streamline your scoring workflows",
+        "사람 평가 목록을 만들고 관리해 점수를 쉽게 매깁니다",
       icon: ClipboardCheck,
     },
     {
-      title: "Collaborate with annotators",
+      title: "평가하는 사람과 함께 일하기",
       description:
-        "Invite team members to annotate and evaluate your LLM outputs",
+        "팀원을 초대해 LLM의 답을 평가하게 합니다",
       icon: Users,
     },
     {
-      title: "Track annotation metrics",
+      title: "평가 현황 보기",
       description:
-        "Monitor annotation progress and quality metrics across your team",
+        "팀의 평가 진행과 품질 지표를 살펴봅니다",
       icon: BarChart4,
     },
     {
-      title: "Baseline evaluation efforts",
+      title: "다른 평가의 기준으로 쓰기",
       description:
-        "Use annotation data as a baseline to evaluate your other evaluation metrics",
+        "사람이 평가한 자료를 기준으로 다른 평가 지표를 살펴봅니다",
       icon: GitMerge,
     },
   ];
 
   return (
     <SplashScreen
-      title="Get Started with Annotation Queues"
-      description="Annotation queues help you manage manual annotation/labeling for your LLM projects. Create queues, define annotation metrics, and track progress."
+      title="사람 평가 목록 시작하기"
+      description="LLM 프로젝트에서 사람이 하는 평가를 관리합니다. 목록을 만들고, 평가 지표를 정하고, 진행을 살펴볼 수 있습니다."
       valuePropositions={valuePropositions}
       primaryAction={{
         label: "Create Annotation Queue",
@@ -53,7 +53,7 @@ export function AnnotationQueuesOnboarding({
         ),
       }}
       secondaryAction={{
-        label: "Learn More",
+        label: "더 알아보기",
         href: "https://langfuse.com/docs/scores/annotation",
       }}
       videoSrc="https://static.langfuse.com/prod-assets/onboarding/annotation-queue-overview-v1.mp4"

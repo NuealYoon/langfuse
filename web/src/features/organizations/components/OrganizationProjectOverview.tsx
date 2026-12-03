@@ -175,7 +175,7 @@ const OrganizationProjectTiles = ({
               {!project.deletedAt ? (
                 <CardFooter className="gap-2">
                   <Button asChild variant="secondary">
-                    <Link href={`/project/${project.id}`}>Go to project</Link>
+                    <Link href={`/project/${project.id}`}>프로젝트 열기</Link>
                   </Button>
                   <Button asChild variant="ghost">
                     <Link href={`/project/${project.id}/settings`}>
@@ -220,14 +220,14 @@ const OrganizationActionButtons = ({ orgId }: { orgId: string }) => {
         <Button asChild>
           <Link href={createProjectRoute(orgId)}>
             <PlusIcon size="base" __rawClassName="mr-2" aria-hidden="true" />
-            New project
+            새 프로젝트
           </Link>
         </Button>
       )}
       {!createProjectAccess && !gatewayOnly && (
         <Button disabled>
           <LockIcon size="base" __rawClassName="mr-2" aria-hidden="true" />
-          New project
+          새 프로젝트
         </Button>
       )}
     </>
@@ -262,7 +262,7 @@ const SingleOrganizationPage = ({
   return (
     <ContainerPage
       headerProps={{
-        title: "Projects",
+        title: "프로젝트",
         actionButtonsRight: <OrganizationActionButtons orgId={org.id} />,
       }}
     >

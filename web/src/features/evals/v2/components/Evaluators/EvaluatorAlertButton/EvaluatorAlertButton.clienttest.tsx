@@ -46,7 +46,7 @@ describe("EvaluatorAlertButton", () => {
 
     expect(
       screen.getByRole("button", { name: "Add evaluator alert" }),
-    ).toHaveTextContent("Add alert");
+    ).toHaveTextContent("알림 더하기");
     expect(container.querySelector(".lucide-plus")).toBeInTheDocument();
     expect(
       container.querySelector(".lucide-chevron-down")?.parentElement,
@@ -68,7 +68,7 @@ describe("EvaluatorAlertButton", () => {
 
     expect(
       screen.getByRole("button", { name: "Loading evaluator alerts" }),
-    ).toHaveTextContent("Add alert");
+    ).toHaveTextContent("알림 더하기");
     expect(container.querySelector(".lucide-loader-circle")).toHaveClass(
       "animate-spin",
     );

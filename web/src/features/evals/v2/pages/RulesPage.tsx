@@ -31,7 +31,7 @@ export function RulesPage() {
   return (
     <Page
       headerProps={{
-        title: "Rules",
+        title: "규칙",
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
           description:

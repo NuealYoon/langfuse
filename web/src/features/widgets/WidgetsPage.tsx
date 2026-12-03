@@ -20,7 +20,7 @@ export default function WidgetsPage() {
   return (
     <Page
       headerProps={{
-        title: "Widgets",
+        title: "위젯",
         help: {
           description: "Manage and create widgets for your dashboard.",
           href: "https://langfuse.com/docs/metrics/features/custom-dashboards",

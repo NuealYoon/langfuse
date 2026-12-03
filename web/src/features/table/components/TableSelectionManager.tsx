@@ -82,7 +82,7 @@ function SelectionHeaderCheckbox<TData>({
             setSelectAll(false);
           }
         }}
-        aria-label="Select all"
+        aria-label="모두 고르기"
       />
     </div>
   );
@@ -185,7 +185,7 @@ function SelectionRowCheckbox<TData>({
           row.toggleSelected(!!value);
           if (!value) setSelectAll(false);
         }}
-        aria-label="Select row"
+        aria-label="이 줄 고르기"
       />
     </div>
   );

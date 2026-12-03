@@ -182,10 +182,10 @@ export function DataTablePagination<TData>({
         ) : null}
         <div className="flex shrink-0 items-center gap-2">
           <p className="text-sm font-bold whitespace-nowrap @min-[440px]/pagination:hidden">
-            Rows
+            줄 수
           </p>
           <p className="hidden text-sm font-bold whitespace-nowrap @min-[440px]/pagination:block">
-            Rows per page
+            한 쪽에 볼 줄 수
           </p>
           <Select
             value={`${table.getState().pagination.pageSize}`}
@@ -212,7 +212,7 @@ export function DataTablePagination<TData>({
           <div className="flex items-center justify-center gap-1 text-sm font-bold whitespace-nowrap">
             {table.getPageCount() !== -1 ? (
               <>
-                Page
+                쪽
                 {canJumpPages && (
                   <Input
                     type="number"
@@ -240,14 +240,14 @@ export function DataTablePagination<TData>({
                 {!canJumpPages && <span>{currentPage}</span>}
               </>
             ) : (
-              `Page ${currentPage}`
+              `${currentPage}쪽`
             )}
             {!hideTotalCount &&
               (pageCount !== -1 ? (
-                <span>of {pageCount}</span>
+                <span>전체 {pageCount}쪽</span>
               ) : (
                 <span>
-                  of{" "}
+                  전체{" "}
                   {isLoading ? (
                     <span className="ml-1 inline-flex align-middle">
                       <Spinner size="xxs" variant="muted" display="inline" />

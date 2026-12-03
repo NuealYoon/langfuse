@@ -63,7 +63,7 @@ export default function ProjectHomePage() {
   const { readPath } = useReadPath();
   if (readPath === "unknown") {
     return (
-      <Page withPadding scrollable headerProps={{ title: "Home" }}>
+      <Page withPadding scrollable headerProps={{ title: "홈" }}>
         <div className="flex h-3/4 min-h-36 w-full items-center justify-center rounded-md">
           <Skeleton className="h-full w-full" />
         </div>
@@ -353,7 +353,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
         withPadding
         scrollable
         headerProps={{
-          title: "Home",
+          title: "홈",
           actionButtonsLeft: (
             <>
               <MultiSelect

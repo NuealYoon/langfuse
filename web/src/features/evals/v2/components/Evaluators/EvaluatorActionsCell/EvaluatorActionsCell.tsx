@@ -42,7 +42,7 @@ export function EvaluatorActionsCell({
         className="text-foreground hover:text-foreground h-auto px-0 py-0"
         onClick={handlePrimaryAction}
       >
-        View scores
+        점수 보기
         <SquarePercent size="base" __rawClassName="ml-1" />
       </Button>
       <DropdownMenu

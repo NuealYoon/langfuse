@@ -23,8 +23,8 @@ export const ViewModeToggle = React.memo(function ViewModeToggle({
         onValueChange={(v) => onModeChange(v as ViewMode)}
       >
         <Tabs.List variant="inset" size="md" aria-label="View mode">
-          <Tabs.Trigger value="table" icon={Table} label="Table" />
-          <Tabs.Trigger value="chart" icon={BarChart3} label="Chart" />
+          <Tabs.Trigger value="table" icon={Table} label="표" />
+          <Tabs.Trigger value="chart" icon={BarChart3} label="차트" />
         </Tabs.List>
       </Tabs>
     </div>

@@ -604,14 +604,14 @@ export default function SessionsTable({
     }),
     createDateTableColumn<SessionTableRow>({
       accessorKey: "createdAt",
-      header: "Created At",
+      header: "만든 때",
       size: 150,
       enableHiding: true,
       enableSorting: true,
     }),
     createNumberTableColumn<SessionTableRow>({
       accessorKey: "sessionDuration",
-      header: "Duration",
+      header: "걸린 시간",
       size: 130,
       enableHiding: true,
       formatter: (value) => formatIntervalSeconds(value),
@@ -631,7 +631,7 @@ export default function SessionsTable({
     }),
     {
       accessorKey: "scores",
-      header: "Scores",
+      header: "점수",
       id: "scores",
       enableHiding: true,
       defaultHidden: true,
@@ -768,7 +768,7 @@ export default function SessionsTable({
     createTokenUsageTableColumn<SessionTableRow, number | undefined>({
       id: "usage",
       accessorFn: (row) => row.totalTokens,
-      header: "Usage",
+      header: "사용량",
       size: 220,
       enableHiding: true,
       enableSorting: true,

@@ -101,7 +101,7 @@ export function PopoverFilterBuilder({
   columnsWithCustomSelect = [],
   filterWithAI = false,
   buttonType = "default",
-  label = "Filters",
+  label = "필터",
   tableName = "unknown",
   isV4 = false,
 }: {

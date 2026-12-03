@@ -93,7 +93,7 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
   const columns: LangfuseColumnDef<RowData>[] = [
     createLinkTableColumn<RowData, RowData["key"]>({
       accessorKey: "key",
-      header: "Name",
+      header: "이름",
       size: 150,
       isPinnedLeft: true,
       isFixedPosition: true,
@@ -113,27 +113,27 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
     }),
     createTextTableColumn<RowData>({
       accessorKey: "description",
-      header: "Description",
+      header: "설명",
       enableHiding: true,
       size: 200,
     }),
     createNumberTableColumn<RowData>({
       accessorKey: "countCompletedItems",
-      header: "Completed Items",
+      header: "끝난 문항",
       enableHiding: true,
       size: 90,
       formatter: (value) => String(value),
     }),
     createNumberTableColumn<RowData>({
       accessorKey: "countPendingItems",
-      header: "Pending Items",
+      header: "남은 문항",
       enableHiding: true,
       size: 90,
       formatter: (value) => String(value),
     }),
     {
       accessorKey: "scoreConfigs",
-      header: "Score Configs",
+      header: "점수 설정",
       id: "scoreConfigs",
       enableHiding: true,
       size: 200,
@@ -151,14 +151,14 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
     },
     {
       accessorKey: "createdAt",
-      header: "Created",
+      header: "만든 때",
       id: "createdAt",
       enableHiding: true,
       size: 150,
     },
     {
       accessorKey: "processAction",
-      header: "Process",
+      header: "평가",
       id: "processAction",
       isFixedPosition: true,
       cell: ({ row }) => {
@@ -166,7 +166,7 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
         return !hasAccess ? (
           <Button size="sm" disabled>
             <Lock size="base" __rawClassName="mr-1" />
-            <span className="text-xs">Process queue</span>
+            <span className="text-xs">평가하기</span>
           </Button>
         ) : (
           <Button size="sm" asChild>
@@ -174,7 +174,7 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
               href={`/project/${projectId}/annotation-queues/${key.id}/items`}
             >
               <ClipboardPen size="base" __rawClassName="mr-1" />
-              <span className="text-xs">Process queue</span>
+              <span className="text-xs">평가하기</span>
             </Link>
           </Button>
         );
@@ -182,7 +182,7 @@ export function AnnotationQueuesTable({ projectId }: { projectId: string }) {
     },
     {
       accessorKey: "actions",
-      header: "Actions",
+      header: "할 일",
       id: "actions",
       size: 70,
       isFixedPosition: true,

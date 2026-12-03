@@ -295,7 +295,7 @@ export function PromptTable() {
   const promptColumns: LangfuseColumnDef<PromptTableRow>[] = [
     createFolderKeyTableColumn<PromptTableRow>({
       accessorKey: "name",
-      header: "Name",
+      header: "이름",
       enableSorting: true,
       size: 250,
       getCell: (name, { row }) => {
@@ -322,7 +322,7 @@ export function PromptTable() {
     }),
     createNumberTableColumn<PromptTableRow>({
       accessorKey: "version",
-      header: "Versions",
+      header: "버전",
       enableSorting: true,
       size: 70,
       formatter: (value) => String(value),
@@ -333,14 +333,14 @@ export function PromptTable() {
     }),
     createTextTableColumn<PromptTableRow>({
       accessorKey: "type",
-      header: "Type",
+      header: "종류",
       enableSorting: true,
       size: 60,
       hideBelowMd: true,
     }),
     createDateTableColumn({
       accessorKey: "createdAt",
-      header: "Latest Version Created At",
+      header: "최신 버전을 만든 때",
       enableSorting: true,
       size: 200,
       hideBelowMd: true,
@@ -354,7 +354,7 @@ export function PromptTable() {
     }),
     {
       accessorKey: "numberOfObservations",
-      header: "Number of Observations (7d)",
+      header: "Observation 수 (7일)",
       id: "numberOfObservations",
       size: 170,
       hideBelowMd: true,
@@ -381,7 +381,7 @@ export function PromptTable() {
     },
     {
       accessorKey: "tags",
-      header: "Tags",
+      header: "태그",
       id: "tags",
       enableSorting: true,
       size: 120,
@@ -413,7 +413,7 @@ export function PromptTable() {
     {
       accessorKey: "id",
       id: "actions",
-      header: "Actions",
+      header: "할 일",
       size: 70,
       enableSorting: false,
       cell: ({ row }) => {

@@ -162,7 +162,7 @@ export default function PromptsPage() {
                       color="default"
                       __rawClassName="mr-1"
                     />
-                    {isExporting ? "Exporting…" : "Export"}
+                    {isExporting ? "내보내는 중…" : "내보내기"}
                   </Button>
                 )}
               </DropdownMenu>
@@ -181,7 +181,7 @@ export default function PromptsPage() {
                       color="default"
                       __rawClassName="mr-1"
                     />
-                    Import
+                    가져오기
                   </Button>
                 )}
               </ImportPromptsButtonDialogController>
@@ -201,7 +201,7 @@ export default function PromptsPage() {
                   : undefined
               }
             >
-              New prompt
+              새 Prompt
             </ActionButton>
           </>
         ),

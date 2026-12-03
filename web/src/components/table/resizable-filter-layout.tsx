@@ -190,7 +190,7 @@ function FilterPanels({
               // the panel's controls.
               className="flex h-[85svh] flex-col gap-0 p-0 [&>button]:hidden"
             >
-              <SheetTitle className="sr-only">Filters</SheetTitle>
+              <SheetTitle className="sr-only">필터</SheetTitle>
               {mobileSearch || mobileControls ? (
                 <>
                   <div className="flex shrink-0 items-center gap-2 border-b px-4 py-3">

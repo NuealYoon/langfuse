@@ -33,11 +33,11 @@ export const AutomationButton = ({ projectId }: AutomationButtonProps) => {
       href={`/project/${projectId}/automations`}
       icon={<Zap size="base" aria-hidden="true" />}
       hasAccess={hasAccess}
-      title="Automations"
+      title="자동 실행"
       variant="outline"
     >
       <span className="hidden md:ml-1 md:inline">
-        Automations
+        자동 실행
         {numberIndicator}
       </span>
     </ActionButton>

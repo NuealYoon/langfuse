@@ -6,12 +6,12 @@ export const DASHBOARD_TABS = {
 export const getDashboardTabs = (projectId: string) => [
   {
     value: DASHBOARD_TABS.DASHBOARDS,
-    label: "Dashboards",
+    label: "대시보드",
     href: `/project/${projectId}/dashboards`,
   },
   {
     value: DASHBOARD_TABS.WIDGETS,
-    label: "Widgets",
+    label: "위젯",
     href: `/project/${projectId}/widgets`,
   },
 ];

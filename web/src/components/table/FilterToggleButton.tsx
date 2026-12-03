@@ -33,7 +33,7 @@ export function FilterToggleButton({
       className={cn("flex h-8 items-center gap-2 text-sm", className)}
     >
       <Filter size="base" color="default" />
-      <span>Filters</span>
+      <span>필터</span>
       {activeFacetCount > 0 && (
         <span className="ml-1">
           <Badge color="filled" size="md" text={String(activeFacetCount)} />

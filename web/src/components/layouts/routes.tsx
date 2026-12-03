@@ -1,14 +1,12 @@
 import { type Flag } from "@/src/features/feature-flags/types";
 import { type ProjectScope } from "@langfuse/shared";
 import {
-  BellRing,
   Database,
   LayoutDashboard,
   ListTree,
   type IconComponent,
   Settings,
   UsersIcon,
-  TerminalIcon,
   Lightbulb,
   Grid2X2,
   Sparkle,
@@ -160,28 +158,11 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
-    title: "알림",
-    href: "/project/[projectId]/alerts",
-    icon: BellRing,
-    projectRbacScopes: ["alerts:read"],
-    show: ({ v4WriteMode }) => Boolean(v4WriteMode) && v4WriteMode !== "legacy",
-    group: RouteGroup.Observability,
-    section: RouteSection.Main,
-  },
-  {
     title: "Prompts",
     href: "/project/[projectId]/prompts",
     icon: FileJson,
     projectRbacScopes: ["prompts:read"],
     productModule: "prompt-management",
-    group: RouteGroup.ContextManagement,
-    section: RouteSection.Main,
-  },
-  {
-    title: "시험해 보기",
-    href: "/project/[projectId]/playground",
-    icon: TerminalIcon,
-    productModule: "playground",
     group: RouteGroup.ContextManagement,
     section: RouteSection.Main,
   },

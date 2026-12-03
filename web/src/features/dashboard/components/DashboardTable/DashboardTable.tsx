@@ -47,7 +47,7 @@ export function DashboardTable({
     () => [
       createLinkTableColumn<DashboardTableRow>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
         enableSorting: true,
         size: 200,
         getCell: (name, { row }) => {
@@ -64,7 +64,7 @@ export function DashboardTable({
       }),
       createTextTableColumn<DashboardTableRow>({
         accessorKey: "description",
-        header: "Description",
+        header: "설명",
         size: 300,
       }),
       createBadgeTableColumn<DashboardTableRow>({
@@ -72,7 +72,7 @@ export function DashboardTable({
         id: "ownerTag",
         accessorFn: (row) =>
           row.owner === "LANGFUSE" ? "Langfuse" : "Project",
-        header: "Owner",
+        header: "주인",
         size: 80,
         getBadge: (owner) => ({
           value: owner,
@@ -81,14 +81,14 @@ export function DashboardTable({
       }),
       createDateTableColumn<DashboardTableRow>({
         accessorKey: "createdAt",
-        header: "Created At",
+        header: "만든 때",
         enableSorting: true,
         mode: "relative",
         size: 80,
       }),
       createDateTableColumn<DashboardTableRow>({
         accessorKey: "updatedAt",
-        header: "Updated At",
+        header: "고친 때",
         enableSorting: true,
         mode: "relative",
         size: 80,

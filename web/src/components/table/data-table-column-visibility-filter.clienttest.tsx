@@ -201,7 +201,7 @@ describe("DataTableColumnVisibilityFilter", () => {
   it("toggles a hideable column when its label is clicked", () => {
     render(<ColumnVisibilityFilterHarness />, { wrapper: LayerProvider });
 
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
 
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     const inputCheckbox = screen.getByRole("checkbox", { name: "Input" });
@@ -215,7 +215,7 @@ describe("DataTableColumnVisibilityFilter", () => {
   it("captures column_visibility_changed once with tableName and isV4", () => {
     render(<ColumnVisibilityFilterHarness />, { wrapper: LayerProvider });
 
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
     fireEvent.click(screen.getByText("Input"));
 
     expect(h.capture).toHaveBeenCalledTimes(1);
@@ -239,7 +239,7 @@ describe("DataTableColumnVisibilityFilter", () => {
       { wrapper: LayerProvider },
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
     fireEvent.click(screen.getByText("Input"));
 
     const events = h.capture.mock.calls.filter(
@@ -252,7 +252,7 @@ describe("DataTableColumnVisibilityFilter", () => {
   it("notifies onColumnGroupToggle with the group id, not score names", () => {
     render(<GroupedColumnVisibilityHarness />, { wrapper: LayerProvider });
 
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
     fireEvent.click(screen.getByRole("button", { name: "Select All" }));
 
     expect(h.onColumnGroupToggle).toHaveBeenCalledTimes(1);
@@ -269,7 +269,7 @@ describe("DataTableColumnVisibilityFilter", () => {
   it("restores grouped defaults and keeps the group expanded after reopening", () => {
     render(<GroupedColumnVisibilityHarness />, { wrapper: LayerProvider });
 
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
     fireEvent.click(screen.getByText("Trace Item Scores"));
     fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
 
@@ -279,13 +279,13 @@ describe("DataTableColumnVisibilityFilter", () => {
     ).not.toBeChecked();
 
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
-    fireEvent.click(screen.getByRole("button", { name: /columns/i }));
+    fireEvent.click(screen.getByRole("button", { name: /열/ }));
     expect(screen.getByRole("checkbox", { name: "accuracy" })).toBeChecked();
   });
 
   it("shows reset only for changed leaf visibility and hides it after restoring defaults", () => {
     render(<DefaultSettingsHarness />, { wrapper: LayerProvider });
-    fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^열/ }));
     expect(
       screen.queryByRole("button", { name: "Restore Defaults" }),
     ).toBeNull();
@@ -317,7 +317,7 @@ describe("DataTableColumnVisibilityFilter", () => {
       />,
       { wrapper: LayerProvider },
     );
-    fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^열/ }));
     fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
     expect(
       screen.queryByRole("button", { name: "Restore Defaults" }),
@@ -336,7 +336,7 @@ describe("DataTableColumnVisibilityFilter", () => {
         visibilityKey="storedVisibility"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^열/ }));
 
     expect(screen.getByRole("checkbox", { name: "Name" })).toBeChecked();
     expect(screen.getByText("Trace Item Scores")).toBeVisible();
@@ -344,7 +344,7 @@ describe("DataTableColumnVisibilityFilter", () => {
 
   it("offers reset for comparison content settings even with default columns", () => {
     render(<DefaultSettingsHarness />, { wrapper: LayerProvider });
-    fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^열/ }));
     fireEvent.click(
       screen.getByRole("button", { name: "Toggle output section" }),
     );

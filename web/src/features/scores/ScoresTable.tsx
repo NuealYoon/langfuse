@@ -650,21 +650,21 @@ export default function ScoresTable({
     }),
     createDateTableColumn<ScoresTableRow>({
       accessorKey: "timestamp",
-      header: "Timestamp",
+      header: "시각",
       enableHiding: true,
       enableSorting: true,
       size: 150,
     }),
     createTextTableColumn<ScoresTableRow>({
       accessorKey: "name",
-      header: "Name",
+      header: "이름",
       enableHiding: true,
       enableSorting: true,
       size: 150,
     }),
     {
       accessorKey: "value",
-      header: "Value",
+      header: "값",
       id: "value",
       cell: ({ row }) =>
         row.original.dataType === "NUMERIC" && row.original.value !== "" ? (
@@ -714,7 +714,7 @@ export default function ScoresTable({
     },
     createIOTableColumn<ScoresTableRow>({
       accessorKey: "comment",
-      header: "Comment",
+      header: "의견",
       enableHiding: true,
       size: 400,
       getCell: (value) => value || undefined,

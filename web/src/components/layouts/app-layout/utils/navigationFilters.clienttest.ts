@@ -199,4 +199,6 @@ it("hides the AI Gateway pages from the organization routes", () => {
   expect(ROUTES.map((route) => route.title)).not.toContain("Book a call");
   expect(ROUTES.map((route) => route.title)).not.toContain("Support");
   expect(ROUTES.map((route) => route.title)).not.toContain("Skills");
+  expect(ROUTES.map((route) => route.title)).not.toContain("알림");
+  expect(ROUTES.map((route) => route.title)).not.toContain("시험해 보기");
 });

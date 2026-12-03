@@ -8,7 +8,7 @@ export function ColumnVisibilityHeader({
 }) {
   return (
     <div className="bg-popover sticky top-0 z-10 flex h-10 items-center justify-between gap-3 border-b px-3">
-      <p className="text-sm font-bold">Columns</p>
+      <p className="text-sm font-bold">열</p>
       {onRestoreDefaults && (
         <Button
           variant="outline"

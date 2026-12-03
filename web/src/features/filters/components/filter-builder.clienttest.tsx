@@ -79,7 +79,7 @@ describe("filter builder change notifications", () => {
         </StrictMode>,
       );
       if (kind === "popover")
-        fireEvent.click(screen.getByRole("button", { name: /Filters/ }));
+        fireEvent.click(screen.getByRole("button", { name: /필터/ }));
       else fireEvent.click(screen.getByRole("button", { name: /Add filter/ }));
       fireEvent.click(screen.getAllByRole("combobox")[0]);
       fireEvent.click(screen.getByRole("option", { name: "User ID" }));

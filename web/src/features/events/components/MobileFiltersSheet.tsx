@@ -88,7 +88,7 @@ export function MobileFiltersSheet({
       <SheetTrigger asChild>
         <Button variant="outline" size="sm" className="h-8 shrink-0 gap-2">
           <SlidersHorizontal size="base" color="default" />
-          <span>Filters</span>
+          <span>필터</span>
           {activeCount > 0 && (
             <span className="ml-0.5">
               <Badge color="filled" size="md" text={String(activeCount)} />
@@ -108,12 +108,12 @@ export function MobileFiltersSheet({
         className="flex h-[85svh] flex-col gap-0 p-0 [&>button]:hidden"
       >
         {/* Accessible name for the dialog; the visible heading is below. */}
-        <SheetTitle className="sr-only">Filters</SheetTitle>
+        <SheetTitle className="sr-only">필터</SheetTitle>
         {/* Header: title (left) · compact time-range + refresh · close (right).
             The controls that used to sit in the body move up here so the body
             below is a single uninterrupted scroll. */}
         <div className="flex shrink-0 items-center gap-2 border-b px-4 py-3">
-          <span className="text-foreground text-lg font-bold">Filters</span>
+          <span className="text-foreground text-lg font-bold">필터</span>
           <div className="ml-auto flex min-w-0 items-center gap-1">
             {headerControls}
             <SheetClose asChild>

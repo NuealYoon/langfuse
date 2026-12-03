@@ -2,9 +2,9 @@ import { EvalTemplateType, type ColumnDefinition } from "@langfuse/shared";
 import type { FilterConfig } from "@/src/features/filters/lib/filter-config";
 
 const evaluatorStatusOptions = [
-  { value: "ACTIVE", displayValue: "Active" },
-  { value: "INACTIVE", displayValue: "Inactive" },
-  { value: "BLOCKED", displayValue: "Blocked" },
+  { value: "ACTIVE", displayValue: "켜짐" },
+  { value: "INACTIVE", displayValue: "꺼짐" },
+  { value: "BLOCKED", displayValue: "막힘" },
 ];
 
 const evaluatorTypeOptions = [

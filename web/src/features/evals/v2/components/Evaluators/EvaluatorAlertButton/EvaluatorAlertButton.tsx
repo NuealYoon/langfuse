@@ -349,7 +349,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
               />
             )}
             <span className="flex-1 text-left">
-              {alertCount > 0 ? "Alerts" : "Add alert"}
+              {alertCount > 0 ? "알림" : "알림 더하기"}
             </span>
             {!isLoading && alertCount > 0 ? (
               <span className="ml-1 flex shrink-0">

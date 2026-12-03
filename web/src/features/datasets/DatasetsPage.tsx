@@ -34,7 +34,7 @@ export default function DatasetsPage() {
     return (
       <Page
         headerProps={{
-          title: "Datasets",
+          title: "데이터셋",
           help: {
             description:
               "Datasets in Langfuse are a collection of inputs (and expected outputs) of an LLM application. They are used to benchmark new releases before deployment to production. See docs to learn more.",
@@ -51,7 +51,7 @@ export default function DatasetsPage() {
   return (
     <Page
       headerProps={{
-        title: "Datasets",
+        title: "데이터셋",
         help: {
           description:
             "Datasets in Langfuse are a collection of inputs (and expected outputs) of an LLM application. They are used to benchmark new releases before deployment to production. See docs to learn more.",
@@ -74,7 +74,7 @@ export default function DatasetsPage() {
                   onClick={openDialog}
                   variant="default"
                   icon={disabled === undefined ? PlusIcon : LockIcon}
-                  text="New dataset"
+                  text="새 데이터셋"
                 />
               </DialogTrigger>
             )}

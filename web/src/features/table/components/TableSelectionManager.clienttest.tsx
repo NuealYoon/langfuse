@@ -59,7 +59,7 @@ function Harness() {
 // Re-query before every interaction: the column def is recreated per render,
 // so flexRender remounts the checkbox cells and stale nodes go dead.
 function getRowCheckboxes() {
-  return screen.getAllByRole("checkbox", { name: "Select row" });
+  return screen.getAllByRole("checkbox", { name: "이 줄 고르기" });
 }
 
 function clickRowCheckbox(index: number, options?: { shiftKey: boolean }) {
@@ -115,7 +115,7 @@ describe("TableSelectionManager shift-click range selection", () => {
 
     clickRowCheckbox(0);
     const clickHeaderCheckbox = () =>
-      fireEvent.click(screen.getByRole("checkbox", { name: "Select all" }));
+      fireEvent.click(screen.getByRole("checkbox", { name: "모두 고르기" }));
     clickHeaderCheckbox();
     clickHeaderCheckbox();
     clickRowCheckbox(2, { shiftKey: true });

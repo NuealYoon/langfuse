@@ -6,12 +6,12 @@ export const EVALS_V2_TABS = {
 export const getEvalsV2Tabs = (projectId: string) => [
   {
     value: EVALS_V2_TABS.EVALUATORS,
-    label: "Evaluators",
+    label: "평가자",
     href: `/project/${projectId}/evals`,
   },
   {
     value: EVALS_V2_TABS.RULES,
-    label: "Rules",
+    label: "규칙",
     href: `/project/${projectId}/evals/rules`,
   },
 ];

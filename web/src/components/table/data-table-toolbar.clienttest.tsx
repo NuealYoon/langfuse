@@ -239,7 +239,7 @@ describe("DataTableToolbar presentation controls", () => {
     render(<DataTableToolbar {...settingsProps} />);
 
     expect(
-      screen.getByRole("button", { name: /^Columns/ }),
+      screen.getByRole("button", { name: /^열/ }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Table settings" }),
@@ -276,7 +276,7 @@ describe("DataTableToolbar presentation controls", () => {
       screen.getByRole("menuitem", { name: "Off — values only" }),
     );
     expect(onDiffModeChange).toHaveBeenCalledExactlyOnceWith("off");
-    fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^열/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Row height" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Display" })).toBeVisible();
@@ -412,9 +412,9 @@ describe("DataTableToolbar presentation controls", () => {
       />,
     );
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Filters" })[0]!);
+    fireEvent.click(screen.getAllByRole("button", { name: "필터" })[0]!);
 
-    expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "필터" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Add filter" }),
     ).toBeInTheDocument();
@@ -423,7 +423,7 @@ describe("DataTableToolbar presentation controls", () => {
       target: { value: "unsubmitted draft" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Filters" })[0]!);
+    fireEvent.click(screen.getAllByRole("button", { name: "필터" })[0]!);
 
     expect(screen.getByRole("textbox", { name: "Mobile search" })).toHaveValue(
       "unsubmitted draft",

@@ -104,10 +104,10 @@ export function PaginationBar(props: PaginationBarProps) {
         {!isCursorPagination && (
           <div className="flex shrink-0 items-center gap-2">
             <span className="text-sm whitespace-nowrap @min-[440px]/pagination:hidden">
-              Rows
+              줄 수
             </span>
             <span className="hidden text-sm whitespace-nowrap @min-[440px]/pagination:block">
-              Rows per page
+              한 쪽에 볼 줄 수
             </span>
             <Select
               value={`${state.pageSize}`}
@@ -136,7 +136,7 @@ export function PaginationBar(props: PaginationBarProps) {
 
         <div className="flex shrink-0 flex-nowrap items-center gap-x-4 @min-[520px]/pagination:gap-x-6">
           <div className="flex items-center justify-center gap-1 text-sm whitespace-nowrap">
-            Page
+            쪽
             {isCursorPagination ? (
               <span>{currentPage}</span>
             ) : (
@@ -147,7 +147,7 @@ export function PaginationBar(props: PaginationBarProps) {
                   pageCount={pageCount}
                   onNavigate={(pageIndex) => onChange({ ...state, pageIndex })}
                 />
-                <span>of {totalCount === null ? "…" : pageCount}</span>
+                <span>전체 {totalCount === null ? "…" : pageCount}쪽</span>
               </>
             )}
           </div>
