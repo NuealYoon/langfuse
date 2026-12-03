@@ -114,15 +114,15 @@ it.each([
 );
 
 it.each([
-  { title: "Projects", role: "AI_GATEWAY", projects: [], visible: true },
-  { title: "Settings", role: "AI_GATEWAY", projects: [], visible: false },
+  { title: "프로젝트", role: "AI_GATEWAY", projects: [], visible: true },
+  { title: "설정", role: "AI_GATEWAY", projects: [], visible: false },
   {
-    title: "Settings",
+    title: "설정",
     role: "AI_GATEWAY",
     projects: [{ id: "project-1" }],
     visible: true,
   },
-  { title: "Settings", role: "NONE", projects: [], visible: true },
+  { title: "설정", role: "NONE", projects: [], visible: true },
 ])(
   "shows $title to $role members with $projects.length projects: $visible",
   ({ title, role, projects, visible }) => {
@@ -194,8 +194,9 @@ it("hides the AI Gateway pages from the organization routes", () => {
           route.id === "gateway-ingestion-project",
       )
       .map((route) => route.title),
-  ).toEqual(["Projects", "Settings"]);
+  ).toEqual(["프로젝트", "설정"]);
   expect(ROUTES.map((route) => route.title)).not.toContain("AI Gateway");
   expect(ROUTES.map((route) => route.title)).not.toContain("Book a call");
   expect(ROUTES.map((route) => route.title)).not.toContain("Support");
+  expect(ROUTES.map((route) => route.title)).not.toContain("Skills");
 });

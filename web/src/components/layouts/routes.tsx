@@ -13,7 +13,6 @@ import {
   Grid2X2,
   Sparkle,
   FileJson,
-  FolderCode,
   Search,
   Home,
   SquarePercent,
@@ -45,9 +44,9 @@ export enum RouteSection {
 }
 
 export enum RouteGroup {
-  Observability = "Observability",
-  ContextManagement = "Context management",
-  Evaluation = "Evaluation",
+  Observability = "관찰",
+  ContextManagement = "프롬프트 관리",
+  Evaluation = "평가",
   AiGateway = "AI Gateway",
   Infrastructure = "Infrastructure",
 }
@@ -94,26 +93,26 @@ export type Route = {
 
 export const ROUTES: Route[] = [
   {
-    title: "Go to...",
+    title: "바로 가기...",
     href: "", // Empty pathname since this is a dropdown
     icon: Search,
     menuNode: <CommandMenuTrigger />,
     section: RouteSection.Main,
   },
   {
-    title: "Projects",
+    title: "프로젝트",
     href: "/organization/[organizationId]",
     icon: Grid2X2,
     section: RouteSection.Main,
   },
   {
-    title: "Home",
+    title: "홈",
     href: `/project/[projectId]`,
     icon: Home,
     section: RouteSection.Main,
   },
   {
-    title: "Dashboards",
+    title: "대시보드",
     href: `/project/[projectId]/dashboards`,
     isActive: matchesPathname([
       `/project/[projectId]/dashboards`,
@@ -161,22 +160,12 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
-    title: "Alerts",
+    title: "알림",
     href: "/project/[projectId]/alerts",
     icon: BellRing,
     projectRbacScopes: ["alerts:read"],
     show: ({ v4WriteMode }) => Boolean(v4WriteMode) && v4WriteMode !== "legacy",
     group: RouteGroup.Observability,
-    section: RouteSection.Main,
-  },
-  {
-    title: "Skills",
-    label: <FeatureReleaseStatus status="beta" />,
-    href: "/project/[projectId]/skills",
-    icon: FolderCode,
-    projectRbacScopes: ["skills:read"],
-    productModule: "prompt-management",
-    group: RouteGroup.ContextManagement,
     section: RouteSection.Main,
   },
   {
@@ -189,7 +178,7 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
-    title: "Playground",
+    title: "시험해 보기",
     href: "/project/[projectId]/playground",
     icon: TerminalIcon,
     productModule: "playground",
@@ -197,14 +186,14 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
-    title: "Scores",
+    title: "점수",
     href: `/project/[projectId]/scores`,
     group: RouteGroup.Evaluation,
     section: RouteSection.Main,
     icon: SquarePercent,
   },
   {
-    title: "Evaluators",
+    title: "평가자",
     icon: Lightbulb,
     productModule: "evaluation",
     projectRbacScopes: ["evaluator:read", "evaluationRule:read"],
@@ -214,7 +203,7 @@ export const ROUTES: Route[] = [
     legacyPathname: `/project/[projectId]/evals/legacy`,
   },
   {
-    title: "Human annotation",
+    title: "사람 평가",
     href: `/project/[projectId]/annotation-queues`,
     projectRbacScopes: ["annotationQueues:read"],
     group: RouteGroup.Evaluation,
@@ -222,7 +211,7 @@ export const ROUTES: Route[] = [
     icon: ClipboardPen,
   },
   {
-    title: "Datasets",
+    title: "데이터셋",
     href: `/project/[projectId]/datasets`,
     icon: Database,
     productModule: "datasets",
@@ -231,7 +220,7 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
-    title: "Experiments",
+    title: "평가 실행",
     href: `/project/[projectId]/experiments`,
     icon: Beaker,
     featureFlag: "experimentsV4Enabled",
@@ -291,13 +280,13 @@ export const ROUTES: Route[] = [
     show: ({ organization }) => organization?.plan === "cloud:hobby",
   },
   {
-    title: "Settings",
+    title: "설정",
     href: "/project/[projectId]/settings",
     icon: Settings,
     section: RouteSection.Secondary,
   },
   {
-    title: "Settings",
+    title: "설정",
     href: "/organization/[organizationId]/settings",
     icon: Settings,
     section: RouteSection.Secondary,
@@ -343,7 +332,7 @@ function CommandMenuTrigger() {
       className="whitespace-nowrap"
     >
       <Search size="base" />
-      Go to...
+      바로 가기...
       <span className="-mr-px ml-auto hidden md:inline-flex">
         <KeyboardShortcut keys={["Mod", "K"]} />
       </span>
