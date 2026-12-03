@@ -14,22 +14,22 @@ export const promptFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "type",
-      label: "Type",
+      label: "종류",
     },
     {
       type: "categorical" as const,
       column: "labels",
-      label: "Labels",
+      label: "이름표",
     },
     {
       type: "categorical" as const,
       column: "tags",
-      label: "Tags",
+      label: "태그",
     },
     {
       type: "numeric" as const,
       column: "version",
-      label: "Version",
+      label: "버전",
       min: 1,
       max: 100,
     },

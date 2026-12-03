@@ -35,39 +35,39 @@ const scoreFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "environment",
-      label: "Environment",
+      label: "환경",
     },
     {
       type: "categorical" as const,
       column: "name",
-      label: "Name",
+      label: "이름",
     },
     {
       type: "categorical" as const,
       column: "source",
-      label: "Source",
+      label: "매긴 곳",
     },
     {
       type: "boolean" as const,
       column: "isEvaluatorTest",
-      label: "Evaluator Test",
+      label: "평가자 시험",
     },
     {
       type: "categorical" as const,
       column: "dataType",
-      label: "Data Type",
+      label: "자료 종류",
     },
     {
       type: "stringKeyValue" as const,
       column: "metadata",
-      label: "Metadata",
+      label: "덧붙인 정보",
     },
     {
       type: "numeric" as const,
       column: "value",
-      label: "Numeric Value",
+      label: "숫자 값",
       tooltip:
-        "Filters scores by numeric value. For BOOLEAN scores, use the 'Boolean Value' filter below. For CATEGORICAL scores, use the 'Categorical Value' filter below.",
+        "숫자 값으로 점수를 찾습니다. BOOLEAN 점수는 아래 「참 · 거짓 값」, CATEGORICAL 점수는 아래 「분류 값」을 쓰세요.",
       min: 0,
       max: 1,
       step: 0.01,
@@ -75,16 +75,15 @@ const scoreFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "booleanValue",
-      label: "Boolean Value",
-      tooltip: "Filters BOOLEAN scores by true or false.",
+      label: "참 · 거짓 값",
+      tooltip: "BOOLEAN 점수를 참 또는 거짓으로 찾습니다.",
       disableTextFilter: true,
     },
     {
       type: "categorical" as const,
       column: "stringValue",
-      label: "Categorical Value",
-      tooltip:
-        "Filters scores by string value. Applies to CATEGORICAL data type scores only.",
+      label: "분류 값",
+      tooltip: "글 값으로 점수를 찾습니다. CATEGORICAL 점수에만 씁니다.",
     },
     {
       type: "string" as const,
@@ -99,7 +98,7 @@ const scoreFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "traceName",
-      label: "Trace Name",
+      label: "Trace 이름",
     },
     {
       type: "string" as const,
@@ -109,12 +108,12 @@ const scoreFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "userId",
-      label: "User ID",
+      label: "사용자 ID",
     },
     {
       type: "categorical" as const,
       column: "tags",
-      label: "Trace Tags",
+      label: "Trace 태그",
     },
   ],
 };

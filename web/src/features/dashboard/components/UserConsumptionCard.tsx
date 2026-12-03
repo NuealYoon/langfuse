@@ -173,7 +173,7 @@ export const UserConsumptionCard = ({
         ? compactNumberFormatter(totalTraces)
         : compactNumberFormatter(0),
       metricDescription: "전체 Trace 수",
-      chartMetricLabel: "Traces",
+      chartMetricLabel: "Trace",
       chartUnit: "traces",
     },
   ] as const;

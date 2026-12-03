@@ -37,7 +37,7 @@ export const SCORE_OUTLIER_STRIP_METRICS: Record<
   ScoreOutlierMetricDef
 > = {
   count: {
-    shortLabel: "Count",
+    shortLabel: "개수",
     measure: "count",
     aggregations: [{ key: "count", queryAggregation: "count" }],
     fromRaw: (raw) => raw,
@@ -45,7 +45,7 @@ export const SCORE_OUTLIER_STRIP_METRICS: Record<
     color: "hsl(var(--chart-4))",
   },
   value: {
-    shortLabel: "Value",
+    shortLabel: "값",
     measure: "value",
     aggregations: [
       { key: "avg", queryAggregation: "avg" },

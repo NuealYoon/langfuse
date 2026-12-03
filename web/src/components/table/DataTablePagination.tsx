@@ -287,7 +287,7 @@ export function DataTablePagination<TData>({
               }}
               disabled={!table.getCanPreviousPage()}
             >
-              <span className="sr-only">Go to previous page</span>
+              <span className="sr-only">앞쪽으로</span>
               <ChevronLeft size="base" color="default" />
             </Button>
             <Button
@@ -301,7 +301,7 @@ export function DataTablePagination<TData>({
               }}
               disabled={!table.getCanNextPage() || pageCount === -1}
             >
-              <span className="sr-only">Go to next page</span>
+              <span className="sr-only">뒤쪽으로</span>
               <ChevronRight size="base" color="default" />
             </Button>
             {canJumpPages && (

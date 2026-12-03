@@ -648,7 +648,7 @@ describe("CategoricalFacet", () => {
       </AccordionPrimitive.Root>,
       { wrapper: TooltipProvider },
     );
-    expect(screen.getByRole("tab", { name: "None of" })).toBeDisabled();
+    expect(screen.getByRole("tab", { name: "빼기" })).toBeDisabled();
 
     // With a persisted selection the operator conversion is meaningful.
     render(
@@ -671,7 +671,7 @@ describe("CategoricalFacet", () => {
       </AccordionPrimitive.Root>,
       { wrapper: TooltipProvider },
     );
-    const tabs = screen.getAllByRole("tab", { name: "None of" });
+    const tabs = screen.getAllByRole("tab", { name: "빼기" });
     expect(tabs[tabs.length - 1]).toBeEnabled();
   });
 
@@ -816,10 +816,10 @@ describe("DataTableControls facet ordering", () => {
         <DataTableControls queryFilter={{ ...queryFilter([]), clearAll }} />
       </TooltipProvider>,
     );
-    fireEvent.keyDown(screen.getByRole("button", { name: "Filter options" }), {
+    fireEvent.keyDown(screen.getByRole("button", { name: "필터 설정" }), {
       key: "Enter",
     });
-    const clear = screen.getByRole("menuitem", { name: "Clear all filters" });
+    const clear = screen.getByRole("menuitem", { name: "필터 모두 지우기" });
     expect(clear).not.toHaveAttribute("aria-disabled", "true");
     fireEvent.click(clear);
     expect(clearAll).toHaveBeenCalledOnce();
@@ -843,12 +843,10 @@ describe("DataTableControls facet ordering", () => {
     fireEvent.pointerDown(screen.getByText("Beta"));
     // Radix opens the menu on pointer-down, which jsdom doesn't synthesize
     // reliably; the keyboard path opens it without PointerEvent support.
-    fireEvent.keyDown(screen.getByRole("button", { name: "Filter options" }), {
+    fireEvent.keyDown(screen.getByRole("button", { name: "필터 설정" }), {
       key: "Enter",
     });
-    fireEvent.click(
-      screen.getByRole("menuitem", { name: "Clear all filters" }),
-    );
+    fireEvent.click(screen.getByRole("menuitem", { name: "필터 모두 지우기" }));
 
     rerender(
       <TooltipProvider>
@@ -967,7 +965,7 @@ describe("DataTableControls facet ordering", () => {
     );
 
     // Nothing expanded -> the toggle offers Expand all with every column.
-    fireEvent.click(screen.getByRole("button", { name: "Expand all filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 모두 펼치기" }));
     expect(expandedChanges.at(-1)).toEqual(["beta", "alpha"]);
 
     const expandAll = captureSpy.mock.calls.filter(
@@ -1005,9 +1003,7 @@ describe("DataTableControls facet ordering", () => {
       </TooltipProvider>,
     );
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Collapse all filters" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "필터 모두 접기" }));
     const expandAll = captureSpy.mock.calls.filter(
       ([event]) => event === "filters:expand_all_toggled",
     );
@@ -1363,7 +1359,7 @@ describe("DataTableControls facet catalog", () => {
       </TooltipProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Expand all filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 모두 펼치기" }));
     expect(onExpandedChange).toHaveBeenCalledWith([
       "environment",
       "release",
@@ -1453,9 +1449,7 @@ describe("DataTableControls facet-name search", () => {
     expect(screen.getByText("User ID")).toBeVisible();
     expect(screen.getByText("Trace Name")).not.toBeVisible();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Clear filter search" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "찾는 글 지우기" }));
     expect(screen.getByText("Environment")).toBeVisible();
     // The selection was never touched — its header summary still reads it.
     expect(screen.getByText("x")).toBeInTheDocument();
@@ -1490,9 +1484,7 @@ describe("DataTableControls facet-name search", () => {
     expect(screen.getByText('No filters match "zzz"')).toBeInTheDocument();
     expect(mutations).toEqual([]);
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Clear filter search" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "찾는 글 지우기" }));
     // Back in full, selection intact — its header summary still reads it.
     expect(screen.getByText("User ID")).toBeVisible();
     expect(screen.getByText("x")).toBeInTheDocument();
@@ -1514,18 +1506,16 @@ describe("DataTableControls facet-name search", () => {
     // Radix Tabs commit on mouse-down; jsdom needs both events.
     fireEvent.mouseDown(screen.getByRole("tab", { name: "글" }));
     fireEvent.click(screen.getByRole("tab", { name: "글" }));
-    const draft = screen.getByPlaceholderText("Enter value...");
+    const draft = screen.getByPlaceholderText("값 넣기...");
     fireEvent.change(draft, { target: { value: "half-typed" } });
 
     searchFor("token");
     expect(screen.getByText("Environment")).not.toBeVisible();
     // Same input node, same value: not remounted, not reset.
-    expect(screen.getByPlaceholderText("Enter value...")).toBe(draft);
+    expect(screen.getByPlaceholderText("값 넣기...")).toBe(draft);
     expect(draft).toHaveValue("half-typed");
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Clear filter search" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "찾는 글 지우기" }));
     expect(screen.getByText("Environment")).toBeVisible();
     expect(draft).toHaveValue("half-typed");
   });
@@ -1559,7 +1549,7 @@ describe("DataTableControls facet-name search", () => {
     // Environment is expanded but a "token" query hides it, so the toggle must
     // offer to expand what IS on screen rather than to collapse the invisible.
     searchFor("token");
-    fireEvent.click(screen.getByRole("button", { name: "Expand all filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 모두 펼치기" }));
     // The hidden facet keeps its expansion; the visible match joins it.
     expect(expandedChanges.at(-1)).toEqual(["environment", "totalTokens"]);
   });

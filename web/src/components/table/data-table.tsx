@@ -874,9 +874,7 @@ function renderOrderingIndicator(orderBy?: OrderByState) {
       >
         <path d={ascending ? "M7 14h10l-5-6z" : "M7 10h10l-5 6z"} />
       </svg>
-      <span className="sr-only">
-        {ascending ? "sorted ascending" : "sorted descending"}
-      </span>
+      <span className="sr-only">{ascending ? "작은 것부터" : "큰 것부터"}</span>
     </span>
   );
 }

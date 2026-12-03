@@ -114,7 +114,7 @@ export const TracesBarListCard = ({
       <WidgetChartCard
         chartType="HORIZONTAL_BAR"
         actions={actions}
-        title="Traces"
+        title="Trace"
         description={null}
         content={(() => {
           if (isLoading || traces.isPending || totalTraces.isPending)
@@ -138,7 +138,7 @@ export const TracesBarListCard = ({
         }}
         data={transformedTraces}
         rowLimit={MAX_BARS}
-        label="Traces"
+        label="Trace"
         unit="traces"
         metricFormatter={(value) => formatMetric(value, { style: "full" })}
       />

@@ -584,7 +584,7 @@ describe("Config Validation of old saved views", () => {
       sessionEventsFilterConfig.facets.find(
         (facet) => facet.column === "metadata",
       ),
-    ).toMatchObject({ type: "stringKeyValue", label: "Metadata" });
+    ).toMatchObject({ type: "stringKeyValue", label: "덧붙인 정보" });
 
     expect(
       sessionFilterConfig.columnDefinitions.some(

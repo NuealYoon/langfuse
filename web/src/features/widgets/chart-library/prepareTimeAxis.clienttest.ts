@@ -6,7 +6,7 @@ import {
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const iso = (ms: number) => new Date(ms).toISOString();
-const MONTH_DAY = /[A-Z][a-z]{2}\s\d/; // e.g. "Jun 28"
+const MONTH_DAY = /\d+월\s\d+일/; // e.g. "6월 28일"
 
 describe("prepareTimeAxis", () => {
   it("intraday span → time-only ticks (no dates)", () => {
@@ -94,7 +94,7 @@ describe("prepareTimeAxis", () => {
     const axis = prepareTimeAxis(values, 6);
 
     expect(axis.mode).toBe("month");
-    expect(/[A-Z][a-z]{2}\s\d{4}/.test(axis.formatTick(values[0]))).toBe(true);
+    expect(/\d{4}년\s\d+월/.test(axis.formatTick(values[0]))).toBe(true);
   });
 
   it("tooltip always carries the year", () => {
@@ -117,14 +117,14 @@ describe("prepareTimeAxis", () => {
     const oneAm = axis.formatTooltip(iso(Date.UTC(2026, 5, 2, 1)));
     const elevenPm = axis.formatTooltip(iso(Date.UTC(2026, 5, 2, 23)));
     expect(oneAm).not.toBe(elevenPm); // 1 AM vs 11 PM must differ
-    expect(/\b(AM|PM)\b/.test(oneAm)).toBe(true);
+    expect(/오전|오후/.test(oneAm)).toBe(true);
   });
 
   it("daily buckets get a time-free tooltip (no spurious 12:00 AM)", () => {
     const start = Date.UTC(2026, 5, 1, 0);
     const values = Array.from({ length: 14 }, (_, d) => iso(start + d * DAY));
     const axis = prepareTimeAxis(values, 6);
-    expect(/\b(AM|PM)\b/.test(axis.formatTooltip(values[0]))).toBe(false);
+    expect(/오전|오후/.test(axis.formatTooltip(values[0]))).toBe(false);
   });
 
   it("non-temporal labels (compare-view run names) pass through verbatim", () => {
@@ -281,9 +281,9 @@ describe("prepareTimeAxis", () => {
       );
       const axis = prepareTimeAxis(values, 6);
       expect(axis.mode).toBe("date");
-      expect(axis.formatTick(values[0])).toBe("Jun 28");
-      expect(axis.formatTooltip(values[0])).toBe("Jun 28, 2026");
-      expect(axis.formatTick("2026-06-28")).toBe("Jun 28");
+      expect(axis.formatTick(values[0])).toBe("6월 28일");
+      expect(axis.formatTooltip(values[0])).toBe("2026년 6월 28일");
+      expect(axis.formatTick("2026-06-28")).toBe("6월 28일");
     });
 
     it("month ticks use the UTC month (UTC midnight Jun 1 is still May locally)", () => {
@@ -292,7 +292,7 @@ describe("prepareTimeAxis", () => {
       );
       const axis = prepareTimeAxis(values, 6);
       expect(axis.mode).toBe("month");
-      expect(axis.formatTick(values[0])).toBe("Jun 2026");
+      expect(axis.formatTick(values[0])).toBe("2026년 6월");
     });
 
     it("intraday time ticks stay in local time", () => {
@@ -302,7 +302,7 @@ describe("prepareTimeAxis", () => {
       );
       const axis = prepareTimeAxis(values, 6);
       expect(axis.mode).toBe("time");
-      expect(axis.formatTick(values[0])).toMatch(/11\s?AM/i);
+      expect(axis.formatTick(values[0])).toMatch(/오전 11시/);
     });
   });
 });

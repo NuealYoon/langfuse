@@ -65,8 +65,8 @@ describe("DataTable column sorting affordances", () => {
     );
 
     expect(screen.getByText("Status")).toBeInTheDocument();
-    expect(screen.queryByText("sorted ascending")).not.toBeInTheDocument();
-    expect(screen.queryByText("sorted descending")).not.toBeInTheDocument();
+    expect(screen.queryByText("작은 것부터")).not.toBeInTheDocument();
+    expect(screen.queryByText("큰 것부터")).not.toBeInTheDocument();
   });
 
   it("shows a sort indicator on a sortable column and toggles order on click", () => {
@@ -75,14 +75,14 @@ describe("DataTable column sorting affordances", () => {
     );
 
     const nameHeader = screen.getByText("Generated Score Name").closest("th");
-    expect(nameHeader).toHaveTextContent("sorted ascending");
+    expect(nameHeader).toHaveTextContent("작은 것부터");
 
     fireEvent.click(nameHeader!);
-    expect(nameHeader).not.toHaveTextContent("sorted ascending");
-    expect(nameHeader).not.toHaveTextContent("sorted descending");
+    expect(nameHeader).not.toHaveTextContent("작은 것부터");
+    expect(nameHeader).not.toHaveTextContent("큰 것부터");
 
     fireEvent.click(nameHeader!);
-    expect(nameHeader).toHaveTextContent("sorted descending");
+    expect(nameHeader).toHaveTextContent("큰 것부터");
   });
 
   it("does not change orderBy when a non-sortable header is clicked", () => {
@@ -95,9 +95,9 @@ describe("DataTable column sorting affordances", () => {
 
     fireEvent.click(statusHeader!);
 
-    expect(nameHeader).toHaveTextContent("sorted ascending");
-    expect(statusHeader).not.toHaveTextContent("sorted ascending");
-    expect(statusHeader).not.toHaveTextContent("sorted descending");
+    expect(nameHeader).toHaveTextContent("작은 것부터");
+    expect(statusHeader).not.toHaveTextContent("작은 것부터");
+    expect(statusHeader).not.toHaveTextContent("큰 것부터");
   });
 });
 

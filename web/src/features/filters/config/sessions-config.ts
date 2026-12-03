@@ -31,7 +31,7 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "environment",
-      label: "Environment",
+      label: "환경",
     },
     {
       type: "string" as const,
@@ -41,17 +41,17 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "userIds",
-      label: "User IDs",
+      label: "사용자 ID",
     },
     {
       type: "categorical" as const,
       column: "tags",
-      label: "Trace Tags",
+      label: "Trace 태그",
     },
     {
       type: "numeric" as const,
       column: "sessionDuration",
-      label: "Session Duration",
+      label: "걸린 시간",
       min: 0,
       max: 3600,
       unit: "s",
@@ -59,35 +59,35 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "numeric" as const,
       column: "countTraces",
-      label: "Traces Count",
+      label: "Trace 수",
       min: 0,
       max: 1000,
     },
     {
       type: "numeric" as const,
       column: "inputTokens",
-      label: "Input Tokens",
+      label: "입력 Token",
       min: 0,
       max: 1000000,
     },
     {
       type: "numeric" as const,
       column: "outputTokens",
-      label: "Output Tokens",
+      label: "출력 Token",
       min: 0,
       max: 1000000,
     },
     {
       type: "numeric" as const,
       column: "totalTokens",
-      label: "Total Tokens",
+      label: "전체 Token",
       min: 0,
       max: 1000000,
     },
     {
       type: "numeric" as const,
       column: "inputCost",
-      label: "Input Cost",
+      label: "입력 비용",
       min: 0,
       max: 100,
       unit: "$",
@@ -95,7 +95,7 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "numeric" as const,
       column: "outputCost",
-      label: "Output Cost",
+      label: "출력 비용",
       min: 0,
       max: 100,
       unit: "$",
@@ -103,7 +103,7 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "numeric" as const,
       column: "totalCost",
-      label: "Total Cost",
+      label: "전체 비용",
       min: 0,
       max: 100,
       unit: "$",
@@ -111,29 +111,29 @@ export const sessionFilterConfig: FilterConfig = {
     {
       type: "keyValue" as const,
       column: "score_categories",
-      label: "Categorical Scores",
+      label: "분류 점수",
     },
     {
       type: "numericKeyValue" as const,
       column: "scores_avg",
-      label: "Numeric Scores",
+      label: "숫자 점수",
     },
     {
       type: "booleanKeyValue" as const,
       column: "score_booleans",
-      label: "Boolean Scores",
+      label: "참 · 거짓 점수",
     },
     {
       type: "numeric" as const,
       column: "commentCount",
-      label: "Comment Count",
+      label: "의견 수",
       min: 0,
       max: 100,
     },
     {
       type: "string" as const,
       column: "commentContent",
-      label: "Comment Content",
+      label: "의견 내용",
     },
   ],
 };
@@ -141,7 +141,7 @@ export const sessionFilterConfig: FilterConfig = {
 const sessionMetadataFacet: Facet = {
   type: "stringKeyValue",
   column: "metadata",
-  label: "Metadata",
+  label: "덧붙인 정보",
 };
 
 export const sessionEventsFilterConfig: FilterConfig = {
@@ -157,17 +157,17 @@ export const sessionEventsFilterConfig: FilterConfig = {
           {
             type: "categorical" as const,
             column: "toolNames",
-            label: "Tool Names (Available)",
+            label: "도구 이름(쓸 수 있는 것)",
           },
           {
             type: "categorical" as const,
             column: "calledToolNames",
-            label: "Tool Names (Called)",
+            label: "도구 이름(부른 것)",
           },
           {
             type: "numeric" as const,
             column: "toolCalls",
-            label: "Tool Calls",
+            label: "도구 호출",
             min: 0,
             max: 25,
           },

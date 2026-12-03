@@ -72,7 +72,7 @@ describe("ExperimentScoreMatrix pagination", () => {
       screen.getByText(/aggregated over the 2 items on this page/),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /go to next page/i }));
+    fireEvent.click(screen.getByRole("button", { name: "뒤쪽으로" }));
     expect(onChange).toHaveBeenCalled();
   });
 
@@ -98,7 +98,7 @@ describe("ExperimentScoreMatrix pagination", () => {
       screen.getByText(/No score columns are visible for the items in view/),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /go to next page/i }),
+      screen.getByRole("button", { name: "뒤쪽으로" }),
     ).toBeInTheDocument();
   });
 });

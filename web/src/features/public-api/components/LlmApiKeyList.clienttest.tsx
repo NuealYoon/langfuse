@@ -210,7 +210,7 @@ describe("LLM connection editing", () => {
     expect(screen.getByText("Provider 0")).toBeInTheDocument();
     expect(screen.getByText("Provider 10")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Go to next page" }),
+      screen.queryByRole("button", { name: "뒤쪽으로" }),
     ).not.toBeInTheDocument();
   });
 

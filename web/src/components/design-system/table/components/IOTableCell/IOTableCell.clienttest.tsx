@@ -27,7 +27,7 @@ describe("IOTableCell", () => {
         enableExpandOnHover: true,
       });
       expect(screen.getByText("—")).toBeInTheDocument();
-      expect(screen.getByText("No value")).toBeInTheDocument();
+      expect(screen.getByText("값 없음")).toBeInTheDocument();
       expect(screen.queryByText("null")).not.toBeInTheDocument();
       expect(container.querySelector(".group\\/io-cell")).toBeNull();
       unmount();

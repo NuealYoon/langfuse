@@ -102,7 +102,7 @@ export function createTextTableColumn<TData extends RowData, TValue = string>({
                     <button
                       type="button"
                       {...getTriggerProps()}
-                      aria-label="More information"
+                      aria-label="더 알아보기"
                       className="flex items-center"
                     >
                       <InfoIcon size="sm" color="muted" />

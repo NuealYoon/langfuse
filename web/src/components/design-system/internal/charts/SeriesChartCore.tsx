@@ -567,7 +567,7 @@ function LineChartContent(
     ),
   ).size;
   const formatTimeTick = (value: Date) =>
-    value.toLocaleString("en-US", {
+    value.toLocaleString("ko-KR", {
       ...(!showTooltipTime ? { timeZone: "UTC" } : {}),
       ...(Number.isFinite(minTickGap) &&
       minTickGap >= 28 * 24 * 60 * 60 * 1000 &&
@@ -649,7 +649,7 @@ function LineChartContent(
   );
   const formatXTooltip = (datum: NormalizedDatum) => {
     if (xAxis.type === "time" && datum.x instanceof Date) {
-      return datum.x.toLocaleString("en-US", {
+      return datum.x.toLocaleString("ko-KR", {
         ...(!showTooltipTime ? { timeZone: "UTC" } : {}),
         month: "short",
         day: "numeric",

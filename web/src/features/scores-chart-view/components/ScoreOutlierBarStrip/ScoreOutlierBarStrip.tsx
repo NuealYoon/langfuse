@@ -308,7 +308,7 @@ export function ScoreOutlierBarStrip({
         width={widthPx}
         height={heightPx + labelHeight}
         role="img"
-        aria-label={`${metricSpec.shortLabel} per bucket`}
+        aria-label={`구간별 ${metricSpec.shortLabel}`}
         className="block cursor-crosshair touch-pan-y select-none"
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
@@ -458,7 +458,7 @@ export function ScoreOutlierBarStrip({
           style={{ height: heightPx }}
         >
           {hasActivity
-            ? `No ${metricSpec.shortLabel.toLowerCase()} data in range`
+            ? `이 기간에 ${metricSpec.shortLabel} 자료가 없습니다`
             : "No scores in range"}
         </span>
       )}

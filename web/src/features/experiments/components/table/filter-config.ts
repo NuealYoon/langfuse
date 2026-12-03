@@ -230,17 +230,17 @@ export const experimentsFilterConfig: FilterConfig = {
     {
       type: "string" as const,
       column: "name",
-      label: getExperimentsColumnName("name"),
+      label: "이름",
     },
     {
       type: "categorical" as const,
       column: "experimentDatasetName",
-      label: getExperimentsColumnName("experimentDatasetName"),
+      label: "데이터셋",
     },
     {
       type: "stringKeyValue" as const,
       column: "metadata",
-      label: getExperimentsColumnName("metadata"),
+      label: "덧붙인 정보",
     },
     // One facet per score data type. Each offered name is tagged with the
     // level(s) it exists at (ScoreTag), so the distinction stays visible where
@@ -248,17 +248,17 @@ export const experimentsFilterConfig: FilterConfig = {
     {
       type: "keyValue" as const,
       column: "score_categories",
-      label: getExperimentsColumnName("score_categories"),
+      label: "분류 점수",
     },
     {
       type: "numericKeyValue" as const,
       column: "scores_avg",
-      label: getExperimentsColumnName("scores_avg"),
+      label: "숫자 점수",
     },
     {
       type: "booleanKeyValue" as const,
       column: "score_booleans",
-      label: getExperimentsColumnName("score_booleans"),
+      label: "참 · 거짓 점수",
     },
   ],
 };

@@ -34,7 +34,7 @@ export function createDropdownTableColumn<
           <DropdownMenuController align="end" renderMenu={() => items}>
             {({ Trigger }) => (
               <Trigger asChild>
-                <IconButton icon={MoreVertical} label="Open menu" />
+                <IconButton icon={MoreVertical} label="메뉴 열기" />
               </Trigger>
             )}
           </DropdownMenuController>

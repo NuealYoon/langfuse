@@ -91,7 +91,7 @@ export function EvaluatorActionsCell({
             className="shrink-0"
             {...getTriggerProps()}
           >
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">메뉴 열기</span>
             <MoreVertical size="sm" color="default" />
           </Button>
         )}

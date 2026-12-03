@@ -626,7 +626,7 @@ export function DataTableControls({
           onChange={filter.onChange}
           isActive={filter.isActive}
           onReset={filter.onReset}
-          keyPlaceholder="Name"
+          keyPlaceholder="이름"
           isDisabled={facetDisabled}
           disabledReason={facetDisabledReason}
         />
@@ -650,7 +650,7 @@ export function DataTableControls({
           onChange={filter.onChange}
           isActive={filter.isActive}
           onReset={filter.onReset}
-          keyPlaceholder="Name"
+          keyPlaceholder="이름"
           isDisabled={facetDisabled}
           disabledReason={facetDisabledReason}
         />
@@ -674,7 +674,7 @@ export function DataTableControls({
           onChange={filter.onChange}
           isActive={filter.isActive}
           onReset={filter.onReset}
-          keyPlaceholder="Name"
+          keyPlaceholder="이름"
           isDisabled={facetDisabled}
           disabledReason={facetDisabledReason}
         />
@@ -986,7 +986,7 @@ export function DataTableControls({
                   setOpen(false);
                   emitSidebarToggled(false, "header");
                 }}
-                aria-label="Close filters"
+                aria-label="필터 닫기"
                 className="-ml-1 h-6 w-6"
               >
                 <X size="base" color="default" />
@@ -1081,8 +1081,8 @@ export function DataTableControls({
                   }}
                   aria-label={
                     expandedVisibleCount === 0
-                      ? "Expand all filters"
-                      : "Collapse all filters"
+                      ? "필터 모두 펼치기"
+                      : "필터 모두 접기"
                   }
                 >
                   {expandedVisibleCount === 0 ? (
@@ -1094,8 +1094,8 @@ export function DataTableControls({
               </TooltipTrigger>
               <TooltipContent>
                 {expandedVisibleCount === 0
-                  ? "Expand all filters"
-                  : "Collapse all filters"}
+                  ? "필터 모두 펼치기"
+                  : "필터 모두 접기"}
               </TooltipContent>
             </Tooltip>
             <DropdownMenu>
@@ -1106,13 +1106,13 @@ export function DataTableControls({
                       variant="ghost"
                       size="icon"
                       className="h-6 w-6"
-                      aria-label="Filter options"
+                      aria-label="필터 설정"
                     >
                       <MoreVertical size="base" color="default" />
                     </Button>
                   </DropdownMenuTrigger>
                 </TooltipTrigger>
-                <TooltipContent>Filter options</TooltipContent>
+                <TooltipContent>필터 설정</TooltipContent>
               </Tooltip>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem
@@ -1129,7 +1129,7 @@ export function DataTableControls({
                   }}
                   className="cursor-pointer"
                 >
-                  Clear all filters
+                  필터 모두 지우기
                 </DropdownMenuItem>
                 {/* Plain item with a TRAILING check instead of
                     DropdownMenuCheckboxItem: its reserved leading indicator
@@ -1154,7 +1154,7 @@ export function DataTableControls({
                     });
                   }}
                 >
-                  Show only active
+                  쓰는 필터만 보기
                   {showOnlyActive && (
                     <Check
                       size="base"
@@ -1177,7 +1177,7 @@ export function DataTableControls({
                       }}
                       className="cursor-pointer"
                     >
-                      Collapse sidebar
+                      필터 접기
                     </DropdownMenuItem>
                   </>
                 )}
@@ -1238,7 +1238,7 @@ export function DataTableControls({
                     setFacetSearch("");
                     noteFacetSearch("facet_list", "");
                   }}
-                  aria-label="Clear filter search"
+                  aria-label="찾는 글 지우기"
                   className="absolute top-1/2 right-0.5 h-5 w-5 -translate-y-1/2"
                 >
                   <IconX size="base" color="default" />
@@ -1801,8 +1801,8 @@ function CategoricalSelectContent({
             }
           >
             <Tabs.List variant="inset" layout="full" size="sm">
-              <Tabs.Trigger value="any of" label="Any of" />
-              <Tabs.Trigger value="all of" label="All of" />
+              <Tabs.Trigger value="any of" label="하나라도" />
+              <Tabs.Trigger value="all of" label="모두" />
               {/* Without a persisted selection, switching to "none of" is a
                   deliberate no-op in the state model (an empty exclusion
                   would persist a vacuous filter — LFE-10717), which used to
@@ -1815,7 +1815,7 @@ function CategoricalSelectContent({
                     <Tabs.Trigger
                       value="none of"
                       disabled={operator === undefined}
-                      label="None of"
+                      label="빼기"
                     />
                   </span>
                 </TooltipTrigger>
@@ -1885,7 +1885,7 @@ function CategoricalSelectContent({
             </span>
           )}
           {!["sessionId", "name", "tags"].includes(filterKey) &&
-            "No options found"}
+            "고를 것이 없습니다"}
         </div>
       )}
       {!loading && visibleOptionValues.length > 0 && (
@@ -1912,7 +1912,7 @@ function CategoricalSelectContent({
           {/* Checkbox list */}
           {filteredOptions.length === 0 ? (
             <div className="text-muted-foreground py-1 text-center text-sm">
-              No matches found
+              찾는 값이 없습니다
             </div>
           ) : (
             <>
@@ -2252,7 +2252,7 @@ function StringFacet({
             type="text"
             id={`string-${filterKey}`}
             value={localValue}
-            placeholder="Search"
+            placeholder="찾기"
             onChange={handleInputChange}
             className="h-8 font-mono text-xs"
           />
@@ -2542,7 +2542,7 @@ function TextFilterSection({
               handleAdd();
             }
           }}
-          placeholder="Enter value..."
+          placeholder="값 넣기..."
           className="h-7 flex-1 text-xs"
         />
         <Button
@@ -2617,7 +2617,7 @@ function FilterValueCheckbox({
   disabled = false,
 }: FilterValueCheckboxProps) {
   // Show "All" when clicking would reverse selection (only one item selected)
-  const labelText = checked && totalSelected === 1 ? "All" : "Only";
+  const labelText = checked && totalSelected === 1 ? "모두" : "이것만";
 
   // Display placeholder for empty strings to ensure clickable area
   const displayLabel = label === "" ? "(empty)" : label;

@@ -91,11 +91,11 @@ export const evaluatorTableFilterConfig: FilterConfig = {
   columnDefinitions: evaluatorTableFilterColumns,
   defaultExpanded: ["status", "type"],
   facets: [
-    { type: "categorical", column: "name", label: "Name" },
-    { type: "categorical", column: "status", label: "Status" },
-    { type: "categorical", column: "type", label: "Type" },
-    { type: "categorical", column: "model", label: "Model" },
-    { type: "categorical", column: "creator", label: "Creator" },
+    { type: "categorical", column: "name", label: "이름" },
+    { type: "categorical", column: "status", label: "상태" },
+    { type: "categorical", column: "type", label: "종류" },
+    { type: "categorical", column: "model", label: "모델" },
+    { type: "categorical", column: "creator", label: "만든 사람" },
   ],
 };
 
@@ -104,19 +104,19 @@ export const evaluationRuleTableFilterConfig: FilterConfig = {
   columnDefinitions: evaluationRuleTableFilterColumns,
   defaultExpanded: ["enabled"],
   facets: [
-    { type: "categorical", column: "name", label: "Name" },
-    { type: "categorical", column: "creator", label: "Creator" },
+    { type: "categorical", column: "name", label: "이름" },
+    { type: "categorical", column: "creator", label: "만든 사람" },
     {
       type: "boolean",
       column: "enabled",
-      label: "Enabled",
+      label: "켜짐",
       trueLabel: "Enabled",
       falseLabel: "Disabled",
     },
     {
       type: "boolean",
       column: "upgradeRequired",
-      label: "Upgrade required",
+      label: "새 버전 필요",
       trueLabel: "Required",
       falseLabel: "Not required",
     },

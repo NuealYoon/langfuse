@@ -12,4 +12,4 @@
 export const EMPTY_VALUE_PLACEHOLDER = "—";
 
 /** What the em dash means, for assistive technology. */
-export const EMPTY_VALUE_LABEL = "No value";
+export const EMPTY_VALUE_LABEL = "값 없음";

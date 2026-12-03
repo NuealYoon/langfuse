@@ -106,15 +106,15 @@ export const getTimezoneDetails = () => {
 // "2mo ago", "1y ago" — largest sensible unit, no live refresh implied.
 export const formatCompactRelativeTime = (timestamp: Date): string => {
   const diffInSeconds = Math.max(0, (Date.now() - timestamp.getTime()) / 1000);
-  if (diffInSeconds < 60) return "just now";
+  if (diffInSeconds < 60) return "방금";
   const minutes = diffInSeconds / 60;
-  if (minutes < 60) return `${Math.floor(minutes)}m ago`;
+  if (minutes < 60) return `${Math.floor(minutes)}분 전`;
   const hours = minutes / 60;
-  if (hours < 24) return `${Math.floor(hours)}h ago`;
+  if (hours < 24) return `${Math.floor(hours)}시간 전`;
   const days = hours / 24;
-  if (days < 30) return `${Math.floor(days)}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
+  if (days < 30) return `${Math.floor(days)}일 전`;
+  if (days < 365) return `${Math.floor(days / 30)}달 전`;
+  return `${Math.floor(days / 365)}년 전`;
 };
 
 export const getRelativeTimestampFromNow = (timestamp: Date): string => {

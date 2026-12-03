@@ -13,21 +13,21 @@ describe("formatCompactRelativeTime", () => {
   const DAY = 24 * 60 * 60;
 
   it.each([
-    [30, "just now"],
-    [5 * 60, "5m ago"],
-    [3 * 60 * 60, "3h ago"],
-    [15 * DAY, "15d ago"],
-    [45 * DAY, "1mo ago"],
+    [30, "방금"],
+    [5 * 60, "5분 전"],
+    [3 * 60 * 60, "3시간 전"],
+    [15 * DAY, "15일 전"],
+    [45 * DAY, "1달 전"],
     // days 360-364 must stay in months, not round down to "0y ago"
-    [362 * DAY, "12mo ago"],
-    [400 * DAY, "1y ago"],
-    [800 * DAY, "2y ago"],
+    [362 * DAY, "12달 전"],
+    [400 * DAY, "1년 전"],
+    [800 * DAY, "2년 전"],
   ])("formats %ds ago as %s", (seconds, expected) => {
     expect(formatCompactRelativeTime(ago(seconds))).toBe(expected);
   });
 
   it("clamps future timestamps to just now", () => {
-    expect(formatCompactRelativeTime(ago(-120))).toBe("just now");
+    expect(formatCompactRelativeTime(ago(-120))).toBe("방금");
   });
 });
 

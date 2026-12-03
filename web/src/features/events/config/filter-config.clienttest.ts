@@ -14,13 +14,13 @@ import {
 } from "@/src/features/events/config/filter-config";
 
 describe("observation status display name", () => {
-  it("uses Status for both the table column and the sidebar filter", () => {
+  it("keeps the column name Status and shows 상태 in the sidebar filter", () => {
     expect(getEventsColumnName("level")).toBe("Status");
     expect(
       observationEventsFilterConfig.facets.find(
         (facet) => facet.column === "level",
       )?.label,
-    ).toBe("Status");
+    ).toBe("상태");
     expect(
       observationsTableCols.find((column) => column.id === "level")?.name,
     ).toBe("Status");

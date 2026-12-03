@@ -120,7 +120,7 @@ export const ModelCostTableCard = ({
             content={(() => {
               const columns = [
                 { id: "model", label: "모델" },
-                { id: "tokens", label: "Tokens", align: "right" as const },
+                { id: "tokens", label: "Token", align: "right" as const },
                 { id: "cost", label: "USD", align: "right" as const },
               ];
               if (isLoading || metrics.isPending)

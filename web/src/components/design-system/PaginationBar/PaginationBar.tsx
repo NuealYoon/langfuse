@@ -170,7 +170,7 @@ export function PaginationBar(props: PaginationBarProps) {
                 onChange({ ...state, pageIndex: state.pageIndex - 1 })
               }
               disabled={!canGoBack}
-              label="Go to previous page"
+              label="앞쪽으로"
               variant="outline"
             />
             <IconButton
@@ -179,7 +179,7 @@ export function PaginationBar(props: PaginationBarProps) {
                 onChange({ ...state, pageIndex: state.pageIndex + 1 })
               }
               disabled={!canGoForward}
-              label="Go to next page"
+              label="뒤쪽으로"
               variant="outline"
             />
             {!isCursorPagination && (

@@ -44,7 +44,7 @@ describe("getScoreFilterConfig", () => {
     expect(config.facets).toContainEqual({
       type: "stringKeyValue",
       column: "metadata",
-      label: "Metadata",
+      label: "덧붙인 정보",
     });
   });
 

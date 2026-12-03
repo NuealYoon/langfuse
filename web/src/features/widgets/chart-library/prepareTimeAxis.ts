@@ -314,19 +314,19 @@ export function prepareTimeAxis(
     const date = parseChartTimestamp(raw);
     if (!date) return typeof raw === "string" ? raw : "";
     if (mode === "time") {
-      return date.toLocaleTimeString("en-US", {
+      return date.toLocaleTimeString("ko-KR", {
         hour: "numeric",
         ...(subHour ? { minute: "2-digit" } : {}),
       });
     }
     if (mode === "month") {
-      return date.toLocaleDateString("en-US", {
+      return date.toLocaleDateString("ko-KR", {
         timeZone: calendarTimeZone,
         month: "short",
         year: "numeric",
       });
     }
-    return date.toLocaleDateString("en-US", {
+    return date.toLocaleDateString("ko-KR", {
       timeZone: calendarTimeZone,
       month: "short",
       day: "numeric",
@@ -341,7 +341,7 @@ export function prepareTimeAxis(
   const formatTooltip = (raw: unknown): string => {
     const date = parseChartTimestamp(raw);
     if (!date) return typeof raw === "string" ? raw : "";
-    return date.toLocaleString("en-US", {
+    return date.toLocaleString("ko-KR", {
       ...(calendarTimeZone ? { timeZone: calendarTimeZone } : {}),
       month: "short",
       day: "numeric",

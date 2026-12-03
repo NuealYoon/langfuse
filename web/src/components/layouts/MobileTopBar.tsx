@@ -41,7 +41,7 @@ export const MobileTopBar = ({
             variant="ghost"
             size="icon"
             className="h-9 w-9"
-            aria-label="Open menu"
+            aria-label="메뉴 열기"
             onClick={() => toggleSidebar()}
           >
             <Menu size="lg" color="default" />

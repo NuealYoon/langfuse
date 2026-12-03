@@ -46,8 +46,8 @@ import { DemoOrganizationTile } from "@/src/features/organizations/components/De
 
 const lastTraceLabel = (lastTraceAt: Date | string | null | undefined) =>
   lastTraceAt
-    ? `Last trace ${formatCompactRelativeTime(new Date(lastTraceAt))}`
-    : "No traces in the last 30d";
+    ? `마지막 Trace ${formatCompactRelativeTime(new Date(lastTraceAt))}`
+    : "최근 30일에 Trace가 없습니다";
 
 /** Marks the project that receives the org's AI Gateway traces. */
 const GatewayProjectMark = () => (

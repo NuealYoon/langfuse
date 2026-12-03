@@ -336,7 +336,7 @@ export const ModelUsageCard = ({
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
       metricDescription: `사용량`,
-      chartMetricLabel: "Tokens",
+      chartMetricLabel: "Token",
       chartUnit: "tokens",
     },
     {
@@ -346,7 +346,7 @@ export const ModelUsageCard = ({
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
       metricDescription: `사용량`,
-      chartMetricLabel: "Tokens",
+      chartMetricLabel: "Token",
       chartUnit: "tokens",
     },
   ] as const;

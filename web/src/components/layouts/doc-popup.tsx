@@ -13,7 +13,7 @@ export function DocPopupTrigger({
   return (
     <button
       type="button"
-      aria-label="More information"
+      aria-label="더 알아보기"
       className="text-muted-foreground inline-flex cursor-help items-center px-1 whitespace-nowrap"
       {...triggerProps}
     >
