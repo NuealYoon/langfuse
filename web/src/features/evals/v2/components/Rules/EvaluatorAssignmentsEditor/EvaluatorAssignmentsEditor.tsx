@@ -37,7 +37,7 @@ export function EvaluatorAssignmentsEditor({
   onSearchChange,
   sampleObject,
   unvalidatedSourceColumnIds,
-  emptyActionLabel = "Attach evaluator",
+  emptyActionLabel = "평가자 붙이기",
   additionalActionLabel = "Attach another evaluator",
   emptyDescription = "Attach an evaluator to run on matching observations.",
   sourceUnavailableMessage,

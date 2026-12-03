@@ -53,7 +53,7 @@ export function CreateLLMApiKeyDialog({
               __rawClassName="mr-1.5 -ml-0.5"
               aria-hidden="true"
             />
-            Add LLM Connection
+            모델 연결 추가
           </Button>
         </DialogTrigger>
       )}
