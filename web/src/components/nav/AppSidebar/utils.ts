@@ -57,15 +57,4 @@ export const SIDEBAR_NOTIFICATIONS: SidebarNotification[] = [
     linkTitle: "Learn more",
     createdAt: "2026-05-29",
   },
-  {
-    id: "github-star",
-    title: "Star Langfuse",
-    description:
-      "See the latest releases and help grow the community on GitHub",
-    link: "https://github.com/langfuse/langfuse",
-    linkImage: {
-      alt: "Langfuse GitHub stars",
-      src: "https://img.shields.io/github/stars/langfuse/langfuse?label=langfuse&style=social",
-    },
-  },
 ];
