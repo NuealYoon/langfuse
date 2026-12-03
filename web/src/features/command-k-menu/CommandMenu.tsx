@@ -36,8 +36,6 @@ import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePos
 import { useDebounce } from "@/src/hooks/useDebounce";
 import { useCommandMenu } from "@/src/features/command-k-menu/CommandMenuProvider";
 import { useOrganizationSettingsPages } from "@/src/features/organizations/OrganizationSettingsPage";
-import { useGatewayPages } from "@/src/features/ai-gateway/hooks/useGatewayPages";
-import { buildGatewayPagePath } from "@/src/features/ai-gateway/fns/gatewayUrls/buildGatewayPagePath";
 import { useAccountSettingsPages } from "@/src/features/account/AccountSettingsPage";
 import { useQueryProjectOrOrganization } from "@/src/features/projects/hooks";
 import { useProjectSettingsPages } from "@/src/features/projects/ProjectSettingsPage";
@@ -782,60 +780,6 @@ function OrganizationSettingsGroup({
   );
 }
 
-function AiGatewayGroup({
-  onNavigate,
-}: {
-  onNavigate: (entry: RecentEntry) => void;
-}) {
-  const router = useRouter();
-  const capture = usePostHogClientCapture();
-  const gatewayPages = useGatewayPages();
-  const { organization } = useQueryProjectOrOrganization();
-
-  if (!organization) return null;
-
-  const gatewayItems = gatewayPages
-    .filter((page) => page.show && !page.disabledReason)
-    .map((page) => ({
-      title: `AI Gateway > ${page.title}`,
-      url: buildGatewayPagePath(organization.id, page.slug),
-      keywords: page.cmdKKeywords,
-    }));
-
-  if (gatewayItems.length === 0) return null;
-
-  return (
-    <>
-      <CommandSeparator />
-      <CommandGroup heading="AI Gateway">
-        {gatewayItems.map((item) => (
-          <CommandItem
-            key={item.url}
-            value={item.title}
-            keywords={item.keywords}
-            onSelect={() => {
-              router.push(item.url);
-              capture("cmd_k_menu:navigated", {
-                type: "ai_gateway",
-                title: item.title,
-                url: item.url,
-              });
-              onNavigate({
-                title: item.title,
-                url: item.url,
-                type: "ai_gateway",
-              });
-            }}
-          >
-            <Waypoints size="base" />
-            {item.title}
-          </CommandItem>
-        ))}
-      </CommandGroup>
-    </>
-  );
-}
-
 function AccountSettingsGroup({
   onNavigate,
 }: {
@@ -1050,7 +994,6 @@ function CommandMenuComponent({
           ))}
         <ProjectSettingsGroup onNavigate={handleNavigate} />
         <OrganizationSettingsGroup onNavigate={handleNavigate} />
-        <AiGatewayGroup onNavigate={handleNavigate} />
         <AccountSettingsGroup onNavigate={handleNavigate} />
       </CommandList>
     </CommandDialog>
@@ -1294,6 +1237,7 @@ export function getVisibleRecents(
   },
 ): RecentEntry[] {
   return recents.filter((entry) => {
+    if (entry.type === "ai_gateway") return false;
     if (entry.type === "main_navigation") return offered.navUrls.has(entry.url);
     if (entry.type === "create_action")
       return offered.createUrls.has(entry.url);

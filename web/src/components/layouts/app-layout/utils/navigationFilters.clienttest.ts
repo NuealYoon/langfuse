@@ -160,7 +160,7 @@ it.each([
   },
 );
 
-it("shows the AI Gateway pages among the organization routes", () => {
+it("hides the AI Gateway pages from the organization routes", () => {
   const organization = {
     id: "org-1",
     role: "OWNER",
@@ -194,12 +194,7 @@ it("shows the AI Gateway pages among the organization routes", () => {
           route.id === "gateway-ingestion-project",
       )
       .map((route) => route.title),
-  ).toEqual([
-    "Projects",
-    "Overview",
-    "Connections & Models",
-    "Gateway keys",
-    "Tracing",
-    "Settings",
-  ]);
+  ).toEqual(["Projects", "Settings"]);
+  expect(ROUTES.map((route) => route.title)).not.toContain("AI Gateway");
+  expect(ROUTES.map((route) => route.title)).not.toContain("Book a call");
 });
