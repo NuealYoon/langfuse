@@ -494,9 +494,9 @@ export const MultiStepExperimentForm = ({
       return undefined;
     }
     if (invalidRequiredStepLabels.length === 1) {
-      return `Complete the ${invalidRequiredStepLabels[0]} step before running the experiment.`;
+      return `돌리기 전에 이 단계를 채우세요: ${invalidRequiredStepLabels[0]}.`;
     }
-    return `Complete the following steps before running the experiment: ${invalidRequiredStepLabels.join(", ")}.`;
+    return `돌리기 전에 이 단계들을 채우세요: ${invalidRequiredStepLabels.join(", ")}.`;
   })();
 
   if (

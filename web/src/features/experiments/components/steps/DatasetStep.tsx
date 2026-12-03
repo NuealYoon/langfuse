@@ -62,8 +62,8 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
   return (
     <div className="space-y-6">
       <StepHeader
-        title="Dataset Selection"
-        description="Choose the dataset to run your experiment on. The dataset structure must match the prompt template variables."
+        title="데이터셋 고르기"
+        description="평가에 쓸 데이터셋을 고릅니다. 데이터셋의 칸은 프롬프트의 변수와 맞아야 합니다."
       />
 
       <FormField
@@ -71,7 +71,7 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
         name="datasetId"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Dataset</FormLabel>
+            <FormLabel>데이터셋</FormLabel>
             <div className="flex items-center gap-2">
               <DatasetPicker
                 datasets={datasets ?? []}
@@ -86,26 +86,25 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button variant="outline" className="h-8">
-                      Expected columns
+                      필요한 칸
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-80">
                     <div className="space-y-2">
                       <h4 className="leading-none font-bold">
-                        Expected Dataset Structure
+                        필요한 데이터셋 모양
                       </h4>
                       <p className="text-muted-foreground text-sm">
-                        Based on prompt {selectedPromptName} v
-                        {selectedPromptVersion}
+                        프롬프트 {selectedPromptName} v{selectedPromptVersion} 기준
                       </p>
                       <div className="space-y-1 pt-2">
-                        <p className="text-sm font-bold">Input variables:</p>
+                        <p className="text-sm font-bold">입력 변수:</p>
                         <ul className="list-inside list-disc text-sm">
                           {expectedColumns.inputVariables.map((variable) => (
                             <li key={variable}>{variable}</li>
                           ))}
                         </ul>
-                        <p className="text-sm font-bold">Expected output:</p>
+                        <p className="text-sm font-bold">기대 답:</p>
                         <ul className="list-inside list-disc text-sm">
                           <li>
                             {expectedColumns.outputVariableName} (
@@ -129,7 +128,7 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
           name="datasetVersion"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Dataset Version (Optional)</FormLabel>
+              <FormLabel>데이터셋 버전 (고르지 않아도 됨)</FormLabel>
               <Select
                 onValueChange={(value) => {
                   if (value === "latest") {
@@ -142,12 +141,12 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
               >
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Latest version" />
+                    <SelectValue placeholder="최신 버전" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
                   <SelectItem value="latest">
-                    Latest version (default)
+                    최신 버전 (기본)
                   </SelectItem>
                   {datasetVersions.map((version) => (
                     <SelectItem
@@ -160,8 +159,7 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
                 </SelectContent>
               </Select>
               <FormDescription>
-                Run the experiment using the dataset state at a specific point
-                in time. Defaults to the latest version.
+                고른 때의 데이터셋으로 평가를 돌립니다. 고르지 않으면 최신 버전을 씁니다.
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -175,7 +173,7 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
             <Card className="border-dark-yellow bg-light-yellow relative overflow-hidden rounded-md shadow-none group-data-[collapsible=icon]:hidden">
               <CardHeader className="p-2">
                 <CardTitle className="text-dark-yellow flex items-center justify-between text-sm">
-                  <span>Invalid configuration</span>
+                  <span>설정이 맞지 않습니다</span>
                   <Info size="base" />
                 </CardTitle>
                 <CardDescription className="text-foreground">
@@ -188,12 +186,11 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
             <Card className="border-dark-green bg-light-green relative overflow-hidden rounded-md shadow-none group-data-[collapsible=icon]:hidden">
               <CardHeader className="p-2">
                 <CardTitle className="text-dark-green flex items-center justify-between text-sm">
-                  <span>Valid configuration</span>
+                  <span>설정이 맞습니다</span>
                   <CircleCheck size="base" />
                 </CardTitle>
                 <div className="text-sm">
-                  Matches between dataset items and prompt
-                  variables/placeholders
+                  프롬프트의 변수와 맞는 데이터셋 문항 수
                   <ul className="my-2 ml-2 list-inside list-disc">
                     {Object.entries(validationResult.variablesMap ?? {}).map(
                       ([variable, count]) => (
@@ -201,13 +198,12 @@ export const DatasetStep: React.FC<DatasetStepProps> = ({
                           <strong>{variable}:</strong> {count} /{" "}
                           {validationResult?.isValid
                             ? validationResult.totalItems
-                            : "unknown"}
+                            : "알 수 없음"}
                         </li>
                       ),
                     )}
                   </ul>
-                  Items missing all required variables and placeholders will be
-                  excluded from the dataset run.
+                  필요한 변수가 하나도 없는 문항은 평가에서 뺍니다.
                 </div>
               </CardHeader>
             </Card>

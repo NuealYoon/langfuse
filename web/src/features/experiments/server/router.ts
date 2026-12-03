@@ -120,7 +120,7 @@ export const experimentsRouter = createTRPCRouter({
       if (!prompt) {
         return {
           isValid: false,
-          message: "Selected prompt not found.",
+          message: "고른 프롬프트를 찾을 수 없습니다.",
         };
       }
 
@@ -137,7 +137,7 @@ export const experimentsRouter = createTRPCRouter({
             isValid: false,
             message: isBaseError(error)
               ? error.message
-              : "Selected prompt could not be resolved.",
+              : "고른 프롬프트를 읽을 수 없습니다.",
           };
         }
         throw error;
@@ -146,7 +146,7 @@ export const experimentsRouter = createTRPCRouter({
       if (!resolvedPrompt) {
         return {
           isValid: false,
-          message: "Selected prompt not found.",
+          message: "고른 프롬프트를 찾을 수 없습니다.",
         };
       }
 
@@ -170,7 +170,7 @@ export const experimentsRouter = createTRPCRouter({
       if (!Boolean(allVariables.length)) {
         return {
           isValid: false,
-          message: "Selected prompt has no variables or placeholders.",
+          message: "고른 프롬프트에 변수가 없습니다.",
         };
       }
 
@@ -188,7 +188,7 @@ export const experimentsRouter = createTRPCRouter({
       if (!Boolean(totalItems)) {
         return {
           isValid: false,
-          message: "Selected dataset is empty or all items are inactive.",
+          message: "고른 데이터셋이 비었거나 쓰는 문항이 없습니다.",
         };
       }
 

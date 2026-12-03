@@ -37,12 +37,12 @@ export function DatasetPicker({
       renderContent={({ closePopover }) => (
         <InputCommand>
           <InputCommandInput
-            placeholder="Search datasets..."
+            placeholder="데이터셋 찾기..."
             className="h-9"
             variant="bottom"
           />
           <InputCommandList>
-            <InputCommandEmpty>No dataset found.</InputCommandEmpty>
+            <InputCommandEmpty>데이터셋이 없습니다.</InputCommandEmpty>
             <InputCommandGroup>
               {datasets.map((dataset) => (
                 <InputCommandItem
@@ -87,7 +87,7 @@ export function DatasetPicker({
               className="min-w-0 flex-1 truncate text-left"
               title={selectedDataset?.name}
             >
-              {selectedDataset?.name ?? "Select a dataset"}
+              {selectedDataset?.name ?? "데이터셋을 고르세요"}
             </span>
             <DropdownIndicator />
           </Button>

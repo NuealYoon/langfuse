@@ -79,8 +79,8 @@ export const ExperimentEvaluatorAssignmentsEditor = forwardRef<
         estimatingEvaluatorIds={[]}
         footerTrailing={null}
         pickerWidth="trigger"
-        emptyDescription="Attach an evaluator to score experiments on this dataset."
-        sourceUnavailableMessage="No dataset item is available to validate JSON paths."
+        emptyDescription="이 데이터셋의 평가에 점수를 매길 평가자를 붙이세요."
+        sourceUnavailableMessage="JSON 경로를 확인할 데이터셋 문항이 없습니다."
         disabled={disabled}
       />
       {showSaveButton ? (
@@ -95,7 +95,7 @@ export const ExperimentEvaluatorAssignmentsEditor = forwardRef<
               });
             }}
           >
-            Save
+            저장
           </Button>
         </div>
       ) : null}

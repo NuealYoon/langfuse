@@ -124,8 +124,8 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
   return (
     <div className="space-y-6">
       <StepHeader
-        title="Prompt & Model Configuration"
-        description="Select the prompt version and configure the model parameters for your experiment."
+        title="프롬프트와 모델 설정"
+        description="평가에 쓸 프롬프트의 버전을 고르고 모델을 설정합니다."
       />
 
       <FormField
@@ -133,7 +133,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
         name="promptId"
         render={() => (
           <FormItem>
-            <FormLabel>Prompt</FormLabel>
+            <FormLabel>프롬프트</FormLabel>
             <div className="mb-2 flex gap-2">
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
@@ -144,7 +144,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                     aria-expanded={open}
                     className="w-2/3 justify-between gap-2 px-2 font-normal"
                   >
-                    {selectedPromptName || "Select a prompt"}
+                    {selectedPromptName || "프롬프트를 고르세요"}
                     <DropdownIndicator />
                   </Button>
                 </PopoverTrigger>
@@ -154,12 +154,12 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                 >
                   <InputCommand>
                     <InputCommandInput
-                      placeholder="Search prompts..."
+                      placeholder="프롬프트 찾기..."
                       className="h-9"
                       variant="bottom"
                     />
                     <InputCommandList>
-                      <InputCommandEmpty>No prompt found.</InputCommandEmpty>
+                      <InputCommandEmpty>프롬프트가 없습니다.</InputCommandEmpty>
                       <InputCommandGroup>
                         {promptsByName &&
                           Object.entries(promptsByName).map(
@@ -205,8 +205,8 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                     className="w-1/3 justify-between gap-2 px-2 font-normal"
                   >
                     {selectedPromptVersion
-                      ? `Version ${selectedPromptVersion}`
-                      : "Version"}
+                      ? `버전 ${selectedPromptVersion}`
+                      : "버전"}
                     <DropdownIndicator />
                   </Button>
                 </PopoverTrigger>
@@ -216,11 +216,11 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                 >
                   <InputCommand>
                     <InputCommandInput
-                      placeholder="Search versions..."
+                      placeholder="버전 찾기..."
                       className="h-9"
                     />
                     <InputCommandList>
-                      <InputCommandEmpty>No version found.</InputCommandEmpty>
+                      <InputCommandEmpty>버전이 없습니다.</InputCommandEmpty>
                       <InputCommandGroup className="overflow-y-auto">
                         {promptsByName &&
                         selectedPromptName &&
@@ -236,7 +236,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                             >
                               <div className="flex min-w-0 flex-1 items-center gap-2">
                                 <span className="shrink-0">
-                                  Version {prompt.version}
+                                  버전 {prompt.version}
                                 </span>
                                 {prompt.labels.length > 0 && (
                                   <div className="min-w-0">
@@ -262,7 +262,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                           ))
                         ) : (
                           <InputCommandItem disabled>
-                            No versions available
+                            고를 수 있는 버전이 없습니다
                           </InputCommandItem>
                         )}
                       </InputCommandGroup>
@@ -274,8 +274,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
             {selectedPromptToolConfig.status === "invalid" && (
               <p className="text-dark-yellow flex items-center gap-1.5 text-sm">
                 <TriangleAlert size="base" />
-                Invalid tool config detected on this prompt version. Its tools
-                will be ignored when running the experiment.
+                이 프롬프트 버전의 도구 설정이 잘못되었습니다. 평가를 돌릴 때 그 도구는 쓰지 않습니다.
               </p>
             )}
             <FormMessage />
@@ -289,7 +288,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
         render={() => (
           <FormItem>
             <ModelParameters
-              customHeader={<FormLabel>Model</FormLabel>}
+              customHeader={<FormLabel>모델</FormLabel>}
               {...{
                 modelParams,
                 availableModels,
@@ -321,7 +320,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
         render={({ field }) => (
           <FormItem>
             <div className="flex items-center justify-between">
-              <FormLabel>Structured output (optional)</FormLabel>
+              <FormLabel>정해진 형식으로 답하기 (고르지 않아도 됨)</FormLabel>
               <Switch
                 checked={structuredOutputEnabled}
                 onCheckedChange={handleToggleStructuredOutput}
@@ -344,7 +343,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                           aria-expanded={schemaPopoverOpen}
                           className="flex-1 justify-between gap-2 px-2 font-normal"
                         >
-                          {selectedSchema?.name || "Select schema"}
+                          {selectedSchema?.name || "형식을 고르세요"}
                           <DropdownIndicator />
                         </Button>
                       </PopoverTrigger>
@@ -354,13 +353,13 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                       >
                         <InputCommand>
                           <InputCommandInput
-                            placeholder="Search schemas..."
+                            placeholder="형식 찾기..."
                             className="h-9"
                             variant="bottom"
                           />
                           <InputCommandList>
                             <InputCommandEmpty>
-                              No schema found.
+                              형식이 없습니다.
                             </InputCommandEmpty>
                             <InputCommandGroup>
                               {savedSchemas.data.map((schema) => (
@@ -397,7 +396,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label={`View schema ${selectedSchema.name}`}
+                        aria-label={`형식 ${selectedSchema.name} 보기`}
                         onClick={() => openSchemaDialog(selectedSchema)}
                       >
                         <EyeIcon size="base" color="default" />
@@ -415,7 +414,7 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
                       color="default"
                       __rawClassName="mr-2"
                     />
-                    Add schema
+                    형식 추가
                   </Button>
                 )}
                 {schemaDialogRequest && (
@@ -450,8 +449,8 @@ export const PromptModelStep: React.FC<PromptModelStepProps> = ({
               {hasToolStructuredOutputConflict
                 ? PROMPT_TOOL_STRUCTURED_OUTPUT_CONFLICT_MESSAGE
                 : structuredOutputEnabled
-                  ? "Configure the schema for structured LLM outputs"
-                  : "Enable to enforce a specific output format"}
+                  ? "모델이 답할 형식을 설정하세요"
+                  : "켜면 모델이 정해진 형식으로만 답합니다"}
             </CardDescription>
             <FormMessage />
           </FormItem>

@@ -37,17 +37,17 @@ export const EvaluatorsStep: React.FC<EvaluatorsStepProps> = ({
   return (
     <div className="space-y-6">
       <StepHeader
-        title="Evaluators (Optional)"
+        title="평가자 (고르지 않아도 됨)"
         description={
           evaluatorState.version === "v2"
-            ? "Choose evaluators to score experiment results and review their variable mappings."
-            : "Configure evaluators to automatically score experiment results. You can add multiple evaluators to assess different aspects of your LLM outputs."
+            ? "평가 결과에 점수를 매길 평가자를 고르고, 변수가 바르게 이어졌는지 봅니다."
+            : "평가 결과에 자동으로 점수를 매길 평가자를 설정합니다. 여러 평가자를 더해 모델의 답을 여러 면에서 볼 수 있습니다."
         }
       />
 
       <FormItem className="space-y-3">
         {evaluatorState.version === "legacy" ? (
-          <FormLabel>Evaluators</FormLabel>
+          <FormLabel>평가자</FormLabel>
         ) : null}
         {hasEvalReadAccess && datasetId ? (
           evaluatorState.version === "v2" ? (
@@ -81,8 +81,8 @@ export const EvaluatorsStep: React.FC<EvaluatorsStepProps> = ({
         ) : (
           <p className="text-muted-foreground text-sm">
             {!hasEvalReadAccess
-              ? "You don't have permission to manage evaluators"
-              : "Please select a dataset first to configure evaluators"}
+              ? "평가자를 다룰 권한이 없습니다"
+              : "평가자를 설정하려면 먼저 데이터셋을 고르세요"}
           </p>
         )}
         <FormMessage />
@@ -103,10 +103,10 @@ export const EvaluatorsStep: React.FC<EvaluatorsStepProps> = ({
             <DialogContent className="max-h-[90vh] max-w-(--breakpoint-md) overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>
+                  평가자{" "}
                   {evaluatorState.selectedEvaluatorData.evaluator.id
-                    ? "Edit"
-                    : "Configure"}{" "}
-                  Evaluator
+                    ? "고치기"
+                    : "설정하기"}
                 </DialogTitle>
               </DialogHeader>
               <EvaluatorForm
