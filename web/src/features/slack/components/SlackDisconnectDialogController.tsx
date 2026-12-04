@@ -33,17 +33,17 @@ export const SlackDisconnectDialogController = ({
     onSuccess: () => {
       showSuccessToast({
         operation: "slack.disconnect",
-        title: "Slack Disconnected",
-        description: "Successfully disconnected from your Slack workspace.",
+        title: "Slack 연결을 끊었습니다",
+        description: "Slack 워크스페이스와의 연결을 끊었습니다.",
       });
 
       onSuccess?.();
     },
     onError: (error) => {
-      const errorMessage = error.message || "Failed to disconnect from Slack";
+      const errorMessage = error.message || "Slack 연결을 끊지 못했습니다";
 
       showErrorToast(
-        "Disconnection Failed",
+        "연결을 끊지 못했습니다",
         errorMessage,
         classifyTrpcToastError(error, "slack.disconnect"),
       );

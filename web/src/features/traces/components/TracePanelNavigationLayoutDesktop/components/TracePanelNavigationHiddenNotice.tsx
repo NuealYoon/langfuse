@@ -33,13 +33,13 @@ export function TracePanelNavigationHiddenNotice() {
     <div className="flex shrink-0 items-center justify-end gap-1 border-b px-4 py-1">
       <span className="text-muted-foreground flex flex-col gap-1 text-xs sm:flex-row">
         <p>
-          {hiddenObservationsCount} hidden observations below{" "}
-          {minObservationLevel} level.
+          {minObservationLevel} 수준보다 낮아 숨긴 Observation이{" "}
+          {hiddenObservationsCount}개 있습니다.
         </p>
         <Button
           variant="text"
           size="sm"
-          text="Show all"
+          text="모두 보기"
           onClick={handleShowAll}
         />
       </span>

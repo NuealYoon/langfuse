@@ -21,7 +21,7 @@ export function RuleNameCell({
           <span onClick={(event) => event.stopPropagation()}>
             <V4MigrationBadgeContent
               onClick={onUpgrade}
-              title="Upgrade now"
+              title="지금 바꾸기"
               showChevron={false}
               compact
             />

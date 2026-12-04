@@ -8,7 +8,7 @@ import {
 
 const NO_BREAKDOWN: ScoreDimensionDef = {
   key: "none",
-  label: "Total (no breakdown)",
+  label: "전체(나누지 않음)",
   field: null,
 };
 

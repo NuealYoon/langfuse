@@ -12,8 +12,8 @@ export const stringifyDatasetItemData = (data: unknown): string => {
     return JSON.stringify(data, null, 2);
   } catch {
     showErrorToast(
-      "Failed to stringify data",
-      "We are working on fixing this issue.",
+      "자료를 글로 바꾸지 못했습니다",
+      "이 문제를 고치고 있습니다.",
       {
         operation: "dataset_item.stringify",
         errorOrigin: "frontend",

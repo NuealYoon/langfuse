@@ -25,9 +25,8 @@ export function useSlackTestMessage({
       if (shouldToast) {
         showSuccessToast({
           operation: "slack.test_message_send",
-          title: "Test Message Sent",
-          description:
-            "Test message sent successfully to the selected channel.",
+          title: "시험 메시지를 보냈습니다",
+          description: "고른 채널에 시험 메시지를 보냈습니다.",
         });
       }
       onSuccess?.(data.channelInfo);
@@ -35,7 +34,7 @@ export function useSlackTestMessage({
     onError: (error) => {
       if (shouldToast) {
         showErrorToast(
-          "Failed to Send Test Message",
+          "시험 메시지를 보내지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "slack.test_message_send"),
         );
@@ -67,7 +66,7 @@ export function useSlackTestMessage({
 /** errorMessage is the human-readable reason of a failed request. */
 function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
-  return "Failed to send the test message.";
+  return "시험 메시지를 보내지 못했습니다.";
 }
 
 /** SlackTestMessageResult is the outcome of one test message. */

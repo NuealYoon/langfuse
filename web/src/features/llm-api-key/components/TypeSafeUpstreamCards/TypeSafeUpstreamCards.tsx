@@ -8,10 +8,10 @@ import { TYPESAFE_UPSTREAMS, type TypeSafeUpstream } from "@langfuse/shared";
 type TypeSafeUpstreamId = TypeSafeUpstream["id"];
 
 const UPSTREAM_DESCRIPTIONS: Record<TypeSafeUpstreamId, string> = {
-  typesafe: "Direct connection, billed by TypeSafe.",
-  "vercel-ai-gateway": "Routed and billed through your AI Gateway.",
-  openrouter: "Routed and billed through OpenRouter.",
-  custom: "Your own TypeSafe-compatible gateway.",
+  typesafe: "바로 연결합니다. 요금은 TypeSafe가 청구합니다.",
+  "vercel-ai-gateway": "내 AI Gateway를 거치고 요금도 거기서 청구합니다.",
+  openrouter: "OpenRouter를 거치고 요금도 거기서 청구합니다.",
+  custom: "TypeSafe와 호환되는 내 게이트웨이입니다.",
 };
 
 type TypeSafeUpstreamCardsProps = {

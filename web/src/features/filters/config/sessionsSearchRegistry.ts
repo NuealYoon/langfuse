@@ -55,28 +55,33 @@ const SESSION_FIELD_OVERLAY = {
     aliases: ["sessionid", "session_id", "session"],
     label: "Session ID",
     description: "Session identifier",
+    detail: "Session의 ID",
   },
   environment: { aliases: ["env"] },
   userIds: {
     aliases: ["userid", "user_id", "user", "users", "userids"],
-    label: "User IDs",
+    label: "사용자 ID",
     description: "User ids seen in the session",
+    detail: "Session에 나온 사용자 ID",
   },
   tags: {
     aliases: ["tag", "tracetags", "trace_tags"],
-    label: "Trace tags",
+    label: "Trace 태그",
     description: "Tags on the session's traces",
+    detail: "Session에 든 Trace의 태그",
   },
   sessionDuration: {
     aliases: ["duration", "sessionduration", "session_duration"],
-    label: "Session duration",
+    label: "Session이 걸린 시간",
     description: "Session duration in seconds",
+    detail: "Session이 걸린 시간(초)",
     unit: "s",
   },
   countTraces: {
     aliases: ["traces", "tracecount", "trace_count", "counttraces"],
-    label: "Trace count",
+    label: "Trace 수",
     description: "Number of traces in the session",
+    detail: "Session에 든 Trace 수",
   },
   inputTokens: { aliases: ["inputtokens", "input_tokens"] },
   outputTokens: { aliases: ["outputtokens", "output_tokens"] },
@@ -87,8 +92,9 @@ const SESSION_FIELD_OVERLAY = {
   commentCount: { aliases: ["commentcount", "comment_count"] },
   commentContent: {
     aliases: ["commentcontent", "comment_content", "comment"],
-    label: "Comment text",
+    label: "의견 내용",
     description: "Text of comments on the session",
+    detail: "Session에 달린 의견의 글",
   },
 };
 

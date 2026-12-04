@@ -50,7 +50,7 @@ export const AddToDashboardButton = React.memo(function AddToDashboardButton({
           // keep it open so the user can retry or pick another dashboard.
           onError: (error) =>
             showErrorToast(
-              "Failed to add chart to dashboard",
+              "차트를 대시보드에 추가하지 못했습니다",
               error.message,
               classifyTrpcToastError(error, "dashboard_chart.add"),
             ),
@@ -69,8 +69,7 @@ export const AddToDashboardButton = React.memo(function AddToDashboardButton({
         onClick={() => setOpen(true)}
         disabled={createWidget.isPending}
       >
-        <LayoutDashboard size="base" color="default" />
-        Add to dashboard
+        <LayoutDashboard size="base" color="default" /> 대시보드에 추가
       </Button>
       <SelectDashboardDialog
         open={open}

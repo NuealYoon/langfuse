@@ -25,16 +25,16 @@ export function useDefaultViewMutations({
         projectId,
         viewName: tableName,
       });
-      const scopeLabel = variables.scope === "user" ? "your" : "project";
+      const scopeLabel = variables.scope === "user" ? "내" : "프로젝트";
       showSuccessToast({
         operation: "saved_view.default_set",
-        title: "Default view set",
-        description: `Set as ${scopeLabel} default`,
+        title: "기본 보기를 정했습니다",
+        description: `${scopeLabel} 기본 보기로 정했습니다`,
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to set default",
+        "기본 보기를 정하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "saved_view.default_set"),
       );
@@ -51,16 +51,16 @@ export function useDefaultViewMutations({
         projectId,
         viewName: tableName,
       });
-      const scopeLabel = variables.scope === "user" ? "Your" : "Project";
+      const scopeLabel = variables.scope === "user" ? "내" : "프로젝트";
       showSuccessToast({
         operation: "saved_view.default_clear",
-        title: "Default cleared",
-        description: `${scopeLabel} default view cleared`,
+        title: "기본 보기를 지웠습니다",
+        description: `${scopeLabel} 기본 보기를 지웠습니다`,
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to clear default",
+        "기본 보기를 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "saved_view.default_clear"),
       );

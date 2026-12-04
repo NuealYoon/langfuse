@@ -10,8 +10,8 @@ import type { RuleSetupStore } from "@/src/features/evals/v2/types/rules";
 
 export function RuleSamplingSection({
   store,
-  description = "Set the percentage of matching observations this rule evaluates.",
-  tooltip = "The percentage of matching observations that will be evaluated. Lower sampling rates reduce evaluation volume and cost.",
+  description = "조건에 맞는 Observation 중 이 규칙으로 평가할 비율을 정하세요.",
+  tooltip = "조건에 맞는 Observation 중 평가할 비율입니다. 낮출수록 평가 횟수와 비용이 줄어듭니다.",
 }: {
   store: RuleSetupStore;
   description?: string;
@@ -24,8 +24,8 @@ export function RuleSamplingSection({
     <section className="mt-2 max-w-xl space-y-2">
       <div>
         <div className="flex items-center gap-1.5">
-          <h3 className="text-sm font-bold">Sampling rate</h3>
-          <InfoTooltip label="About sampling rate">{tooltip}</InfoTooltip>
+          <h3 className="text-sm font-bold">표본 비율</h3>
+          <InfoTooltip label="표본 비율 설명">{tooltip}</InfoTooltip>
         </div>
         <p className="text-muted-foreground text-sm">{description}</p>
       </div>

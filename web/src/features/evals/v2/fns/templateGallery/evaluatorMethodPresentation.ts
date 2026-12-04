@@ -5,7 +5,7 @@ import { EvalTemplateTypeEnum, type EvalTemplateType } from "@langfuse/shared";
 export const EVALUATOR_METHOD_PRESENTATION = {
   [EvalTemplateTypeEnum.CODE]: {
     Icon: Code2,
-    label: "Code",
+    label: "코드",
     tileClassName: "bg-category-orange/10 text-category-orange",
   },
   [EvalTemplateTypeEnum.LLM_AS_JUDGE]: {
@@ -15,7 +15,7 @@ export const EVALUATOR_METHOD_PRESENTATION = {
   },
   [EvalTemplateTypeEnum.DECISION_MODEL]: {
     Icon: Split,
-    label: "Decision model",
+    label: "판정 모델",
     tileClassName: "bg-light-violet text-dark-violet",
   },
   [EvalTemplateTypeEnum.FACET]: {

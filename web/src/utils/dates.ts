@@ -85,7 +85,7 @@ export const buildLocalIsoDatePresentation = ({
 
   return {
     display: formatLocalIsoDate(date, false, accuracy),
-    title: `Local: ${formatLocalIsoDate(date, false, "millisecond")}\nUTC: ${formatLocalIsoDate(date, true, "millisecond")}`,
+    title: `현지 시간: ${formatLocalIsoDate(date, false, "millisecond")}\nUTC: ${formatLocalIsoDate(date, true, "millisecond")}`,
   };
 };
 

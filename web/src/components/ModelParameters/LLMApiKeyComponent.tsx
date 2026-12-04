@@ -16,9 +16,9 @@ export const LLMApiKeyComponent = (p: {
   if (!hasAccess) {
     return (
       <div>
-        <Label className="text-xs font-bold">API key</Label>
+        <Label className="text-xs font-bold">API 키</Label>
         <p className="text-muted-foreground text-sm">
-          LLM API Key only visible to Owner and Admin roles.
+          LLM API 키는 Owner와 Admin 역할만 볼 수 있습니다.
         </p>
       </div>
     );
@@ -31,8 +31,8 @@ export const LLMApiKeyComponent = (p: {
   if (apiKeys.isPending) {
     return (
       <div>
-        <Label className="text-xs font-bold">API key</Label>
-        <p className="text-muted-foreground text-sm">Loading...</p>
+        <Label className="text-xs font-bold">API 키</Label>
+        <p className="text-muted-foreground text-sm">불러오는 중…</p>
       </div>
     );
   }
@@ -42,7 +42,7 @@ export const LLMApiKeyComponent = (p: {
 
   return (
     <div className="space-y-2 text-xs">
-      <Label className="text-xs font-bold">API key</Label>
+      <Label className="text-xs font-bold">API 키</Label>
       <div>
         {apiKey ? (
           <Link href={`/project/${p.projectId}/settings/llm-connections`}>

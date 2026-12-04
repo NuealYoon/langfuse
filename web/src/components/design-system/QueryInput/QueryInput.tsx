@@ -87,7 +87,7 @@ const WORD_JOINER_RE = new RegExp(WORD_JOINER, "g");
 // Shared by the visible tooltip and its screen-reader description, so a
 // deactivated token reads the same either way.
 const notAppliedNote = (reason: string) =>
-  `Not applied on this view: ${reason}`;
+  `이 보기에는 쓰지 않습니다: ${reason}`;
 
 // Surrogate-pair guards: a non-BMP codepoint (emoji, supplementary CJK) is two
 // UTF-16 code units, so a ±1 caret step can split it. Used to step the whole
@@ -1529,7 +1529,7 @@ function QueryInputEditor({
           <span
             className="text-destructive"
             title={visibleDiagnostics.map((d) => d.message).join("; ")}
-            aria-label="invalid query"
+            aria-label="검색식이 잘못되었습니다"
           >
             <AlertCircle size="base" />
           </span>
@@ -1556,7 +1556,7 @@ function QueryInputEditor({
             onPick={pickOption}
             onHighlight={setHighlightedOptionId}
             listboxId={listboxId}
-            label={`${label} suggestions`}
+            label={`${label} 추천`}
           />
         </QueryInputSuggestions>
       )}
@@ -1660,7 +1660,7 @@ function QueryInputListbox({
           className="text-muted-foreground mx-1 flex min-h-8 items-center gap-2 px-3 text-xs"
           role="status"
         >
-          Loading values…
+          값을 불러오는 중…
         </div>
       )}
       {!plan.loading && plan.options.length === 0 && (
@@ -1668,7 +1668,7 @@ function QueryInputListbox({
           className="text-muted-foreground mx-1 flex min-h-8 items-center gap-2 px-3 text-xs"
           role="status"
         >
-          No suggestions
+          추천할 것이 없습니다
         </div>
       )}
       {Array.from(sections, ([title, options], index) => (
@@ -1820,8 +1820,8 @@ function RemoveTokenButton({
     <button
       type="button"
       data-overlay-remove
-      aria-label={`Remove ${segment.raw}`}
-      title={`Remove ${segment.raw}`}
+      aria-label={`${segment.raw} 빼기`}
+      title={`${segment.raw} 빼기`}
       style={{ left: position.left, top: position.top }}
       className={cn(
         "absolute z-20 inline-flex h-4 w-4 items-center justify-center rounded-sm",

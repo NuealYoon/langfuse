@@ -227,27 +227,25 @@ describe("unified annotation targets", () => {
   it("adds scores once and removes only the chosen empty row", async () => {
     configs.push({ ...defaultConfig, id: "accuracy", name: "Accuracy" });
     const rendered = renderContent();
-    fireEvent.click(screen.getByRole("button", { name: "Add score" }));
+    fireEvent.click(screen.getByRole("button", { name: "점수 추가" }));
     expect(
       screen.queryByRole("menuitem", { name: /Quality/ }),
     ).not.toBeInTheDocument();
     fireEvent.click(await screen.findByRole("menuitem", { name: /Accuracy/ }));
     expect(screen.getAllByRole("group", { name: "Accuracy" })).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "Add score" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "점수 추가" })).toBeEnabled();
     fireEvent.keyDown(
-      screen.getByRole("button", { name: "Score actions for Accuracy" }),
+      screen.getByRole("button", { name: "Accuracy 점수 작업" }),
       { key: "ArrowDown" },
     );
-    fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Remove score" }),
-    );
+    fireEvent.click(await screen.findByRole("menuitem", { name: "점수 빼기" }));
     expect(
       screen.queryByRole("group", { name: "Accuracy" }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Quality" })).toBeInTheDocument();
     expect(mocks.remove).not.toHaveBeenCalled();
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Add score" })).toHaveFocus(),
+      expect(screen.getByRole("button", { name: "점수 추가" })).toHaveFocus(),
     );
     rendered.unmount();
     renderContent();
@@ -298,11 +296,11 @@ describe("unified annotation targets", () => {
       </>
     );
     const rendered = renderContent(view("open"));
-    expect(screen.queryByRole("button", { name: "Add score" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "점수 추가" })).toBeNull();
     mocks.configsLoading = false;
     rendered.rerenderContent(view("open"));
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Add score" })).toHaveFocus(),
+      expect(screen.getByRole("button", { name: "점수 추가" })).toHaveFocus(),
     );
 
     mocks.configsLoading = true;
@@ -321,7 +319,7 @@ describe("unified annotation targets", () => {
 
     expect(
       screen.getByText(
-        "Annotate the trace and observation with scores to capture human evaluation across different dimensions.",
+        "Trace와 Observation에 점수를 매겨 여러 기준의 사람 평가를 남깁니다.",
       ),
     ).toBeVisible();
   });
@@ -396,14 +394,14 @@ describe("unified annotation targets", () => {
       const rendered = renderContent();
       if (control === "row menu") {
         fireEvent.keyDown(
-          screen.getByRole("button", { name: "Score actions for Quality" }),
+          screen.getByRole("button", { name: "Quality 점수 작업" }),
           { key: "ArrowDown" },
         );
         expect(await screen.findByRole("menu")).toBeVisible();
       } else {
         const trigger =
           control === "picker"
-            ? screen.getByRole("button", { name: "Add score" })
+            ? screen.getByRole("button", { name: "점수 추가" })
             : within(screen.getByRole("group", { name: "Accuracy" })).getByRole(
                 "combobox",
               );
@@ -431,7 +429,7 @@ describe("unified annotation targets", () => {
     const quality = screen.getByRole("group", { name: "Quality" });
     expect(
       within(quality).getByText(
-        "Saved scores cannot be edited in this project.",
+        "이 프로젝트에서는 저장한 점수를 고칠 수 없습니다.",
       ),
     ).toBeInTheDocument();
     fireEvent.click(within(quality).getByText("True"));
@@ -466,7 +464,7 @@ describe("unified annotation targets", () => {
       screen.getByRole("group", { name: "Feedback" }),
     ).getByRole("textbox");
     fireEvent.change(feedback, { target: { value: "Unsent feedback" } });
-    fireEvent.click(within(quality).getByTitle("Add or view score comment"));
+    fireEvent.click(within(quality).getByTitle("점수 의견 추가 · 보기"));
     const comment = await within(screen.getByRole("dialog")).findByRole(
       "textbox",
     );
@@ -585,21 +583,19 @@ describe("unified annotation targets", () => {
     const clearing = deferred();
     mocks.remove.mockReturnValueOnce(clearing.promise);
     fireEvent.keyDown(
-      screen.getByRole("button", { name: "Score actions for Quality" }),
+      screen.getByRole("button", { name: "Quality 점수 작업" }),
       { key: "ArrowDown" },
     );
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Clear score" }),
+      await screen.findByRole("menuitem", { name: "점수 비우기" }),
     );
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledOnce());
     await act(async () => clearing.resolve({}));
     fireEvent.keyDown(
-      screen.getByRole("button", { name: "Score actions for Quality" }),
+      screen.getByRole("button", { name: "Quality 점수 작업" }),
       { key: "ArrowDown" },
     );
-    fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Remove score" }),
-    );
+    fireEvent.click(await screen.findByRole("menuitem", { name: "점수 빼기" }));
     refresh(0);
     expect(
       screen.queryByRole("group", { name: "Quality" }),
@@ -631,10 +627,10 @@ describe("unified annotation targets", () => {
     fireEvent.mouseDown(screen.getByRole("tab", { name: /True/ }));
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
-    fireEvent.click(screen.getByTitle("Add or view score comment"));
+    fireEvent.click(screen.getByTitle("점수 의견 추가 · 보기"));
     expect(screen.getByRole("dialog")).toHaveClass("ph-no-capture");
     fireEvent.change(screen.getByRole("textbox"), {
       target: { value: "Unsent score comment" },
@@ -658,14 +654,14 @@ describe("unified annotation targets", () => {
       fireEvent.mouseDown(screen.getByRole("tab", { name: /True/ }));
       await waitFor(() =>
         expect(
-          screen.getByRole("status", { name: "Score save status" }),
-        ).toHaveTextContent("Saved"),
+          screen.getByRole("status", { name: "점수 저장 상태" }),
+        ).toHaveTextContent("저장함"),
       );
 
       act(() => vi.advanceTimersByTime(3_000));
 
       expect(
-        screen.queryByRole("status", { name: "Score save status" }),
+        screen.queryByRole("status", { name: "점수 저장 상태" }),
       ).not.toBeInTheDocument();
     } finally {
       vi.useRealTimers();
@@ -686,19 +682,19 @@ describe("unified annotation targets", () => {
       JSON.stringify(["accuracy"]),
     );
     const rendered = renderContent();
-    fireEvent.click(screen.getByRole("button", { name: "Add new category" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Category name" }), {
+    fireEvent.click(screen.getByRole("button", { name: "분류 새로 추가" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "분류 이름" }), {
       target: { value: "Needs follow-up" },
     });
     rendered.rerenderContent(cloneElement(content, { isActive: false }));
     await waitFor(() =>
       expect(
-        screen.queryByRole("dialog", { name: "Add category" }),
+        screen.queryByRole("dialog", { name: "분류 추가" }),
       ).not.toBeInTheDocument(),
     );
     rendered.rerenderContent(content);
     expect(
-      await screen.findByRole("textbox", { name: "Category name" }),
+      await screen.findByRole("textbox", { name: "분류 이름" }),
     ).toHaveValue("Needs follow-up");
     expect(mocks.create).not.toHaveBeenCalled();
   });
@@ -708,13 +704,13 @@ describe("unified annotation targets", () => {
     mocks.create.mockReturnValue(pending.promise);
     renderContent();
     expect(screen.getAllByRole("group", { name: "Quality" })).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "Add score" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "점수 추가" })).toBeEnabled();
     fireEvent.keyDown(
-      screen.getByRole("button", { name: "Score actions for Quality" }),
+      screen.getByRole("button", { name: "Quality 점수 작업" }),
       { key: "ArrowDown" },
     );
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Score trace instead" }),
+      await screen.findByRole("menuitem", { name: "대신 Trace에 점수 매기기" }),
     );
     await waitFor(() =>
       expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
@@ -740,23 +736,25 @@ describe("unified annotation targets", () => {
       ),
     );
     fireEvent.keyDown(
-      screen.getByRole("button", { name: "Score actions for Quality" }),
+      screen.getByRole("button", { name: "Quality 점수 작업" }),
       { key: "ArrowDown" },
     );
     expect(
-      await screen.findByText(
-        "This score is saved on the trace and cannot be moved.",
-      ),
+      await screen.findByText("이 점수는 Trace에 저장되어 옮길 수 없습니다."),
     ).toBeVisible();
     expect(
-      screen.queryByRole("menuitem", { name: "Score observation instead" }),
+      screen.queryByRole("menuitem", {
+        name: "대신 Observation에 점수 매기기",
+      }),
     ).not.toBeInTheDocument();
     await act(async () => pending.resolve({}));
     expect(
-      screen.queryByRole("menuitem", { name: "Score observation instead" }),
+      screen.queryByRole("menuitem", {
+        name: "대신 Observation에 점수 매기기",
+      }),
     ).not.toBeInTheDocument();
     fireEvent.click(
-      screen.getByRole("menuitem", { name: "Also score observation" }),
+      screen.getByRole("menuitem", { name: "Observation에도 점수 매기기" }),
     );
     await waitFor(() =>
       expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
@@ -773,12 +771,12 @@ describe("unified annotation targets", () => {
       "true",
     );
     fireEvent.keyDown(
-      within(traceRow).getByRole("button", { name: /Score actions/ }),
+      within(traceRow).getByRole("button", { name: /점수 작업/ }),
       { key: "ArrowDown" },
     );
     expect(
       await screen.findByRole("menuitem", {
-        name: "Also score observation (already selected)",
+        name: "Observation에도 점수 매기기 (이미 고름)",
       }),
     ).toHaveAttribute("aria-disabled", "true");
     fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
@@ -807,12 +805,12 @@ describe("unified annotation targets", () => {
     act(() => input.focus());
     fireEvent.change(input, { target: { value: "My unsaved review" } });
     const menu = screen.getByRole("button", {
-      name: "Score actions for Feedback",
+      name: "Feedback 점수 작업",
     });
     act(() => menu.focus());
     fireEvent.keyDown(menu, { key: "ArrowDown" });
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Score trace instead" }),
+      await screen.findByRole("menuitem", { name: "대신 Trace에 점수 매기기" }),
     );
     await waitFor(() =>
       expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
@@ -912,7 +910,7 @@ describe("unified annotation targets", () => {
       ).toHaveAttribute("aria-selected", "true");
       if (mode === "fixed") {
         expect(
-          screen.queryByRole("button", { name: "Add score" }),
+          screen.queryByRole("button", { name: "점수 추가" }),
         ).not.toBeInTheDocument();
         rendered.rerenderContent(contentFor([accuracy, defaultConfig]));
         expect(fieldOrder()).toEqual(expectedOrder);
@@ -1022,10 +1020,10 @@ describe("unified annotation targets", () => {
       ),
     ).toBeVisible();
     fireEvent.click(
-      screen.getByRole("button", { name: "Hide description for Quality" }),
+      screen.getByRole("button", { name: "Quality 설명 숨기기" }),
     );
     expect(
-      screen.getByRole("button", { name: "Show description for Quality" }),
+      screen.getByRole("button", { name: "Quality 설명 보이기" }),
     ).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByText("Check factual accuracy.")).toBeVisible();
     await waitFor(() =>
@@ -1037,16 +1035,16 @@ describe("unified annotation targets", () => {
     );
     view.rerenderContent(contentFor("next-item"));
     expect(
-      screen.getByRole("button", { name: "Show description for Quality" }),
+      screen.getByRole("button", { name: "Quality 설명 보이기" }),
     ).toHaveAttribute("aria-expanded", "false");
     view.unmount();
     renderContent(contentFor("reopened-item"));
     expect(
-      screen.getByRole("button", { name: "Show description for Quality" }),
+      screen.getByRole("button", { name: "Quality 설명 보이기" }),
     ).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByText("Check factual accuracy.")).toBeVisible();
     fireEvent.click(
-      screen.getByRole("button", { name: "Show description for Quality" }),
+      screen.getByRole("button", { name: "Quality 설명 보이기" }),
     );
     expect(
       screen.getByText(
@@ -1157,7 +1155,7 @@ describe("unified annotation targets", () => {
     fireEvent.change(text, { target: { value: "Unsent feedback" } });
     fireEvent.click(
       within(screen.getByRole("group", { name: "Quality" })).getByTitle(
-        "Add or view score comment",
+        "점수 의견 추가 · 보기",
       ),
     );
     const comment = await within(screen.getByRole("dialog")).findByRole(
@@ -1191,11 +1189,11 @@ describe("unified annotation targets", () => {
     mocks.create.mockResolvedValue({});
     await renderBothTargets();
 
-    expect(screen.getAllByRole("button", { name: "Add score" })).toHaveLength(
+    expect(screen.getAllByRole("button", { name: "점수 추가" })).toHaveLength(
       1,
     );
     expect(
-      screen.queryByRole("status", { name: "Score save status" }),
+      screen.queryByRole("status", { name: "점수 저장 상태" }),
     ).not.toBeInTheDocument();
     const observationRow = screen.getByRole("group", {
       name: "Quality (Observation)",
@@ -1230,10 +1228,10 @@ describe("unified annotation targets", () => {
     expect(writes[0].id).not.toBe(writes[1].id);
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
-    expect(screen.getByRole("button", { name: "Add score" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "점수 추가" })).toBeEnabled();
     const cached = JSON.parse(
       screen.getByLabelText("Cached scores").textContent!,
     );
@@ -1277,29 +1275,29 @@ describe("unified annotation targets", () => {
     fireEvent.keyDown(traceRow, { key: "2" });
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
     fireEvent.keyDown(
       screen.getByRole("button", {
-        name: "Score actions for Quality (Observation)",
+        name: "Quality 점수 작업 (Observation)",
       }),
       { key: "ArrowDown" },
     );
     expect(
-      screen.queryByRole("menuitem", { name: "Remove score" }),
+      screen.queryByRole("menuitem", { name: "점수 빼기" }),
     ).not.toBeInTheDocument();
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Clear score" }),
+      await screen.findByRole("menuitem", { name: "점수 비우기" }),
     );
     fireEvent.keyDown(
       screen.getByRole("button", {
-        name: "Score actions for Quality (Observation)",
+        name: "Quality 점수 작업 (Observation)",
       }),
       { key: "ArrowDown" },
     );
     const pendingRemoval = await screen.findByRole("menuitem", {
-      name: "Remove score",
+      name: "점수 빼기",
     });
     expect(pendingRemoval).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(pendingRemoval);
@@ -1310,7 +1308,7 @@ describe("unified annotation targets", () => {
     await act(async () =>
       firstClear.reject(new Error("Could not clear score")),
     );
-    expect(await screen.findByText("Failed to clear score")).toBeVisible();
+    expect(await screen.findByText("점수를 비우지 못했습니다")).toBeVisible();
     const restored = screen.getByRole("group", {
       name: "Quality (Observation)",
     });
@@ -1319,12 +1317,12 @@ describe("unified annotation targets", () => {
     ).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(
       screen.getByRole("button", {
-        name: "Score actions for Quality (Observation)",
+        name: "Quality 점수 작업 (Observation)",
       }),
       { key: "ArrowDown" },
     );
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Clear score" }),
+      await screen.findByRole("menuitem", { name: "점수 비우기" }),
     );
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(2));
     expect(mocks.remove).toHaveBeenLastCalledWith(
@@ -1333,7 +1331,9 @@ describe("unified annotation targets", () => {
         projectId: "project",
       }),
     );
-    expect(screen.queryByText("Failed to clear score")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("점수를 비우지 못했습니다"),
+    ).not.toBeInTheDocument();
     const cleared = screen.getByRole("group", {
       name: "Quality (Observation)",
     });
@@ -1347,13 +1347,11 @@ describe("unified annotation targets", () => {
     );
     fireEvent.keyDown(
       screen.getByRole("button", {
-        name: "Score actions for Quality (Observation)",
+        name: "Quality 점수 작업 (Observation)",
       }),
       { key: "ArrowDown" },
     );
-    fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Remove score" }),
-    );
+    fireEvent.click(await screen.findByRole("menuitem", { name: "점수 빼기" }));
     expect(screen.getAllByRole("group", { name: "Quality" })).toHaveLength(1);
     expect(mocks.remove).toHaveBeenCalledTimes(2);
   });
@@ -1370,8 +1368,8 @@ describe("unified annotation targets", () => {
     fireEvent.mouseDown(within(row).getByRole("tab", { name: /False/ }));
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
     fireEvent.mouseDown(within(row).getByRole("tab", { name: /True/ }));
     fireEvent.mouseDown(within(row).getByRole("tab", { name: /False/ }));
@@ -1379,8 +1377,8 @@ describe("unified annotation targets", () => {
     await act(async () => newer.resolve({}));
     await act(async () => older.reject(new Error("Earlier edit failed")));
     expect(
-      screen.getByRole("status", { name: "Score save status" }),
-    ).toHaveTextContent("Saved");
+      screen.getByRole("status", { name: "점수 저장 상태" }),
+    ).toHaveTextContent("저장함");
     expect(within(row).getByRole("tab", { name: /False/ })).toHaveAttribute(
       "aria-selected",
       "true",
@@ -1398,7 +1396,7 @@ describe("unified annotation targets", () => {
         .mockResolvedValue({});
       await renderBothTargets();
       expect(
-        screen.queryByRole("status", { name: "Score save status" }),
+        screen.queryByRole("status", { name: "점수 저장 상태" }),
       ).not.toBeInTheDocument();
       const observationRow = screen.getByRole("group", {
         name: "Quality (Observation)",
@@ -1410,16 +1408,18 @@ describe("unified annotation targets", () => {
       fireEvent.mouseDown(within(traceRow).getByRole("tab", { name: /True/ }));
       await waitFor(() => expect(mocks.create).toHaveBeenCalledTimes(2));
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saving");
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장하는 중");
       await act(async () => {
         first.reject(new Error("Could not write observation"));
         if (!retryWhilePending) second.resolve({});
       });
       await waitFor(() =>
         expect(
-          screen.getByRole("status", { name: "Score save status" }),
-        ).toHaveTextContent(retryWhilePending ? "Saving" : "Could not save"),
+          screen.getByRole("status", { name: "점수 저장 상태" }),
+        ).toHaveTextContent(
+          retryWhilePending ? "저장하는 중" : "저장하지 못했습니다",
+        ),
       );
       expect(
         within(observationRow).getByRole("tab", { name: /False/ }),
@@ -1434,8 +1434,8 @@ describe("unified annotation targets", () => {
       if (retryWhilePending) await act(async () => second.resolve({}));
       await waitFor(() =>
         expect(
-          screen.getByRole("status", { name: "Score save status" }),
-        ).toHaveTextContent("Saved"),
+          screen.getByRole("status", { name: "점수 저장 상태" }),
+        ).toHaveTextContent("저장함"),
       );
     },
   );
@@ -1453,19 +1453,19 @@ describe("unified annotation targets", () => {
     await waitFor(() => expect(mocks.create).toHaveBeenCalledTimes(1));
     fireEvent.keyDown(
       screen.getByRole("button", {
-        name: "Score actions for Quality (Observation)",
+        name: "Quality 점수 작업 (Observation)",
       }),
       { key: "ArrowDown" },
     );
-    fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Remove score" }),
-    );
+    fireEvent.click(await screen.findByRole("menuitem", { name: "점수 빼기" }));
     await act(async () => pending.reject(new Error("Trace save failed")));
     const remaining = screen.getByRole("group", { name: "Quality" });
     expect(
       within(remaining).getByRole("tab", { name: /True/ }),
     ).toHaveAttribute("aria-selected", "false");
-    expect(within(remaining).getByText("Failed to create score")).toBeVisible();
+    expect(
+      within(remaining).getByText("점수를 만들지 못했습니다"),
+    ).toBeVisible();
     fireEvent.mouseDown(within(remaining).getByRole("tab", { name: /False/ }));
     await waitFor(() => expect(mocks.create).toHaveBeenCalledTimes(2));
     expect(mocks.create).toHaveBeenLastCalledWith(
@@ -1498,7 +1498,7 @@ describe("unified annotation targets", () => {
       />,
     );
     expect(
-      screen.queryByRole("status", { name: "Score save status" }),
+      screen.queryByRole("status", { name: "점수 저장 상태" }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Rating" })).toBeInTheDocument();
     const input = screen.getByRole("spinbutton");
@@ -1506,8 +1506,8 @@ describe("unified annotation targets", () => {
     fireEvent.blur(input);
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
     expect(mocks.create).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -1517,12 +1517,12 @@ describe("unified annotation targets", () => {
     );
     fireEvent.input(input, { target: { value: "11" } });
     expect(
-      screen.queryByRole("status", { name: "Score save status" }),
+      screen.queryByRole("status", { name: "점수 저장 상태" }),
     ).not.toBeInTheDocument();
     fireEvent.blur(input);
     expect(mocks.update).not.toHaveBeenCalled();
     expect(
-      screen.queryByRole("status", { name: "Score save status" }),
+      screen.queryByRole("status", { name: "점수 저장 상태" }),
     ).not.toBeInTheDocument();
   });
 
@@ -1553,8 +1553,8 @@ describe("unified annotation targets", () => {
     fireEvent.blur(input);
     await waitFor(() =>
       expect(
-        screen.getByRole("status", { name: "Score save status" }),
-      ).toHaveTextContent("Saved"),
+        screen.getByRole("status", { name: "점수 저장 상태" }),
+      ).toHaveTextContent("저장함"),
     );
 
     fireEvent.input(input, { target: { value: "" } });
@@ -1563,23 +1563,23 @@ describe("unified annotation targets", () => {
       .mockReturnValue(true);
     // Firefox emits another input event while its sanitized value stays empty.
     fireEvent.input(input);
-    expect(screen.getByText("Enter a number")).toBeVisible();
+    expect(screen.getByText("숫자를 적으세요")).toBeVisible();
     expect(input).toHaveAttribute("aria-invalid", "true");
     await act(async () => fireEvent.blur(input));
     expect(mocks.remove).not.toHaveBeenCalled();
-    expect(screen.getByText("Enter a number")).toBeVisible();
+    expect(screen.getByText("숫자를 적으세요")).toBeVisible();
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input).toHaveAccessibleDescription("Enter a number");
+    expect(input).toHaveAccessibleDescription("숫자를 적으세요");
 
     badInput.mockReturnValue(false);
     fireEvent.input(input, { target: { value: "6" } });
-    expect(screen.getByText("Enter a value between 1 and 5")).toBeVisible();
+    expect(screen.getByText("1부터 5까지의 값을 적으세요")).toBeVisible();
     fireEvent.blur(input);
     expect(mocks.update).not.toHaveBeenCalled();
     fireEvent.input(input, { target: { value: "3" } });
     expect(input).toHaveAttribute("aria-invalid", "false");
     expect(
-      screen.queryByText("Enter a value between 1 and 5"),
+      screen.queryByText("1부터 5까지의 값을 적으세요"),
     ).not.toBeInTheDocument();
     fireEvent.blur(input);
     await waitFor(() =>
@@ -1630,7 +1630,7 @@ describe("unified annotation targets", () => {
     act(() => input.focus());
     fireEvent.change(input, { target: { value: "Save feedback" } });
     const otherActions = screen.getByRole("button", {
-      name: "Score actions for Notes",
+      name: "Notes 점수 작업",
     });
     act(() => otherActions.focus());
     await waitFor(() => expect(mocks.create).toHaveBeenCalledTimes(1));
@@ -1644,12 +1644,12 @@ describe("unified annotation targets", () => {
     act(() => input.focus());
     fireEvent.change(input, { target: { value: "Keep this edit" } });
     const actions = screen.getByRole("button", {
-      name: "Score actions for Feedback",
+      name: "Feedback 점수 작업",
     });
     act(() => actions.focus());
     fireEvent.keyDown(actions, { key: "ArrowDown" });
     const clearItem = await screen.findByRole("menuitem", {
-      name: "Clear score",
+      name: "점수 비우기",
     });
     expect(mocks.update).not.toHaveBeenCalled();
     fireEvent.keyDown(clearItem, { key: "Escape" });
@@ -1684,17 +1684,17 @@ describe("unified annotation targets", () => {
     );
     const input = screen.getByRole("textbox");
     expect(
-      screen.queryByRole("button", { name: "Score actions for Feedback" }),
+      screen.queryByRole("button", { name: "Feedback 점수 작업" }),
     ).not.toBeInTheDocument();
     act(() => input.focus());
     fireEvent.change(input, { target: { value: "Unsent feedback" } });
     const actions = screen.getByRole("button", {
-      name: "Score actions for Feedback",
+      name: "Feedback 점수 작업",
     });
     act(() => actions.focus());
     fireEvent.keyDown(actions, { key: "ArrowDown" });
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Clear score" }),
+      await screen.findByRole("menuitem", { name: "점수 비우기" }),
     );
     await waitFor(() =>
       expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
@@ -1704,7 +1704,7 @@ describe("unified annotation targets", () => {
     expect(mocks.create).not.toHaveBeenCalled();
     expect(mocks.remove).not.toHaveBeenCalled();
     expect(
-      screen.queryByRole("status", { name: "Score save status" }),
+      screen.queryByRole("status", { name: "점수 저장 상태" }),
     ).not.toBeInTheDocument();
   });
 });
@@ -1721,12 +1721,11 @@ function deferred() {
 
 async function renderBothTargets() {
   renderContent();
-  fireEvent.keyDown(
-    screen.getByRole("button", { name: "Score actions for Quality" }),
-    { key: "ArrowDown" },
-  );
+  fireEvent.keyDown(screen.getByRole("button", { name: "Quality 점수 작업" }), {
+    key: "ArrowDown",
+  });
   fireEvent.click(
-    await screen.findByRole("menuitem", { name: "Also score trace" }),
+    await screen.findByRole("menuitem", { name: "Trace에도 점수 매기기" }),
   );
   await waitFor(() =>
     expect(screen.queryByRole("menu")).not.toBeInTheDocument(),

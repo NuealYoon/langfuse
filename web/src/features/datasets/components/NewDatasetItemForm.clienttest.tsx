@@ -189,8 +189,8 @@ describe("NewDatasetItemForm schema defaults", () => {
 
   it("keeps deliberately cleared fields empty when dataset metadata refetches", async () => {
     const { rerender } = renderForm({ datasetId: "a" });
-    const input = await screen.findByLabelText("Input");
-    const output = screen.getByLabelText("Expected output");
+    const input = await screen.findByLabelText("입력");
+    const output = screen.getByLabelText("기대 답");
     await waitFor(() => expect(input).toHaveValue('"a input"'));
     await waitFor(() => expect(output).toHaveValue('"a output"'));
 
@@ -201,7 +201,7 @@ describe("NewDatasetItemForm schema defaults", () => {
       rerender(<NewDatasetItemForm projectId="project" datasetId="a" />),
     );
 
-    expect(screen.getByLabelText("Input")).toBe(input);
+    expect(screen.getByLabelText("입력")).toBe(input);
     expect(input).toHaveValue("");
     expect(output).toHaveValue("");
 
@@ -224,7 +224,7 @@ describe("NewDatasetItemForm schema defaults", () => {
         : Promise.resolve(JSON.stringify(schema.default)),
     );
     renderForm();
-    const input = await screen.findByLabelText("Input");
+    const input = await screen.findByLabelText("입력");
     fireEvent.change(screen.getByLabelText("Target datasets"), {
       target: { value: "a" },
     });
@@ -233,7 +233,7 @@ describe("NewDatasetItemForm schema defaults", () => {
     await act(async () => resolveInput('"a input"'));
 
     expect(input).toHaveValue("");
-    expect(screen.getByLabelText("Expected output")).toHaveValue('"a output"');
+    expect(screen.getByLabelText("기대 답")).toHaveValue('"a output"');
   });
 
   it("autofills a newly selected dataset and ignores an obsolete selection", async () => {
@@ -246,17 +246,17 @@ describe("NewDatasetItemForm schema defaults", () => {
         : Promise.resolve(JSON.stringify(schema.default)),
     );
     renderForm();
-    await screen.findByLabelText("Input");
+    await screen.findByLabelText("입력");
     const picker = screen.getByLabelText("Target datasets");
     fireEvent.change(picker, { target: { value: "a" } });
     fireEvent.change(picker, { target: { value: "b" } });
     await waitFor(() =>
-      expect(screen.getByLabelText("Input")).toHaveValue('"b input"'),
+      expect(screen.getByLabelText("입력")).toHaveValue('"b input"'),
     );
     await act(async () => resolveInput('"a input"'));
 
-    expect(screen.getByLabelText("Input")).toHaveValue('"b input"');
-    expect(screen.getByLabelText("Expected output")).toHaveValue('"b output"');
+    expect(screen.getByLabelText("입력")).toHaveValue('"b input"');
+    expect(screen.getByLabelText("기대 답")).toHaveValue('"b output"');
   });
 
   it("mounts the form only after the initially selected dataset examples are ready", async () => {
@@ -271,16 +271,16 @@ describe("NewDatasetItemForm schema defaults", () => {
         : Promise.resolve(JSON.stringify(schema.default)),
     );
     const { rerender } = renderForm({ datasetId: "a" });
-    expect(screen.queryByLabelText("Input")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("입력")).not.toBeInTheDocument();
     query.data = datasets;
     query.isPending = false;
     rerender(<NewDatasetItemForm projectId="project" datasetId="a" />);
-    expect(screen.queryByLabelText("Input")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("입력")).not.toBeInTheDocument();
     await waitFor(() => expect(generateExample).toHaveBeenCalledTimes(2));
     await act(async () => resolveInput('"a input"'));
 
-    expect(await screen.findByLabelText("Input")).toHaveValue('"a input"');
-    expect(screen.getByLabelText("Expected output")).toHaveValue('"a output"');
+    expect(await screen.findByLabelText("입력")).toHaveValue('"a input"');
+    expect(screen.getByLabelText("기대 답")).toHaveValue('"a output"');
   });
 
   it("keeps editable source values and provenance when adding to multiple datasets", async () => {
@@ -291,20 +291,22 @@ describe("NewDatasetItemForm schema defaults", () => {
       input: "source input",
       output: "source output",
     });
-    expect(await screen.findByLabelText("Input")).toHaveValue('"source input"');
+    expect(await screen.findByLabelText("입력")).toHaveValue('"source input"');
     const selector = screen.getByLabelText(
       "Target datasets",
     ) as HTMLSelectElement;
     selector.options[2].selected = true;
     fireEvent.change(selector);
-    fireEvent.change(screen.getByLabelText("Expected output"), {
+    fireEvent.change(screen.getByLabelText("기대 답"), {
       target: { value: '"Reviewed answer"' },
     });
-    fireEvent.change(screen.getByLabelText("Metadata"), {
+    fireEvent.change(screen.getByLabelText("덧붙인 정보"), {
       target: { value: '{"reviewed":true}' },
     });
     expect(generateExample).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Add to 2 datasets" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "데이터셋 2개에 추가" }),
+    );
 
     await waitFor(() =>
       expect(createItems).toHaveBeenCalledWith({
@@ -325,22 +327,24 @@ describe("NewDatasetItemForm schema defaults", () => {
 
   it("returns from dataset creation with the item draft and adds the new target", async () => {
     renderForm({ datasetId: "a", input: "source", output: "answer" });
-    fireEvent.change(await screen.findByLabelText("Input"), {
+    fireEvent.change(await screen.findByLabelText("입력"), {
       target: { value: '"reviewed draft"' },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Create dataset" }));
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋 만들기" }));
     fireEvent.click(screen.getByRole("button", { name: "Back to item" }));
-    expect(screen.getByLabelText("Input")).toHaveValue('"reviewed draft"');
-    fireEvent.click(screen.getByRole("button", { name: "Create dataset" }));
+    expect(screen.getByLabelText("입력")).toHaveValue('"reviewed draft"');
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋 만들기" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Finish creating dataset" }),
     );
-    expect(screen.getByLabelText("Input")).toHaveValue('"reviewed draft"');
+    expect(screen.getByLabelText("입력")).toHaveValue('"reviewed draft"');
     expect(screen.getByLabelText("Target datasets")).toHaveValue([
       "a",
       "created",
     ]);
-    fireEvent.click(screen.getByRole("button", { name: "Add to 2 datasets" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "데이터셋 2개에 추가" }),
+    );
     await waitFor(() =>
       expect(createItems).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -385,12 +389,12 @@ describe("NewDatasetItemForm schema defaults", () => {
       </QueryClientProvider>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Open dataset item" }));
-    const input = await screen.findByLabelText("Input");
+    const input = await screen.findByLabelText("입력");
     fireEvent.change(screen.getByLabelText("Target datasets"), {
       target: { value: "a" },
     });
     fireEvent.change(input, { target: { value: '"draft"' } });
-    fireEvent.click(screen.getByRole("button", { name: "Add to dataset" }));
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋에 추가" }));
     await waitFor(() => expect(createItems).toHaveBeenCalledTimes(1));
     expect(input).toHaveAttribute("readonly");
     expect(screen.getByLabelText("Target datasets")).toBeDisabled();
@@ -402,7 +406,7 @@ describe("NewDatasetItemForm schema defaults", () => {
     expect(input).not.toHaveAttribute("readonly");
     expect(input).toHaveValue('"draft"');
     expect(screen.getByLabelText("Target datasets")).not.toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Add to dataset" }));
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋에 추가" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );

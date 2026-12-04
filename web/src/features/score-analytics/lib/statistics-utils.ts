@@ -207,53 +207,53 @@ export function interpretPearsonCorrelation(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
   const abs = Math.abs(r);
   const direction = (() => {
     if (r > 0) {
-      return "positive";
+      return "양의";
     }
     if (r < 0) {
-      return "negative";
+      return "음의";
     }
-    return "no";
+    return "없는";
   })();
 
   if (abs >= 0.9) {
     return {
-      strength: "Very Strong",
+      strength: "매우 강함",
       color: "green",
-      description: `Very strong ${direction} linear correlation`,
+      description: `매우 강한 ${direction} 직선 상관`,
     };
   }
   if (abs >= 0.7) {
     return {
-      strength: "Strong",
+      strength: "강함",
       color: "blue",
-      description: `Strong ${direction} linear correlation`,
+      description: `강한 ${direction} 직선 상관`,
     };
   }
   if (abs >= 0.5) {
     return {
-      strength: "Moderate",
+      strength: "보통",
       color: "yellow",
-      description: `Moderate ${direction} linear correlation`,
+      description: `보통의 ${direction} 직선 상관`,
     };
   }
   if (abs >= 0.3) {
     return {
-      strength: "Weak",
+      strength: "약함",
       color: "orange",
-      description: `Weak ${direction} linear correlation`,
+      description: `약한 ${direction} 직선 상관`,
     };
   }
   return {
-    strength: "Very Weak",
+    strength: "매우 약함",
     color: "red",
-    description: `Very weak or no linear correlation`,
+    description: `직선 상관이 매우 약하거나 없음`,
   };
 }
 
@@ -271,53 +271,53 @@ export function interpretSpearmanCorrelation(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
   const abs = Math.abs(rho);
   const direction = (() => {
     if (rho > 0) {
-      return "positive";
+      return "양의";
     }
     if (rho < 0) {
-      return "negative";
+      return "음의";
     }
-    return "no";
+    return "없는";
   })();
 
   if (abs >= 0.9) {
     return {
-      strength: "Very Strong",
+      strength: "매우 강함",
       color: "green",
-      description: `Very strong ${direction} monotonic relationship`,
+      description: `매우 강한 ${direction} 단조 관계`,
     };
   }
   if (abs >= 0.7) {
     return {
-      strength: "Strong",
+      strength: "강함",
       color: "blue",
-      description: `Strong ${direction} monotonic relationship`,
+      description: `강한 ${direction} 단조 관계`,
     };
   }
   if (abs >= 0.5) {
     return {
-      strength: "Moderate",
+      strength: "보통",
       color: "yellow",
-      description: `Moderate ${direction} monotonic relationship`,
+      description: `보통의 ${direction} 단조 관계`,
     };
   }
   if (abs >= 0.3) {
     return {
-      strength: "Weak",
+      strength: "약함",
       color: "orange",
-      description: `Weak ${direction} monotonic relationship`,
+      description: `약한 ${direction} 단조 관계`,
     };
   }
   return {
-    strength: "Very Weak",
+    strength: "매우 약함",
     color: "red",
-    description: `Very weak or no monotonic relationship`,
+    description: `단조 관계가 매우 약하거나 없음`,
   };
 }
 
@@ -336,56 +336,56 @@ export function interpretCohensKappa(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
   if (kappa >= 1.0) {
     return {
-      strength: "Perfect",
+      strength: "완전 일치",
       color: "green",
-      description: "perfect agreement between scores",
+      description: "점수끼리 완전히 같음",
     };
   }
   if (kappa >= 0.81) {
     return {
-      strength: "Almost Perfect",
+      strength: "거의 완전 일치",
       color: "green",
-      description: "Almost perfect agreement between scores",
+      description: "점수끼리 거의 완전히 같음",
     };
   }
   if (kappa >= 0.61) {
     return {
-      strength: "Substantial",
+      strength: "상당함",
       color: "blue",
-      description: "Substantial agreement between scores",
+      description: "점수끼리 상당히 같음",
     };
   }
   if (kappa >= 0.41) {
     return {
-      strength: "Moderate",
+      strength: "보통",
       color: "yellow",
-      description: "Moderate agreement between scores",
+      description: "점수끼리 보통 정도로 같음",
     };
   }
   if (kappa >= 0.21) {
     return {
-      strength: "Fair",
+      strength: "어느 정도",
       color: "orange",
-      description: "Fair agreement between scores",
+      description: "점수끼리 어느 정도 같음",
     };
   }
   if (kappa > 0) {
     return {
-      strength: "Slight",
+      strength: "조금",
       color: "red",
-      description: "Slight agreement between scores",
+      description: "점수끼리 조금만 같음",
     };
   }
   return {
-    strength: "Poor",
+    strength: "나쁨",
     color: "red",
-    description: "Poor agreement (worse than chance)",
+    description: "거의 같지 않음(우연보다 못함)",
   };
 }
 
@@ -401,42 +401,42 @@ export function interpretF1Score(f1: number | null): InterpretationResult {
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
   if (f1 >= 0.9) {
     return {
-      strength: "Excellent",
+      strength: "매우 좋음",
       color: "green",
-      description: "Excellent classification performance",
+      description: "분류 성능 매우 좋음",
     };
   }
   if (f1 >= 0.8) {
     return {
-      strength: "Good",
+      strength: "좋음",
       color: "blue",
-      description: "Good classification performance",
+      description: "분류 성능 좋음",
     };
   }
   if (f1 >= 0.6) {
     return {
-      strength: "Fair",
+      strength: "보통",
       color: "yellow",
-      description: "Fair classification performance",
+      description: "분류 성능 보통",
     };
   }
   if (f1 >= 0.4) {
     return {
-      strength: "Poor",
+      strength: "나쁨",
       color: "orange",
-      description: "Poor classification performance",
+      description: "분류 성능 나쁨",
     };
   }
   return {
-    strength: "Very Poor",
+    strength: "매우 나쁨",
     color: "red",
-    description: "Very poor classification performance",
+    description: "분류 성능 매우 나쁨",
   };
 }
 
@@ -453,7 +453,7 @@ export function interpretOverallAgreement(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
@@ -461,36 +461,36 @@ export function interpretOverallAgreement(
 
   if (agreement >= 0.9) {
     return {
-      strength: "Excellent",
+      strength: "매우 좋음",
       color: "green",
-      description: `${percentage}% of predictions match`,
+      description: `예측의 ${percentage}%가 같음`,
     };
   }
   if (agreement >= 0.8) {
     return {
-      strength: "Good",
+      strength: "좋음",
       color: "blue",
-      description: `${percentage}% of predictions match`,
+      description: `예측의 ${percentage}%가 같음`,
     };
   }
   if (agreement >= 0.6) {
     return {
-      strength: "Fair",
+      strength: "보통",
       color: "yellow",
-      description: `${percentage}% of predictions match`,
+      description: `예측의 ${percentage}%가 같음`,
     };
   }
   if (agreement >= 0.4) {
     return {
-      strength: "Poor",
+      strength: "나쁨",
       color: "orange",
-      description: `${percentage}% of predictions match`,
+      description: `예측의 ${percentage}%가 같음`,
     };
   }
   return {
-    strength: "Very Poor",
+    strength: "매우 나쁨",
     color: "red",
-    description: `${percentage}% of predictions match`,
+    description: `예측의 ${percentage}%가 같음`,
   };
 }
 
@@ -510,7 +510,7 @@ export function interpretMAE(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
@@ -520,36 +520,36 @@ export function interpretMAE(
 
     if (relativeError <= 0.05) {
       return {
-        strength: "Excellent",
+        strength: "매우 좋음",
         color: "green",
-        description: `Very low error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `매우 작은 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.1) {
       return {
-        strength: "Good",
+        strength: "좋음",
         color: "blue",
-        description: `Low error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `작은 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.2) {
       return {
-        strength: "Fair",
+        strength: "보통",
         color: "yellow",
-        description: `Moderate error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `보통의 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.3) {
       return {
-        strength: "Poor",
+        strength: "나쁨",
         color: "orange",
-        description: `High error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `큰 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     return {
-      strength: "Very Poor",
+      strength: "매우 나쁨",
       color: "red",
-      description: `Very high error (${(relativeError * 100).toFixed(1)}% of range)`,
+      description: `매우 큰 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
     };
   }
 
@@ -557,7 +557,7 @@ export function interpretMAE(
   return {
     strength: "N/A",
     color: "gray",
-    description: `Average error: ${mae.toFixed(3)}`,
+    description: `평균 오차: ${mae.toFixed(3)}`,
   };
 }
 
@@ -578,7 +578,7 @@ export function interpretRMSE(
     return {
       strength: "N/A",
       color: "gray",
-      description: "No data available",
+      description: "자료가 없습니다",
     };
   }
 
@@ -588,36 +588,36 @@ export function interpretRMSE(
 
     if (relativeError <= 0.05) {
       return {
-        strength: "Excellent",
+        strength: "매우 좋음",
         color: "green",
-        description: `Very low error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `매우 작은 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.1) {
       return {
-        strength: "Good",
+        strength: "좋음",
         color: "blue",
-        description: `Low error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `작은 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.2) {
       return {
-        strength: "Fair",
+        strength: "보통",
         color: "yellow",
-        description: `Moderate error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `보통의 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     if (relativeError <= 0.3) {
       return {
-        strength: "Poor",
+        strength: "나쁨",
         color: "orange",
-        description: `High error (${(relativeError * 100).toFixed(1)}% of range)`,
+        description: `큰 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
       };
     }
     return {
-      strength: "Very Poor",
+      strength: "매우 나쁨",
       color: "red",
-      description: `Very high error (${(relativeError * 100).toFixed(1)}% of range)`,
+      description: `매우 큰 오차(범위의 ${(relativeError * 100).toFixed(1)}%)`,
     };
   }
 
@@ -625,6 +625,6 @@ export function interpretRMSE(
   return {
     strength: "N/A",
     color: "gray",
-    description: `Root mean squared error: ${rmse.toFixed(3)}`,
+    description: `평균 제곱근 오차: ${rmse.toFixed(3)}`,
   };
 }

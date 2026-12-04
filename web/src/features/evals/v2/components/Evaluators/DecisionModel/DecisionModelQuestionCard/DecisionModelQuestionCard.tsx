@@ -39,11 +39,11 @@ export type DecisionModelQuestionCardProps = {
 function writesLine(question: DecisionModelQuestionDraft) {
   switch (question.type) {
     case DecisionModelQuestionType.CHOICE:
-      return `Writes a categorical score with one of ${question.options.length} labels.`;
+      return `이름표 ${question.options.length}개 중 하나를 분류 점수로 남깁니다.`;
     case DecisionModelQuestionType.SCORE:
-      return `Writes a numeric score from 0 to ${Math.max(question.levels.length - 1, 0)} (expected level; can fall between levels).`;
+      return `0부터 ${Math.max(question.levels.length - 1, 0)}까지의 숫자 점수를 남깁니다(단계의 평균값이라 단계 사이의 값도 나옵니다).`;
     case DecisionModelQuestionType.NOUL:
-      return "Writes a numeric score from 0 to 1: the probability the answer is yes.";
+      return "0부터 1까지의 숫자 점수를 남깁니다. 답이 「예」일 확률입니다.";
   }
 }
 
@@ -101,19 +101,19 @@ export function DecisionModelQuestionCard({
   const id = useId();
   const copy = QUESTION_TYPE_COPY[question.type];
   const hasErrors = Object.values(errors).some(Boolean);
-  const summary = question.instructions.trim() || "Untitled question";
+  const summary = question.instructions.trim() || "제목 없는 질문";
 
   return (
     <CollapsibleCard
       open={expanded}
       onOpenChange={onExpandedChange}
       disabled={false}
-      triggerTitle={expanded ? "Collapse question" : "Expand question"}
+      triggerTitle={expanded ? "질문 접기" : "질문 펼치기"}
       header={
         <span className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-1">
           <Badge
             color={question.scoreName.trim() ? "filled" : "warning"}
-            text={question.scoreName.trim() || "score name missing"}
+            text={question.scoreName.trim() || "점수 이름 없음"}
           />
           <span
             className={cn(
@@ -124,7 +124,7 @@ export function DecisionModelQuestionCard({
           >
             {summary}
           </span>
-          {hasErrors ? <Badge color="error" text="Needs attention" /> : null}
+          {hasErrors ? <Badge color="error" text="확인 필요" /> : null}
         </span>
       }
       actions={
@@ -136,9 +136,7 @@ export function DecisionModelQuestionCard({
             className="hover:text-destructive"
             disabled={!onRemove}
             onClick={onRemove ?? undefined}
-            title={
-              onRemove ? "Remove question" : "At least one question is required"
-            }
+            title={onRemove ? "질문 빼기" : "질문이 하나 이상 필요합니다"}
           >
             <Trash2 size="sm" color="default" />
           </Button>
@@ -148,11 +146,11 @@ export function DecisionModelQuestionCard({
       <div className="flex flex-col gap-5 p-4">
         <div className="flex flex-col gap-1.5">
           <Label className="flex items-center gap-1.5">
-            Type
-            <InfoTooltip label="About question types">
-              Choice picks one of a fixed set of labels. Score rates along
-              ordered levels you describe. Yes/no returns the probability that a
-              statement is true. Pick the one your code can act on directly.
+            종류
+            <InfoTooltip label="질문 종류 설명">
+              「고르기」는 정해 둔 이름표 중 하나를 고릅니다. 「점수」는 적어 둔
+              단계에 따라 매깁니다. 「예/아니요」는 문장이 참일 확률을
+              돌려줍니다. 코드에서 바로 쓰기 좋은 것을 고르세요.
             </InfoTooltip>
           </Label>
           <QuestionTypeSelector
@@ -209,10 +207,10 @@ export function DecisionModelQuestionCard({
             htmlFor={`${id}-score-name`}
             className="flex items-center gap-1.5"
           >
-            Score name
-            <InfoTooltip label="About score names">
-              Each question writes its own score under this name. Keep it
-              stable: renaming starts a new score series.
+            점수 이름
+            <InfoTooltip label="점수 이름 설명">
+              질문마다 이 이름으로 점수를 따로 남깁니다. 이름을 바꾸면 새 점수로
+              다시 쌓이니 되도록 바꾸지 마세요.
             </InfoTooltip>
           </Label>
           <div className="flex flex-wrap items-center gap-3">
@@ -222,7 +220,7 @@ export function DecisionModelQuestionCard({
               onChange={(event) =>
                 onChange({ ...question, scoreName: event.target.value })
               }
-              placeholder="e.g. refund_requested"
+              placeholder="예: refund_requested"
               aria-invalid={Boolean(errors.scoreName)}
               className={cn(
                 "max-w-xs font-mono",

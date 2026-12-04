@@ -126,12 +126,12 @@ export const BreakdownTooltip = ({
           >
             <div className="col-span-full flex min-w-0 flex-col gap-0.5">
               <span className="text-sm font-bold">
-                {isCost ? "Cost breakdown" : "Usage breakdown"}
+                {isCost ? "비용 내역" : "사용량 내역"}
               </span>
 
               {isCost && resolvedCostSource === "provided" ? (
                 <span className="text-muted-foreground text-xs">
-                  Provided at ingestion
+                  보낼 때 함께 받은 값
                 </span>
               ) : null}
 
@@ -144,9 +144,9 @@ export const BreakdownTooltip = ({
                 >
                   <span
                     className="min-w-0 truncate"
-                    title={`Calculated · ${priceSource.pricingTierName} Tier Pricing`}
+                    title={`계산한 값 · ${priceSource.pricingTierName} 요금`}
                   >
-                    Calculated · {priceSource.pricingTierName} Tier Pricing
+                    계산한 값 · {priceSource.pricingTierName} 요금
                   </span>
                   <ExternalLink size="sm" />
                 </Link>
@@ -154,19 +154,18 @@ export const BreakdownTooltip = ({
 
               {isCost && resolvedCostSource === "calculated" && !priceSource ? (
                 <span className="text-muted-foreground text-xs">
-                  Calculated from model pricing
+                  모델 요금으로 계산한 값
                 </span>
               ) : null}
 
               {Array.isArray(details) && details.length > 0 && (
                 <span className="text-muted-foreground text-xs">
-                  Aggregate across {details.length}{" "}
-                  {details.length === 1 ? "generation" : "generations"}
+                  generation {details.length}개를 더한 값
                 </span>
               )}
               {pricingTierName && (
                 <BreakdownRow
-                  label="Pricing Tier:"
+                  label="요금 단계:"
                   value={pricingTierName}
                   variant="item"
                   layout="inline"
@@ -175,7 +174,7 @@ export const BreakdownTooltip = ({
             </div>
 
             <Section
-              title={isCost ? "Input cost" : "Input usage"}
+              title={isCost ? "입력 비용" : "입력 사용량"}
               entries={inputEntries}
               lastRow={
                 cacheHitRate === null ? null : (
@@ -186,7 +185,7 @@ export const BreakdownTooltip = ({
             />
 
             <Section
-              title={isCost ? "Output cost" : "Output usage"}
+              title={isCost ? "출력 비용" : "출력 사용량"}
               entries={outputEntries}
               separated
               {...sectionProps}
@@ -194,7 +193,7 @@ export const BreakdownTooltip = ({
 
             {otherEntries.length > 0 && (
               <Section
-                title={isCost ? "Other cost" : "Other usage"}
+                title={isCost ? "그 밖의 비용" : "그 밖의 사용량"}
                 entries={otherEntries}
                 separated
                 {...sectionProps}
@@ -202,7 +201,7 @@ export const BreakdownTooltip = ({
             )}
 
             <BreakdownRow
-              label={isCost ? "Total cost" : "Total usage"}
+              label={isCost ? "전체 비용" : "전체 사용량"}
               value={formatValue(displayedTotal)}
               exactValue={formatExactValue(displayedTotal)}
               variant="total"
@@ -359,7 +358,7 @@ function CacheHitRateRow({ rate }: { rate: number }) {
   return (
     <div className="text-muted-foreground col-span-full grid grid-cols-subgrid items-center text-sm leading-5">
       <span className="inline-flex items-center gap-1">
-        Cache hit rate
+        캐시 적중률
         <CacheHitRateInfo />
       </span>
       <span className="text-foreground text-right font-mono text-xs tabular-nums">
@@ -375,11 +374,10 @@ function CacheHitRateInfo() {
       placement="top"
       content={
         <div className="space-y-1.5">
-          <p>Cache-read tokens divided by total input tokens.</p>
+          <p>캐시에서 읽은 Token을 전체 입력 Token으로 나눈 값입니다.</p>
           <p>
-            For multi-turn interactions, above 90% is common when later turns
-            keep a stable prefix, and about 70% for a single turn with a fixed
-            rubric.
+            여러 차례 이어지는 대화에서 앞부분이 그대로면 90%를 넘는 일이 많고,
+            기준이 고정된 한 번짜리 호출은 70%쯤입니다.
           </p>
         </div>
       }
@@ -388,7 +386,7 @@ function CacheHitRateInfo() {
         <IconButton
           {...getTriggerProps()}
           icon={InfoIcon}
-          label="How cache hit rate is calculated"
+          label="캐시 적중률을 계산하는 법"
           size="xs"
           variant="ghost"
         />

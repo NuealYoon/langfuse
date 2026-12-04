@@ -37,7 +37,7 @@ export const ExecutionCountTooltip = ({
             : globalConfig.data,
         )
       )}
-      {isTraceTarget ? " traces" : " dataset run items"})
+      {isTraceTarget ? "개 Trace" : "개 평가 실행 항목"})
     </span>
   );
 };

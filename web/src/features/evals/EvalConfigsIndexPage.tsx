@@ -21,8 +21,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 export default function EvalConfigsIndexPage() {
   const router = useRouter();
   if (router.isFallback) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중…</div>;
   }
 
-  return <div>Redirecting...</div>;
+  return <div>이동하는 중…</div>;
 }

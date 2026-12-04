@@ -89,7 +89,7 @@ export default function PlaygroundPage() {
 
   const getMessageSearchPageLabel = useCallback(
     (_pageId: string, pageIndex: number) =>
-      windowIds.length > 1 ? `Window ${pageIndex + 1}` : null,
+      windowIds.length > 1 ? `창 ${pageIndex + 1}` : null,
     [windowIds.length],
   );
 
@@ -99,10 +99,9 @@ export default function PlaygroundPage() {
       <Page
         withPadding={false}
         headerProps={{
-          title: "Playground",
+          title: "시험해 보기",
           help: {
-            description:
-              "A sandbox to test and iterate your prompts across multiple windows",
+            description: "여러 창에서 Prompt를 시험하고 고쳐 보는 곳입니다",
             href: "https://langfuse.com/docs/prompt-management/features/playground",
           },
         }}
@@ -116,8 +115,7 @@ export default function PlaygroundPage() {
 
   // Execution status and control states
   const executionStatus = globalIsExecutingAll
-    ? getExecutionStatus() ||
-      `Executing ${windowIds.length} window${windowIds.length === 1 ? "" : "s"}`
+    ? getExecutionStatus() || `창 ${windowIds.length}개 실행 중`
     : getExecutionStatus();
   const isRunAllDisabled = globalIsExecutingAll || !hasAnyModelConfigured;
 
@@ -135,10 +133,9 @@ export default function PlaygroundPage() {
         scrollable={false}
         withPadding={false}
         headerProps={{
-          title: "Playground",
+          title: "시험해 보기",
           help: {
-            description:
-              "A sandbox to test and iterate your prompts across multiple windows",
+            description: "여러 창에서 Prompt를 시험하고 고쳐 보는 곳입니다",
             href: "https://langfuse.com/docs/prompt-management/features/playground",
           },
           actionButtonsRight: (
@@ -148,8 +145,7 @@ export default function PlaygroundPage() {
               {/* Window Count Display - Hidden on mobile */}
               <div className="text-muted-foreground hidden items-center gap-2 text-sm md:flex">
                 <span className="whitespace-nowrap">
-                  {windowIds.length} window
-                  {windowIds.length === 1 ? "" : "s"}
+                  창 {windowIds.length}개
                 </span>
                 {executionStatus && (
                   <>
@@ -172,8 +168,8 @@ export default function PlaygroundPage() {
                 className="hidden shrink-0 gap-1 md:flex"
                 title={
                   !hasAnyModelConfigured
-                    ? "Please configure a model in Project Settings first"
-                    : "Execute all playground windows simultaneously"
+                    ? "프로젝트 설정에서 모델을 먼저 설정하세요"
+                    : "모든 창을 한꺼번에 실행합니다"
                 }
               >
                 {globalIsExecutingAll ? (
@@ -182,7 +178,7 @@ export default function PlaygroundPage() {
                   <Play size="base" color="default" />
                 )}
                 <span className="hidden items-center gap-1 lg:inline-flex">
-                  <span>Run All</span>
+                  <span>모두 실행</span>
                   <KeyboardShortcut keys={["Mod", "Enter"]} />
                 </span>
               </Button>

@@ -45,7 +45,7 @@ export function usePersistedWindowIds() {
       if (windowIds.length >= MULTI_WINDOW_CONFIG.MAX_WINDOWS) {
         showToast({
           type: "ERROR",
-          title: `Maximum window limit of ${MULTI_WINDOW_CONFIG.MAX_WINDOWS} reached`,
+          title: `창은 ${MULTI_WINDOW_CONFIG.MAX_WINDOWS}개까지만 열 수 있습니다`,
           analytics: {
             operation: "playground_window.add",
             errorOrigin: "frontend",
@@ -70,7 +70,7 @@ export function usePersistedWindowIds() {
       if (windowIds.length >= MULTI_WINDOW_CONFIG.MAX_WINDOWS) {
         showToast({
           type: "ERROR",
-          title: `Maximum window limit of ${MULTI_WINDOW_CONFIG.MAX_WINDOWS} reached`,
+          title: `창은 ${MULTI_WINDOW_CONFIG.MAX_WINDOWS}개까지만 열 수 있습니다`,
           analytics: {
             operation: "playground_window.add",
             errorOrigin: "frontend",
@@ -102,7 +102,7 @@ export function usePersistedWindowIds() {
       if (windowIds.length <= 1) {
         showToast({
           type: "ERROR",
-          title: "Cannot remove the last remaining window",
+          title: "하나 남은 창은 뺄 수 없습니다",
           analytics: {
             operation: "playground_window.remove",
             errorOrigin: "frontend",

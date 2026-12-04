@@ -121,49 +121,49 @@ type ChartType = {
 const chartTypes: ChartType[] = [
   {
     group: "total-value",
-    name: "Big Number",
+    name: "큰 숫자",
     value: "NUMBER",
     icon: dashboardWidgetChartTypeIcons.NUMBER,
   },
   {
     group: "time-series",
-    name: "Line Chart",
+    name: "Line 그래프",
     value: "LINE_TIME_SERIES",
     icon: dashboardWidgetChartTypeIcons.LINE_TIME_SERIES,
   },
   {
     group: "time-series",
-    name: "Vertical Bar Chart",
+    name: "세로 막대 그래프",
     value: "BAR_TIME_SERIES",
     icon: dashboardWidgetChartTypeIcons.BAR_TIME_SERIES,
   },
   {
     group: "total-value",
-    name: "Horizontal Bar Chart",
+    name: "가로 막대 그래프",
     value: "HORIZONTAL_BAR",
     icon: dashboardWidgetChartTypeIcons.HORIZONTAL_BAR,
   },
   {
     group: "total-value",
-    name: "Vertical Bar Chart",
+    name: "세로 막대 그래프",
     value: "VERTICAL_BAR",
     icon: dashboardWidgetChartTypeIcons.VERTICAL_BAR,
   },
   {
     group: "total-value",
-    name: "Histogram",
+    name: "히스토그램",
     value: "HISTOGRAM",
     icon: dashboardWidgetChartTypeIcons.HISTOGRAM,
   },
   {
     group: "total-value",
-    name: "Pie Chart",
+    name: "원 그래프",
     value: "PIE",
     icon: dashboardWidgetChartTypeIcons.PIE,
   },
   {
     group: "total-value",
-    name: "Pivot Table",
+    name: "피벗 표",
     value: "PIVOT_TABLE",
     icon: dashboardWidgetChartTypeIcons.PIVOT_TABLE,
   },
@@ -502,7 +502,7 @@ export function WidgetForm({
 
   const onSubmit = form.handleSubmit((submitted) => {
     if (!queryValidation.valid) {
-      showErrorToast("Invalid query", queryValidation.reason, {
+      showErrorToast("조회 조건이 맞지 않습니다", queryValidation.reason, {
         operation: "widget.validate",
         errorOrigin: "frontend",
         errorCategory: "user_input",
@@ -537,7 +537,7 @@ export function WidgetForm({
       <Card className="flex h-full flex-col">
         <CardHeader>
           <div className="flex items-start justify-between gap-3">
-            <CardTitle>Widget Configuration</CardTitle>
+            <CardTitle>위젯 설정</CardTitle>
             {!widgetId && isV4 && (
               <WidgetImporter
                 projectId={projectId}
@@ -549,24 +549,24 @@ export function WidgetForm({
             )}
           </div>
           <CardDescription>
-            Configure your widget by selecting data and visualization options
+            자료와 보이는 방법을 골라 위젯을 만듭니다
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 overflow-y-auto">
           {isV4 && selectedView === "traces" && (
             <Alert variant="warning" icon={AlertCircle}>
-              <Alert.Title>Traces view is not available in v4</Alert.Title>
+              <Alert.Title>v4에서는 Trace 보기를 쓸 수 없습니다</Alert.Title>
               <Alert.Description>
-                This widget uses the traces view which is not supported in v4.
-                It will continue to use v3 definitions. To use v4, change the
-                view to observations or scores.
+                이 위젯은 v4가 지원하지 않는 Trace 보기를 씁니다. 계속 v3
+                방식으로 움직입니다. v4를 쓰려면 보기를 Observation이나 점수로
+                바꾸세요.
               </Alert.Description>
             </Alert>
           )}
           {/* Data Selection Section */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold">Data Selection</h3>
+              <h3 className="text-lg font-bold">자료 고르기</h3>
               {viewVersion === "v2" && (
                 <Popover>
                   <PopoverTrigger asChild>
@@ -576,7 +576,7 @@ export function WidgetForm({
                         color="default"
                         __rawClassName="mr-2"
                       />
-                      Presets
+                      미리 정한 필터
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-64 p-1" align="end">
@@ -608,9 +608,7 @@ export function WidgetForm({
 
             {/* Metrics Selection */}
             <div className="space-y-2">
-              <Label htmlFor="metrics-select">
-                {chartType === "PIVOT_TABLE" ? "Metrics" : "Metric"}
-              </Label>
+              <Label htmlFor="metrics-select">지표</Label>
               {chartType === "PIVOT_TABLE" ? (
                 <PivotMetricsField
                   control={form.control}
@@ -671,7 +669,7 @@ export function WidgetForm({
 
           {/* Visualization Section */}
           <div className="mt-6 space-y-4">
-            <h3 className="text-lg font-bold">Visualization</h3>
+            <h3 className="text-lg font-bold">보이는 방법</h3>
 
             <NameField control={form.control} suggestion={suggestions.name} />
             <DescriptionField
@@ -687,7 +685,7 @@ export function WidgetForm({
               error={chartTypeError}
             />
 
-            <FormField label="Date Range">
+            <FormField label="기간">
               {(field) => (
                 <WidgetDateRangeInput
                   id={field.id}
@@ -723,7 +721,7 @@ export function WidgetForm({
             onClick={onSubmit}
             disabled={saveDisabled}
           >
-            Save Widget
+            위젯 저장
           </Button>
         </CardFooter>
       </Card>
@@ -808,7 +806,7 @@ function ViewSelect({
   onViewChange: (view: z.infer<typeof views>) => void;
 }) {
   return (
-    <FormField control={control} name="view" label="View">
+    <FormField control={control} name="view" label="보기">
       {(field) => (
         <SelectInput
           value={field.value}
@@ -816,7 +814,7 @@ function ViewSelect({
             onViewChange(value as z.infer<typeof views>)
           }
           id={field.id}
-          placeholder="Select a view"
+          placeholder="보기 고르기"
           error={Boolean(field.error)}
           aria-invalid={Boolean(field.error)}
           aria-describedby={field.inputDescribedById}
@@ -873,7 +871,7 @@ function SingleMetricField({
             value={measure}
             onValueChange={(value) => onMeasureChange(value)}
             id="metrics-select"
-            placeholder="Select metrics"
+            placeholder="지표 고르기"
             error={Boolean(error)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "single-metric-error" : undefined}
@@ -889,10 +887,10 @@ function SingleMetricField({
                   description: meta?.description,
                   badges: [
                     ...(meta?.unit
-                      ? [{ label: "Unit", value: meta.unit }]
+                      ? [{ label: "단위", value: meta.unit }]
                       : []),
                     ...(meta?.type
-                      ? [{ label: "Type", value: meta.type }]
+                      ? [{ label: "종류", value: meta.type }]
                       : []),
                   ],
                 },
@@ -909,7 +907,7 @@ function SingleMetricField({
                 aggField.onChange(value as z.infer<typeof metricAggregations>)
               }
               id="aggregation-select"
-              placeholder="Select Aggregation"
+              placeholder="모으는 방법 고르기"
               options={aggregationOptions.map((aggregation) => ({
                 value: aggregation,
                 label: startCase(aggregation),
@@ -920,8 +918,7 @@ function SingleMetricField({
       </div>
       {measure !== "count" && ctx.chartType === "HISTOGRAM" && (
         <p className="text-muted-foreground text-xs">
-          Aggregation is automatically set to &quot;histogram&quot; for
-          histogram charts
+          히스토그램에서는 모으는 방법이 저절로 &quot;histogram&quot;이 됩니다
         </p>
       )}
       {error && (
@@ -1019,7 +1016,7 @@ function PivotMetricsField({
           <div key={index} className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor={`pivot-metric-${index}`}>
-                Metric {index + 1} {index === 0 ? "(Required)" : "(Optional)"}
+                지표 {index + 1} {index === 0 ? "(꼭 필요)" : "(선택)"}
               </Label>
               {index > 0 && (
                 <Button
@@ -1049,10 +1046,10 @@ function PivotMetricsField({
                   }
                   placeholder={
                     !isEnabled
-                      ? "Select previous metric first"
+                      ? "앞 지표를 먼저 고르세요"
                       : !canEdit
-                        ? "No more measures available"
-                        : "Select measure"
+                        ? "더 고를 지표가 없습니다"
+                        : "지표 고르기"
                   }
                   options={metricsForIndex.map((metric) => {
                     const meta =
@@ -1066,10 +1063,10 @@ function PivotMetricsField({
                         description: meta?.description,
                         badges: [
                           ...(meta?.unit
-                            ? [{ label: "Unit", value: meta.unit }]
+                            ? [{ label: "단위", value: meta.unit }]
                             : []),
                           ...(meta?.type
-                            ? [{ label: "Type", value: meta.type }]
+                            ? [{ label: "종류", value: meta.type }]
                             : []),
                         ],
                       },
@@ -1089,7 +1086,7 @@ function PivotMetricsField({
                         value as z.infer<typeof metricAggregations>,
                       )
                     }
-                    placeholder="Select aggregation"
+                    placeholder="모으는 방법 고르기"
                     options={aggregationsForIndex.map((aggregation) => ({
                       value: aggregation,
                       label: startCase(aggregation),
@@ -1112,7 +1109,7 @@ function PivotMetricsField({
             className="w-full"
           >
             <Plus size="base" color="default" __rawClassName="mr-1" />
-            Add Metric {metrics.length + 1}
+            지표 {metrics.length + 1} 추가
           </Button>
         )}
       {error && (
@@ -1136,7 +1133,7 @@ function FiltersField({
   const { field } = useController({ control, name: "filters" });
   return (
     <div className="space-y-2">
-      <Label>Filters</Label>
+      <Label>필터</Label>
       <MetricsFilterBuilder
         {...filterData}
         view={selectedView}
@@ -1160,11 +1157,7 @@ function BreakdownSelect({
 }) {
   // Owns the entire `dimensions` slice; a non-pivot chart carries at most one.
   return (
-    <FormField
-      control={control}
-      name="dimensions"
-      label="Breakdown Dimension (Optional)"
-    >
+    <FormField control={control} name="dimensions" label="나누는 기준(선택)">
       {(field) => (
         <SelectInput
           value={field.value[0]?.field ?? "none"}
@@ -1172,12 +1165,12 @@ function BreakdownSelect({
             field.onChange(next === "none" ? [] : [{ field: next }])
           }
           id={field.id}
-          placeholder="Select a dimension"
+          placeholder="기준 고르기"
           error={Boolean(error || field.error)}
           aria-invalid={Boolean(error || field.error)}
           aria-describedby={field.inputDescribedById}
           options={[
-            { value: "none", label: "None" },
+            { value: "none", label: "없음" },
             ...availableDimensions.map((dimension) => {
               const meta =
                 viewDeclarations[ctx.viewVersion][ctx.view]?.dimensions?.[
@@ -1190,10 +1183,10 @@ function BreakdownSelect({
                   description: meta?.description,
                   badges: [
                     ...(meta?.unit
-                      ? [{ label: "Unit", value: meta.unit }]
+                      ? [{ label: "단위", value: meta.unit }]
                       : []),
                     ...(meta?.type
-                      ? [{ label: "Type", value: meta.type }]
+                      ? [{ label: "종류", value: meta.type }]
                       : []),
                   ],
                 },
@@ -1233,10 +1226,10 @@ function PivotDimensionsField({
   return (
     <div className="space-y-4">
       <div>
-        <h4 className="mb-2 text-sm font-bold">Row Dimensions</h4>
+        <h4 className="mb-2 text-sm font-bold">줄을 나누는 기준</h4>
         <p className="text-muted-foreground mb-3 text-xs">
-          Configure up to {MAX_PIVOT_TABLE_DIMENSIONS} dimensions for pivot
-          table rows. Each dimension creates groupings with subtotals.
+          피벗 표의 줄을 나누는 기준을 {MAX_PIVOT_TABLE_DIMENSIONS}개까지
+          정합니다. 기준마다 묶음과 소계가 생깁니다.
         </p>
       </div>
 
@@ -1248,7 +1241,7 @@ function PivotDimensionsField({
         return (
           <div key={index} className="space-y-2">
             <Label htmlFor={`pivot-dimension-${index}`}>
-              Dimension {index + 1} (Optional)
+              기준 {index + 1} (선택)
             </Label>
             <SelectInput
               value={currentValue}
@@ -1261,12 +1254,10 @@ function PivotDimensionsField({
                 error && index === 0 ? "pivot-dimensions-error" : undefined
               }
               placeholder={
-                isEnabled
-                  ? "Select a dimension"
-                  : "Select previous dimension first"
+                isEnabled ? "기준 고르기" : "앞 기준을 먼저 고르세요"
               }
               options={[
-                { value: "none", label: "None" },
+                { value: "none", label: "없음" },
                 ...availableDimensions
                   .filter((d) => !selectedDimensions.includes(d.value))
                   .map((dimension) => {
@@ -1281,10 +1272,10 @@ function PivotDimensionsField({
                         description: meta?.description,
                         badges: [
                           ...(meta?.unit
-                            ? [{ label: "Unit", value: meta.unit }]
+                            ? [{ label: "단위", value: meta.unit }]
                             : []),
                           ...(meta?.type
-                            ? [{ label: "Type", value: meta.type }]
+                            ? [{ label: "종류", value: meta.type }]
                             : []),
                         ],
                       },
@@ -1321,15 +1312,14 @@ function PivotSortField({
   return (
     <div className="space-y-4">
       <div>
-        <h4 className="mb-2 text-sm font-bold">Default Sort Configuration</h4>
+        <h4 className="mb-2 text-sm font-bold">기본 정렬</h4>
         <p className="text-muted-foreground mb-3 text-xs">
-          Configure the default sort order for the pivot table. This will be
-          applied when the widget is first loaded.
+          피벗 표의 기본 정렬을 정합니다. 위젯을 처음 불러올 때 씁니다.
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <FormField control={control} name="chart.sort" label="Sort Column">
+        <FormField control={control} name="chart.sort" label="정렬할 칸">
           {(field) => (
             <SelectInput
               value={column}
@@ -1337,12 +1327,12 @@ function PivotSortField({
                 field.onChange(next === "none" ? null : { column: next, order })
               }
               id={field.id}
-              placeholder="Select a column to sort by"
+              placeholder="정렬할 칸 고르기"
               error={Boolean(field.error)}
               aria-invalid={Boolean(field.error)}
               aria-describedby={field.inputDescribedById}
               options={[
-                { value: "none", label: "No default sort" },
+                { value: "none", label: "기본 정렬 없음" },
                 ...metricsForSort.map((metric) => ({
                   value: metric.id,
                   label: formatMetricName(metric.id),
@@ -1352,7 +1342,7 @@ function PivotSortField({
           )}
         </FormField>
 
-        <FormField control={control} name="chart.sort" label="Sort Order">
+        <FormField control={control} name="chart.sort" label="정렬 순서">
           {(field) => (
             <SelectInput
               value={order}
@@ -1361,10 +1351,10 @@ function PivotSortField({
               }
               disabled={column === "none"}
               id={field.id}
-              placeholder="Select sort order"
+              placeholder="정렬 순서 고르기"
               options={[
-                { value: "ASC", label: "Ascending (A-Z)" },
-                { value: "DESC", label: "Descending (Z-A)" },
+                { value: "ASC", label: "오름차순(A-Z)" },
+                { value: "DESC", label: "내림차순(Z-A)" },
               ]}
             />
           )}
@@ -1390,7 +1380,7 @@ function NameField({
   suggestion: string;
 }) {
   return (
-    <FormField control={control} name="name" label="Name">
+    <FormField control={control} name="name" label="이름">
       {(field) => (
         <Input
           id={field.id}
@@ -1403,7 +1393,7 @@ function NameField({
           // title and toSavePayload, so input, preview, and saved value agree.
           value={effectiveWidgetName(field.value, suggestion)}
           onChange={(e) => field.onChange(e.target.value)}
-          placeholder="Enter widget name"
+          placeholder="위젯 이름을 넣으세요"
         />
       )}
     </FormField>
@@ -1418,7 +1408,7 @@ function DescriptionField({
   suggestion: string;
 }) {
   return (
-    <FormField control={control} name="description" label="Description">
+    <FormField control={control} name="description" label="설명">
       {(field) => (
         <Input
           id={field.id}
@@ -1427,7 +1417,7 @@ function DescriptionField({
           error={Boolean(field.error)}
           value={effectiveWidgetName(field.value, suggestion)}
           onChange={(e) => field.onChange(e.target.value)}
-          placeholder="Enter widget description"
+          placeholder="위젯 설명을 넣으세요"
         />
       )}
     </FormField>
@@ -1448,7 +1438,7 @@ function ChartTypeSelect({
   error?: string;
 }) {
   return (
-    <FormField control={control} name="chart.type" label="Chart Type">
+    <FormField control={control} name="chart.type" label="그래프 종류">
       {(field) => (
         <SelectInput
           value={value}
@@ -1456,7 +1446,7 @@ function ChartTypeSelect({
             onChartTypeChange(next as DashboardWidgetChartType)
           }
           id={field.id}
-          placeholder="Select a chart type"
+          placeholder="그래프 종류 고르기"
           error={Boolean(error || field.error)}
           aria-invalid={Boolean(error || field.error)}
           aria-describedby={field.inputDescribedById}
@@ -1464,7 +1454,7 @@ function ChartTypeSelect({
             {
               type: "group",
               id: "time-series",
-              label: "Time Series",
+              label: "시간별",
               options: chartTypes
                 .filter((chart) => chart.group === "time-series")
                 .map((chart) => ({
@@ -1476,7 +1466,7 @@ function ChartTypeSelect({
             {
               type: "group",
               id: "total-value",
-              label: "Total Value",
+              label: "전체 값",
               options: chartTypes
                 .filter((chart) => chart.group === "total-value")
                 .map((chart) =>
@@ -1487,7 +1477,7 @@ function ChartTypeSelect({
                         icon: chart.icon,
                         disabled: true as const,
                         disabledReason:
-                          "Histogram is not supported for this metric",
+                          "이 지표에는 히스토그램을 쓸 수 없습니다",
                       }
                     : {
                         value: chart.value,
@@ -1509,11 +1499,7 @@ function HistogramBinsField({
   control: Control<WidgetFormValues>;
 }) {
   return (
-    <FormField
-      control={control}
-      name="chart.bins"
-      label="Number of Bins (1-100)"
-    >
+    <FormField control={control} name="chart.bins" label="구간 수(1-100)">
       {(field) => (
         <Input
           id={field.id}
@@ -1530,7 +1516,7 @@ function HistogramBinsField({
               field.onChange(value);
             }
           }}
-          placeholder="Enter number of bins (1-100)"
+          placeholder="구간 수를 넣으세요(1-100)"
         />
       )}
     </FormField>
@@ -1542,7 +1528,7 @@ function RowLimitField({ control }: { control: Control<WidgetFormValues> }) {
     <FormField
       control={control}
       name="chart.rowLimit"
-      label="Breakdown Row Limit (0-1000)"
+      label="나눈 줄의 최대 수(0-1000)"
     >
       {(field) => (
         <Input
@@ -1560,7 +1546,7 @@ function RowLimitField({ control }: { control: Control<WidgetFormValues> }) {
               field.onChange(value);
             }
           }}
-          placeholder="Enter breakdown row limit (0-1000)"
+          placeholder="줄의 최대 수를 넣으세요(0-1000)"
         />
       )}
     </FormField>
@@ -1799,8 +1785,8 @@ export function useWidgetFormState({
       return {
         valid: false as const,
         reason:
-          `Unsupported legacy filter column(s): ${unsupportedFilterColumns}. ` +
-          "Remove them or switch to a compatible view before saving this widget.",
+          `지원하지 않는 옛 필터가 있습니다: ${unsupportedFilterColumns}. ` +
+          "저장하기 전에 빼거나, 이 필터를 쓸 수 있는 보기로 바꾸세요.",
       };
     }
     return validateQuery(query, viewVersion);

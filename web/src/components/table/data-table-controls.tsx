@@ -792,7 +792,7 @@ export function DataTableControls({
           query hides like the rest. */}
       {facetSearchQuery !== "" && visibleFilters.length === 0 && (
         <p className="text-muted-foreground px-3 pt-6 text-center text-xs break-words">
-          {`No filters match "${facetSearchQuery}"`}
+          {`"${facetSearchQuery}"에 맞는 필터가 없습니다`}
         </p>
       )}
 
@@ -809,7 +809,7 @@ export function DataTableControls({
         >
           {visibleFilters.length === 0 && (
             <p className="text-muted-foreground pb-2 text-xs">
-              No active filters.
+              걸린 필터가 없습니다.
             </p>
           )}
           {/* Popover + command list, not a DropdownMenu: the catalog runs to
@@ -829,7 +829,7 @@ export function DataTableControls({
                 disabled={addableFilters.length === 0}
               >
                 <Plus size="base" color="default" __rawClassName="mr-1.5" />
-                Add filter
+                필터 추가
               </Button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-56 p-0">
@@ -846,7 +846,8 @@ export function DataTableControls({
                 <InputCommandList className="max-h-72">
                   {rankedAddableFilters.length === 0 ? (
                     <p className="text-muted-foreground px-2 py-6 text-center text-xs">
-                      No filters match &quot;{addFilterSearch.trim()}&quot;
+                      &quot;{addFilterSearch.trim()}&quot;에 맞는 필터가
+                      없습니다
                     </p>
                   ) : (
                     <InputCommandGroup>
@@ -923,9 +924,7 @@ export function DataTableControls({
                   setOpen(true);
                   emitSidebarToggled(true, "rail_badge");
                 }}
-                aria-label={`Show ${activeFilterCount} active ${
-                  activeFilterCount === 1 ? "filter" : "filters"
-                }`}
+                aria-label={`걸린 필터 ${activeFilterCount}개 보기`}
                 className="mt-2 cursor-pointer"
               >
                 <Badge
@@ -936,16 +935,13 @@ export function DataTableControls({
               </button>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-64 text-xs">
-              <p className="font-bold">
-                {activeFilterCount} active{" "}
-                {activeFilterCount === 1 ? "filter" : "filters"}
-              </p>
+              <p className="font-bold">걸린 필터 {activeFilterCount}개</p>
               {queryFilter.filters
                 .filter((filter) => filter.isActive)
                 .slice(0, 6)
                 .map((filter) => {
                   const line = `${filter.label}: ${
-                    getFacetSummary(filter) ?? "filtered"
+                    getFacetSummary(filter) ?? "필터 걸림"
                   }`;
                   return (
                     <p key={filter.column} className="truncate" title={line}>
@@ -953,7 +949,7 @@ export function DataTableControls({
                     </p>
                   );
                 })}
-              {activeFilterCount > 6 && <p>+{activeFilterCount - 6} more</p>}
+              {activeFilterCount > 6 && <p>외 {activeFilterCount - 6}개</p>}
             </TooltipContent>
           </Tooltip>
         )}
@@ -1037,7 +1033,7 @@ export function DataTableControls({
                       </Button>
                     </PopoverTrigger>
                   </TooltipTrigger>
-                  <TooltipContent>Filter with AI</TooltipContent>
+                  <TooltipContent>AI로 필터 걸기</TooltipContent>
                 </Tooltip>
                 <PopoverContent align="center" className="w-[400px]">
                   <DataTableAIFilters
@@ -1821,8 +1817,8 @@ function CategoricalSelectContent({
                 </TooltipTrigger>
                 {operator === undefined && (
                   <TooltipContent className="max-w-64 text-xs">
-                    Nothing to exclude yet — uncheck a value to exclude it, or
-                    select values first.
+                    아직 뺄 것이 없습니다. 값의 체크를 풀어 빼거나, 값을 먼저
+                    고르세요.
                   </TooltipContent>
                 )}
               </Tooltip>
@@ -1853,35 +1849,33 @@ function CategoricalSelectContent({
         <div className="text-muted-foreground px-2 py-1 text-xs">
           {filterKey === "sessionId" && (
             <span>
-              Sessions group {tableName} together, which is useful for tracing
-              multi-step workflows.{" "}
+              Session은 {tableName} 자료를 하나로 묶습니다. 여러 단계로 된 일을
+              살펴볼 때 씁니다.{" "}
               <a
                 href="https://langfuse.com/docs/observability/features/sessions"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground underline"
               >
-                See docs
-              </a>{" "}
-              to learn how to add sessions to your {tableName}.
+                Session을 추가하는 방법 보기
+              </a>
             </span>
           )}
           {filterKey === "name" && (
-            <span>No {tableName} names found in the given time range.</span>
+            <span>이 기간에는 {tableName} 이름이 없습니다.</span>
           )}
           {filterKey === "tags" && (
             <span>
-              Tags let you filter {tableName} according to custom categories
-              (e.g. feature flags).{" "}
+              태그를 쓰면 직접 정한 분류(예: 기능 표시)로 {tableName} 자료를
+              거를 수 있습니다.{" "}
               <a
                 href="https://langfuse.com/docs/observability/features/tags"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground underline"
               >
-                See docs
-              </a>{" "}
-              to learn how to add tags to your {tableName}.
+                태그를 추가하는 방법 보기
+              </a>
             </span>
           )}
           {!["sessionId", "name", "tags"].includes(filterKey) &&
@@ -1963,9 +1957,8 @@ function CategoricalSelectContent({
                 rel="noopener noreferrer"
                 className="hover:text-foreground underline"
               >
-                See docs
-              </a>{" "}
-              on how to add environments to your {tableName}.
+                환경을 추가하는 방법 보기
+              </a>
             </div>
           ) : null}
         </>
@@ -2085,7 +2078,7 @@ function NumericFacet({
     >
       <div className="px-3 py-2">
         {loading && (
-          <div className="text-muted-foreground text-sm">Loading...</div>
+          <div className="text-muted-foreground text-sm">불러오는 중…</div>
         )}
         {!loading && value === null && (
           <div className="ph-no-capture flex flex-col gap-1">
@@ -2101,7 +2094,7 @@ function NumericFacet({
                 <Button
                   size="sm"
                   variant="ghost"
-                  aria-label={`Remove ${label} ${condition.operator} ${condition.value}`}
+                  aria-label={`${label} ${condition.operator} ${condition.value} 빼기`}
                   onClick={() => onRemoveCondition(index)}
                   className="text-muted-foreground hover:text-foreground h-5 w-5 shrink-0 p-0"
                 >
@@ -2119,7 +2112,7 @@ function NumericFacet({
                   htmlFor={`min-${filterKey}`}
                   className="text-muted-foreground text-xs"
                 >
-                  Min.
+                  최소
                 </Label>
                 <div className="flex items-center gap-1">
                   <Input
@@ -2144,7 +2137,7 @@ function NumericFacet({
                   htmlFor={`max-${filterKey}`}
                   className="text-muted-foreground text-xs"
                 >
-                  Max.
+                  최대
                 </Label>
                 <div className="flex items-center gap-1">
                   <Input
@@ -2246,7 +2239,7 @@ function StringFacet({
     >
       <div className="px-3">
         {loading ? (
-          <div className="text-muted-foreground text-sm">Loading...</div>
+          <div className="text-muted-foreground text-sm">불러오는 중…</div>
         ) : (
           <Input
             type="text"
@@ -2295,7 +2288,7 @@ function KeyValueFacet({
     >
       {loading ? (
         <div className="text-muted-foreground px-3 py-2 text-sm">
-          Loading...
+          불러오는 중…
         </div>
       ) : (
         <KeyValueFilterBuilder
@@ -2344,7 +2337,7 @@ function NumericKeyValueFacet({
     >
       {loading ? (
         <div className="text-muted-foreground px-3 py-2 text-sm">
-          Loading...
+          불러오는 중…
         </div>
       ) : (
         <KeyValueFilterBuilder
@@ -2392,7 +2385,7 @@ function BooleanKeyValueFacet({
     >
       {loading ? (
         <div className="text-muted-foreground px-3 py-2 text-sm">
-          Loading...
+          불러오는 중…
         </div>
       ) : (
         <KeyValueFilterBuilder
@@ -2442,7 +2435,7 @@ function StringKeyValueFacet({
     >
       {loading ? (
         <div className="text-muted-foreground px-3 py-2 text-sm">
-          Loading...
+          불러오는 중…
         </div>
       ) : (
         <KeyValueFilterBuilder
@@ -2522,10 +2515,10 @@ function TextFilterSection({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="contains" className="text-xs">
-              contains
+              들어 있음
             </SelectItem>
             <SelectItem value="does not contain" className="text-xs">
-              does not contain
+              들어 있지 않음
             </SelectItem>
           </SelectContent>
         </Select>
@@ -2552,7 +2545,7 @@ function TextFilterSection({
           disabled={inputValue.length === 0}
           className="h-7 shrink-0 px-2 text-xs"
         >
-          Add
+          추가
         </Button>
       </div>
 
@@ -2565,7 +2558,7 @@ function TextFilterSection({
               className="group/textfilter border-border/40 bg-muted/30 flex items-center gap-2 rounded border px-2 py-1 text-xs"
             >
               <span className="text-muted-foreground shrink-0 text-[11px] font-bold">
-                {f.operator === "contains" ? "contains" : "does not contain"}
+                {f.operator === "contains" ? "들어 있음" : "들어 있지 않음"}
               </span>
               <span
                 className="min-w-0 flex-1 truncate font-bold"
@@ -2620,8 +2613,8 @@ function FilterValueCheckbox({
   const labelText = checked && totalSelected === 1 ? "모두" : "이것만";
 
   // Display placeholder for empty strings to ensure clickable area
-  const displayLabel = label === "" ? "(empty)" : label;
-  const displayTitle = title ?? (label === "" ? "(empty)" : label);
+  const displayLabel = label === "" ? "(비어 있음)" : label;
+  const displayTitle = title ?? (label === "" ? "(비어 있음)" : label);
 
   return (
     <div

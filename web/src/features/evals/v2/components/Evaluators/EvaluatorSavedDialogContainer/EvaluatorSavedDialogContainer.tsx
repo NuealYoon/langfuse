@@ -272,9 +272,9 @@ export function EvaluatorSavedDialogContainer({
                   sampling,
                 },
               ],
-              title: "Review evaluator cost",
+              title: "평가자 비용 확인",
               description: "",
-              confirmLabel: "Continue",
+              confirmLabel: "계속",
               onConfirm: async () => undefined,
             },
             {
@@ -480,11 +480,11 @@ export function EvaluatorSavedDialogContainer({
               className="truncate"
               title={
                 selectedRule?.name ??
-                (selectedRuleId === null ? "New rule" : "Select a rule")
+                (selectedRuleId === null ? "새 규칙" : "규칙 고르기")
               }
             >
               {selectedRule?.name ??
-                (selectedRuleId === null ? "New rule" : "Select a rule")}
+                (selectedRuleId === null ? "새 규칙" : "규칙 고르기")}
             </span>
             <DropdownIndicator />
           </Button>
@@ -511,7 +511,7 @@ export function EvaluatorSavedDialogContainer({
             />
             {selectedRule.assignments.length > 0 ? (
               <p className="text-muted-foreground text-sm">
-                Already attached to:{" "}
+                이미 붙은 평가자:{" "}
                 {selectedRule.assignments
                   .map(({ evaluator }) => evaluator.name)
                   .join(", ")}
@@ -520,7 +520,7 @@ export function EvaluatorSavedDialogContainer({
           </>
         ) : selectedRuleId === null ? (
           <p className="text-muted-foreground text-sm">
-            Continue to the rule editor to create a rule for this evaluator.
+            규칙 편집 화면으로 가서 이 평가자의 규칙을 만드세요.
           </p>
         ) : null}
       </div>
@@ -593,9 +593,9 @@ export function EvaluatorSavedDialogContainer({
     />
   ) : evaluator.type !== EvalTemplateType.CODE ? (
     <div className="space-y-2">
-      <h3 className="text-sm font-bold">Cost estimate</h3>
+      <h3 className="text-sm font-bold">예상 비용</h3>
       <p className="text-muted-foreground text-sm">
-        Costs will be estimated in the rule editor.
+        비용은 규칙 편집 화면에서 계산합니다.
       </p>
     </div>
   ) : null;
@@ -623,10 +623,10 @@ export function EvaluatorSavedDialogContainer({
         }
         primaryActionLabel={
           mode === "test-filters"
-            ? "Execute"
+            ? "실행"
             : selectedRule
-              ? "Execute"
-              : "Open rule editor"
+              ? "실행"
+              : "규칙 편집 화면 열기"
         }
         onModeChange={handleModeChange}
         onOpenAutoFocus={requestInitialEstimate}

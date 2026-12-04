@@ -40,27 +40,27 @@ export interface MetricDef {
 export const METRICS: MetricDef[] = [
   {
     key: "count",
-    label: "Count",
+    label: "개수",
     measure: "count",
     aggregations: METRIC_AGGREGATIONS.count,
   },
   {
     key: "latency",
-    label: "Latency",
+    label: "걸린 시간",
     measure: "latency",
     unit: "milliseconds",
     aggregations: METRIC_AGGREGATIONS.latency,
   },
   {
     key: "totalCost",
-    label: "Cost",
+    label: "비용",
     measure: "totalCost",
     unit: "USD",
     aggregations: METRIC_AGGREGATIONS.totalCost,
   },
   {
     key: "totalTokens",
-    label: "Tokens",
+    label: "Token",
     measure: "totalTokens",
     aggregations: METRIC_AGGREGATIONS.totalTokens,
   },
@@ -74,21 +74,21 @@ export interface DimensionDef {
 }
 
 export const DIMENSIONS: DimensionDef[] = [
-  { key: "none", label: "Total (no breakdown)", field: null },
-  { key: "model", label: "Model", field: "providedModelName" },
-  { key: "name", label: "Name", field: "name" },
-  { key: "level", label: "Status", field: "level" },
-  { key: "type", label: "Type", field: "type" },
-  { key: "environment", label: "Environment", field: "environment" },
+  { key: "none", label: "전체(나누지 않음)", field: null },
+  { key: "model", label: "모델", field: "providedModelName" },
+  { key: "name", label: "이름", field: "name" },
+  { key: "level", label: "상태", field: "level" },
+  { key: "type", label: "종류", field: "type" },
+  { key: "environment", label: "환경", field: "environment" },
 ];
 
 export const AGGREGATION_LABELS: Record<AggregationFn, string> = {
-  count: "Count",
-  sum: "Sum",
-  avg: "Average",
-  min: "Min",
-  max: "Max",
-  p50: "Median (p50)",
+  count: "개수",
+  sum: "합",
+  avg: "평균",
+  min: "최소",
+  max: "최대",
+  p50: "중앙값(p50)",
   p95: "p95",
   p99: "p99",
 };
@@ -115,24 +115,24 @@ export const CHART_TYPES: ChartTypeOption[] = [
   },
   {
     value: "AREA_TIME_SERIES",
-    label: "Area",
+    label: "영역",
     icon: AreaChart,
     isTimeSeries: true,
   },
   {
     value: "BAR_TIME_SERIES",
-    label: "Bars",
+    label: "막대",
     icon: BarChart3,
     isTimeSeries: true,
   },
   {
     value: "HORIZONTAL_BAR",
-    label: "Ranked",
+    label: "순위",
     icon: BarChartHorizontal,
     isTimeSeries: false,
   },
-  { value: "PIE", label: "Pie", icon: PieChart, isTimeSeries: false },
-  { value: "NUMBER", label: "Number", icon: Hash, isTimeSeries: false },
+  { value: "PIE", label: "원", icon: PieChart, isTimeSeries: false },
+  { value: "NUMBER", label: "숫자", icon: Hash, isTimeSeries: false },
 ];
 
 export const getMetric = (key: MetricKey): MetricDef =>
@@ -149,6 +149,11 @@ export const isTimeSeriesChartType = (
 ): boolean => getChartType(value).isTimeSeries;
 
 export const GRANULARITIES: TimeGranularity[] = ["minute", "hour", "day"];
+export const GRANULARITY_LABELS: Record<TimeGranularity, string> = {
+  minute: "분",
+  hour: "시간",
+  day: "일",
+};
 
 /**
  * Coerces a config to a valid, internally-consistent spec. Clamps every field
@@ -196,14 +201,14 @@ export const describeConfig = (config: ChartViewConfig): string => {
   const metric = getMetric(config.metric);
   const metricPart =
     config.metric === "count"
-      ? "Count of events"
-      : `${AGGREGATION_LABELS[config.aggregation]} ${metric.label.toLowerCase()}`;
+      ? "개수"
+      : `${metric.label} ${AGGREGATION_LABELS[config.aggregation]}`;
   // A big number is a single total — it ignores any breakdown, so don't claim
   // one in the subtitle.
   const byPart =
     config.breakdown === "none" || config.chartType === "NUMBER"
       ? ""
-      : ` by ${getDimension(config.breakdown).label.toLowerCase()}`;
-  const timePart = isTimeSeriesChartType(config.chartType) ? " over time" : "";
-  return `${metricPart}${byPart}${timePart}`;
+      : `${getDimension(config.breakdown).label}별 `;
+  const timePart = isTimeSeriesChartType(config.chartType) ? "시간별 " : "";
+  return `${timePart}${byPart}${metricPart}`;
 };

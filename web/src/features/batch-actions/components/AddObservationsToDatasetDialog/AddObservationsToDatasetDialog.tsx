@@ -97,7 +97,7 @@ export function AddObservationsToDatasetDialog(
   const mutation = api.batchAction.addToDataset.create.useMutation({
     onError: (error) =>
       showErrorToast(
-        "Failed to schedule action",
+        "작업을 예약하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "dataset.add_observations"),
       ),
@@ -118,13 +118,13 @@ export function AddObservationsToDatasetDialog(
         <DialogHeader>
           <DialogTitle>
             {screen === "create"
-              ? "Create dataset"
-              : `Add ${count} observation${count === 1 ? "" : "s"} to dataset`}
+              ? "데이터셋 새로 만들기"
+              : `데이터셋에 Observation ${count}개 추가`}
           </DialogTitle>
           <DialogDescription>
             {screen === "create"
-              ? "Create a dataset, then review the values to add."
-              : "Choose a dataset and review how each observation becomes a dataset item."}
+              ? "데이터셋을 만든 다음 넣을 값을 살펴보세요."
+              : "데이터셋을 고르고, Observation이 데이터셋 문항으로 어떻게 바뀌는지 살펴보세요."}
           </DialogDescription>
         </DialogHeader>
         {submission.status === "scheduled" && (

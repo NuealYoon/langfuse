@@ -198,7 +198,7 @@ describe("customerDataWarningText", () => {
         projectName: "Production",
       }),
     ).toBe(
-      "You are viewing a customer project (Acme / Production). Treat all data as confidential.",
+      "고객 프로젝트(Acme / Production)를 보고 있습니다. 모든 데이터를 비밀로 다루세요.",
     );
   });
 
@@ -208,8 +208,6 @@ describe("customerDataWarningText", () => {
         scope: "organization",
         organizationName: "Acme",
       }),
-    ).toBe(
-      "You are viewing a customer organization (Acme). Treat all data as confidential.",
-    );
+    ).toBe("고객 조직(Acme)을 보고 있습니다. 모든 데이터를 비밀로 다루세요.");
   });
 });

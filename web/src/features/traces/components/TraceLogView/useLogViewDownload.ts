@@ -56,7 +56,7 @@ export function useLogViewDownload({
           copyTextToClipboard(stringify(data, undefined, 2));
           showSuccessToast({
             operation: "trace_log.copy",
-            title: "Copied to clipboard (cache only)",
+            title: "복사했습니다(불러온 것만)",
             description: "",
           });
         } finally {
@@ -71,7 +71,7 @@ export function useLogViewDownload({
         if (failedObservationIds.length > 0) {
           showToast({
             type: "WARNING",
-            title: `Copied to clipboard. ${failedObservationIds.length} observation${failedObservationIds.length === 1 ? "" : "s"} failed to load and ${failedObservationIds.length === 1 ? "is" : "are"} missing I/O data.`,
+            title: `복사했습니다. Observation ${failedObservationIds.length}개는 불러오지 못해 입력 · 출력이 빠졌습니다.`,
             analytics: {
               operation: "trace_log.copy",
               errorOrigin: "backend",
@@ -81,7 +81,7 @@ export function useLogViewDownload({
         } else {
           showSuccessToast({
             operation: "trace_log.copy",
-            title: "Copied to clipboard",
+            title: "복사했습니다",
             description: "",
           });
         }
@@ -94,7 +94,7 @@ export function useLogViewDownload({
           if (failedObservationIds.length > 0) {
             showToast({
               type: "WARNING",
-              title: `Copied to clipboard. ${failedObservationIds.length} observation${failedObservationIds.length === 1 ? "" : "s"} failed to load and ${failedObservationIds.length === 1 ? "is" : "are"} missing I/O data.`,
+              title: `복사했습니다. Observation ${failedObservationIds.length}개는 불러오지 못해 입력 · 출력이 빠졌습니다.`,
               analytics: {
                 operation: "trace_log.copy",
                 errorOrigin: "backend",
@@ -104,7 +104,7 @@ export function useLogViewDownload({
           } else {
             showSuccessToast({
               operation: "trace_log.copy",
-              title: "Copied to clipboard",
+              title: "복사했습니다",
               description: "",
             });
           }

@@ -51,12 +51,12 @@ function VariableMappingCardShell({
   const bodyVisible = isExpanded || isEditing;
   const triggerTitle = (() => {
     if (isEditing) {
-      return "Finish editing before collapsing this mapping";
+      return "고치기를 끝낸 뒤 접을 수 있습니다";
     }
     if (bodyVisible) {
-      return `Collapse {{${variable}}} mapping`;
+      return `{{${variable}}} 연결 접기`;
     }
-    return `Expand {{${variable}}} mapping`;
+    return `{{${variable}}} 연결 펼치기`;
   })();
 
   return (
@@ -92,7 +92,7 @@ function VariableMappingCardShell({
               type="button"
               variant="ghost"
               size="icon-xs"
-              title={`Rename ${variable}`}
+              title={`${variable} 이름 바꾸기`}
               onClick={() => rename.onRenamingChange(true)}
             >
               <TextCursorInput size="sm" color="default" />
@@ -102,11 +102,7 @@ function VariableMappingCardShell({
             type="button"
             variant="ghost"
             size="icon-xs"
-            title={
-              isEditing
-                ? "Cancel — keep the current mapping"
-                : "Change the mapping"
-            }
+            title={isEditing ? "취소 (지금 연결 유지)" : "연결 바꾸기"}
             aria-expanded={isEditing}
             disabled={isRenaming}
             onClick={() => onEditingChange(!isEditing)}
@@ -125,8 +121,8 @@ function VariableMappingCardShell({
               className="hover:text-destructive"
               title={
                 variableDisplay === "stateKey"
-                  ? `Remove ${variable} from the state`
-                  : `Remove {{${variable}}} from the prompt`
+                  ? `모델에 보내는 자료에서 ${variable} 빼기`
+                  : `Prompt에서 {{${variable}}} 빼기`
               }
               onClick={onDelete}
             >

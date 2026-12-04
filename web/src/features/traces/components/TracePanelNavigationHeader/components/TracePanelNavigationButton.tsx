@@ -26,7 +26,7 @@ export function TracePanelNavigationButton({
       }}
       variant="ghost"
       size="icon"
-      title={isPanelCollapsed ? "Expand panel" : "Collapse panel"}
+      title={isPanelCollapsed ? "칸 펼치기" : "칸 접기"}
       className="h-7 w-7 shrink-0"
     >
       {isPanelCollapsed ? (

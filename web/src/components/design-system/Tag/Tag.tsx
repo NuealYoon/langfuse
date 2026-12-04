@@ -85,7 +85,7 @@ export function Tag({
         <button
           type="button"
           disabled={remove.disabled}
-          aria-label={`Remove ${text}`}
+          aria-label={`${text} 빼기`}
           className="text-foreground-tertiary hover:text-foreground -mr-0.5 flex shrink-0 items-center rounded-sm disabled:cursor-not-allowed"
           onClick={handleRemoveClick}
         >

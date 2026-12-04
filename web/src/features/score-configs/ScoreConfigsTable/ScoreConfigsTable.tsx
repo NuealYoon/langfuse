@@ -95,19 +95,19 @@ export function ScoreConfigsTable({
     () => [
       createTextTableColumn<ScoreConfigTableRow>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
         enableHiding: true,
       }),
       createBadgeTableColumn<ScoreConfigTableRow>({
         accessorKey: "dataType",
-        header: "Data Type",
+        header: "자료 종류",
         size: 80,
         enableHiding: true,
       }),
       createIOTableColumn<ScoreConfigTableRow, Prisma.JsonValue>({
         id: "range",
         accessorFn: getConfigRange,
-        header: "Range",
+        header: "범위",
         enableHiding: true,
         size: 300,
         getCell: (value) => value || undefined,
@@ -115,20 +115,20 @@ export function ScoreConfigsTable({
       }),
       createIOTableColumn<ScoreConfigTableRow>({
         accessorKey: "description",
-        header: "Description",
+        header: "설명",
         enableHiding: true,
         getCell: (value) => value || undefined,
         singleLine: true,
       }),
       createIdTableColumn<ScoreConfigTableRow>({
         accessorKey: "id",
-        header: "Config ID",
+        header: "설정 ID",
         enableHiding: true,
         defaultHidden: true,
       }),
       createDateTableColumn<ScoreConfigTableRow>({
         accessorKey: "createdAt",
-        header: "Created At",
+        header: "만든 때",
         enableHiding: true,
         defaultHidden: true,
       }),
@@ -138,7 +138,7 @@ export function ScoreConfigsTable({
         header: "",
         size: 80,
         getButton: ({ row }) => ({
-          text: "Edit",
+          text: "고치기",
           disabled: !!editAction.disabled,
           disabledReason: editAction.disabled?.reason,
           onClick: () => editAction.openDialog(row.original),
@@ -146,8 +146,8 @@ export function ScoreConfigsTable({
       }),
       createBadgeTableColumn<ScoreConfigTableRow>({
         id: "status",
-        accessorFn: (config) => (config.isArchived ? "Archived" : "Active"),
-        header: "Status",
+        accessorFn: (config) => (config.isArchived ? "보관함" : "쓰는 중"),
+        header: "상태",
         size: 80,
         enableHiding: true,
       }),
@@ -162,7 +162,7 @@ export function ScoreConfigsTable({
       {
         id: "archive",
         type: "item",
-        title: config.isArchived ? "Restore" : "Archive",
+        title: config.isArchived ? "되살리기" : "보관",
         icon: Archive,
         variant: config.isArchived ? undefined : "destructive",
         disabled: archiveAction.disabled,
@@ -176,7 +176,7 @@ export function ScoreConfigsTable({
     [
       {
         id: "add-score-config",
-        label: "Add new score config",
+        label: "점수 설정 새로 만들기",
         variant: "secondary",
         icon: <PlusIcon size="base" aria-hidden="true" />,
         disabled: createAction.disabled !== undefined,

@@ -143,7 +143,7 @@ export function SearchComposer({
   return (
     <QueryInput
       inputId={inputId}
-      label="Search"
+      label="찾기"
       size={size}
       value={draft}
       diagnostics={showDiagnostics ? diagnostics : []}
@@ -152,8 +152,8 @@ export function SearchComposer({
       action={
         onActivateAi
           ? {
-              label: "Ask AI",
-              title: "Ask AI to build or refine filters",
+              label: "AI에게 묻기",
+              title: "AI로 필터를 만들거나 다듬기",
               onClick: onActivateAi,
             }
           : undefined

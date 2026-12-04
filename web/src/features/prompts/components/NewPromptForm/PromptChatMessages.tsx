@@ -161,7 +161,7 @@ export const PromptChatMessages: React.FC<PromptChatMessagesProps> = ({
                 onClick={() => setIsDialogOpen(true)}
               >
                 <PlusIcon size="base" color="default" />
-                <span className="text-xs">Add prompt reference</span>
+                <span className="text-xs">Prompt 참조 추가</span>
               </Button>
 
               {projectId && (

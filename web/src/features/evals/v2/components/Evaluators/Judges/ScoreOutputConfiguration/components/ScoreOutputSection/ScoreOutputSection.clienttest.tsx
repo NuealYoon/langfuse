@@ -24,7 +24,7 @@ describe("ScoreOutputSection", () => {
     );
 
     expect(
-      screen.getAllByLabelText("Warning: Category names cannot be empty."),
+      screen.getAllByLabelText("주의: 분류 이름을 입력하세요."),
     ).toHaveLength(2);
   });
 });

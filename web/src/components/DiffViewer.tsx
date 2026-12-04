@@ -93,8 +93,8 @@ const calculateSegmentDiff = (oldString: string, newString: string) => {
 const DiffViewer: React.FC<DiffViewerProps> = ({
   oldString,
   newString,
-  oldLabel = "Original Version",
-  newLabel = "New Version",
+  oldLabel = "원래 버전",
+  newLabel = "새 버전",
   oldSubLabel,
   newSubLabel,
   className,
@@ -193,7 +193,9 @@ const DiffViewer: React.FC<DiffViewerProps> = ({
   };
 
   if (oldString === newString) {
-    return <div className="text-muted-foreground text-sm">No changes</div>;
+    return (
+      <div className="text-muted-foreground text-sm">바뀐 것이 없습니다</div>
+    );
   }
 
   return (

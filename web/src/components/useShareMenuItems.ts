@@ -33,9 +33,9 @@ export function useShareMenuItems({
 
   let disabled: { reason: string } | undefined;
   if (!publish.hasAccess) {
-    disabled = { reason: `You don't have permission to share this ${kind}.` };
+    disabled = { reason: `공유할 권한이 없습니다(${label}).` };
   } else if (publish.isPending) {
-    disabled = { reason: "Updating sharing status." };
+    disabled = { reason: "공유 상태를 바꾸는 중입니다." };
   }
 
   const toggle = (nextPublic: boolean) => {
@@ -47,9 +47,9 @@ export function useShareMenuItems({
         if (!nextPublic) return;
         showSuccessToast({
           operation: "sharing.enable",
-          title: `${label} shared publicly`,
+          title: `${label} 공개함`,
           description:
-            "Anyone with the link can view it. Link copied to clipboard.",
+            "링크가 있으면 누구나 볼 수 있습니다. 링크를 복사했습니다.",
         });
       })
       .catch(() => undefined);
@@ -60,7 +60,7 @@ export function useShareMenuItems({
       {
         type: "item",
         id: "copy-share-link",
-        title: "Copy share link",
+        title: "공유 링크 복사",
         icon: Link,
         onClick: () => {
           copyTextToClipboard(getShareUrl(shareUrl));
@@ -69,7 +69,7 @@ export function useShareMenuItems({
       {
         type: "item",
         id: "unshare",
-        title: "Unshare",
+        title: "공유 그만두기",
         icon: Globe,
         disabled,
         onClick: () => toggle(false),
@@ -81,7 +81,7 @@ export function useShareMenuItems({
     {
       type: "item",
       id: "share",
-      title: "Make Public",
+      title: "공개하기",
       icon: Share2,
       disabled,
       onClick: () => toggle(true),

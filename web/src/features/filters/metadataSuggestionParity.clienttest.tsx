@@ -84,9 +84,9 @@ describe("metadata suggestions in the filter sidebar", () => {
 
   it("offers observed keys with their type hint, then the key's values", () => {
     render(<MetadataFacetHarness />);
-    fireEvent.click(screen.getByText("Add condition"));
+    fireEvent.click(screen.getByText("조건 추가"));
 
-    const key = screen.getByPlaceholderText("Key");
+    const key = screen.getByPlaceholderText("키");
     fireEvent.focus(key);
     // Sorted by the projection, each with its observed JSON type as the hint.
     expect(screen.getByText("region")).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe("metadata suggestions in the filter sidebar", () => {
     fireEvent.mouseDown(screen.getByText("region"));
     expect(key).toHaveValue("region");
 
-    const value = screen.getByPlaceholderText("Value");
+    const value = screen.getByPlaceholderText("값");
     fireEvent.focus(value);
     fireEvent.mouseDown(screen.getByText("eu"));
     expect(value).toHaveValue("eu");
@@ -109,8 +109,8 @@ describe("metadata suggestions in the filter sidebar", () => {
         onChange={() => {}}
       />,
     );
-    fireEvent.click(screen.getByText("Add condition"));
-    const key = screen.getByPlaceholderText("Key");
+    fireEvent.click(screen.getByText("조건 추가"));
+    const key = screen.getByPlaceholderText("키");
     fireEvent.focus(key);
     fireEvent.change(key, { target: { value: "reg" } });
 
@@ -123,9 +123,9 @@ describe("metadata suggestions in the filter sidebar", () => {
 
   it("never offers what is already typed, and picks with the keyboard", () => {
     render(<MetadataFacetHarness />);
-    fireEvent.click(screen.getByText("Add condition"));
+    fireEvent.click(screen.getByText("조건 추가"));
 
-    const key = screen.getByPlaceholderText("Key");
+    const key = screen.getByPlaceholderText("키");
     fireEvent.focus(key);
     // A fully typed key is not re-offered — the list would cover the field with
     // a row that changes nothing.
@@ -163,11 +163,11 @@ describe("metadata suggestions in the filter sidebar", () => {
 
   it("still accepts a key and value the observed map has never seen", () => {
     render(<MetadataFacetHarness />);
-    fireEvent.click(screen.getByText("Add condition"));
+    fireEvent.click(screen.getByText("조건 추가"));
 
-    const key = screen.getByPlaceholderText("Key");
+    const key = screen.getByPlaceholderText("키");
     fireEvent.change(key, { target: { value: "never-observed" } });
-    const value = screen.getByPlaceholderText("Value");
+    const value = screen.getByPlaceholderText("값");
     fireEvent.change(value, { target: { value: "also-new" } });
 
     expect(key).toHaveValue("never-observed");

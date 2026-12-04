@@ -29,8 +29,8 @@ export function RuleFilterStep({
   return (
     <Stepper
       number={1}
-      title="Configure rule scope"
-      description="Set filters and a sampling rate to control which incoming observations are evaluated."
+      title="규칙 범위 정하기"
+      description="들어오는 Observation 중 평가할 것을 필터와 표본 비율로 정하세요."
     >
       <RuleSampleObservationSelector
         projectId={projectId}

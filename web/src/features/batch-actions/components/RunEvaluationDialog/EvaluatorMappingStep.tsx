@@ -55,7 +55,7 @@ export function EvaluatorMappingStep({
         estimatingEvaluatorIds={[]}
         footerTrailing={
           <p className="text-muted-foreground max-w-64 text-right text-xs">
-            Cost estimate unavailable for experiment-scoped evaluations
+            평가 실행을 대상으로 한 평가는 비용을 어림할 수 없습니다
           </p>
         }
         costError={false}
@@ -124,21 +124,21 @@ function EvaluatorMappingStepWithCosts({
               <p className="font-mono leading-none font-bold whitespace-nowrap tabular-nums">
                 ≈ {usdFormatter(totalCostUsd, 2, 2)}
               </p>
-              <InfoTooltip label="About total estimated LLM costs">
-                Sum of the available LLM cost estimates for this run.
+              <InfoTooltip label="예상 LLM 비용 합계에 대해">
+                이번 실행에서 어림할 수 있는 LLM 비용을 더한 값입니다.
               </InfoTooltip>
             </div>
             <p className="text-muted-foreground text-xs whitespace-nowrap">
-              estimated LLM costs for this run
+              이번 실행의 예상 LLM 비용
             </p>
           </div>
         ) : costEstimate.status === "estimating" ? (
           <Skeleton className="ml-auto h-5 w-28" />
         ) : (
           <div>
-            <p className="font-mono font-bold">Unavailable</p>
+            <p className="font-mono font-bold">알 수 없음</p>
             <p className="text-muted-foreground text-xs whitespace-nowrap">
-              estimated LLM costs for this run
+              이번 실행의 예상 LLM 비용
             </p>
           </div>
         )}
@@ -194,11 +194,13 @@ function EvaluatorMappingEditor({
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="min-h-0 flex-1 overflow-y-auto">
         {isQueryLoading ? (
-          <p className="text-muted-foreground text-sm">Loading evaluators...</p>
+          <p className="text-muted-foreground text-sm">
+            평가자를 불러오는 중...
+          </p>
         ) : isQueryError ? (
           <Card>
             <CardContent className="text-destructive p-4 text-sm">
-              Failed to load evaluators: {queryErrorMessage}
+              평가자를 불러오지 못했습니다: {queryErrorMessage}
             </CardContent>
           </Card>
         ) : (
@@ -212,14 +214,14 @@ function EvaluatorMappingEditor({
               costEstimates={costEstimates}
               estimatingEvaluatorIds={estimatingEvaluatorIds}
               footerTrailing={footerTrailing}
-              emptyActionLabel="Select evaluator"
-              additionalActionLabel="Select another evaluator"
-              emptyDescription="Select an evaluator to score this selection."
-              sourceUnavailableMessage="No observation is available to validate JSON paths."
+              emptyActionLabel="평가자 고르기"
+              additionalActionLabel="다른 평가자 고르기"
+              emptyDescription="고른 것에 점수를 매길 평가자를 고르세요."
+              sourceUnavailableMessage="JSONPath를 검사할 Observation이 없습니다."
             />
             {costError ? (
               <p className="text-muted-foreground mt-2 text-xs">
-                Cost estimates are temporarily unavailable.
+                지금은 비용을 어림할 수 없습니다.
               </p>
             ) : null}
           </>

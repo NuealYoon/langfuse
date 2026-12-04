@@ -25,10 +25,10 @@ export function OpenAIQuestionInstructions({
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor={id} className="flex items-center gap-1.5">
-        Question
-        <InfoTooltip label="About questions">
-          Ask for one snap judgment. This text is sent as written. The model
-          reads the input object, so the question does not insert fields.
+        질문
+        <InfoTooltip label="질문 설명">
+          바로 판단할 수 있는 것 하나를 물으세요. 적은 글을 그대로 보냅니다.
+          모델이 입력 자료를 함께 읽으므로 질문에 항목을 넣지 않아도 됩니다.
         </InfoTooltip>
       </Label>
       <Textarea

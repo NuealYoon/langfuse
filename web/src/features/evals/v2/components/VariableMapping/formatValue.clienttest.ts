@@ -8,8 +8,8 @@ import {
 
 describe("variable mapping value previews", () => {
   it("uses a friendly label when no sample value is available", () => {
-    expect(previewOf(undefined)).toBe("No sample value available");
-    expect(typeBadge(undefined)).toBe("no value");
+    expect(previewOf(undefined)).toBe("표본 값이 없습니다");
+    expect(typeBadge(undefined)).toBe("값 없음");
   });
 
   it("bounds object rows and serialized subtree previews", () => {

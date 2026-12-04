@@ -35,9 +35,9 @@ export const DeleteModelButton = ({
 
   return (
     <ConfirmationDialogController
-      title="Delete model?"
-      text="This action permanently deletes this model definition."
-      confirmLabel="Delete model"
+      title="모델을 지울까요?"
+      text="이 모델 정의를 완전히 지웁니다."
+      confirmLabel="모델 지우기"
       variant="destructive"
       error={error}
       loading={mut.isPending}
@@ -57,7 +57,7 @@ export const DeleteModelButton = ({
       {({ openDialog }) => (
         <Button
           variant="outline"
-          title="Delete model"
+          title="모델 지우기"
           disabled={!hasAccess}
           className="border-light-red flex items-center"
           onClick={() => {
@@ -65,7 +65,7 @@ export const DeleteModelButton = ({
             openDialog();
           }}
         >
-          <span className="text-dark-red">Delete</span>
+          <span className="text-dark-red">지우기</span>
         </Button>
       )}
     </ConfirmationDialogController>

@@ -161,7 +161,7 @@ describe("classifyViewFiltersForTable", () => {
       "isRootObservation",
     ]);
     expect(applicable.at(-1)).toEqual(rootFilter);
-    expect(notApplicable.get("promptVersion")).toMatch(/numeric/i);
+    expect(notApplicable.get("promptVersion")).toMatch(/숫자/);
   });
 
   it.each([
@@ -216,8 +216,8 @@ describe("classifyViewFiltersForTable", () => {
       "release", // traceRelease -> release (rename)
       "version", // traceVersion -> version (rename)
     ]);
-    expect(notApplicable.get("name")).toMatch(/score name/i);
-    expect(notApplicable.get("source")).toMatch(/score source/i);
+    expect(notApplicable.get("name")).toMatch(/점수 이름/);
+    expect(notApplicable.get("source")).toMatch(/점수 출처/);
   });
 
   it("preserves filter type/operator/value and only rewrites the column", () => {

@@ -244,7 +244,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
     },
     onError: (e) => {
       showErrorToast(
-        "Failed to set the default Home dashboard",
+        "기본 홈 대시보드를 정하지 못했습니다",
         e.message,
         classifyTrpcToastError(e, "dashboard_home.update"),
       );
@@ -415,7 +415,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                 project &&
                 (hasSetupTracingAccess ? (
                   <Link href={setupTracingRoute(project.id)}>
-                    <Button>Configure Tracing</Button>
+                    <Button>Trace 기록 설정</Button>
                   </Link>
                 ) : (
                   <Button disabled>
@@ -425,7 +425,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                       __rawClassName="mr-2 -ml-0.5"
                       aria-hidden="true"
                     />
-                    Configure Tracing
+                    Trace 기록 설정
                   </Button>
                 ))}
             </>
@@ -434,7 +434,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
             <>
               <div className="flex flex-col gap-1">
                 <span className="text-muted-foreground px-2 text-xs">
-                  Dashboard
+                  대시보드
                 </span>
                 <div className="[&_[role=combobox]]:w-full [&_[role=combobox]]:max-w-none">
                   <HomeDashboardSelect
@@ -453,7 +453,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                     onClick={handleSetDefaultDashboard}
                     className="w-full justify-start font-normal"
                   >
-                    Set as project default
+                    프로젝트 기본으로 정하기
                   </Button>
                 )}
                 <Button
@@ -470,7 +470,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                     }}
                   >
                     <PencilIcon size="base" color="default" />
-                    Edit dashboard
+                    대시보드 고치기
                   </Link>
                 </Button>
                 {!isTracingCheckLoading &&
@@ -486,7 +486,7 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                         href={setupTracingRoute(project.id)}
                         onClick={() => closeMenu()}
                       >
-                        Configure tracing
+                        Trace 기록 설정
                       </Link>
                     </Button>
                   ) : (
@@ -496,17 +496,17 @@ function HomeDashboard({ readPath }: { readPath: ResolvedReadPath }) {
                       className="w-full justify-start gap-2 font-normal"
                     >
                       <LockIcon size="base" aria-hidden="true" />
-                      Configure tracing
+                      Trace 기록 설정
                     </Button>
                   ))}
               </div>
               <div className="grid grid-cols-2 gap-2 border-t pt-2">
                 <span className="text-muted-foreground col-span-2 px-2 text-xs">
-                  Data
+                  자료
                 </span>
                 <MultiSelect
                   title="환경"
-                  label="Environment"
+                  label="환경"
                   values={selectedEnvironments}
                   onValueChange={setSelectedEnvironmentsDebounced}
                   options={environmentOptions.map((env) => ({ value: env }))}

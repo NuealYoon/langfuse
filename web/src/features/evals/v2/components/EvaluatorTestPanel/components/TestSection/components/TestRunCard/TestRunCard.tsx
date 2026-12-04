@@ -36,8 +36,8 @@ export function TestRunCard({
       />
       <p className="text-muted-foreground text-sm">
         {selectedSampleLabel
-          ? `Sample: ${selectedSampleLabel}. Select a different row above to change it.`
-          : "Select an observation above to use it as the test sample."}
+          ? `표본: ${selectedSampleLabel}. 바꾸려면 위에서 다른 줄을 고르세요.`
+          : "시험 표본으로 쓸 Observation을 위에서 고르세요."}
       </p>
     </div>
   );

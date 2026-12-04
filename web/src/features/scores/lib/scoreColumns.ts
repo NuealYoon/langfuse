@@ -253,16 +253,16 @@ export const getScoreDataTypeExplanation = (
 ): string => {
   switch (dataType) {
     case "BOOLEAN":
-      return "Boolean score. Stored as true / false and summarised as the share of items that are true.";
+      return "참 · 거짓 점수입니다. true / false로 저장하고, true인 항목의 비율로 요약합니다.";
     case "CATEGORICAL":
       return "Categorical score. Its values have no order, so there is no average — the most frequent value stands for the group instead.";
     case "TEXT":
-      return "Text score. Free-form, so it is neither averaged nor ordered.";
+      return "글 점수입니다. 자유로운 글이라 평균도 순서도 없습니다.";
     case "CORRECTION":
-      return "Correction. A human-supplied replacement for a value rather than a measurement.";
+      return "고친 답입니다. 잰 값이 아니라 사람이 대신 넣은 값입니다.";
     case "NUMERIC":
     default:
-      return "Numeric score. Averaged across the items. A numeric score that only ever holds 0 or 1 is still numeric — it is not a boolean, and 1 does not mean true.";
+      return "숫자 점수입니다. 항목들의 평균을 냅니다. 0과 1만 있어도 숫자 점수이며, 1이 true를 뜻하지 않습니다.";
   }
 };
 

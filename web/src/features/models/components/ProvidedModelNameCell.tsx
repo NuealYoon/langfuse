@@ -56,7 +56,7 @@ export function ProvidedModelNameCell({
       {({ openDialog }) => (
         <button
           type="button"
-          title={`Add a model definition for "${modelName}"`}
+          title={`"${modelName}"의 모델 정의 추가`}
           onClick={(e) => {
             e.stopPropagation();
             openDialog();

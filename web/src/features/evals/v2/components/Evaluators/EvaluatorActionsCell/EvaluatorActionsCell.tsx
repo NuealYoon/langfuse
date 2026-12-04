@@ -53,7 +53,7 @@ export function EvaluatorActionsCell({
                 {
                   type: "item" as const,
                   id: "view-executions",
-                  title: "View executions",
+                  title: "실행 기록 보기",
                   icon: ListTree,
                   onClick: onViewExecutions,
                 },
@@ -62,21 +62,21 @@ export function EvaluatorActionsCell({
           {
             type: "item",
             id: "edit",
-            title: "Edit",
+            title: "고치기",
             icon: Pencil,
             onClick: onEdit,
           },
           {
             type: "item",
             id: "clone",
-            title: "Clone",
+            title: "복제",
             icon: Copy,
             onClick: onClone,
           },
           {
             type: "item",
             id: "delete",
-            title: "Delete",
+            title: "지우기",
             icon: Trash2,
             onClick: onDelete,
           },
@@ -87,7 +87,7 @@ export function EvaluatorActionsCell({
             type="button"
             variant="ghost"
             size="icon-xs"
-            aria-label="Evaluator actions"
+            aria-label="평가자에 할 일"
             className="shrink-0"
             {...getTriggerProps()}
           >

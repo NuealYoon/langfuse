@@ -34,7 +34,7 @@ export function gallerySidebarItems(
   return [
     {
       key: EVALUATOR_GALLERY_ALL_SECTION_KEY,
-      label: "All",
+      label: "전체",
       count: allCount,
     },
     ...categoryItems,

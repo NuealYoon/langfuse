@@ -1,9 +1,9 @@
 import { Tooltip } from "@/src/components/design-system/Tooltip/Tooltip";
 
 const EXPLANATION: Record<NotRecordedMetricProps["metric"], string> = {
-  cost: "No cost was recorded for this run. Cost is derived from the token usage and model pricing its calls reported.",
+  cost: "이 평가 실행에는 비용 기록이 없습니다. 비용은 호출이 알려 준 token 수와 모델 가격으로 계산합니다.",
   latency:
-    "No latency was recorded for this run. Latency is derived from the start and end times its spans reported.",
+    "이 평가 실행에는 걸린 시간 기록이 없습니다. 걸린 시간은 span이 알려 준 시작 시간과 끝난 시간으로 계산합니다.",
 };
 
 type NotRecordedMetricProps = { metric: "cost" | "latency" };
@@ -19,7 +19,7 @@ export const NotRecordedMetric = ({ metric }: NotRecordedMetricProps) => (
         {...getTriggerProps()}
         className="text-muted-foreground/70 cursor-default"
       >
-        not recorded
+        기록 없음
       </span>
     )}
   </Tooltip>

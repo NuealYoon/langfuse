@@ -48,10 +48,10 @@ export function MessageSearchToolbar({ className }: { className?: string }) {
         size="sm"
         className={cn("h-8 gap-2", className)}
         onClick={openSearch}
-        aria-label="Find in messages"
+        aria-label="메시지에서 찾기"
       >
         <Search size="base" color="default" />
-        <span className="hidden lg:inline">Find</span>
+        <span className="hidden lg:inline">찾기</span>
       </Button>
     );
   }
@@ -74,7 +74,7 @@ export function MessageSearchToolbar({ className }: { className?: string }) {
         value={queryInput}
         onChange={(event) => setQueryInput(event.target.value)}
         onBlur={blurQueryInput}
-        placeholder="Find in messages"
+        placeholder="메시지에서 찾기"
         className="h-6 min-w-40 border-0 px-1 text-xs shadow-none focus-visible:ring-0 sm:min-w-56"
         onKeyDown={(event) => {
           if (event.key === "Enter") {
@@ -101,17 +101,17 @@ export function MessageSearchToolbar({ className }: { className?: string }) {
       </div>
       <IconButton
         icon={ChevronUp}
-        label="Previous result"
+        label="앞 결과"
         onClick={previousMatch}
         disabled={matches.length === 0}
       />
       <IconButton
         icon={ChevronDown}
-        label="Next result"
+        label="다음 결과"
         onClick={nextMatch}
         disabled={matches.length === 0}
       />
-      <IconButton icon={X} label="Close search" onClick={closeSearch} />
+      <IconButton icon={X} label="찾기 닫기" onClick={closeSearch} />
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function createPeekHeaderActions({
     actions.push({
       id: "open-in-new-tab",
       type: "button",
-      label: "Open in new tab",
+      label: "새 탭에서 열기",
       icon: ExternalLink,
       iconOnly: true,
       onClick: openInNewTab,
@@ -39,7 +39,7 @@ export function createPeekHeaderActions({
     actions.push({
       id: "expand",
       type: "button",
-      label: expand.isExpanded ? "Collapse" : "Expand",
+      label: expand.isExpanded ? "접기" : "펼치기",
       icon: expand.isExpanded ? Minimize2 : Maximize2,
       iconOnly: true,
       pinned: true,
@@ -66,7 +66,7 @@ export function createPeekHeaderActions({
     {
       id: "close",
       type: "button",
-      label: "Close",
+      label: "닫기",
       icon: X,
       iconOnly: true,
       pinned: true,

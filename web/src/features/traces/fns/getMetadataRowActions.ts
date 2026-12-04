@@ -95,14 +95,14 @@ export function getMetadataRowActions({
     {
       type: "item",
       id: "copy-value",
-      title: hasChildren ? "Copy structure" : "Copy value",
+      title: hasChildren ? "구조 복사" : "값 복사",
       icon: Copy,
       onClick: handleCopyData,
     },
     {
       type: "item",
       id: "copy-path",
-      title: "Copy path",
+      title: "경로 복사",
       icon: Copy,
       onClick: handleCopyPath,
     },
@@ -114,7 +114,7 @@ export function getMetadataRowActions({
       {
         type: "item",
         id: "include-filter",
-        title: "Include in filter",
+        title: "필터에 넣기",
         tooltip: includeFilterText,
         icon: Filter,
         onClick: () => navigateWithFilter(includeOperator),
@@ -122,7 +122,7 @@ export function getMetadataRowActions({
       {
         type: "item",
         id: "exclude-filter",
-        title: "Exclude from filter",
+        title: "필터에서 빼기",
         tooltip: excludeFilterText,
         icon: FilterX,
         onClick: () => navigateWithFilter(excludeOperator),

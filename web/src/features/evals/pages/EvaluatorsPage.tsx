@@ -59,10 +59,10 @@ export default function EvaluatorsPage() {
     return (
       <Page
         headerProps={{
-          title: "Evaluators",
+          title: "평가자",
           help: {
             description:
-              "Configure a langfuse managed or custom evaluator to evaluate incoming traces.",
+              "Langfuse가 관리하거나 직접 만든 평가자로 들어오는 Trace를 평가합니다.",
             href: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
           },
         }}
@@ -71,7 +71,7 @@ export default function EvaluatorsPage() {
         <EvaluatorsOnboarding
           projectId={projectId}
           createEvaluatorAction={{
-            label: "Create Evaluator",
+            label: "평가자 만들기",
             href: `/project/${projectId}/evals/legacy/new`,
           }}
         />
@@ -82,11 +82,11 @@ export default function EvaluatorsPage() {
   return (
     <Page
       headerProps={{
-        title: "Evaluators",
+        title: "평가자",
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
           description:
-            "Configure a langfuse managed or custom evaluator to evaluate incoming traces.",
+            "Langfuse가 관리하거나 직접 만든 평가자로 들어오는 Trace를 평가합니다.",
           href: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
         },
         tabsProps: {
@@ -111,7 +111,7 @@ export default function EvaluatorsPage() {
                   : undefined
               }
             >
-              Set up evaluator
+              평가자 설정
             </ActionButton>
           </>
         ),

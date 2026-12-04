@@ -37,18 +37,17 @@ export function DeletePrompt({ promptName }: { promptName: string }) {
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <h2 className="mb-3 font-bold">Please confirm</h2>
+        <h2 className="mb-3 font-bold">확인하세요</h2>
         <p className="mb-3 text-sm">
-          This action permanently deletes this prompt. All requests to fetch
-          prompt{" "}
+          이 Prompt를 영구히 지웁니다. 지우면 Prompt{" "}
           <code className="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-bold">
             {promptName}
           </code>{" "}
-          will error.
+          을(를) 가져오는 요청은 모두 오류가 납니다.
         </p>
         {error && (
           <div className="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            <p className="font-bold">Error:</p>
+            <p className="font-bold">오류:</p>
             <p className="whitespace-pre-wrap">{error}</p>
           </div>
         )}
@@ -70,7 +69,7 @@ export function DeletePrompt({ promptName }: { promptName: string }) {
               });
             }}
           >
-            Delete Prompt
+            Prompt 지우기
           </Button>
         </div>
       </PopoverContent>

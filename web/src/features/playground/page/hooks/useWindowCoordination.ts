@@ -141,8 +141,8 @@ export const useWindowCoordination = (): WindowCoordinationReturn => {
       if (!anyExecuting) {
         // No windows are executing - they must all be empty
         showErrorToast(
-          "No content to execute",
-          "Please add at least one message with content to any window.",
+          "실행할 내용이 없습니다",
+          "아무 창에나 내용이 있는 메시지를 하나 이상 추가하세요.",
           {
             operation: "playground.execute",
             errorOrigin: "frontend",
@@ -231,10 +231,10 @@ export const useWindowCoordination = (): WindowCoordinationReturn => {
     }
 
     if (executingCount === totalCount) {
-      return `Executing all ${totalCount} windows`;
+      return `창 ${totalCount}개 모두 실행 중`;
     }
 
-    return `Executing ${executingCount} of ${totalCount} windows`;
+    return `창 ${totalCount}개 중 ${executingCount}개 실행 중`;
   }, []);
 
   // Listen for model configuration changes

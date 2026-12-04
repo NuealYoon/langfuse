@@ -21,9 +21,7 @@ const NAME_AND_CREATOR_FIELDS = {
 
 function presenceFilterErrors(filters: FilterState): string[] {
   return filters.some((filter) => filter.type === "null")
-    ? [
-        "This list does not support presence filters. Enter a field value instead.",
-      ]
+    ? ["이 목록은 값이 있는지로 거를 수 없습니다. 값을 입력하세요."]
     : [];
 }
 
@@ -39,7 +37,7 @@ const evaluatorsRegistry = fieldRegistryFromColumns(
       model: { syncMode: "textSearch", suggestObservedValues: true },
     },
     allowFreeText: true,
-    freeTextScopeLabel: "evaluator names",
+    freeTextScopeLabel: "평가자 이름",
     searchExamples: ["quality", "status:ACTIVE", "type:CODE"],
     recentSearches: true,
   },
@@ -63,7 +61,7 @@ export function evaluationRulesListFieldRegistry(config: FilterConfig) {
     filterStateErrors: presenceFilterErrors,
     fields: NAME_AND_CREATOR_FIELDS,
     allowFreeText: true,
-    freeTextScopeLabel: "rule names",
+    freeTextScopeLabel: "규칙 이름",
     searchExamples: ["quality", "enabled:true", "creator:API"],
     recentSearches: true,
   });

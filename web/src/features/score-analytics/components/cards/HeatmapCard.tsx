@@ -51,7 +51,7 @@ function HeatmapTooltipContent({
       <div className="border-border border-b pb-2">
         <p className="text-muted-foreground text-sm font-bold">
           {dataType === "NUMERIC"
-            ? `Bin ${cell.row}×${cell.col}`
+            ? `구간 ${cell.row}×${cell.col}`
             : `${cell.metadata?.rowCategory as string} → ${cell.metadata?.colCategory as string}`}
         </p>
       </div>
@@ -59,11 +59,11 @@ function HeatmapTooltipContent({
       {/* Primary Metrics Section */}
       <div className="space-y-1">
         <p className="text-foreground text-base font-bold">
-          {cell.value.toLocaleString()} observations
+          {cell.value.toLocaleString()}개
         </p>
         <p className="text-muted-foreground text-xs">
-          {percentage.toFixed(1)}% of {totalMatchedPairs.toLocaleString()}{" "}
-          matched pairs
+          짝이 맞는 {totalMatchedPairs.toLocaleString()}쌍의{" "}
+          {percentage.toFixed(1)}%
         </p>
       </div>
 
@@ -163,8 +163,8 @@ export function HeatmapCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Score Comparison</CardTitle>
-          <CardDescription>Loading heatmap...</CardDescription>
+          <CardTitle>점수 비교</CardTitle>
+          <CardDescription>히트맵을 불러오는 중...</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-1 flex-col items-center justify-center pl-1">
           <Spinner size="xl" variant="muted" />
@@ -178,11 +178,11 @@ export function HeatmapCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Score Comparison</CardTitle>
-          <CardDescription>No data available</CardDescription>
+          <CardTitle>점수 비교</CardTitle>
+          <CardDescription>자료가 없습니다</CardDescription>
         </CardHeader>
         <CardContent className="text-muted-foreground flex flex-1 flex-col items-center justify-center pl-0 text-sm">
-          Select a score to view comparison
+          점수를 고르면 비교를 볼 수 있습니다
         </CardContent>
       </Card>
     );
@@ -195,20 +195,19 @@ export function HeatmapCard() {
   // Get total matched pairs for tooltip context
   const totalMatchedPairs = statistics.comparison?.matchedCount ?? 0;
 
-  const title =
-    dataType === "NUMERIC" ? "Score Comparison Heatmap" : "Confusion Matrix";
+  const title = dataType === "NUMERIC" ? "점수 비교 히트맵" : "혼동 행렬";
 
   const description = (() => {
     if (mode === "single") {
       if (dataType === "NUMERIC") {
-        return "Distribution of matched score pairs showing correlation patterns";
+        return "짝이 맞는 점수들이 어떻게 함께 움직이는지 보입니다";
       }
-      return "Agreement matrix between categorical scores";
+      return "분류 점수끼리 얼마나 같은지 보이는 표입니다";
     }
     if (dataType === "NUMERIC") {
-      return `${totalMatchedPairs.toLocaleString()} matched pairs showing correlation patterns`;
+      return `짝이 맞는 ${totalMatchedPairs.toLocaleString()}쌍이 어떻게 함께 움직이는지 보입니다`;
     }
-    return `${totalMatchedPairs.toLocaleString()} matched pairs showing agreement`;
+    return `짝이 맞는 ${totalMatchedPairs.toLocaleString()}쌍이 얼마나 같은지 보입니다`;
   })();
 
   // Single score mode - show placeholder
@@ -228,7 +227,7 @@ export function HeatmapCard() {
             showAxisLabels={true}
           />
           <p className="text-muted-foreground text-center text-sm">
-            Select a second score to view comparison heatmap
+            둘째 점수를 고르면 비교 히트맵을 볼 수 있습니다
           </p>
         </CardContent>
       </Card>

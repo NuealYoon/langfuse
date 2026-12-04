@@ -50,7 +50,7 @@ export function renderPromptPreviewFromObservation(params: {
   const { prompt, variableMapping, observation } = params;
 
   if (!prompt) {
-    return "Template has no prompt.";
+    return "틀에 Prompt가 없습니다.";
   }
 
   // Both source records carry tool calls in the raw storage shape (name-less

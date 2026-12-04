@@ -76,7 +76,7 @@ export const LangfuseMediaView = ({
   const projectId = useProjectIdFromURL();
 
   if (!mediaData) {
-    const text = "Invalid Langfuse Media Tag";
+    const text = "Langfuse 미디어 태그가 잘못되었습니다";
 
     return (
       <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ function AudioPlayer({ src }: { src?: string }) {
   return (
     <audio controls className="w-full" preload="metadata">
       <source src={src} />
-      Your browser does not support the audio element.
+      이 브라우저에서는 소리를 재생할 수 없습니다.
     </audio>
   );
 }
@@ -168,7 +168,7 @@ function VideoPlayer({ src }: { src?: string }) {
   return (
     <video controls className="w-full" preload="metadata" playsInline>
       <source src={src} />
-      Your browser does not support the video element.
+      이 브라우저에서는 영상을 재생할 수 없습니다.
     </video>
   );
 }

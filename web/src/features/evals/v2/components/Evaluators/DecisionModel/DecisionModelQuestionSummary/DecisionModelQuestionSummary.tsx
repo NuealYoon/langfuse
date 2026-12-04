@@ -49,19 +49,19 @@ function Criteria({ question }: { question: DecisionModelQuestion }) {
         <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
           {question.criteria.true ? (
             <>
-              <dt className="text-muted-foreground">Yes</dt>
+              <dt className="text-muted-foreground">예</dt>
               <dd>{entryText(question.criteria.true)}</dd>
             </>
           ) : null}
           {question.criteria.false ? (
             <>
-              <dt className="text-muted-foreground">No</dt>
+              <dt className="text-muted-foreground">아니요</dt>
               <dd>{entryText(question.criteria.false)}</dd>
             </>
           ) : null}
         </dl>
       ) : (
-        <p className="text-muted-foreground">Returns the probability of yes.</p>
+        <p className="text-muted-foreground">「예」일 확률을 돌려줍니다.</p>
       );
   }
 }

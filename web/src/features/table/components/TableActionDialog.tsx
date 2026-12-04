@@ -133,7 +133,7 @@ export function TableActionDialog({
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select..." />
+                            <SelectValue placeholder="고르기..." />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -153,7 +153,7 @@ export function TableActionDialog({
                   <div className="flex items-center gap-1">
                     <Spinner size="xxs" />
                     <p className="text-muted-foreground text-sm">
-                      Batch action is in progress, please wait.
+                      묶음 작업을 하는 중입니다. 기다려 주세요.
                     </p>
                   </div>
                 )}
@@ -164,7 +164,7 @@ export function TableActionDialog({
                   loading={isInProgress.isLoading}
                   disabled={isInProgress.data || !form.watch("targetId")}
                 >
-                  Confirm
+                  확인
                 </ActionButton>
               </DialogFooter>
             </form>
@@ -181,7 +181,7 @@ export function TableActionDialog({
                 <div className="flex items-center gap-1">
                   <Spinner size="xxs" />
                   <p className="text-muted-foreground text-sm">
-                    Batch action is in progress, please wait.
+                    묶음 작업을 하는 중입니다. 기다려 주세요.
                   </p>
                 </div>
               )}
@@ -193,7 +193,7 @@ export function TableActionDialog({
                 disabled={isInProgress.data}
                 onClick={handleConfirm}
               >
-                Confirm
+                확인
               </ActionButton>
             </DialogFooter>
           </>

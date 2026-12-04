@@ -79,15 +79,17 @@ export function ModernSession({
     onFilterObservationByName,
   };
   const emptyViewHeading =
-    viewTabs.savedViews.length > 0 ? "Choose a view" : "No pinned views";
+    viewTabs.savedViews.length > 0
+      ? "보기를 고르세요"
+      : "고정한 보기가 없습니다";
   const filterBannerMessage = (() => {
     if (viewTabs.value !== "messages" && viewTabs.value !== "unsaved") {
-      return "A custom view is active. Some session data may be hidden.";
+      return "직접 만든 보기를 쓰고 있습니다. Session 자료 일부가 안 보일 수 있습니다.";
     }
     if (customization && customization.activeFilterCount > 0) {
-      return "Filters are active. Some session data may be hidden.";
+      return "필터가 걸려 있습니다. Session 자료 일부가 안 보일 수 있습니다.";
     }
-    return "You are viewing a custom session view.";
+    return "직접 만든 Session 보기를 보고 있습니다.";
   })();
 
   return (
@@ -97,11 +99,11 @@ export function ModernSession({
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
           <h2 className="text-lg font-bold">{emptyViewHeading}</h2>
           <p className="text-muted-foreground text-sm">
-            Pin Messages or a saved view to explore this session, or create a
-            custom view.
+            이 Session을 살펴보려면 메시지나 저장한 보기를 고정하거나 보기를
+            직접 만드세요.
           </p>
           <Button
-            text="Manage views"
+            text="보기 관리"
             variant="outline"
             onClick={viewTabs.onManageViews}
           />

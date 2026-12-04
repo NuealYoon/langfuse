@@ -69,7 +69,7 @@ export function AnnotateDrawerController<Target extends ScoreTarget>({
         >
           {/* AnnotationPanelContent's visible "Annotate" header is a plain
               heading, so the drawer still needs its own Title element. */}
-          <DrawerTitle className="sr-only">Annotate</DrawerTitle>
+          <DrawerTitle className="sr-only">사람 평가하기</DrawerTitle>
           <div className="min-h-0 overflow-y-auto overscroll-contain p-3">
             <AnnotationPanelContent
               data={state}

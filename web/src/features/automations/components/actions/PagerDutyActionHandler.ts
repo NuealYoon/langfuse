@@ -31,7 +31,7 @@ export class PagerDutyActionHandler implements BaseActionHandler<PagerDutyAction
   } {
     const { routingKey, displayRoutingKey } = formData.pagerDuty ?? {};
     if (routingKey?.trim() || displayRoutingKey) return { isValid: true };
-    return { isValid: false, errors: ["PagerDuty routing key is required"] };
+    return { isValid: false, errors: ["PagerDuty 라우팅 키를 적으세요"] };
   }
 
   buildActionConfig(formData: PagerDutyActionFormData): ActionCreate {

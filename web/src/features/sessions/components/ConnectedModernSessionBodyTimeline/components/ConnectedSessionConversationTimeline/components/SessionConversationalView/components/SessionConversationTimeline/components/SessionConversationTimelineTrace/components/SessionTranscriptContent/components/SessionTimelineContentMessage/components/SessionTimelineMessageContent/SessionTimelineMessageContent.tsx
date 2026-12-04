@@ -74,7 +74,7 @@ export function SessionTimelineMessageContent({
               })
             }
           >
-            {isExpanded ? "Show less" : "Show more"}
+            {isExpanded ? "줄이기" : "더 보기"}
           </button>
           <div className="bg-border h-px flex-1" aria-hidden="true" />
         </div>

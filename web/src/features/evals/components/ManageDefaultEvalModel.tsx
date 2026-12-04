@@ -49,7 +49,7 @@ export function ManageDefaultEvalModel({
             className,
           )}
         >
-          {"Default model: "}
+          {"기본 모델: "}
           {defaultModel.provider} / {defaultModel.model}
         </span>
       ) : (
@@ -60,7 +60,7 @@ export function ManageDefaultEvalModel({
             className,
           )}
         >
-          {setUpMessage ?? "No default model set"}
+          {setUpMessage ?? "기본 모델이 없습니다"}
         </span>
       )}
       {showEditButton && (

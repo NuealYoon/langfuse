@@ -10,14 +10,14 @@ export async function testSignedMediaUrlCors(signedUrl: string) {
     });
   } catch {
     throw new Error(
-      "The browser could not read the signed URL. Check the bucket CORS policy for this Langfuse origin.",
+      "브라우저가 서명된 URL을 읽지 못했습니다. 버킷의 CORS 정책에 이 Langfuse 주소가 있는지 확인하세요.",
     );
   }
 
   try {
     if (!response.ok) {
       throw new Error(
-        `The browser request returned HTTP ${response.status}. Check the bucket CORS policy and object access.`,
+        `브라우저 요청이 HTTP ${response.status}을(를) 돌려주었습니다. 버킷의 CORS 정책과 파일 접근 권한을 확인하세요.`,
       );
     }
   } finally {

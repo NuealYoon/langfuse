@@ -120,7 +120,7 @@ export function MobileFiltersSheet({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Close filters"
+                aria-label="필터 닫기"
                 className="h-8 w-8 shrink-0"
               >
                 <X size="base" color="default" />
@@ -139,8 +139,8 @@ export function MobileFiltersSheet({
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           {(presets || savedViews) && (
             <div className="flex flex-col gap-5 px-4 py-4">
-              <Section label="Quick presets">{presets}</Section>
-              <Section label="My views">{savedViews}</Section>
+              <Section label="빠른 설정">{presets}</Section>
+              <Section label="내 보기">{savedViews}</Section>
             </div>
           )}
           {facets}
@@ -148,13 +148,13 @@ export function MobileFiltersSheet({
 
         <div className="flex shrink-0 items-center gap-2 border-t px-4 py-3">
           <Button variant="outline" className="flex-1" onClick={onClearAll}>
-            Clear all
+            모두 지우기
           </Button>
           <SheetClose asChild>
             <Button className="flex-1">
               {resultCount != null
-                ? `Show ${numberFormatter(resultCount, 0)} results`
-                : "Show results"}
+                ? `결과 ${numberFormatter(resultCount, 0)}개 보기`
+                : "결과 보기"}
             </Button>
           </SheetClose>
         </div>

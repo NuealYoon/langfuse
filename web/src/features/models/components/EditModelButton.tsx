@@ -23,11 +23,11 @@ export const EditModelButton = ({
         <Button
           variant="outline"
           disabled={!hasAccess}
-          title="Edit model"
+          title="모델 고치기"
           className="flex items-center"
           onClick={openDialog}
         >
-          <span>Edit</span>
+          <span>고치기</span>
         </Button>
       )}
     </UpsertModelFormDialogController>

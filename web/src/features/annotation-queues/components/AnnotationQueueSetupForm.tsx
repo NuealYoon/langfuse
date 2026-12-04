@@ -90,7 +90,7 @@ export function AnnotationQueueSetupForm({
           context.addIssue({
             code: "custom",
             path: ["name"],
-            message: "Queue name already exists.",
+            message: "같은 이름의 목록이 이미 있습니다.",
           });
         }
       }),
@@ -140,9 +140,9 @@ export function AnnotationQueueSetupForm({
     <div className="isolate flex h-full min-h-0 w-full flex-col">
       <Tabs value={activeTab} onValueChange={setActiveTab} layout="fill">
         <div className="shrink-0 px-3">
-          <Tabs.List variant="underline" layout="full" aria-label="Queue setup">
-            <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
-            <Tabs.Trigger value="annotation">Annotation panel</Tabs.Trigger>
+          <Tabs.List variant="underline" layout="full" aria-label="목록 설정">
+            <Tabs.Trigger value="settings">설정</Tabs.Trigger>
+            <Tabs.Trigger value="annotation">사람 평가 화면</Tabs.Trigger>
           </Tabs.List>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -158,7 +158,7 @@ export function AnnotationQueueSetupForm({
           >
             <Tabs.Content value="settings">
               <div className="flex flex-col gap-4">
-                <Form.Field control={form.control} name="name" label="Name">
+                <Form.Field control={form.control} name="name" label="이름">
                   {(field) => (
                     <Input
                       id={field.id}
@@ -180,7 +180,7 @@ export function AnnotationQueueSetupForm({
                 <Form.Field
                   control={form.control}
                   name="description"
-                  label="Description (optional)"
+                  label="설명 (적지 않아도 됨)"
                 >
                   {(field) => (
                     <Textarea
@@ -206,7 +206,7 @@ export function AnnotationQueueSetupForm({
                       id={`${formId}-assignments`}
                       className="text-sm font-bold"
                     >
-                      User assignment
+                      담당자 정하기
                     </h3>
                     <Controller
                       control={form.control}
@@ -228,11 +228,11 @@ export function AnnotationQueueSetupForm({
             <Tabs.Content value="annotation">
               <section
                 className="flex flex-col gap-3"
-                aria-label="Queue score configs"
+                aria-label="목록의 점수 설정"
               >
                 <p className="text-muted-foreground text-xs leading-relaxed">
-                  Choose and arrange the score configs annotators fill out for
-                  items in this queue.
+                  이 목록의 항목을 사람 평가할 때 채울 점수 설정을 고르고 순서를
+                  정하세요.
                 </p>
                 <Controller
                   control={form.control}
@@ -253,7 +253,7 @@ export function AnnotationQueueSetupForm({
                 />
                 {missingScoreConfigs ? (
                   <p role="alert" className="text-destructive text-sm">
-                    Add at least one score config before saving.
+                    저장하기 전에 점수 설정을 하나 이상 추가하세요.
                   </p>
                 ) : null}
               </section>
@@ -264,19 +264,20 @@ export function AnnotationQueueSetupForm({
       <div className="flex shrink-0 flex-col gap-2 border-t p-3">
         {saveFailed ? (
           <p role="alert" className="text-destructive text-sm">
-            Could not save queue setup. Your changes are still here. Try again.
+            목록 설정을 저장하지 못했습니다. 고친 내용은 그대로 있습니다. 다시
+            시도하세요.
           </p>
         ) : null}
         <div className="flex gap-2">
           <Button
-            text="Save changes"
+            text="바뀐 내용 저장"
             type="submit"
             form={formId}
             loading={submitting}
             disabled={disabled || !isDirty || !isValid || missingScoreConfigs}
           />
           <Button
-            text="Discard"
+            text="되돌리기"
             variant="secondary"
             disabled={disabled || !isDirty}
             onClick={() => {

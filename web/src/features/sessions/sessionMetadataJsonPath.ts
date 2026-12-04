@@ -47,12 +47,12 @@ export const resolveMetadataJsonPath = (
 ): MetadataJsonPathResolution => {
   const path = rawPath.trim();
   if (!path.startsWith("$")) {
-    return { state: "invalid", message: "JSONPath must start with $." };
+    return { state: "invalid", message: "JSONPath는 $로 시작해야 합니다." };
   }
   if (path.length > JSON_PATH_MAX_LENGTH) {
     return {
       state: "invalid",
-      message: `JSONPath must be at most ${JSON_PATH_MAX_LENGTH} characters.`,
+      message: `JSONPath는 ${JSON_PATH_MAX_LENGTH}자까지 적을 수 있습니다.`,
     };
   }
 
@@ -76,7 +76,10 @@ export const resolveMetadataJsonPath = (
   } catch (error) {
     return {
       state: "invalid",
-      message: error instanceof Error ? error.message : "Invalid JSONPath.",
+      message:
+        error instanceof Error
+          ? error.message
+          : "JSONPath가 올바르지 않습니다.",
     };
   }
 };

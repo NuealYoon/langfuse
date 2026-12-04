@@ -16,7 +16,7 @@ export const NoOrganizationPage = () => {
   );
 
   return (
-    <ContainerPage headerProps={{ title: "Welcome to Langfuse" }}>
+    <ContainerPage headerProps={{ title: "Langfuse에 오신 것을 환영합니다" }}>
       <div className="flex flex-col gap-5">
         <GetStartedCard canCreateOrganizations={user.canCreateOrganizations} />
         {hasDemoOrganization && <DemoOrganizationTile />}

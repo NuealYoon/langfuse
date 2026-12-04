@@ -40,7 +40,7 @@ export function DecisionModelStatePreview({
   fields,
   sourceObject,
   questions,
-  title = "State sent to the model",
+  title = "모델에 보내는 자료",
 }: {
   fields: PreviewField[];
   sourceObject: Record<string, unknown> | null;
@@ -75,14 +75,13 @@ export function DecisionModelStatePreview({
               )}
             >
               {tooLarge ? <TriangleAlert size="base" /> : null}
-              {Object.keys(statePreview).length} field
-              {Object.keys(statePreview).length === 1 ? "" : "s"} ·{" "}
-              {stateSize.toLocaleString()} chars
-              {tooLarge ? " · trim fields, ~32k limit" : ""}
+              항목 {Object.keys(statePreview).length}개 ·{" "}
+              {stateSize.toLocaleString()}자
+              {tooLarge ? " · 한도가 약 32,000자이니 항목을 줄이세요" : ""}
             </span>
           ) : (
             <span className="text-muted-foreground text-xs">
-              select a sample observation to preview
+              미리 보려면 표본 Observation을 고르세요
             </span>
           )}
         </span>

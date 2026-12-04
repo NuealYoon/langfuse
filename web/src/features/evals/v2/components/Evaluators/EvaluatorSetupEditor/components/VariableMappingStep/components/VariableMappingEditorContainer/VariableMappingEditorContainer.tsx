@@ -15,7 +15,7 @@ import type { EvaluatorSetupStore } from "@/src/features/evals/v2/store/evaluato
 const StableVariableMapping = memo(VariableMapping);
 
 const SOURCE_UNAVAILABLE_MESSAGE =
-  "Select a sample observation in the test panel to preview mapped values.";
+  "연결한 값을 미리 보려면 시험 칸에서 표본 Observation을 고르세요.";
 
 export function VariableMappingEditorContainer({
   projectId,

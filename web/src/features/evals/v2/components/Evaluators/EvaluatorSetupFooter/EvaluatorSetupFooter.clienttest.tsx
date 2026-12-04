@@ -32,7 +32,7 @@ describe("EvaluatorSetupFooter", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Create evaluator" }),
+      screen.getByRole("button", { name: "평가자 만들기" }),
     ).toBeDisabled();
   });
 
@@ -62,13 +62,13 @@ describe("EvaluatorSetupFooter", () => {
     );
 
     const createButton = screen.getByRole("button", {
-      name: "Create evaluator",
+      name: "평가자 만들기",
     });
     expect(createButton).toBeDisabled();
 
     fireEvent.focus(createButton.parentElement!);
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "Add content to every prompt message before saving.",
+      "저장하기 전에 모든 Prompt 메시지에 내용을 입력하세요.",
     );
   });
 
@@ -106,13 +106,13 @@ describe("EvaluatorSetupFooter", () => {
     );
 
     const createButton = screen.getByRole("button", {
-      name: "Create evaluator",
+      name: "평가자 만들기",
     });
     expect(createButton).toBeDisabled();
 
     fireEvent.focus(createButton.parentElement!);
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "Category names cannot be empty.",
+      "분류 이름을 입력하세요.",
     );
   });
 });

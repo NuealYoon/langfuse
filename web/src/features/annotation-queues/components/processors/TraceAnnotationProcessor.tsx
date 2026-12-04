@@ -25,7 +25,7 @@ export const TraceAnnotationProcessor: React.FC<
   const { isV4 } = useReadPath();
   const traceId = item.parentTraceId ?? item.objectId;
 
-  if (!data) return <div className="p-3">Loading...</div>;
+  if (!data) return <div className="p-3">불러오는 중...</div>;
 
   const leftPanel = (
     <Trace

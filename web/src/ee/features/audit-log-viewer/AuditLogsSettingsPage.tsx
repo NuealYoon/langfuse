@@ -15,17 +15,17 @@ export function AuditLogsSettingsPage(props: { projectId: string }) {
     if (!hasEntitlement) {
       return (
         <p className="text-muted-foreground text-sm">
-          Audit logs are an Enterprise feature. Upgrade your plan to track all
-          changes made to your project.
+          감사 기록은 Enterprise 기능입니다. 프로젝트의 모든 변경을 기록하려면
+          요금제를 올리세요.
         </p>
       );
     }
     if (!hasAccess) {
       return (
         <Alert>
-          <Alert.Title>Access Denied</Alert.Title>
+          <Alert.Title>볼 권한이 없습니다</Alert.Title>
           <Alert.Description>
-            Contact your project administrator to request access.
+            프로젝트 관리자에게 권한을 요청하세요.
           </Alert.Description>
         </Alert>
       );
@@ -37,11 +37,11 @@ export function AuditLogsSettingsPage(props: { projectId: string }) {
 
   return (
     <>
-      <Header title="Audit Logs" />
+      <Header title="감사 기록" />
       <p className="text-muted-foreground mb-2 text-sm">
-        Track who changed what in your project and when. Monitor settings,
-        configurations, and data changes over time. Reach out to the Langfuse
-        team if you require more detailed/filtered audit logs.
+        누가 언제 프로젝트의 무엇을 바꿨는지 봅니다. 설정과 데이터가 바뀐 기록을
+        볼 수 있습니다. 더 자세하거나 걸러 낸 감사 기록이 필요하면 Langfuse 팀에
+        연락하세요.
       </p>
       {body}
     </>

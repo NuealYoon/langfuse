@@ -675,8 +675,8 @@ TraceLayoutDesktop.DetailPanel = function Detail({
           <Button
             variant="ghost"
             size="icon"
-            title="Show detail panel"
-            aria-label="Show detail panel"
+            title="자세히 보는 칸 열기"
+            aria-label="자세히 보는 칸 열기"
             onClick={expandDetailPanel}
             className="h-7 w-7 shrink-0"
           >

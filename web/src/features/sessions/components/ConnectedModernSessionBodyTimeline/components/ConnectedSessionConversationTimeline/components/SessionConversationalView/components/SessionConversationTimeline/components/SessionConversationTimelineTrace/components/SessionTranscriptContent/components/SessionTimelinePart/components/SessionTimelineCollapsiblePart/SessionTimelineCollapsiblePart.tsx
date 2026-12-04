@@ -49,9 +49,9 @@ export function SessionTimelineCollapsiblePart({
             {label}
           </span>
           {status === "success" ? (
-            <Check size="sm" aria-label="Succeeded" />
+            <Check size="sm" aria-label="성공" />
           ) : status === "error" ? (
-            <X size="sm" color="destructive" aria-label="Failed" />
+            <X size="sm" color="destructive" aria-label="실패" />
           ) : null}
           <ChevronDown
             size="sm"

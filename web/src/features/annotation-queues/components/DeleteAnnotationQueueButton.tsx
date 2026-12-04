@@ -23,12 +23,12 @@ export const DeleteAnnotationQueueButton = ({
       icon
       variant="ghost"
       size="icon-xs"
-      title="Delete"
-      aria-label="delete"
+      title="지우기"
+      aria-label="지우기"
       captureDeleteOpen={() => undefined}
       captureDeleteSuccess={() => undefined}
-      customDeletePrompt="This action cannot be undone and removes queue items attached to this queue. Scores added while annotating in this queue will not be deleted."
-      entityToDeleteName="annotation queue"
+      customDeletePrompt="이 목록에 든 항목을 모두 뺍니다. 되돌릴 수 없습니다. 이 목록에서 사람이 매긴 점수는 지워지지 않습니다."
+      entityToDeleteName="사람 평가 목록"
       executeDeleteMutation={async (onSuccess) => {
         await deleteMutation.mutateAsync({
           projectId,

@@ -27,7 +27,7 @@ export const EvaluatorMappingRow = memo(function EvaluatorMappingRow({
   store,
   sampleObject,
   unvalidatedSourceColumnIds = [],
-  sourceUnavailableMessage = "No matching observation is available to validate JSON paths.",
+  sourceUnavailableMessage = "JSON 경로를 확인할 Observation이 없습니다.",
   disabled = false,
   costEstimate,
 }: {
@@ -123,17 +123,17 @@ export const EvaluatorMappingRow = memo(function EvaluatorMappingRow({
                   </span>
                   {!isCodeEvaluator ? (
                     <span className="text-muted-foreground inline-flex shrink-0 items-center gap-1 text-xs">
-                      {mappedVariableCount}/{mapping.length} variables mapped
+                      변수 {mappedVariableCount}/{mapping.length}개 연결됨
                       {allVariablesMapped ? (
                         <Check
-                          aria-label="All variables mapped"
+                          aria-label="모든 변수가 연결됨"
                           size="base"
                           __rawClassName="text-dark-green"
                         />
                       ) : hasInvalidMappings ? (
                         <span
-                          aria-label="Some variables are not mapped correctly"
-                          title="Some variables are not mapped correctly"
+                          aria-label="올바르게 연결되지 않은 변수가 있습니다"
+                          title="올바르게 연결되지 않은 변수가 있습니다"
                           className="text-dark-yellow inline-flex shrink-0"
                         >
                           <TriangleAlert
@@ -159,19 +159,18 @@ export const EvaluatorMappingRow = memo(function EvaluatorMappingRow({
             onClick={() => detachEvaluator(evaluatorId)}
           >
             <Unlink size="base" color="default" />
-            Disconnect
+            연결 끊기
           </Button>
         </div>
         <CollapsibleContent className="border-t p-3">
           {isCodeEvaluator ? (
             <p className="text-muted-foreground text-sm">
-              Observation data is available directly in code evaluators, so no
-              variable mapping is required.
+              코드 평가자는 Observation 데이터를 바로 쓰므로 변수를 연결하지
+              않아도 됩니다.
             </p>
           ) : mapping.length === 0 ? (
             <p className="text-muted-foreground text-sm">
-              No variable mapping is required because this evaluator does not
-              define prompt variables.
+              이 평가자에는 Prompt 변수가 없어 연결하지 않아도 됩니다.
             </p>
           ) : (
             <VariableMapping

@@ -212,7 +212,7 @@ const DatasetAggregateCellContent = ({
                 />
               ))
             ) : (
-              <span className="text-muted-foreground text-xs">No scores</span>
+              <span className="text-muted-foreground text-xs">점수 없음</span>
             )}
           </div>
         </div>
@@ -264,14 +264,14 @@ const DatasetAggregateCellContent = ({
                 className="h-6 px-1 text-xs"
                 onClick={handleOpenReview}
               >
-                Annotate
+                사람 평가하기
               </Button>
               {/* Triggers peek view */}
               <Button
                 variant="outline"
                 size="icon"
                 className="h-6 w-6 p-0"
-                title="View trace/observation"
+                title="trace/observation 보기"
                 onClick={handleOpenPeek}
               >
                 <ListTree size="base" color="default" />

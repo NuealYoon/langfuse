@@ -58,7 +58,7 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
   onRefresh,
   onReauthenticate,
   disabled = false,
-  placeholder = "Select a channel",
+  placeholder = "채널 고르기",
   memberOnly = false,
   filterChannels,
   showRefreshButton = true,
@@ -138,7 +138,7 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
               canUseTypedName
                 ? {
                     position: "first",
-                    label: `Use "${effectiveName}"`,
+                    label: `"${effectiveName}" 쓰기`,
                     onSelect: () =>
                       onChannelSelect({
                         id: `#${effectiveName}`,
@@ -161,16 +161,16 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
               if (channel) onChannelSelect(channel);
             }}
             search={{
-              placeholder: "Search channels...",
+              placeholder: "채널 찾기…",
               value: searchValue,
               onValueChange: setSearchValue,
             }}
-            emptyMessage="No channels available."
+            emptyMessage="채널이 없습니다."
             loading={
               isLoading
                 ? {
                     message:
-                      "Loading Slack channels. This can take a while for large workspaces.",
+                      "Slack 채널을 불러오는 중입니다. 큰 워크스페이스는 시간이 걸릴 수 있습니다.",
                   }
                 : undefined
             }
@@ -181,7 +181,7 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
         {showRefreshButton && (
           <IconButton
             icon={RefreshCw}
-            label="Refresh channels"
+            label="채널 새로 고침"
             variant="outline"
             onClick={onRefresh}
             disabled={disabled || isRefreshing || isLoading}
@@ -192,8 +192,8 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
       {hasError && (
         <Alert>
           <Alert.Description>
-            Failed to load channels. You can still enter a channel name
-            manually, or check your Slack connection and try again.
+            채널을 불러오지 못했습니다. 채널 이름을 직접 적거나, Slack 연결을
+            확인한 뒤 다시 시도하세요.
           </Alert.Description>
         </Alert>
       )}
@@ -201,22 +201,22 @@ export const ChannelSelectorView: React.FC<ChannelSelectorViewProps> = ({
       {/* Private channel scope warning */}
       {channelsData && !channelsData.hasPrivateChannelAccess && (
         <Alert icon={AlertTriangle} variant="warning" size="sm">
-          <Alert.Title>Private channels are not visible</Alert.Title>
+          <Alert.Title>비공개 채널이 보이지 않습니다</Alert.Title>
           <Alert.Description>
             {onReauthenticate ? (
               <>
-                To access private channels,{" "}
+                비공개 채널을 보려면{" "}
                 <button
                   type="button"
                   className="font-bold underline"
                   onClick={onReauthenticate}
                 >
-                  re-authenticate your Slack integration
-                </button>{" "}
-                to grant the required permissions.
+                  Slack을 다시 인증
+                </button>
+                해서 필요한 권한을 주세요.
               </>
             ) : (
-              "To access private channels, ask a project admin to re-authenticate the Slack integration."
+              "비공개 채널을 보려면 프로젝트 관리자에게 Slack을 다시 인증해 달라고 하세요."
             )}
           </Alert.Description>
         </Alert>

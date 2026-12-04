@@ -123,5 +123,5 @@ export const scoreWriteErrorDescription = (error: unknown): string => {
   if (formatted) return formatted;
   if (error instanceof Error && error.message.trim()) return error.message;
   if (typeof error === "string" && error.trim()) return error;
-  return "Could not save this score";
+  return "이 점수를 저장하지 못했습니다";
 };

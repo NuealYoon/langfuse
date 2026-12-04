@@ -13,8 +13,8 @@ import { areDestinationUrlsEquivalent } from "@/src/features/automations/destina
 // Define the form schema for GitHub dispatch actions
 const GitHubDispatchActionFormSchema = z.object({
   githubDispatch: z.object({
-    url: z.url("Invalid URL"),
-    eventType: z.string().min(1, "Event type is required").max(100),
+    url: z.url("올바른 URL이 아닙니다"),
+    eventType: z.string().min(1, "이벤트 종류를 적으세요").max(100),
     githubToken: z.string(),
     displayGitHubToken: z.string().optional(), // Display value for existing token
     originalUrl: z.string().optional(),
@@ -69,13 +69,13 @@ export class GitHubDispatchActionHandler implements BaseActionHandler<GitHubDisp
     const errors: string[] = [];
 
     if (!formData.githubDispatch?.url) {
-      errors.push("GitHub dispatch URL is required");
+      errors.push("GitHub dispatch URL을 적으세요");
     }
 
     if (!formData.githubDispatch?.eventType) {
-      errors.push("Event type is required");
+      errors.push("이벤트 종류를 적으세요");
     } else if (formData.githubDispatch.eventType.length > 100) {
-      errors.push("Event type must be 100 characters or less");
+      errors.push("이벤트 종류는 100자까지 적을 수 있습니다");
     }
 
     const existingUrl = formData.githubDispatch?.originalUrl;
@@ -84,12 +84,12 @@ export class GitHubDispatchActionHandler implements BaseActionHandler<GitHubDisp
       !areDestinationUrlsEquivalent(formData.githubDispatch.url, existingUrl);
 
     if (isUrlChanged && !formData.githubDispatch?.githubToken.trim()) {
-      errors.push("GitHub token is required when changing the dispatch URL");
+      errors.push("주소를 바꿀 때는 GitHub Token을 적어야 합니다");
     } else if (
       !formData.githubDispatch?.githubToken.trim() &&
       !formData.githubDispatch?.displayGitHubToken
     ) {
-      errors.push("GitHub token is required");
+      errors.push("GitHub Token을 적으세요");
     }
 
     return {

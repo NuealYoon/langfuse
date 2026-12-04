@@ -170,7 +170,7 @@ export function CommentComposer({
       >
         {pendingSelection && (
           <p className="text-muted-foreground text-xs">
-            Commenting on selected {pendingSelection.dataField} text
+            고른 글에 의견을 답니다({pendingSelection.dataField})
           </p>
         )}
         <FormField
@@ -226,8 +226,8 @@ export function CommentComposer({
         <div className="flex items-center justify-between gap-3">
           <p className="text-muted-foreground text-xs">
             {hasMembersReadAccess
-              ? "Markdown and @mentions supported"
-              : "Markdown supported"}
+              ? "Markdown과 @언급을 쓸 수 있습니다"
+              : "Markdown을 쓸 수 있습니다"}
           </p>
           <div className="flex shrink-0 items-center gap-3">
             <span className="text-muted-foreground hidden sm:inline-flex">
@@ -238,7 +238,7 @@ export function CommentComposer({
               loading={createComment.isPending}
               disabled={!form.watch("content").trim()}
             >
-              Comment
+              의견
             </Button>
           </div>
         </div>

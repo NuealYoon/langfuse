@@ -50,7 +50,7 @@ export function AuditLogsTable({
   return (
     <DialogController<AuditLogRow>
       renderDialog={({ state }) => (
-        <Dialog title="Audit log changes" size="xxl">
+        <Dialog title="감사 기록의 변경 내용" size="xxl">
           <Dialog.Body>
             <p>
               {state.action} · {state.resourceType} · {state.resourceId}
@@ -58,8 +58,8 @@ export function AuditLogsTable({
             <DiffViewer
               oldString={formatAuditLogValue(state.before)}
               newString={formatAuditLogValue(state.after)}
-              oldLabel="Before"
-              newLabel="After"
+              oldLabel="바꾸기 전"
+              newLabel="바꾼 뒤"
             />
           </Dialog.Body>
         </Dialog>
@@ -69,33 +69,32 @@ export function AuditLogsTable({
         const columns: LangfuseColumnDef<AuditLogRow>[] = [
           createDateTableColumn<AuditLogRow>({
             accessorKey: "createdAt",
-            header: "Time",
+            header: "시간",
           }),
           createActorTableColumn<AuditLogRow>({
             accessorKey: "actor",
-            header: "Actor",
+            header: "한 사람",
             variant: "avatar",
             emptyValue: "",
             headerTooltip: {
-              description:
-                "The actor within Langfuse who performed the action.",
+              description: "Langfuse에서 이 동작을 한 사람입니다.",
             },
           }),
           createBadgeTableColumn<AuditLogRow>({
             accessorKey: "resourceType",
-            header: "Resource Type",
+            header: "대상 종류",
           }),
           createIdTableColumn<AuditLogRow>({
             accessorKey: "resourceId",
-            header: "Resource ID",
+            header: "대상 ID",
           }),
           createBadgeTableColumn<AuditLogRow>({
             accessorKey: "action",
-            header: "Action",
+            header: "동작",
           }),
           createIOTableColumn<AuditLogRow>({
             accessorKey: "before",
-            header: "Before",
+            header: "바꾸기 전",
             size: 300,
             getCell: (value) => value || undefined,
             singleLine: resolveRowHeightRendering({ preset: rowHeight })
@@ -103,7 +102,7 @@ export function AuditLogsTable({
           }),
           createIOTableColumn<AuditLogRow>({
             accessorKey: "after",
-            header: "After",
+            header: "바꾼 뒤",
             size: 300,
             getCell: (value) => value || undefined,
             singleLine: resolveRowHeightRendering({ preset: rowHeight })
@@ -112,11 +111,11 @@ export function AuditLogsTable({
           createButtonTableColumn<AuditLogRow, AuditLogRow["id"]>({
             accessorFn: (row) => row.id,
             id: "compare",
-            header: "Compare",
+            header: "비교",
             size: 96,
             enableHiding: false,
             getButton: ({ row }) => ({
-              text: "Compare",
+              text: "비교",
               disabled: !row.original.before && !row.original.after,
               onClick: () => openDialog(row.original),
             }),

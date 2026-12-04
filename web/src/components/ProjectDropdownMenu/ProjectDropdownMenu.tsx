@@ -61,7 +61,7 @@ export function ProjectDropdownMenu(props: ProjectDropdownMenuProps) {
             {
               type: "item" as const,
               id: "project-settings",
-              title: "Project settings",
+              title: "프로젝트 설정",
               icon: Settings,
               href: `/project/${currentProjectId}/settings`,
             },
@@ -72,7 +72,7 @@ export function ProjectDropdownMenu(props: ProjectDropdownMenuProps) {
             {
               type: "item" as const,
               id: "new-project",
-              title: "New project",
+              title: "새 프로젝트",
               icon: PlusIcon,
               href: createProjectRoute(organizationId),
             },
@@ -84,14 +84,14 @@ export function ProjectDropdownMenu(props: ProjectDropdownMenuProps) {
 
   return (
     <DropdownMenu
-      ariaLabel="Projects"
+      ariaLabel="프로젝트"
       items={items}
       footerItems={footerItems}
       width="wide"
       // Caps the list; settings and New stay pinned below it.
       maxHeight="min(28rem, calc(100dvh - 4rem))"
-      search={{ placeholder: "Search projects..." }}
-      emptyText="No project found."
+      search={{ placeholder: "프로젝트 찾기..." }}
+      emptyText="찾는 프로젝트가 없습니다."
     >
       {children}
     </DropdownMenu>

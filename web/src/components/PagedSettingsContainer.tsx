@@ -104,7 +104,7 @@ export const PagedSettingsContainer = ({
             value={currentPage ? pageKey(currentPage) : undefined}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Select a page" />
+              <SelectValue placeholder="화면 고르기" />
             </SelectTrigger>
             <SelectContent>
               {groups.map((group) => (
@@ -230,7 +230,7 @@ function NavEntry({
 function NavIndicator() {
   return (
     <span
-      aria-label="Needs your attention"
+      aria-label="확인이 필요합니다"
       className="size-1.75 shrink-0 rounded-full bg-orange-400"
     />
   );

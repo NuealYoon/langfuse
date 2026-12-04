@@ -8,8 +8,7 @@ import Link from "next/link";
 
 import { Button } from "@/src/components/ui/button";
 
-const DEFAULT_BLOCK_MESSAGE =
-  "This evaluator is paused until its configuration is fixed.";
+const DEFAULT_BLOCK_MESSAGE = "설정을 고칠 때까지 이 평가자는 멈춰 있습니다.";
 
 function getResolutionAction({
   projectId,
@@ -26,13 +25,13 @@ function getResolutionAction({
   ) {
     return {
       href: `/project/${projectId}/settings/llm-connections`,
-      label: "Open LLM connections",
+      label: "LLM 연결 열기",
     };
   }
 
   return {
     href: `/project/${projectId}/evals/v2`,
-    label: "Open evaluators",
+    label: "평가자 열기",
   };
 }
 
@@ -73,7 +72,7 @@ export function EvaluatorBlockedBanner({
 
         <div className="min-w-0 flex-1">
           <h2 className="text-foreground text-base font-bold">
-            Evaluator paused
+            평가자가 멈췄습니다
           </h2>
 
           <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
@@ -82,7 +81,7 @@ export function EvaluatorBlockedBanner({
             </span>
             <span className="bg-border h-1 w-1 rounded-full" />
             <span title={blockedAt.toLocaleString()}>
-              Paused {blockedAtLabel}
+              멈춘 때: {blockedAtLabel}
             </span>
           </div>
 
@@ -116,7 +115,7 @@ export function EvaluatorBlockedBanner({
                   color="default"
                   __rawClassName="mr-1.5"
                 />
-                Reactivate
+                다시 켜기
               </Button>
             ) : null}
           </div>

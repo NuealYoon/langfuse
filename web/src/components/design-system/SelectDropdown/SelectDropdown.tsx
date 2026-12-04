@@ -81,7 +81,7 @@ export function SelectDropdown<V extends string>({
   value,
   options,
   onValueChange,
-  emptyMessage = "No options available.",
+  emptyMessage = "고를 것이 없습니다.",
   noCapture,
   children,
   ref,
@@ -227,7 +227,7 @@ export function SelectDropdown<V extends string>({
             className={noCapture ? "ph-no-capture" : undefined}
           >
             <SelectPrimitive.ScrollUpButton
-              aria-label="Scroll up"
+              aria-label="위로 넘기기"
               className="animate-in fade-in-0 fill-mode-both absolute inset-x-0 top-0 z-3 flex h-6 cursor-pointer items-center justify-center duration-300 [animation-delay:.5s]"
             >
               <ChevronUp size="base" />
@@ -249,7 +249,7 @@ export function SelectDropdown<V extends string>({
               </SelectPrimitive.Viewport>
             </InputDropdown.List>
             <SelectPrimitive.ScrollDownButton
-              aria-label="Scroll down"
+              aria-label="아래로 넘기기"
               className="animate-in fade-in-0 fill-mode-both absolute inset-x-0 bottom-0 z-3 flex h-6 cursor-pointer items-center justify-center duration-300 [animation-delay:.5s]"
             >
               <ChevronDown size="base" />

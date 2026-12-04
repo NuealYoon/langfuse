@@ -57,7 +57,7 @@ export function OrganizationDropdownMenu(props: OrganizationDropdownMenuProps) {
                 description:
                   isCloudPlan(organization.plan) &&
                   env.NEXT_PUBLIC_DEMO_ORG_ID !== organization.id
-                    ? `${planLabels[organization.plan]} plan`
+                    ? `${planLabels[organization.plan]} 요금제`
                     : undefined,
                 selected: organization.id === currentOrganizationId,
                 href: getOrgPath(organization.id),
@@ -75,7 +75,7 @@ export function OrganizationDropdownMenu(props: OrganizationDropdownMenuProps) {
             {
               type: "item" as const,
               id: "organization-settings",
-              title: "Organization settings",
+              title: "조직 설정",
               icon: Settings,
               href: `/organization/${currentOrganizationId}/settings`,
             },
@@ -86,7 +86,7 @@ export function OrganizationDropdownMenu(props: OrganizationDropdownMenuProps) {
             {
               type: "item" as const,
               id: "new-organization",
-              title: "New organization",
+              title: "새 조직",
               icon: PlusIcon,
               href: createOrganizationRoute,
             },
@@ -98,14 +98,14 @@ export function OrganizationDropdownMenu(props: OrganizationDropdownMenuProps) {
 
   return (
     <DropdownMenu
-      ariaLabel="Organizations"
+      ariaLabel="조직"
       items={items}
       footerItems={footerItems}
       width="wide"
       // Caps the list; settings and New stay pinned below it.
       maxHeight="min(28rem, calc(100dvh - 4rem))"
-      search={{ placeholder: "Search organizations..." }}
-      emptyText="No organization found."
+      search={{ placeholder: "조직 찾기..." }}
+      emptyText="찾는 조직이 없습니다."
     >
       {children}
     </DropdownMenu>

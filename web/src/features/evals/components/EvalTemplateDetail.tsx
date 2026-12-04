@@ -95,7 +95,7 @@ export const EvalTemplateDetail = () => {
         itemType: "EVALUATOR",
         breadcrumb: [
           {
-            name: "Evaluator Library",
+            name: "평가자 모음",
             href: `/project/${router.query.projectId as string}/evals/templates`,
           },
         ],
@@ -112,14 +112,14 @@ export const EvalTemplateDetail = () => {
               <>
                 <IconOnlyButton
                   icon={<TrashIcon size="base" color="default" />}
-                  label="Delete"
-                  aria-label="delete"
+                  label="지우기"
+                  aria-label="지우기"
                   variant="outline"
                   size="icon"
                   disabledReason={
                     hasDeleteAccess
                       ? undefined
-                      : "You don't have permission to delete this evaluator."
+                      : "이 평가자를 지울 권한이 없습니다."
                   }
                   onClick={() => {
                     capture("eval_templates:delete_form_open", {
@@ -148,7 +148,7 @@ export const EvalTemplateDetail = () => {
       }}
     >
       {allTemplates.isLoading || !allTemplates.data || !template.data ? (
-        <div className="p-3">Loading...</div>
+        <div className="p-3">불러오는 중…</div>
       ) : isEditing ? (
         <div className="overflow-y-auto p-3 pt-1">
           <EvalTemplateForm
@@ -170,10 +170,10 @@ export const EvalTemplateDetail = () => {
               setIsEditing={setIsEditing}
             />
           </div>
-          <SidePanel mobileTitle="Change history" id="change-history">
+          <SidePanel mobileTitle="바뀐 기록" id="change-history">
             <SidePanelHeader>
               <SidePanelTitle className="text-base font-bold">
-                Change history
+                바뀐 기록
               </SidePanelTitle>
             </SidePanelHeader>
             <SidePanelContent>
@@ -245,7 +245,7 @@ function UpdateTemplate({
       <div className="flex items-center gap-2">
         <LangfuseIcon size={16} />
         <span className="text-muted-foreground text-sm font-bold">
-          View only
+          보기 전용
         </span>
       </div>
     );
@@ -253,7 +253,7 @@ function UpdateTemplate({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-bold">Edit mode</span>
+      <span className="text-sm font-bold">고치기 모드</span>
       <Switch
         checked={isEditing}
         onCheckedChange={handlePromptEdit}

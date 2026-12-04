@@ -79,7 +79,9 @@ export function CreateProjectMemberDialog({
       form.setError("email", {
         type: "manual",
         message:
-          error instanceof Error ? error.message : "Failed to add member",
+          error instanceof Error
+            ? error.message
+            : "구성원을 추가하지 못했습니다",
       });
       reportTrpcErrorWithoutToast(error, "members");
     }
@@ -89,15 +91,13 @@ export function CreateProjectMemberDialog({
     <Dialog
       actions={[
         {
-          label: "Grant access",
+          label: "권한 주기",
           type: "submit",
           form: formId,
           loading: isPending,
         },
       ]}
-      title={`Add new member to the ${
-        hasOnlySingleProjectAccess ? "project" : "organization"
-      }`}
+      title={`${hasOnlySingleProjectAccess ? "프로젝트" : "조직"}에 새 구성원 추가`}
     >
       <Form {...form}>
         <form
@@ -111,7 +111,7 @@ export function CreateProjectMemberDialog({
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>이메일</FormLabel>
                   <FormControl>
                     <Input placeholder="jsdoe@example.com" {...field} />
                   </FormControl>
@@ -125,7 +125,7 @@ export function CreateProjectMemberDialog({
                 name="orgRole"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Organization Role</FormLabel>
+                    <FormLabel>조직 역할</FormLabel>
                     <RoleSelect
                       roles={Object.values(roleValues).filter(
                         (role) =>
@@ -146,7 +146,7 @@ export function CreateProjectMemberDialog({
                 name="projectRole"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Project Role</FormLabel>
+                    <FormLabel>프로젝트 역할</FormLabel>
                     <RoleSelect
                       isProjectRole
                       canManageOwnership={canManageProjectOwnership}
@@ -161,8 +161,8 @@ export function CreateProjectMemberDialog({
                     />
                     {!hasOnlySingleProjectAccess && (
                       <FormDescription>
-                        This project role will override the default role for
-                        this current project ({project.name}).
+                        지금 프로젝트({project.name})에서는 기본 역할 대신 이
+                        역할을 씁니다.
                       </FormDescription>
                     )}
                     <FormMessage />

@@ -39,7 +39,7 @@ export default function AnnotationQueues() {
         title: "사람 평가 목록",
         help: {
           description:
-            "Annotation queues are used to manage scoring workflows for your LLM projects. See docs to learn more.",
+            "사람 평가 목록은 LLM 프로젝트의 점수 매기는 일을 관리하는 곳입니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
         },
         actionButtonsRight: (

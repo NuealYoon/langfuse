@@ -69,7 +69,7 @@ describe("ExperimentScoreMatrix pagination", () => {
     // The footnote has to name the window, since the cells above it are an
     // aggregate over exactly these rows and not over the whole run.
     expect(
-      screen.getByText(/aggregated over the 2 items on this page/),
+      screen.getByText(/이 쪽의 항목 2개로 계산했습니다/),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "뒤쪽으로" }));
@@ -95,7 +95,7 @@ describe("ExperimentScoreMatrix pagination", () => {
     );
 
     expect(
-      screen.getByText(/No score columns are visible for the items in view/),
+      screen.getByText(/보이는 항목에 점수 열이 없습니다/),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "뒤쪽으로" }),

@@ -80,7 +80,7 @@ export function SessionTraceActionButtons({
               {...getTriggerProps()}
             >
               <PlusIcon size="base" color="default" />
-              <span>Add to</span>
+              <span>추가하기</span>
               <DropdownIndicator size="sm" nudge />
             </Button>
           )}
@@ -118,7 +118,7 @@ export function SessionTraceActionButtons({
                   __rawClassName="mr-1.5"
                 />
               )}
-              <span>Annotate</span>
+              <span>사람 평가하기</span>
             </Button>
           )}
         </AnnotateDrawerController>
@@ -144,7 +144,7 @@ export function SessionTraceActionButtons({
             ) : (
               <>
                 <MessageSquare size="base" color="default" />
-                <span>{commentCount ? "Comments" : "Comment"}</span>
+                <span>{commentCount ? "의견" : "의견"}</span>
                 {!!commentCount ? (
                   <ActionButtonCountBadge count={commentCount} />
                 ) : null}

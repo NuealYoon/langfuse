@@ -21,9 +21,9 @@ import {
 } from "react";
 
 const ROW_HEIGHT_OPTIONS = [
-  { id: "s", label: "Small", icon: <Rows4 size="base" /> },
-  { id: "m", label: "Medium", icon: <Rows3 size="base" /> },
-  { id: "l", label: "Large", icon: <Rows2 size="base" /> },
+  { id: "s", label: "작게", icon: <Rows4 size="base" /> },
+  { id: "m", label: "보통", icon: <Rows3 size="base" /> },
+  { id: "l", label: "크게", icon: <Rows2 size="base" /> },
 ] as const;
 
 const defaultHeights: Record<RowHeight, string> = {
@@ -483,14 +483,14 @@ export const DataTableRowHeightSwitch = ({
         <Button
           variant="ghost"
           size="icon"
-          title={customActive ? "Row height: Custom" : "Row height"}
+          title={customActive ? "줄 높이: 직접 정함" : "줄 높이"}
         >
           <Rows3 size="base" color="default" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent>
-          <DropdownMenuLabel>Row height</DropdownMenuLabel>
+          <DropdownMenuLabel>줄 높이</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {ROW_HEIGHT_OPTIONS.map(({ id, label }) => (
             <DropdownMenuCheckboxItem
@@ -526,7 +526,7 @@ export const DataTableRowHeightSwitch = ({
                   customRowHeight.onSelect();
                 }}
               >
-                {`Custom (${customRowHeight.rememberedPx}px)`}
+                {`직접 정함 (${customRowHeight.rememberedPx}px)`}
               </DropdownMenuCheckboxItem>
             </>
           )}

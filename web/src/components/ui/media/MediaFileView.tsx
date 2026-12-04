@@ -85,8 +85,8 @@ export function MediaFileView({
             variant="outline"
             size="icon"
             onClick={openInNewTab}
-            aria-label={`Open ${fileName} in new tab`}
-            title={`Open ${fileName} in new tab`}
+            aria-label={`${fileName} 새 탭에서 열기`}
+            title={`${fileName} 새 탭에서 열기`}
             className="shrink-0"
           >
             <ExternalLink size="base" color="default" />
@@ -137,7 +137,7 @@ function AudioPlayer({ src }: { src: string }) {
   return (
     <audio controls className="w-full" preload="metadata">
       <source src={src} />
-      Your browser does not support the audio element.
+      이 브라우저에서는 소리를 재생할 수 없습니다.
     </audio>
   );
 }
@@ -146,7 +146,7 @@ function VideoPlayer({ src }: { src: string }) {
   return (
     <video controls className="w-full" preload="metadata" playsInline>
       <source src={src} />
-      Your browser does not support the video element.
+      이 브라우저에서는 영상을 재생할 수 없습니다.
     </video>
   );
 }

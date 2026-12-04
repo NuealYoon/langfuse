@@ -18,17 +18,17 @@ export function AgentToolsBanner() {
           <Callout
             variant="info"
             align="middle"
-            actions={[{ type: "link", label: "Learn more", href: DOCS_HREF }]}
+            actions={[{ type: "link", label: "더 알아보기", href: DOCS_HREF }]}
             onDismiss={onDismiss}
           >
             <div className="flex items-start gap-2 sm:items-center">
               <Bot size="base" __rawClassName="mt-0.5 sm:mt-0" />
               <span>
                 <span className="font-bold">
-                  Langfuse works great with your AI coding agents.
+                  Langfuse는 AI 코딩 agent와 함께 쓰기 좋습니다.
                 </span>{" "}
-                Connect Claude Code, Codex, and other agents to your data with
-                the Langfuse Agent Skill, MCP server, and CLI.
+                Langfuse Agent Skill, MCP 서버, CLI로 Claude Code, Codex 같은
+                agent를 내 자료에 이으세요.
               </span>
             </div>
           </Callout>

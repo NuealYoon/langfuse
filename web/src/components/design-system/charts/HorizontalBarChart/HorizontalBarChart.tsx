@@ -111,7 +111,7 @@ export function HorizontalBarChart({
                   width={width}
                   height={contentHeight}
                   role="group"
-                  aria-label="Horizontal bar chart"
+                  aria-label="가로 막대그래프"
                   className="block"
                 >
                   <rect
@@ -191,7 +191,7 @@ export function HorizontalBarChart({
                       color: hasDistinctColors
                         ? (datum.color ?? color)
                         : undefined,
-                      hint: "Click or press Enter to copy label",
+                      hint: "누르거나 Enter를 누르면 이름을 복사합니다",
                       copyLabel: datum.label,
                     };
                     const {

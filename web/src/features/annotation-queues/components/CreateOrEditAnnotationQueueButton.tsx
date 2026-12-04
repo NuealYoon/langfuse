@@ -47,7 +47,7 @@ export const CreateOrEditAnnotationQueueButton = ({
         isTableAction ? (
           <IconOnlyButton
             icon={<Pen size="base" />}
-            label="Edit"
+            label="고치기"
             aria-label="edit"
             disabledReason={disabled?.reason}
             onClick={(event) => {

@@ -19,7 +19,7 @@ export const PostHogStatusSection = ({
 }) => {
   return (
     <>
-      <Header title="Status" className="mt-8" />
+      <Header title="상태" className="mt-8" />
       {config.lastError && (
         <div className="mb-4">
           <Alert variant="destructive">
@@ -28,8 +28,8 @@ export const PostHogStatusSection = ({
                             enabled integration — so only promise "disabled" when it is. */}
             <Alert.Title>
               {config.enabled
-                ? "Last export failed"
-                : "Export disabled – action required"}
+                ? "마지막 내보내기에 실패했습니다"
+                : "내보내기가 꺼졌습니다. 조치가 필요합니다"}
             </Alert.Title>
             <Alert.Description>
               {config.lastError}
@@ -46,10 +46,10 @@ export const PostHogStatusSection = ({
         </div>
       )}
       <p className="text-primary text-sm">
-        Data synced until:{" "}
+        여기까지 보냈습니다:{" "}
         {config.lastSyncAt
           ? new Date(config.lastSyncAt).toLocaleString()
-          : "Never (pending)"}
+          : "아직 없음(대기 중)"}
       </p>
     </>
   );

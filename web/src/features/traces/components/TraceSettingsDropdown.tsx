@@ -38,7 +38,7 @@ export function TraceSettingsDropdown() {
         <Button
           variant="ghost"
           size="icon"
-          title="View Options"
+          title="보기 설정"
           className="h-7 w-7"
         >
           <Settings2 size="base" color="default" />
@@ -89,7 +89,7 @@ export function TraceViewOptionsMenuItems() {
           className="px-2 py-1"
         >
           <div className="flex w-full items-center justify-between">
-            <span className="mr-2">Show Comments</span>
+            <span className="mr-2">의견 보기</span>
             <Switch
               size="sm"
               checked={showComments}
@@ -105,7 +105,7 @@ export function TraceViewOptionsMenuItems() {
           className="px-2 py-1"
         >
           <div className="flex w-full items-center justify-between">
-            <span className="mr-2">Show Scores</span>
+            <span className="mr-2">점수 보기</span>
             <Switch
               size="sm"
               checked={showScores}
@@ -127,7 +127,7 @@ export function TraceViewOptionsMenuItems() {
           className="px-2 py-1"
         >
           <div className="flex w-full items-center justify-between">
-            <span className="mr-2">Show Duration</span>
+            <span className="mr-2">걸린 시간 보기</span>
             <Switch
               size="sm"
               checked={showDuration}
@@ -143,7 +143,7 @@ export function TraceViewOptionsMenuItems() {
           className="px-2 py-1"
         >
           <div className="flex w-full items-center justify-between">
-            <span className="mr-2">Show Cost</span>
+            <span className="mr-2">비용 보기</span>
             <Switch
               size="sm"
               checked={showCostTokens}
@@ -159,7 +159,7 @@ export function TraceViewOptionsMenuItems() {
           className="px-2 py-1"
         >
           <div className="flex w-full items-center justify-between">
-            <span className="mr-2">Collapse System Prompts</span>
+            <span className="mr-2">시스템 Prompt 접기</span>
             <Switch
               size="sm"
               checked={collapseSystemPrompt}
@@ -182,12 +182,12 @@ export function TraceViewOptionsMenuItems() {
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
           <span className="flex items-center">
-            Min Level: {minObservationLevel}
+            가장 낮은 수준: {minObservationLevel}
           </span>
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
           <DropdownMenuLabel className="font-bold">
-            Minimum Level
+            가장 낮은 수준
           </DropdownMenuLabel>
           {Object.values(ObservationLevel).map((level) => (
             <DropdownMenuItem

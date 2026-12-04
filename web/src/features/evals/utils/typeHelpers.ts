@@ -6,7 +6,7 @@ import {
 const partnerIdentifierToName = new Map([["ragas", "Ragas"]]);
 
 const getPartnerName = (partner: string) => {
-  return partnerIdentifierToName.get(partner) ?? "Unknown";
+  return partnerIdentifierToName.get(partner) ?? "알 수 없음";
 };
 
 export const getMaintainer = (evalTemplate: {
@@ -15,11 +15,11 @@ export const getMaintainer = (evalTemplate: {
 }) => {
   if (evalTemplate.projectId === null) {
     if (evalTemplate.partner) {
-      return `${getPartnerName(evalTemplate.partner)} maintained`;
+      return `${getPartnerName(evalTemplate.partner)} 관리`;
     }
-    return "Langfuse maintained";
+    return "Langfuse 관리";
   }
-  return "User maintained";
+  return "사용자 관리";
 };
 
 /**

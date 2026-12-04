@@ -2,10 +2,10 @@ import { type ScoreConfigDataType } from "@langfuse/shared";
 import { formatScoreRange } from "@/src/features/scores/lib/helpers";
 
 const scoreDataTypeLabels = {
-  NUMERIC: "Numeric",
-  CATEGORICAL: "Categorical",
-  BOOLEAN: "Boolean",
-  TEXT: "Text",
+  NUMERIC: "숫자",
+  CATEGORICAL: "분류",
+  BOOLEAN: "참 · 거짓",
+  TEXT: "글",
 } satisfies Record<ScoreConfigDataType, string>;
 
 export function ScoreConfigMenuDetails({
@@ -24,15 +24,15 @@ export function ScoreConfigMenuDetails({
   const range = formatScoreRange(config.minValue, config.maxValue);
   const categoryLabels =
     (config.categories ?? []).map((category) => category.label).join(" · ") ||
-    "None";
+    "없음";
   const scale = {
     NUMERIC: {
-      label: "Range",
-      value: range === "Enter a number" ? "Any number" : range,
+      label: "범위",
+      value: range === "숫자를 적으세요" ? "아무 숫자" : range,
     },
-    TEXT: { label: "Input", value: "Free text" },
-    CATEGORICAL: { label: "Categories", value: categoryLabels },
-    BOOLEAN: { label: "Categories", value: categoryLabels },
+    TEXT: { label: "입력", value: "자유로운 글" },
+    CATEGORICAL: { label: "분류", value: categoryLabels },
+    BOOLEAN: { label: "분류", value: categoryLabels },
   }[config.dataType];
 
   return (
@@ -43,10 +43,10 @@ export function ScoreConfigMenuDetails({
           description ? "whitespace-pre-line" : "text-muted-foreground italic"
         }
       >
-        {description || "No description"}
+        {description || "설명 없음"}
       </p>
       <dl className="text-muted-foreground grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 border-t pt-1.5">
-        <dt>Type</dt>
+        <dt>종류</dt>
         <dd className="text-foreground">
           {scoreDataTypeLabels[config.dataType]}
         </dd>

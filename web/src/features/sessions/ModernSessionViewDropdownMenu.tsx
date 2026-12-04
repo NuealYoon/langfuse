@@ -31,7 +31,7 @@ export function ModernSessionViewDropdownMenu({
 }) {
   return (
     <DropdownMenuContent align="end" className="w-72">
-      <DropdownMenuLabel>System Presets</DropdownMenuLabel>
+      <DropdownMenuLabel>기본 보기</DropdownMenuLabel>
       {SESSION_DETAIL_SYSTEM_PRESETS.filter(
         (preset) => preset.filters.length > 0,
       ).map((preset) => (
@@ -44,7 +44,7 @@ export function ModernSessionViewDropdownMenu({
             controls.matchingSystemPresetId === preset.id
               ? {
                   icon: Check,
-                  ariaLabel: `${preset.name} selected`,
+                  ariaLabel: `${preset.name} 고름`,
                   onClick: () => controls.onApplyPreset(preset),
                 }
               : undefined
@@ -52,7 +52,7 @@ export function ModernSessionViewDropdownMenu({
         />
       ))}
       <DropdownMenuSeparator />
-      <DropdownMenuLabel>Saved Views</DropdownMenuLabel>
+      <DropdownMenuLabel>저장한 보기</DropdownMenuLabel>
       {controls.savedViews.map((view) => (
         <DropdownMenuItemWithSecondaryAction
           key={view.id}
@@ -63,7 +63,7 @@ export function ModernSessionViewDropdownMenu({
             controls.matchingSavedViewId === view.id
               ? {
                   icon: Check,
-                  ariaLabel: `${view.name} selected`,
+                  ariaLabel: `${view.name} 고름`,
                   onClick: () => controls.onApplySavedView(view),
                 }
               : undefined
@@ -71,17 +71,17 @@ export function ModernSessionViewDropdownMenu({
         />
       ))}
       {controls.savedViews.length === 0 ? (
-        <DropdownMenuItem disabled>No saved views</DropdownMenuItem>
+        <DropdownMenuItem disabled>저장한 보기가 없습니다</DropdownMenuItem>
       ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItemWithSecondaryAction
-        title="Manage Views"
+        title="보기 관리"
         icon={Settings2}
         onClick={controls.onManageViews}
       />
       <DropdownMenuSeparator />
       <DropdownMenuItemWithSecondaryAction
-        title="Apply custom filter"
+        title="직접 만든 필터 적용"
         icon={Filter}
         onClick={controls.onOpenFilterDialog}
       />

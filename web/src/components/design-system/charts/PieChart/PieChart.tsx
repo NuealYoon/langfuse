@@ -82,8 +82,8 @@ export function PieChart(
 function PieChartContent({
   data,
   valueFormatter = (value) => value.toLocaleString(),
-  centerLabel = "Total",
-  ariaLabel = "Pie chart",
+  centerLabel = "합계",
+  ariaLabel = "원그래프",
   availableSize,
 }: PieChartProps & { availableSize: number }) {
   const totalValue = useMemo(
@@ -113,7 +113,7 @@ function PieChartContent({
     if (smallData.length > 0) {
       chartData.push({
         id: "combined-small-slices",
-        label: "Other",
+        label: "기타",
         value: smallData.reduce((total, datum) => total + datum.value, 0),
         details: smallData,
       });
@@ -276,7 +276,7 @@ function PieChartContent({
                       value: `${valueFormatter(slice.data.value)} (${percentageFormatter.format(slice.data.value / totalValue)})`,
                       color,
                       copyLabel: slice.data.label,
-                      hint: "Click or press Enter to copy label",
+                      hint: "누르거나 Enter를 누르면 이름을 복사합니다",
                       details: slice.data.details?.map((datum) => ({
                         label: datum.label,
                         value: `${valueFormatter(datum.value)} (${percentageFormatter.format(datum.value / totalValue)})`,

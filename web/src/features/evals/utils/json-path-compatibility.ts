@@ -35,15 +35,15 @@ export function getJsonPathCompatibilityWarning(
   const selectorWithoutStrings = stripJsonPathStringLiterals(selector);
 
   if (/\[\s*\?/u.test(selectorWithoutStrings)) {
-    return "Filter expressions ([?...]) are not supported and will not be applied.";
+    return "필터 식([?...])은 지원하지 않아 적용하지 않습니다.";
   }
 
   if (/\[\s*\(/u.test(selectorWithoutStrings)) {
-    return "Script expressions ([(...)]) are not supported. The evaluator will use the unfiltered value instead.";
+    return "스크립트 식([(...)])은 지원하지 않습니다. 평가자는 거르지 않은 값을 씁니다.";
   }
 
   if (/\[\s*-\d+\s*\]/u.test(selectorWithoutStrings)) {
-    return "Negative array indices (for example, [-1]) are not supported. Use a slice such as [-1:] instead.";
+    return "음수 배열 위치(예: [-1])는 지원하지 않습니다. [-1:]처럼 범위로 적으세요.";
   }
 
   return null;

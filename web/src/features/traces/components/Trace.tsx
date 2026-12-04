@@ -373,10 +373,10 @@ function TraceContent({
             layout="fill"
           >
             <TabBar
-              label="Trace views"
+              label="Trace 보기"
               tabs={[
                 { value: "trace", label: sessionTraces ? "Session" : "Trace" },
-                { value: "messages", label: "Messages", internal: true },
+                { value: "messages", label: "메시지", internal: true },
               ]}
             />
             <Tabs.Content value="trace" layout="fill">

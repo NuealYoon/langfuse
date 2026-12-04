@@ -33,10 +33,8 @@ export function NoulCriteriaEditor({
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        Refine what yes and no mean
-        <span className="text-muted-foreground ml-1 font-normal">
-          (optional)
-        </span>
+        「예」와 「아니요」의 뜻 자세히 적기
+        <span className="text-muted-foreground ml-1 font-normal">(선택)</span>
         <ChevronDown
           size="base"
           color="tertiary"
@@ -49,26 +47,26 @@ export function NoulCriteriaEditor({
       {open ? (
         <div className="grid gap-3 @md:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor={`${id}-true`}>Yes means</Label>
+            <Label htmlFor={`${id}-true`}>「예」의 뜻</Label>
             <Textarea
               id={`${id}-true`}
               value={criteria.true}
               onChange={(event) =>
                 onChange({ ...criteria, true: event.target.value })
               }
-              placeholder="The user clearly asks for money back, a refund, or a chargeback."
+              placeholder="예: 사용자가 환불이나 결제 취소를 분명히 요청합니다."
               rows={3}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor={`${id}-false`}>No means</Label>
+            <Label htmlFor={`${id}-false`}>「아니요」의 뜻</Label>
             <Textarea
               id={`${id}-false`}
               value={criteria.false}
               onChange={(event) =>
                 onChange({ ...criteria, false: event.target.value })
               }
-              placeholder="A complaint or question without asking for money back."
+              placeholder="예: 불만이나 질문이지만 환불을 요청하지는 않습니다."
               rows={3}
             />
           </div>

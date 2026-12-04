@@ -183,7 +183,7 @@ function LabelOverflow({
       content={
         <div className="ph-no-capture w-80 p-3">
           <div className="space-y-2">
-            <h4 className="text-sm font-bold">All Labels</h4>
+            <h4 className="text-sm font-bold">모든 이름표</h4>
             <div className="flex flex-wrap gap-1">{chips}</div>
           </div>
         </div>
@@ -194,7 +194,7 @@ function LabelOverflow({
           <button
             type="button"
             className="text-muted-foreground cursor-pointer self-center"
-            aria-label={`Show all ${totalCount} labels`}
+            aria-label={`이름표 ${totalCount}개 모두 보기`}
             {...getTriggerProps()}
           >
             +{hiddenCount}

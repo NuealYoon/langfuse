@@ -31,7 +31,7 @@ export function AIFeaturesDisabledNotice({
       <p className="text-muted-foreground text-sm">
         {children}
         {!canUpdateOrgSettings
-          ? " Ask your organization administrator to enable AI features in organization settings."
+          ? " 조직 관리자에게 조직 설정에서 AI 기능을 켜 달라고 하세요."
           : null}
       </p>
       {canUpdateOrgSettings && organizationId ? (
@@ -44,7 +44,7 @@ export function AIFeaturesDisabledNotice({
           size="sm"
           className="w-fit"
         >
-          Enable in Organization Settings
+          조직 설정에서 켜기
           <ExternalLink size="base" color="default" __rawClassName="ml-2" />
         </Button>
       ) : null}

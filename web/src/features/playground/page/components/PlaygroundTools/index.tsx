@@ -95,11 +95,11 @@ export const PlaygroundToolsPopover = ({
   return (
     <Command className="flex flex-col">
       <CommandInput
-        placeholder="Search tools..."
+        placeholder="도구 찾기..."
         className="h-8 border-none py-1 pr-1 pl-6 focus:ring-0 focus:ring-offset-0"
       />
       <CommandList className="max-h-[300px] overflow-y-auto">
-        <CommandEmpty>No tools found.</CommandEmpty>
+        <CommandEmpty>찾은 도구가 없습니다.</CommandEmpty>
         <CommandGroup>
           {savedTools.map((tool) => (
             <CommandItem
@@ -123,7 +123,7 @@ export const PlaygroundToolsPopover = ({
                 variant="ghost"
                 size="icon"
                 className="ml-2 h-7 w-7 shrink-0"
-                aria-label={`Edit tool ${tool.name}`}
+                aria-label={`도구 ${tool.name} 고치기`}
                 onClick={(e) => {
                   e.stopPropagation();
                   onOpenToolDialog({
@@ -152,7 +152,7 @@ export const PlaygroundToolsPopover = ({
           }
         >
           <PlusIcon size="base" color="default" __rawClassName="mr-2" />
-          Create new tool
+          도구 새로 만들기
         </Button>
       </div>
     </Command>
@@ -255,7 +255,7 @@ export const PlaygroundTools = ({ onOpenToolDialog }: PlaygroundToolsProps) => {
     <ScrollArea className="[&>[data-radix-scroll-area-viewport]]:max-h-[min(45vh,18rem)]">
       {tools.length === 0 ? (
         <div className="flex h-16 flex-col items-center justify-center p-4 text-center">
-          <p className="text-muted-foreground text-xs">No tools attached.</p>
+          <p className="text-muted-foreground text-xs">붙인 도구가 없습니다.</p>
         </div>
       ) : (
         <div className="space-y-1">
@@ -284,7 +284,7 @@ export const PlaygroundTools = ({ onOpenToolDialog }: PlaygroundToolsProps) => {
                   variant="ghost"
                   size="sm"
                   className="absolute top-2 right-3 h-6 w-6 p-0"
-                  aria-label={`Remove tool ${tool.name}`}
+                  aria-label={`도구 ${tool.name} 빼기`}
                   onClick={(e) => {
                     e.stopPropagation();
                     e.preventDefault();
@@ -308,7 +308,7 @@ export const PlaygroundTools = ({ onOpenToolDialog }: PlaygroundToolsProps) => {
                     </h3>
                     {!isToolSaved(tool) ? (
                       <span className="bg-muted text-muted-foreground mt-1 inline-flex rounded px-1 py-0.5 text-xs">
-                        Unsaved
+                        저장 안 됨
                       </span>
                     ) : null}
                   </div>

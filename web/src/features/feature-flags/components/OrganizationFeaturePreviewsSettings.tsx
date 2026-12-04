@@ -84,16 +84,14 @@ export function OrganizationFeaturePreviewsSettings({
       ]);
       showSuccessToast({
         operation: "organization_feature_preview.update",
-        title: "Feature preview default updated",
-        description: `${featurePreviewLabels[variables.flag]} was ${
-          variables.enabled ? "enabled" : "disabled"
-        } for this organization.`,
+        title: "미리 써 보기의 기본값을 고쳤습니다",
+        description: `이 조직에서 「${featurePreviewLabels[variables.flag]}」을(를) ${variables.enabled ? "켰습니다" : "껐습니다"}.`,
       });
     },
     onError: (error) => {
       setProposedChange(null);
       showErrorToast(
-        "Failed to update feature preview",
+        "미리 써 보기를 고치지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "organization_feature_preview.update"),
       );
@@ -103,7 +101,7 @@ export function OrganizationFeaturePreviewsSettings({
   if (defaultsQuery.isError) {
     return (
       <Alert variant="destructive">
-        <Alert.Title>Feature previews unavailable</Alert.Title>
+        <Alert.Title>미리 써 보기를 쓸 수 없습니다</Alert.Title>
         <Alert.Description>{defaultsQuery.error.message}</Alert.Description>
       </Alert>
     );
@@ -117,7 +115,7 @@ export function OrganizationFeaturePreviewsSettings({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Header title="Feature Previews" />
+        <Header title="미리 써 보기" />
         <OrganizationFeaturePreviewIntro
           canOpenPersonalPreviews={canOpenPersonalPreviews}
           onOpenPersonalPreviews={handleOpenFromDescription}
@@ -126,13 +124,11 @@ export function OrganizationFeaturePreviewsSettings({
 
       {experimentalFeaturesEnabled ? (
         <Alert>
-          <Alert.Title>
-            Experimental features enabled deployment-wide
-          </Alert.Title>
+          <Alert.Title>서버 전체에 시험 기능이 켜져 있습니다</Alert.Title>
           <Alert.Description>
-            Every preview on this page is enabled by the env variable
-            LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES=true. Per-user opt-outs do not
-            disable these previews.
+            환경 변수 LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES=true 때문에 이
+            화면의 모든 미리 써 보기가 켜져 있습니다. 사용자가 따로 꺼도 꺼지지
+            않습니다.
           </Alert.Description>
         </Alert>
       ) : null}
@@ -154,8 +150,8 @@ export function OrganizationFeaturePreviewsSettings({
                   (defaultFlag) => defaultFlag === flag,
                 ) ? (
                   <p className="text-muted-foreground text-xs">
-                    Enabled by default on the events-backed view. Turn off to
-                    disable it for this organization.
+                    이벤트 기반 화면에서는 처음부터 켜져 있습니다. 끄면 이
+                    조직에서 쓰지 않습니다.
                   </p>
                 ) : null}
                 {requiresPersonalEnablement ? (
@@ -166,7 +162,7 @@ export function OrganizationFeaturePreviewsSettings({
                 ) : null}
               </div>
               <Switch
-                aria-label={`Toggle ${featurePreviewLabels[flag]} organization default`}
+                aria-label={`${featurePreviewLabels[flag]}의 조직 기본값 켜고 끄기`}
                 checked={experimentalFeaturesEnabled || selected}
                 disabled={
                   experimentalFeaturesEnabled ||
@@ -184,8 +180,8 @@ export function OrganizationFeaturePreviewsSettings({
       </div>
 
       <p className="text-muted-foreground text-xs">
-        Defaults apply only in this organization. Personal opt-outs apply to
-        user-level previews.
+        기본값은 이 조직에만 적용됩니다. 개인이 끈 설정은 사용자별 미리 써
+        보기에 적용됩니다.
       </p>
 
       <AlertDialog
@@ -197,31 +193,29 @@ export function OrganizationFeaturePreviewsSettings({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {proposedChange?.enabled ? "Enable" : "Disable"} feature preview?
+              미리 써 보기를 {proposedChange?.enabled ? "켤까요?" : "끌까요?"}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This will {proposedChange?.enabled ? "enable" : "disable"}{" "}
+              지금 구성원 최대 {memberCount}명에게{" "}
               {proposedChange
-                ? featurePreviewLabels[proposedChange.flag]
-                : "this preview"}{" "}
-              for up to {memberCount} current member
-              {memberCount === 1 ? "" : "s"}. New members inherit enabled
-              organization defaults.
+                ? `「${featurePreviewLabels[proposedChange.flag]}」`
+                : "이 미리 써 보기"}
+              을(를) {proposedChange?.enabled ? "켭니다" : "끕니다"}. 조직에서
+              켠 기본값은 새 구성원에게도 적용됩니다.
             </AlertDialogDescription>
           </AlertDialogHeader>
           {proposedChange?.enabled ? (
             <Alert>
-              <Alert.Title>Already enabled for you</Alert.Title>
+              <Alert.Title>나에게는 이미 켜져 있습니다</Alert.Title>
               <Alert.Description>
-                This preview is already enabled in your personal Feature Preview
-                settings. Make sure you have tested it before enabling it for
-                the organization.
+                내 미리 써 보기 설정에서 이미 켜져 있습니다. 조직에 켜기 전에
+                충분히 써 보았는지 확인하세요.
               </Alert.Description>
             </Alert>
           ) : null}
           <AlertDialogFooter>
             <AlertDialogCancel disabled={updateDefault.isPending}>
-              Cancel
+              취소
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={updateDefault.isPending || proposedChange === null}
@@ -230,7 +224,7 @@ export function OrganizationFeaturePreviewsSettings({
                 updateDefault.mutate({ orgId, ...proposedChange });
               }}
             >
-              Confirm
+              확인
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

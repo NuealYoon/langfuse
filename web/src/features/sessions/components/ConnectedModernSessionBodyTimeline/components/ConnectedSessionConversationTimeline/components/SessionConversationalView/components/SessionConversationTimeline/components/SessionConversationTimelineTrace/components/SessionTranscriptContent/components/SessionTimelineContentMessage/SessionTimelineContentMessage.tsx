@@ -16,20 +16,20 @@ import { SessionTimelineMessageContent } from "./components/SessionTimelineMessa
 
 const rolePresentation = {
   user: {
-    label: "User",
+    label: "사용자",
     icon: UserRound,
     wrapper: "justify-end",
     container:
       "bg-blue-50 dark:bg-[color-mix(in_srgb,var(--color-muted)_85%,var(--color-light-blue))] max-w-[min(85%,48rem)] rounded-2xl px-4 py-2.5 [--session-message-toggle-hover:var(--color-blue-100)] dark:[--session-message-toggle-hover:color-mix(in_srgb,var(--color-muted)_75%,var(--color-light-blue))]",
   },
   assistant: {
-    label: "Assistant",
+    label: "어시스턴트",
     icon: Bot,
     wrapper: "justify-start",
     container: "max-w-[min(85%,48rem)] rounded-2xl px-4 py-2.5",
   },
   tool: {
-    label: "Tool",
+    label: "도구",
     icon: Wrench,
     wrapper: "justify-start",
     container: "w-full",
@@ -118,7 +118,7 @@ export function SessionTimelineContentMessage({
                         className="text-muted-foreground hover:text-foreground invisible shrink-0 font-mono text-xs group-hover/collapsible-row:visible group-has-[:focus-visible]/collapsible-row:visible hover:underline pointer-coarse:visible"
                         onClick={onOpenObservation}
                       >
-                        Open generation
+                        generation 열기
                       </button>
                     )
                   }
@@ -186,7 +186,7 @@ export function SessionTimelineContentMessage({
                     )}
                     aria-hidden="true"
                   />
-                  JSON-only message detected
+                  JSON만 있는 메시지입니다
                 </button>
               ) : null}
               {!isJsonOnly || isJsonExpanded ? (
@@ -225,7 +225,7 @@ export function SessionTimelineContentMessage({
                         )}
                         onClick={onOpenObservation}
                       >
-                        Open observation
+                        Observation 열기
                       </button>
                     )}
                     {timestamp && (

@@ -16,7 +16,7 @@ export const LangfuseLogo = ({
       <div className="flex items-center gap-1">
         <img
           src={logoLightModeHref}
-          alt="Langfuse Logo"
+          alt="Langfuse 로고"
           className={cn(
             "group-data-[collapsible=icon]:hidden dark:hidden",
             "max-h-4 max-w-14",
@@ -24,7 +24,7 @@ export const LangfuseLogo = ({
         />
         <img
           src={logoDarkModeHref}
-          alt="Langfuse Logo"
+          alt="Langfuse 로고"
           className={cn(
             "hidden group-data-[collapsible=icon]:hidden dark:block",
             "max-h-4 max-w-14",

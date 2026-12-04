@@ -18,11 +18,11 @@ export function TestRerunButton({
       size="sm"
       loading={isPending}
       disabled={disabledReason !== null}
-      title={disabledReason ?? "Run the test again"}
+      title={disabledReason ?? "다시 시험하기"}
       onClick={onRerun}
     >
       <Play size="base" color="default" __rawClassName="mr-1.5" />
-      Run again
+      다시 실행
     </Button>
   );
 }

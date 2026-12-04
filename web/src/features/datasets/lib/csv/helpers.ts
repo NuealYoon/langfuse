@@ -75,7 +75,7 @@ const createParser = async (
 
   parser.on("end", () => {
     if (rowCount === 0) {
-      reject(new Error("CSV file is empty"));
+      reject(new Error("CSV 파일이 비었습니다"));
       return;
     }
 
@@ -96,7 +96,7 @@ const createParser = async (
   });
 
   parser.on("error", (error: Error) => {
-    reject(new Error(`Failed to parse CSV: ${error.message}`));
+    reject(new Error(`CSV를 읽지 못했습니다: ${error.message}`));
   });
 
   return parser;
@@ -114,7 +114,7 @@ export async function parseCsvClient(
       if (isTruncatedPreview && error.message.includes("Quote Not Closed")) {
         reject(
           new Error(
-            "The file's single dataset items are too large. CSV imports are intended for text and structured JSON dataset items. Use the UI item editor or API/SDKs for multi-modal or very large dataset items: https://langfuse.com/docs/evaluation/experiments/datasets#multi-modal-dataset-items",
+            "파일에 있는 데이터셋 문항 하나가 너무 큽니다. CSV로는 글과 JSON 형식의 항목만 가져옵니다. 이미지 같은 자료나 아주 큰 항목은 화면에서 직접 넣거나 API/SDK를 쓰세요: https://langfuse.com/docs/evaluation/experiments/datasets#multi-modal-dataset-items",
           ),
         );
         return;
@@ -139,7 +139,7 @@ export async function parseCsvClient(
       parser.end();
     };
 
-    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.onerror = () => reject(new Error("파일을 읽지 못했습니다"));
     reader.readAsText(fileToRead);
   });
 }

@@ -26,7 +26,7 @@ describe("GitHubDispatchActionHandler URL and token validation", () => {
 
     expect(result).toEqual({
       isValid: false,
-      errors: ["GitHub token is required when changing the dispatch URL"],
+      errors: ["주소를 바꿀 때는 GitHub Token을 적어야 합니다"],
     });
   });
 

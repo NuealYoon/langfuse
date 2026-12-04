@@ -22,21 +22,21 @@ export function StringMapEditor({
   return (
     <div className="space-y-4">
       <div>
-        <div className="pb-2 text-sm font-bold">{title} (optional)</div>
+        <div className="pb-2 text-sm font-bold">{title}(선택)</div>
         <div className="text-muted-foreground text-sm">{description}</div>
       </div>
 
       {entries.length > 0 && (
         <div className="space-y-2 rounded-lg border p-3">
           <div className="grid grid-cols-[1fr_1fr_auto] gap-2 text-sm font-bold">
-            <div>Key</div>
-            <div>Value</div>
+            <div>키</div>
+            <div>값</div>
             <div className="w-10" />
           </div>
           {entries.map(([key, value], index) => (
             <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
               <Input
-                placeholder="e.g. service_tier"
+                placeholder="예: service_tier"
                 value={key}
                 onChange={(event) => {
                   const newRows = [...entries];
@@ -45,7 +45,7 @@ export function StringMapEditor({
                 }}
               />
               <Input
-                placeholder="e.g. priority"
+                placeholder="예: priority"
                 value={value}
                 onChange={(event) => {
                   const newRows = [...entries];
@@ -75,7 +75,7 @@ export function StringMapEditor({
         className="w-full"
       >
         <PlusCircle size="base" color="default" __rawClassName="mr-2" />
-        Add Attribute
+        속성 추가
       </Button>
     </div>
   );

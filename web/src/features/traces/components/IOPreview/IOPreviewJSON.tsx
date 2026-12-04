@@ -512,7 +512,7 @@ function IOPreviewJSONInner({
           ? gatedSection("input", "Input", inputBgColor, inputProbe, inputRows)
           : {
               key: "input",
-              title: "Input",
+              title: "입력",
               data: effectiveInput,
               backgroundColor: inputBgColor,
               minHeight: "200px",
@@ -531,7 +531,7 @@ function IOPreviewJSONInner({
             )
           : {
               key: "output",
-              title: "Output",
+              title: "출력",
               data: effectiveOutput,
               backgroundColor: outputBgColor,
               minHeight: "200px",
@@ -549,7 +549,7 @@ function IOPreviewJSONInner({
     ) {
       result.push({
         key: "corrections",
-        title: "Output correction",
+        title: "출력 고치기",
         data: null,
         hideData: true, // Hide key/value display, only show header/footer
         backgroundColor: outputBgColor,
@@ -591,7 +591,7 @@ function IOPreviewJSONInner({
             )
           : {
               key: "metadata",
-              title: "Metadata",
+              title: "덧붙인 정보",
               data: effectiveMetadata,
               backgroundColor: metadataBgColor,
               minHeight: "200px",
@@ -636,7 +636,9 @@ function IOPreviewJSONInner({
     return (
       <div className="flex min-h-0 flex-1 flex-col border-t border-b">
         <div className="flex h-full items-center justify-center">
-          <div className="text-muted-foreground text-base">Parsing data...</div>
+          <div className="text-muted-foreground text-base">
+            자료를 읽는 중...
+          </div>
         </div>
       </div>
     );
@@ -684,7 +686,7 @@ function IOPreviewJSONInner({
         <Command className="flex-1 rounded-none border-0 bg-transparent">
           <CommandInput
             showBorder={false}
-            placeholder="Search across all sections..."
+            placeholder="모든 부분에서 찾기..."
             className="h-7 border-0 focus:ring-0"
             value={searchQuery}
             onValueChange={setSearchQuery}
@@ -707,8 +709,8 @@ function IOPreviewJSONInner({
         {searchQuery && (
           <span className="text-muted-foreground text-xs whitespace-nowrap">
             {searchMatchCount > 0
-              ? `${currentMatchIndex + 1} of ${searchMatchCount}`
-              : "No matches"}
+              ? `${searchMatchCount}개 중 ${currentMatchIndex + 1}번째`
+              : "맞는 것 없음"}
           </span>
         )}
 
@@ -720,7 +722,7 @@ function IOPreviewJSONInner({
               size="icon"
               className="h-7 w-7"
               onClick={handlePreviousMatch}
-              title="Previous match (Shift+Enter)"
+              title="앞에서 찾기(Shift+Enter)"
             >
               <ChevronUp size="base" color="default" />
             </Button>
@@ -729,7 +731,7 @@ function IOPreviewJSONInner({
               size="icon"
               className="h-7 w-7"
               onClick={handleNextMatch}
-              title="Next match (Enter)"
+              title="다음 찾기(Enter)"
             >
               <ChevronDown size="base" color="default" />
             </Button>
@@ -742,7 +744,7 @@ function IOPreviewJSONInner({
           size="icon"
           className="h-7 w-7"
           onClick={handleCycleWrapMode}
-          title={`String wrap mode: ${stringWrapMode}`}
+          title={`글 줄바꿈 방식: ${stringWrapMode}`}
         >
           {wrapIcon}
         </Button>
@@ -753,7 +755,7 @@ function IOPreviewJSONInner({
           size="icon"
           className="h-7 w-7"
           onClick={handleCopy}
-          title="Copy to clipboard"
+          title="복사"
         >
           <Copy size="base" color="default" />
         </Button>
@@ -761,7 +763,7 @@ function IOPreviewJSONInner({
 
       {/* Section navigation hint bar */}
       <div className="bg-background flex h-6 shrink-0 items-center gap-1.5 border-b px-2">
-        <span className="text-muted-foreground text-xs">Jump to:</span>
+        <span className="text-muted-foreground text-xs">바로 가기:</span>
         {sections.map((section, index) => (
           <span key={section.key} className="flex items-center">
             <button
@@ -781,13 +783,12 @@ function IOPreviewJSONInner({
             content={
               <div className="w-80 p-3">
                 <div className="space-y-2">
-                  <p className="text-base font-bold">Virtualized View</p>
+                  <p className="text-base font-bold">보이는 부분만 그리기</p>
                   <p className="text-muted-foreground text-xs">
-                    This view is using virtualization due to a large number of
-                    keys ({rowCounts.input.toLocaleString()} input,{" "}
-                    {rowCounts.output.toLocaleString()} output,{" "}
-                    {rowCounts.metadata.toLocaleString()} metadata). Only
-                    visible rows are rendered for optimal performance.
+                    키가 많아(입력 {rowCounts.input.toLocaleString()}개, 출력{" "}
+                    {rowCounts.output.toLocaleString()}개, 덧붙인 정보{" "}
+                    {rowCounts.metadata.toLocaleString()}개) 빠르게 보도록
+                    보이는 줄만 그립니다.
                   </p>
                 </div>
               </div>
@@ -799,7 +800,7 @@ function IOPreviewJSONInner({
                 tabIndex={0}
                 {...getTriggerProps()}
               >
-                Virtualized
+                보이는 부분만
               </span>
             )}
           </HoverCard>

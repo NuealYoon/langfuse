@@ -17,11 +17,11 @@ export function getSearchButtonLabel(
   searchType: TracingSearchType[] | undefined,
   metadataLabel?: string,
 ): string {
-  if (!searchType) return metadataLabel ?? "IDs / Names";
-  if (searchType.includes("content")) return "Full Text: Content";
-  if (searchType.includes("input")) return "Full Text: Input";
-  if (searchType.includes("output")) return "Full Text: Output";
-  return metadataLabel ?? "IDs / Names";
+  if (!searchType) return metadataLabel ?? "ID / 이름";
+  if (searchType.includes("content")) return "전체 글: 내용";
+  if (searchType.includes("input")) return "전체 글: 입력";
+  if (searchType.includes("output")) return "전체 글: 출력";
+  return metadataLabel ?? "ID / 이름";
 }
 
 export function hasFullTextSearchType(

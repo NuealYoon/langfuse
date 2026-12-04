@@ -60,7 +60,7 @@ export const PromptVersionDiffDialogContent = (
     <>
       <DialogHeader>
         <DialogTitle>
-          Changes v{leftPrompt.version} → v{rightPrompt.version}
+          바뀐 내용 v{leftPrompt.version} → v{rightPrompt.version}
         </DialogTitle>
 
         <DialogDescription className="flex items-center gap-2">
@@ -71,7 +71,7 @@ export const PromptVersionDiffDialogContent = (
         <div className="space-y-6">
           <div className="space-y-4">
             <div>
-              <h3 className="mb-2 text-base font-bold">Content</h3>
+              <h3 className="mb-2 text-base font-bold">내용</h3>
               <DiffViewer
                 {...createSmartDiff(leftPrompt, rightPrompt)}
                 oldLabel={`v${leftPrompt.version}`}
@@ -81,7 +81,7 @@ export const PromptVersionDiffDialogContent = (
               />
             </div>
             <div>
-              <h3 className="mb-2 text-base font-bold">Config</h3>
+              <h3 className="mb-2 text-base font-bold">설정</h3>
               <DiffViewer
                 oldString={JSON.stringify(leftPrompt.config, null, 2)}
                 newString={JSON.stringify(rightPrompt.config, null, 2)}
@@ -94,7 +94,7 @@ export const PromptVersionDiffDialogContent = (
       </DialogBody>
 
       <DialogFooter>
-        <Button onClick={closeDialog}>Close</Button>
+        <Button onClick={closeDialog}>닫기</Button>
       </DialogFooter>
     </>
   );

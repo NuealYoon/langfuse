@@ -45,9 +45,9 @@ export function PersonalNotificationSettings() {
   if (isLoading || !preferences) {
     return (
       <div>
-        <Header title="Personal Notifications" />
+        <Header title="개인 알림" />
         <p className="text-muted-foreground mt-4 text-sm">
-          Loading preferences...
+          설정을 불러오는 중…
         </p>
       </div>
     );
@@ -59,23 +59,22 @@ export function PersonalNotificationSettings() {
 
   return (
     <div>
-      <Header title="Personal Notifications" />
+      <Header title="개인 알림" />
       <div className="flex flex-col gap-4">
         <div>
-          <h3 className="text-lg font-bold">Email Notifications</h3>
+          <h3 className="text-lg font-bold">이메일 알림</h3>
           <p className="text-muted-foreground text-sm">
-            Manage your personal email notification preferences for this
-            project.
+            이 프로젝트에서 내가 받을 이메일 알림을 정합니다.
           </p>
         </div>
 
         <div className="flex items-center justify-between rounded-lg border p-4">
           <div className="flex flex-col gap-0.5">
             <Label htmlFor="comment-mention" className="text-base">
-              Comment Mentions
+              의견에서 나를 부를 때
             </Label>
             <p className="text-muted-foreground text-sm">
-              Receive an email when someone mentions you in a comment
+              누군가 의견에서 나를 부르면 이메일을 받습니다
             </p>
           </div>
           <Switch
@@ -90,7 +89,7 @@ export function PersonalNotificationSettings() {
       {updatePreference.isError && (
         <div className="border-destructive bg-destructive/10 mt-4 rounded-lg border p-4">
           <p className="text-destructive text-sm">
-            Failed to update notification preference. Please try again.
+            알림 설정을 고치지 못했습니다. 다시 시도하세요.
           </p>
         </div>
       )}

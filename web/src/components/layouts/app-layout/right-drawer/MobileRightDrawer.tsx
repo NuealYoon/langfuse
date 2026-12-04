@@ -34,9 +34,9 @@ export function MobileRightDrawer() {
               <div className="bg-muted h-2 w-20 rounded-full" />
             </div>
             {/* sr-only for screen readers and accessibility */}
-            <DrawerTitle className="sr-only">Support</DrawerTitle>
+            <DrawerTitle className="sr-only">도움</DrawerTitle>
             <DrawerDescription className="sr-only">
-              A list of resources and options to help you with your questions.
+              궁금한 것을 푸는 데 도움이 되는 자료와 방법입니다.
             </DrawerDescription>
           </DrawerHeader>
           <SupportDrawer
@@ -63,8 +63,7 @@ export function MobileRightDrawer() {
             {/* sr-only for screen readers and accessibility */}
             <DrawerTitle className="sr-only">{migrationTitle}</DrawerTitle>
             <DrawerDescription className="sr-only">
-              Action items to keep your integrations compatible with Langfuse v4
-              and upcoming deprecations.
+              Langfuse v4와 앞으로 없어질 기능에 맞추기 위해 할 일입니다.
             </DrawerDescription>
           </DrawerHeader>
           <V4MigrationPanel

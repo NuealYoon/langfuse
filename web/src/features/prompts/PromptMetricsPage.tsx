@@ -179,7 +179,7 @@ export default function PromptMetricsPage({
   const columns: LangfuseColumnDef<PromptVersionTableRow>[] = [
     createLinkTableColumn<PromptVersionTableRow, number>({
       accessorKey: "version",
-      header: "Version",
+      header: "버전",
       isPinnedLeft: true,
       size: 80,
       getCell: (version) => {
@@ -197,7 +197,7 @@ export default function PromptMetricsPage({
     {
       accessorKey: "labels",
       id: "labels",
-      header: "Labels",
+      header: "이름표",
       isPinnedLeft: true,
       size: 240,
       cell: ({ row }) => {
@@ -216,7 +216,7 @@ export default function PromptMetricsPage({
     },
     createNumberTableColumn<PromptVersionTableRow>({
       accessorKey: "medianLatency",
-      header: "Median latency",
+      header: "걸린 시간 중앙값",
       size: 140,
       formatter: (value) => formatIntervalSeconds(value / 1000, 3),
       getValue: (value) => {
@@ -229,7 +229,7 @@ export default function PromptMetricsPage({
     }),
     createNumberTableColumn<PromptVersionTableRow>({
       accessorKey: "medianInputTokens",
-      header: "Median input tokens",
+      header: "입력 token 중앙값",
       size: 160,
       enableHiding: true,
       formatter: (value) => String(value),
@@ -242,7 +242,7 @@ export default function PromptMetricsPage({
     }),
     createNumberTableColumn<PromptVersionTableRow>({
       accessorKey: "medianOutputTokens",
-      header: "Median output tokens",
+      header: "출력 token 중앙값",
       size: 170,
       enableHiding: true,
       formatter: (value) => String(value),
@@ -255,7 +255,7 @@ export default function PromptMetricsPage({
     }),
     createNumberTableColumn<PromptVersionTableRow>({
       accessorKey: "medianCost",
-      header: "Median cost",
+      header: "비용 중앙값",
       size: 120,
       formatter: (value) => usdFormatter(value),
       getValue: (value) => {
@@ -268,7 +268,7 @@ export default function PromptMetricsPage({
     }),
     createNumberTableColumn<PromptVersionTableRow, bigint>({
       accessorKey: "generationCount",
-      header: "Generations count",
+      header: "generation 개수",
       size: 150,
       enableHiding: true,
       formatter: (value) => numberFormatter(value, 0),
@@ -277,7 +277,7 @@ export default function PromptMetricsPage({
     }),
     {
       accessorKey: "traceScores",
-      header: "Trace Scores",
+      header: "trace 점수",
       id: "traceScores",
       enableHiding: true,
       columns: traceScoreColumns,
@@ -289,7 +289,7 @@ export default function PromptMetricsPage({
     },
     {
       accessorKey: "generationScores",
-      header: "Generation Scores",
+      header: "generation 점수",
       id: "generationScores",
       enableHiding: true,
       columns: generationScoreColumns,
@@ -301,24 +301,22 @@ export default function PromptMetricsPage({
     },
     createTextTableColumn<PromptVersionTableRow>({
       accessorKey: "lastUsed",
-      header: "Last used",
+      header: "마지막으로 쓴 시간",
       enableHiding: true,
       size: 150,
       headerTooltip: {
-        description:
-          "This is calculated based on the selected date range, not the full usage history.",
+        description: "전체 사용 기록이 아니라 고른 기간으로 계산한 값입니다.",
       },
       mapValue: (value) =>
         promptMetrics.isSuccess ? (value ?? undefined) : { type: "loading" },
     }),
     createTextTableColumn<PromptVersionTableRow>({
       accessorKey: "firstUsed",
-      header: "First used",
+      header: "처음 쓴 시간",
       size: 150,
       enableHiding: true,
       headerTooltip: {
-        description:
-          "This is calculated based on the selected date range, not the full usage history.",
+        description: "전체 사용 기록이 아니라 고른 기간으로 계산한 값입니다.",
       },
       mapValue: (value) =>
         promptMetrics.isSuccess ? (value ?? undefined) : { type: "loading" },
@@ -363,9 +361,11 @@ export default function PromptMetricsPage({
               "Generation",
             ),
             lastUsed:
-              prompt.lastUsed?.toLocaleString() ?? "No linked generation yet",
+              prompt.lastUsed?.toLocaleString() ??
+              "이어진 generation이 아직 없습니다",
             firstUsed:
-              prompt.firstUsed?.toLocaleString() ?? "No linked generation yet",
+              prompt.firstUsed?.toLocaleString() ??
+              "이어진 generation이 아직 없습니다",
           };
         })
       : [];
@@ -377,7 +377,7 @@ export default function PromptMetricsPage({
         itemType: "PROMPT",
         help: {
           description:
-            "You can use this prompt within your application through the Langfuse SDKs and integrations. Refer to the documentation for more information.",
+            "이 Prompt는 Langfuse SDK와 연동 기능으로 내 앱에서 쓸 수 있습니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/prompt-management/get-started",
         },
         breadcrumb: [
@@ -389,7 +389,7 @@ export default function PromptMetricsPage({
             name: promptName ?? router.query.promptName,
             href: `/project/${projectId}/prompts/${encodeURIComponent(promptName)}`,
           },
-          { name: `Metrics` },
+          { name: `지표` },
         ],
         actionButtonsRight: (
           <DetailPageNav

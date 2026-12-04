@@ -10,8 +10,8 @@ export function DateRangeInput({
   onValueChange,
   min,
   max,
-  fromAriaLabel = "Start date",
-  toAriaLabel = "End date",
+  fromAriaLabel = "시작일",
+  toAriaLabel = "종료일",
   disabled,
 }: {
   value: DateInputRange;

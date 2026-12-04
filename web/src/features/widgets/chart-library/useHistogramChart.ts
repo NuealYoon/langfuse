@@ -14,7 +14,7 @@ export function useHistogramChart({
   data,
   config = {
     count: {
-      label: "Count",
+      label: "개수",
       color: "hsl(var(--chart-fill-1))",
     },
   },
@@ -41,7 +41,7 @@ export function useHistogramChart({
     }
 
     return data.map((item, index) => ({
-      label: item.dimension || `Bin ${index + 1}`,
+      label: item.dimension || `구간 ${index + 1}`,
       value: (item.metric as number) || 0,
     }));
   };
@@ -53,9 +53,9 @@ export function useHistogramChart({
     color: config.count?.color ?? "hsl(var(--chart-fill-1))",
     valueFormatter: (value: number) =>
       toFullMetricString(formatMetric(value, { style: "compact" })),
-    ariaLabel: "Histogram",
-    tooltipHeading: (label: string) => `Bin: ${label}`,
-    tooltipValueLabel: "Count",
+    ariaLabel: "히스토그램",
+    tooltipHeading: (label: string) => `구간: ${label}`,
+    tooltipValueLabel: "개수",
   } satisfies ComponentProps<typeof DesignSystemHistogramChart>;
   return { visualization: { type: "histogram" as const, ...chart } };
 }

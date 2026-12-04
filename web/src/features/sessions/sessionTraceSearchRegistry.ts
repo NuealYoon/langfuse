@@ -12,7 +12,7 @@ export const SESSION_TRACE_FIELD_REGISTRY = fieldRegistryFromColumns(
     allowPresence: false,
     defaultSearchType: [],
     metadata: false,
-    searchPlaceholder: "Filter observations… e.g. level:=ERROR",
+    searchPlaceholder: "Observation 거르기… 예: level:=ERROR",
     searchExamples: [
       "name:=agent",
       "traceName:=chat",
@@ -43,6 +43,6 @@ export const SESSION_TRACE_FIELD_REGISTRY = fieldRegistryFromColumns(
     filterStateErrors: (filters) =>
       sessionTraceFilterSchema.safeParse(filters).success
         ? []
-        : ["These filters are not supported for session observations."],
+        : ["Session의 Observation에는 이 필터를 쓸 수 없습니다."],
   },
 );

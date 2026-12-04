@@ -176,12 +176,12 @@ export function SettingsTable<TData extends object>({
             )}
             {rowHeightControl && (
               <DropdownMenu
-                title="Row height"
+                title="줄 높이"
                 items={(
                   [
-                    { id: "s", title: "Small" },
-                    { id: "m", title: "Medium" },
-                    { id: "l", title: "Large" },
+                    { id: "s", title: "작게" },
+                    { id: "m", title: "보통" },
+                    { id: "l", title: "크게" },
                   ] as const
                 ).map(({ id, title }) => ({
                   type: "checkbox" as const,
@@ -204,8 +204,8 @@ export function SettingsTable<TData extends object>({
                     {...getTriggerProps()}
                     variant="outline"
                     size="icon"
-                    title="Row height"
-                    aria-label="Row height"
+                    title="줄 높이"
+                    aria-label="줄 높이"
                   >
                     <Rows3 size="base" color="default" />
                   </Button>
@@ -255,7 +255,7 @@ export function SettingsTable<TData extends object>({
 }
 
 function SettingsTableFilterInput({ filter }: { filter: SettingsTableFilter }) {
-  const ariaLabel = `Filter by ${filter.label.toLowerCase()}`;
+  const ariaLabel = `${filter.label} 필터`;
 
   if (filter.type === "select") {
     return (
@@ -303,8 +303,8 @@ function SettingsTableFilterInput({ filter }: { filter: SettingsTableFilter }) {
           .filter((option) => filter.value.includes(option.value))
           .map((option) => option.label)
           .join(", ")}
-        searchPlaceholder="Search..."
-        emptyMessage="No options found."
+        searchPlaceholder="찾기..."
+        emptyMessage="찾는 것이 없습니다."
       />
     </div>
   );

@@ -175,7 +175,7 @@ export function ChartLegend({
         ))}
         {hiddenItems.length > 0 ? (
           <DropdownMenu
-            title="Additional series"
+            title="다른 계열"
             items={[
               ...(selectionActions
                 ? [
@@ -183,8 +183,8 @@ export function ChartLegend({
                       id: "all-series",
                       type: "item" as const,
                       title: selectionActions.allSelected
-                        ? "Deselect all"
-                        : "Select all",
+                        ? "모두 빼기"
+                        : "모두 고르기",
                       onClick: selectionActions.allSelected
                         ? selectionActions.onDeselectAll
                         : selectionActions.onSelectAll,
@@ -208,7 +208,7 @@ export function ChartLegend({
                 }`,
                 disabled: item.action
                   ? undefined
-                  : { reason: "This legend item is not interactive" },
+                  : { reason: "누를 수 없는 항목입니다" },
                 onClick: item.action?.onClick ?? (() => undefined),
               })),
             ]}
@@ -217,7 +217,7 @@ export function ChartLegend({
               <button
                 type="button"
                 className="text-muted-foreground hover:text-foreground shrink-0 text-xs"
-                aria-label={`Show ${hiddenItems.length} additional series`}
+                aria-label={`계열 ${hiddenItems.length}개 더 보기`}
                 {...getTriggerProps()}
               >
                 +{hiddenItems.length}

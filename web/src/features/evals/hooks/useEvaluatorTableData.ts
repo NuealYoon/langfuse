@@ -130,11 +130,11 @@ export const useEvaluatorTableData = ({
             !lazyExecutionCounts.jobExecutionCountsByEvaluatorId[jobConfig.id],
           maintainer: jobConfig.evalTemplate
             ? jobConfig.evalTemplate.projectId
-              ? "User maintained"
+              ? "사용자 관리"
               : jobConfig.evalTemplate.name.startsWith(RAGAS_TEMPLATE_PREFIX)
-                ? "Langfuse and Ragas maintained"
-                : "Langfuse maintained"
-            : "Not available",
+                ? "Langfuse · Ragas 관리"
+                : "Langfuse 관리"
+            : "알 수 없음",
           totalCost: costData,
           isLegacy: requiresLegacyMigrationAction({
             targetObject: jobConfig.targetObject,

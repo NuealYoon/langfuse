@@ -36,16 +36,16 @@ type SessionViewRow = ComponentProps<
 const columns: ColumnDef<SessionViewRow>[] = [
   {
     id: "pinned",
-    header: "For me",
+    header: "나에게",
     sensitive: true,
     enableResizing: false,
     size: 80,
     cell: ({ row }) => {
       const view = row.original;
       const { isPinned } = view;
-      const pinLabel = `${isPinned ? "Unpin" : "Pin"} ${view.name}`;
+      const pinLabel = `${view.name} ${isPinned ? "고정 풀기" : "고정"}`;
       return (
-        <Tooltip label={isPinned ? "Unpin for me" : "Pin for me"}>
+        <Tooltip label={isPinned ? "나에게서 고정 풀기" : "나에게 고정"}>
           {({ getTriggerProps }) => (
             <IconButton
               icon={isPinned ? PinOff : Pin}
@@ -61,7 +61,7 @@ const columns: ColumnDef<SessionViewRow>[] = [
   },
   {
     accessorKey: "name",
-    header: "Name",
+    header: "이름",
     sensitive: true,
     enableResizing: false,
     cell: ({ row }) => (
@@ -69,7 +69,7 @@ const columns: ColumnDef<SessionViewRow>[] = [
         {row.original.name}
         {row.original.isPinnedByDefaultForProject && (
           <span className="text-muted-foreground block text-xs">
-            Pinned by default
+            기본으로 고정
           </span>
         )}
       </span>
@@ -78,12 +78,12 @@ const columns: ColumnDef<SessionViewRow>[] = [
   createUserTableColumn<SessionViewRow>({
     id: "createdBy",
     accessorFn: (view) => view.createdByUser,
-    header: "Created by",
+    header: "만든 사람",
     enableResizing: false,
     hideBelowMd: true,
     variant: "avatar",
-    emptyValue: "Unknown user",
-    nullValue: "Built-in",
+    emptyValue: "알 수 없는 사용자",
+    nullValue: "기본 제공",
     getUser: (user, { row }) => {
       if (row.original.id === "messages") return undefined;
       return { type: "user", user: user ?? {} };
@@ -106,8 +106,8 @@ const columns: ColumnDef<SessionViewRow>[] = [
             <Tooltip
               label={
                 view.isPinnedByDefaultForProject
-                  ? "Remove the default pin for this project.\nPersonal pin choices are kept."
-                  : "Pin by default for everyone in this project.\nPersonal pin choices are kept."
+                  ? "이 프로젝트의 기본 고정을 풉니다.\n각자 고른 고정은 그대로 둡니다."
+                  : "이 프로젝트의 모든 사람에게 기본으로 고정합니다.\n각자 고른 고정은 그대로 둡니다."
               }
             >
               {({ getTriggerProps }) => (
@@ -115,8 +115,8 @@ const columns: ColumnDef<SessionViewRow>[] = [
                   icon={view.isPinnedByDefaultForProject ? PinOff : Pin}
                   label={
                     view.isPinnedByDefaultForProject
-                      ? `Remove default pin for ${view.name}`
-                      : `Pin ${view.name} by default`
+                      ? `${view.name} 기본 고정 풀기`
+                      : `${view.name} 기본으로 고정`
                   }
                   {...getTriggerProps({ onClick: view.onSetDefaultPin })}
                 />
@@ -125,13 +125,13 @@ const columns: ColumnDef<SessionViewRow>[] = [
           )}
           <IconButton
             icon={ArrowUp}
-            label={`Move ${view.name} up`}
+            label={`${view.name} 위로 옮기기`}
             disabled={!view.onMoveUp}
             onClick={view.onMoveUp}
           />
           <IconButton
             icon={ArrowDown}
-            label={`Move ${view.name} down`}
+            label={`${view.name} 아래로 옮기기`}
             disabled={!view.onMoveDown}
             onClick={view.onMoveDown}
           />
@@ -139,13 +139,13 @@ const columns: ColumnDef<SessionViewRow>[] = [
             <>
               <IconButton
                 icon={Pencil}
-                label={`Edit ${view.name}`}
+                label={`${view.name} 고치기`}
                 disabled={!view.canEdit}
                 onClick={view.onEdit}
               />
               <IconButton
                 icon={Trash2}
-                label={`Delete ${view.name}`}
+                label={`${view.name} 지우기`}
                 disabled={!view.canEdit}
                 onClick={view.onDelete}
               />
@@ -168,8 +168,8 @@ function getViewActions(
             type: "item" as const,
             id: "default-pin",
             title: view.isPinnedByDefaultForProject
-              ? "Remove default pin"
-              : "Pin by default",
+              ? "기본 고정 풀기"
+              : "기본으로 고정",
             icon: view.isPinnedByDefaultForProject ? PinOff : Pin,
             onClick: view.onSetDefaultPin,
           },
@@ -180,7 +180,7 @@ function getViewActions(
           {
             type: "item" as const,
             id: "move-up",
-            title: "Move up",
+            title: "위로 옮기기",
             icon: ArrowUp,
             onClick: view.onMoveUp,
           },
@@ -191,7 +191,7 @@ function getViewActions(
           {
             type: "item" as const,
             id: "move-down",
-            title: "Move down",
+            title: "아래로 옮기기",
             icon: ArrowDown,
             onClick: view.onMoveDown,
           },
@@ -202,21 +202,21 @@ function getViewActions(
           {
             type: "item" as const,
             id: "edit",
-            title: "Edit",
+            title: "고치기",
             icon: Pencil,
             disabled: !view.canEdit
-              ? { reason: "Only the creator can edit this view." }
+              ? { reason: "만든 사람만 이 보기를 고칠 수 있습니다." }
               : undefined,
             onClick: view.onEdit,
           },
           {
             type: "item" as const,
             id: "delete",
-            title: "Delete",
+            title: "지우기",
             icon: Trash2,
             variant: "destructive" as const,
             disabled: !view.canEdit
-              ? { reason: "Only the creator can delete this view." }
+              ? { reason: "만든 사람만 이 보기를 지울 수 있습니다." }
               : undefined,
             onClick: view.onDelete,
           },
@@ -310,17 +310,17 @@ function SessionManageViewsList({
     };
   })();
   const noResultsMessage = (() => {
-    if (tab === "mine") return "You haven’t created any views yet.";
-    if (tab === "others") return "No views from other people yet.";
-    return "No saved views yet.";
+    if (tab === "mine") return "아직 만든 보기가 없습니다.";
+    if (tab === "others") return "아직 다른 사람이 만든 보기가 없습니다.";
+    return "아직 저장한 보기가 없습니다.";
   })();
   return (
     <div className="flex min-h-[min(24rem,50dvh)] flex-col gap-2">
       <Tabs value={tab} onValueChange={setTab}>
         <Tabs.List variant="inset" size="md">
-          <Tabs.Trigger value="all" label="All views" />
-          <Tabs.Trigger value="mine" label="My views" />
-          <Tabs.Trigger value="others" label="Others’ views" />
+          <Tabs.Trigger value="all" label="모든 보기" />
+          <Tabs.Trigger value="mine" label="내 보기" />
+          <Tabs.Trigger value="others" label="다른 사람의 보기" />
         </Tabs.List>
       </Tabs>
       <div className="overflow-hidden rounded-md border">
@@ -374,12 +374,12 @@ export function SessionManageViewsDialog({
     );
   });
   return (
-    <Dialog title="Manage views" closeLabel="Done" size="lg">
+    <Dialog title="보기 관리" closeLabel="끝" size="lg">
       <Dialog.Body>
         <SessionManageViewsList
           currentUserId={currentUserId}
           views={[
-            { id: "messages", name: "Messages", canEdit: false },
+            { id: "messages", name: "메시지", canEdit: false },
             ...customViews,
           ]}
           pinnedViewIds={pinnedViewIds}

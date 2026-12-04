@@ -45,7 +45,7 @@ export const AnnotationQueuesItem = ({
         itemType: "QUEUE_ITEM",
         breadcrumb: [
           {
-            name: "Annotation Queues",
+            name: "사람 평가 목록",
             href: `/project/${projectId}/annotation-queues`,
           },
           {

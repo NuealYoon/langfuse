@@ -152,9 +152,8 @@ function ColumnVisibilityListItem<TData, TValue>({
   const isLocked = !column.enableHiding || isFixedPosition;
   const checkboxId = `col-${column.accessorKey}`;
   const lockReason = (() => {
-    if (!column.enableHiding) return "This column may not be hidden";
-    if (isFixedPosition)
-      return "This column is fixed in position and cannot be hidden";
+    if (!column.enableHiding) return "숨길 수 없는 열입니다";
+    if (isFixedPosition) return "자리가 고정되어 숨길 수 없는 열입니다";
     return undefined;
   })();
 
@@ -211,7 +210,7 @@ function ColumnVisibilityListItem<TData, TValue>({
           {...listeners}
           variant="ghost"
           size="xs"
-          title="Drag and drop to reorder columns"
+          title="끌어서 열 순서 바꾸기"
           className="invisible shrink-0 group-focus-within:visible group-hover:visible"
         >
           <Menu size="sm" color="default" />
@@ -298,8 +297,8 @@ function GroupVisibilityHeader<TData, TValue>({
             onClick={toggleAll}
           >
             {groupVisibleCount === groupTotalCount
-              ? "Deselect All"
-              : "Select All"}
+              ? "모두 빼기"
+              : "모두 고르기"}
           </Button>
           {attributes && listeners && (
             <Button
@@ -307,7 +306,7 @@ function GroupVisibilityHeader<TData, TValue>({
               {...listeners}
               variant="ghost"
               size="xs"
-              title="Drag and drop to reorder columns"
+              title="끌어서 열 순서 바꾸기"
               className="invisible group-focus-within:visible group-hover:visible"
             >
               <Menu size="sm" color="default" />
@@ -498,9 +497,7 @@ export function DataTableColumnVisibilityFilter<TData, TValue>({
                 onClick={() => toggleAllColumns(count, total)}
               >
                 <span>
-                  {count === total
-                    ? "Deselect All Columns"
-                    : "Select All Columns"}
+                  {count === total ? "모든 열 빼기" : "모든 열 고르기"}
                 </span>
                 <span className="text-muted-foreground text-xs">{`${count}/${total}`}</span>
               </Button>
@@ -593,7 +590,7 @@ export function DataTableColumnVisibilityFilter<TData, TValue>({
     >
       {({ Trigger }) => (
         <Trigger asChild>
-          <Button variant="ghost" size={triggerSize} title="Show/hide columns">
+          <Button variant="ghost" size={triggerSize} title="열 보기 · 숨기기">
             <span>열</span>
             <div className="bg-input ml-1 rounded-sm px-1 text-xs">{`${count}/${total}`}</div>
           </Button>

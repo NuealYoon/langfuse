@@ -83,15 +83,13 @@ export const AutomationDetails: React.FC<AutomationDetailsProps> = ({
   };
 
   if (isLoading) {
-    return (
-      <div className="py-4 text-center">Loading automation details...</div>
-    );
+    return <div className="py-4 text-center">자동 실행을 불러오는 중…</div>;
   }
 
   if (!automation) {
     return (
       <div className="text-muted-foreground py-4 text-center">
-        Automation not found.
+        자동 실행을 찾을 수 없습니다.
       </div>
     );
   }
@@ -131,7 +129,7 @@ export const AutomationDetails: React.FC<AutomationDetailsProps> = ({
               <div className="flex gap-2">
                 <Button variant="outline" onClick={handleEdit}>
                   <Edit size="base" color="default" __rawClassName="mr-2" />
-                  Edit
+                  고치기
                 </Button>
                 <DeleteAutomationDialogController
                   projectId={projectId}
@@ -146,7 +144,7 @@ export const AutomationDetails: React.FC<AutomationDetailsProps> = ({
                       disabled={disabled !== undefined}
                       onClick={openDialog}
                     >
-                      <span className="text-dark-red">Delete</span>
+                      <span className="text-dark-red">지우기</span>
                     </Button>
                   )}
                 </DeleteAutomationDialogController>
@@ -172,8 +170,8 @@ export const AutomationDetails: React.FC<AutomationDetailsProps> = ({
           ) : (
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <Tabs.List variant="underline">
-                <Tabs.Trigger value="executions" label="Execution History" />
-                <Tabs.Trigger value="configuration" label="Configuration" />
+                <Tabs.Trigger value="executions" label="실행 기록" />
+                <Tabs.Trigger value="configuration" label="설정" />
               </Tabs.List>
 
               <Tabs.Content value="executions">

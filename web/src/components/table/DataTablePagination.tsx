@@ -137,14 +137,14 @@ export function DataTablePagination<TData>({
         {showExactTotal ? (
           // Result fits on the loaded page(s) — the total is exact, no estimate.
           <span className={totalCountClassName}>
-            Total&nbsp;{compactNumberFormatter(exactTotal)}
+            전체&nbsp;{compactNumberFormatter(exactTotal)}
           </span>
         ) : showApproxTotal ? (
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className={totalCountClassName}>
-                  Total&nbsp;≈&nbsp;
+                  전체&nbsp;≈&nbsp;
                   {approxTotalCount != null ? (
                     compactNumberFormatter(approxTotalCount)
                   ) : (
@@ -164,16 +164,14 @@ export function DataTablePagination<TData>({
               <TooltipContent className="max-w-xs font-normal">
                 {approxTotalCountIsPartialScope ? (
                   <>
-                    Approximate count over the active column filters and time
-                    range only. It excludes full-text search, score, and comment
-                    filters, so it can be noticeably higher than the number of
-                    matching rows.
+                    열 필터와 기간만으로 어림한 개수입니다. 글 찾기, 점수, 의견
+                    필터는 빠져 있어 실제보다 훨씬 클 수 있습니다.
                   </>
                 ) : (
                   <>
-                    Approximate number of matching rows for the active filters
-                    and time range, estimated with ClickHouse&apos;s HyperLogLog
-                    (typically within a few percent of the true count).
+                    지금 필터와 기간에 맞는 줄의 수를 어림한 값입니다.
+                    ClickHouse의 HyperLogLog로 계산하며, 실제와 몇 퍼센트 안에서
+                    차이가 납니다.
                   </>
                 )}
               </TooltipContent>
@@ -272,7 +270,7 @@ export function DataTablePagination<TData>({
                 }}
                 disabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to first page</span>
+                <span className="sr-only">첫 쪽으로</span>
                 <ChevronsLeft size="base" color="default" />
               </Button>
             )}
@@ -316,7 +314,7 @@ export function DataTablePagination<TData>({
                 }}
                 disabled={!table.getCanNextPage() || pageCount === -1}
               >
-                <span className="sr-only">Go to last page</span>
+                <span className="sr-only">마지막 쪽으로</span>
                 <ChevronsRight size="base" color="default" />
               </Button>
             )}

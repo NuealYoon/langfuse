@@ -112,9 +112,7 @@ export const ChartViewPanel = React.memo(function ChartViewPanel({
               aggregation={config.aggregation}
               metricLabel={metric.label}
               metricUnit={metric.unit}
-              emptyMessage={
-                emptyMessage ?? "No events match the current filters."
-              }
+              emptyMessage={emptyMessage ?? "지금 필터에 맞는 것이 없습니다."}
             />
           )}
         </div>
@@ -124,38 +122,38 @@ export const ChartViewPanel = React.memo(function ChartViewPanel({
       {open ? (
         <div className="flex w-full flex-col gap-3 overflow-y-auto border-t p-3 md:w-72 md:shrink-0 md:border-t-0 md:border-l">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold">Visualize</span>
+            <span className="text-sm font-bold">차트 만들기</span>
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Collapse panel"
+              aria-label="패널 접기"
               onClick={() => setOpen(false)}
             >
               <ChevronRight size="sm" color="default" />
             </Button>
           </div>
-          <PanelField label="Chart type">
+          <PanelField label="차트 종류">
             <ChartTypePicker
               value={config.chartType}
               onChange={onChartType}
               layout="full"
             />
           </PanelField>
-          <PanelField label="Metric">
+          <PanelField label="지표">
             <MetricSelect value={config.metric} onChange={onMetric} />
           </PanelField>
-          <PanelField label="Aggregation">
+          <PanelField label="모으는 방법">
             <AggregationSelect
               metric={config.metric}
               value={config.aggregation}
               onChange={onAggregation}
             />
           </PanelField>
-          <PanelField label="Breakdown">
+          <PanelField label="나누는 기준">
             <BreakdownSelect value={config.breakdown} onChange={onBreakdown} />
           </PanelField>
           {granularitySlot ? (
-            <PanelField label="Granularity">{granularitySlot}</PanelField>
+            <PanelField label="시간 간격">{granularitySlot}</PanelField>
           ) : null}
         </div>
       ) : (
@@ -163,7 +161,7 @@ export const ChartViewPanel = React.memo(function ChartViewPanel({
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label="Expand panel"
+            aria-label="패널 펼치기"
             onClick={() => setOpen(true)}
           >
             <ChevronLeft size="sm" color="default" />

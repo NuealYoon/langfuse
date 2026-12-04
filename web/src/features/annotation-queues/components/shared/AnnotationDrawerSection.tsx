@@ -72,7 +72,7 @@ export const AnnotationDrawerSection: React.FC<
                 __rawClassName="text-dark-red mr-1"
               />
               <span className="text-dark-red text-xs">
-                Currently edited by {item.lockedByUser.name}
+                지금 고치는 사람: {item.lockedByUser.name}
               </span>
             </div>
           ) : undefined
@@ -80,8 +80,8 @@ export const AnnotationDrawerSection: React.FC<
       />
       {hasNonAnnotationScores && (
         <div className="text-muted-foreground mt-4 text-xs">
-          API and eval scores visible when toggling on the detailed view. Add
-          manual annotations above.
+          API와 평가 점수는 자세히 보기를 켜면 보입니다. 사람 평가는 위에서
+          추가하세요.
         </div>
       )}
     </Card>

@@ -65,10 +65,10 @@ export const filterFeaturePreviewFlags = (
 ): FeaturePreviewFlag[] => flags.filter(isFeaturePreviewFlag);
 
 export const featurePreviewLabels = {
-  sessionViewV2: "Redesigned Session View",
-  sessionViewV2Timeline: "Session Timeline",
+  sessionViewV2: "새 Session 화면",
+  sessionViewV2Timeline: "Session 시간 순서",
   langfuseTopics: "Langfuse Topics",
-  unifiedTraceSessionView: "Unified Trace and Session View",
+  unifiedTraceSessionView: "Trace · Session 통합 화면",
 } satisfies Record<FeaturePreviewFlag | PersonalFeaturePreviewFlag, string>;
 
 export type FeaturePreviewAvailabilityContext = {

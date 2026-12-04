@@ -48,7 +48,7 @@ export function TierConditionsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <FormLabel>Conditions</FormLabel>
+        <FormLabel>조건</FormLabel>
         <Button
           type="button"
           variant="ghost"
@@ -63,14 +63,14 @@ export function TierConditionsEditor({
           }
         >
           <PlusCircle size="base" color="default" __rawClassName="mr-1" />
-          Add Condition
+          조건 추가
         </Button>
       </div>
 
       {fields.length === 0 && (
         <div className="bg-destructive/10 text-destructive rounded-md p-3 text-sm">
-          <strong>Warning:</strong> Non-default tiers require at least one
-          condition. This tier will fail validation.
+          <strong>주의:</strong> 기본이 아닌 단계에는 조건이 하나 이상 있어야
+          합니다. 이대로는 저장할 수 없습니다.
         </div>
       )}
 
@@ -82,7 +82,7 @@ export function TierConditionsEditor({
           <div key={condition.id} className="space-y-3 rounded-lg border p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold">
-                Condition {conditionIndex + 1}
+                조건 {conditionIndex + 1}
               </span>
               <Button
                 type="button"
@@ -95,7 +95,7 @@ export function TierConditionsEditor({
             </div>
 
             <FormItem>
-              <FormLabel>Source</FormLabel>
+              <FormLabel>가져올 곳</FormLabel>
               <Select
                 value={source}
                 onValueChange={(nextSource) => {
@@ -120,11 +120,9 @@ export function TierConditionsEditor({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="usage_details">Usage details</SelectItem>
-                  <SelectItem value="model_parameters">
-                    Model parameters
-                  </SelectItem>
-                  <SelectItem value="metadata">Metadata</SelectItem>
+                  <SelectItem value="usage_details">사용량 정보</SelectItem>
+                  <SelectItem value="model_parameters">모델 설정값</SelectItem>
+                  <SelectItem value="metadata">덧붙인 정보</SelectItem>
                 </SelectContent>
               </Select>
             </FormItem>
@@ -136,8 +134,8 @@ export function TierConditionsEditor({
                 <FormItem>
                   <FormLabel>
                     {isUsageCondition
-                      ? "Usage detail key pattern (Regex)"
-                      : "Top-level key"}
+                      ? "사용량 정보 키 패턴(정규식)"
+                      : "맨 위 단계의 키"}
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -154,8 +152,8 @@ export function TierConditionsEditor({
                   </FormControl>
                   <FormDescription>
                     {isUsageCondition
-                      ? "Match and sum usage keys such as input or cached tokens."
-                      : "Match this key exactly; nested paths are not supported."}
+                      ? "입력 Token이나 캐시된 Token처럼 패턴에 맞는 사용량을 더합니다."
+                      : "키가 정확히 같아야 합니다. 안쪽 경로는 쓸 수 없습니다."}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -170,7 +168,7 @@ export function TierConditionsEditor({
                   name={`pricingTiers.${tierIndex}.conditions.${conditionIndex}.operator`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Operator</FormLabel>
+                      <FormLabel>비교 방법</FormLabel>
                       <Select
                         value={field.value}
                         onValueChange={field.onChange}
@@ -179,18 +177,12 @@ export function TierConditionsEditor({
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="gt">
-                            &gt; (greater than)
-                          </SelectItem>
-                          <SelectItem value="gte">
-                            &gt;= (greater or equal)
-                          </SelectItem>
-                          <SelectItem value="lt">&lt; (less than)</SelectItem>
-                          <SelectItem value="lte">
-                            &lt;= (less or equal)
-                          </SelectItem>
-                          <SelectItem value="eq">= (equals)</SelectItem>
-                          <SelectItem value="neq">!= (not equals)</SelectItem>
+                          <SelectItem value="gt">&gt; (초과)</SelectItem>
+                          <SelectItem value="gte">&gt;= (이상)</SelectItem>
+                          <SelectItem value="lt">&lt; (미만)</SelectItem>
+                          <SelectItem value="lte">&lt;= (이하)</SelectItem>
+                          <SelectItem value="eq">= (같음)</SelectItem>
+                          <SelectItem value="neq">!= (다름)</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -199,8 +191,8 @@ export function TierConditionsEditor({
                 />
               ) : (
                 <FormItem>
-                  <FormLabel>Operator</FormLabel>
-                  <Input disabled value="in (any of)" />
+                  <FormLabel>비교 방법</FormLabel>
+                  <Input disabled value="in (이 중 하나)" />
                 </FormItem>
               )}
 
@@ -209,9 +201,7 @@ export function TierConditionsEditor({
                 name={`pricingTiers.${tierIndex}.conditions.${conditionIndex}.${isUsageCondition ? "value" : "values"}`}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
-                      {isUsageCondition ? "Value" : "Values"}
-                    </FormLabel>
+                    <FormLabel>{isUsageCondition ? "값" : "값 목록"}</FormLabel>
                     <FormControl>
                       <Input
                         type={isUsageCondition ? "number" : "text"}
@@ -238,8 +228,8 @@ export function TierConditionsEditor({
                     <FormMessage />
                     {!isUsageCondition && (
                       <FormDescription>
-                        Comma-separated exact values. All other tier conditions
-                        still apply.
+                        정확한 값을 쉼표로 나눠 적으세요. 이 단계의 다른
+                        조건에도 모두 맞아야 합니다.
                       </FormDescription>
                     )}
                   </FormItem>
@@ -259,7 +249,7 @@ export function TierConditionsEditor({
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="mt-0!">Case sensitive</FormLabel>
+                    <FormLabel className="mt-0!">대소문자 구분</FormLabel>
                   </FormItem>
                 )}
               />

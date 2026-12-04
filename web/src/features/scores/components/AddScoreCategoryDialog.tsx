@@ -61,7 +61,7 @@ export function AddScoreCategoryDialog({
     onError: (error) => {
       showToast({
         type: "ERROR",
-        title: error.message ?? "Failed to add category",
+        title: error.message ?? "분류를 추가하지 못했습니다",
         analytics: classifyTrpcToastError(error, "score_category.create"),
       });
     },
@@ -90,11 +90,11 @@ export function AddScoreCategoryDialog({
         }}
       >
         <DialogHeader variant="action">
-          <DialogTitle>Add category</DialogTitle>
+          <DialogTitle>분류 추가</DialogTitle>
           <DialogDescription>
-            This adds a category to{" "}
-            <span className="text-foreground font-bold">{config.name}</span> for
-            everyone in this project.
+            이 프로젝트의 모든 사람이 쓰는{" "}
+            <span className="text-foreground font-bold">{config.name}</span>에
+            분류를 추가합니다.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -105,13 +105,13 @@ export function AddScoreCategoryDialog({
         >
           <DialogBody>
             <div className="grid gap-2">
-              <Label htmlFor="new-score-category-label">Category name</Label>
+              <Label htmlFor="new-score-category-label">분류 이름</Label>
               <Input
                 id="new-score-category-label"
                 value={label}
                 autoFocus
                 onChange={(event) => setLabel(event.target.value)}
-                placeholder="Enter a category name"
+                placeholder="분류 이름을 적으세요"
               />
               {label.trim() && validationError ? (
                 <p className="text-destructive text-sm">{validationError}</p>
@@ -125,14 +125,14 @@ export function AddScoreCategoryDialog({
               onClick={onClose}
               disabled={appendCategory.isPending}
             >
-              Cancel
+              취소
             </Button>
             <Button
               type="submit"
               disabled={!!validationError}
               loading={appendCategory.isPending}
             >
-              Add category
+              분류 추가
             </Button>
           </DialogFooter>
         </form>

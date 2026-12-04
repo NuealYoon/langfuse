@@ -20,11 +20,11 @@ type Dashboard =
 const columns: LangfuseColumnDef<Dashboard>[] = [
   createTextTableColumn<Dashboard>({
     accessorKey: "name",
-    header: "Name",
+    header: "이름",
   }),
   {
     accessorKey: "description",
-    header: "Description",
+    header: "설명",
     cell: ({ getValue }) => {
       const description = getValue<string>();
       return (
@@ -36,7 +36,7 @@ const columns: LangfuseColumnDef<Dashboard>[] = [
   },
   {
     accessorKey: "updatedAt",
-    header: "Updated",
+    header: "고친 때",
     cell: ({ getValue }) => getValue<Date>().toLocaleString(),
   },
 ];
@@ -91,19 +91,19 @@ export function SelectDashboardDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[800px]">
         <DialogHeader>
-          <DialogTitle>Select dashboard to add widget to</DialogTitle>
+          <DialogTitle>위젯을 넣을 대시보드 고르기</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <div className="mt-4 max-h-[400px] overflow-y-auto">
             {dashboards.isLoading ? (
-              <div className="py-8 text-center">Loading dashboards...</div>
+              <div className="py-8 text-center">대시보드를 불러오는 중...</div>
             ) : dashboards.isError ? (
               <div className="text-destructive py-8 text-center">
-                Error: {dashboards.error.message}
+                오류: {dashboards.error.message}
               </div>
             ) : dashboards.data?.dashboards.length === 0 ? (
               <div className="text-muted-foreground py-8 text-center">
-                No dashboards found.
+                대시보드가 없습니다.
               </div>
             ) : (
               <Table
@@ -119,19 +119,17 @@ export function SelectDashboardDialog({
                 noResultsMessage={null}
                 selectedRowId={selectedDashboardId}
                 onRowClick={(dashboard) => setSelectedDashboardId(dashboard.id)}
-                getRowLabel={(dashboard) =>
-                  `Select dashboard ${dashboard.name}`
-                }
+                getRowLabel={(dashboard) => `${dashboard.name} 대시보드 고르기`}
               />
             )}
           </div>
         </DialogBody>
         <DialogFooter className="mt-4 flex justify-between">
           <Button variant="outline" onClick={handleSkip}>
-            Skip
+            건너뛰기
           </Button>
           <Button onClick={handleAdd} disabled={!selectedDashboardId}>
-            Add to Dashboard
+            대시보드에 추가
           </Button>
         </DialogFooter>
       </DialogContent>

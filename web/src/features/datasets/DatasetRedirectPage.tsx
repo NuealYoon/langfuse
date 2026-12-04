@@ -20,5 +20,5 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 };
 
 export default function DatasetRedirectPage() {
-  return <div>Redirecting...</div>;
+  return <div>옮겨 가는 중...</div>;
 }

@@ -143,11 +143,11 @@ export const GenerationLatencyCard = ({
           )
         : [];
     return [
-      { tabTitle: "50th Percentile", data: getData("p50_latency") },
-      { tabTitle: "75th Percentile", data: getData("p75_latency") },
-      { tabTitle: "90th Percentile", data: getData("p90_latency") },
-      { tabTitle: "95th Percentile", data: getData("p95_latency") },
-      { tabTitle: "99th Percentile", data: getData("p99_latency") },
+      { tabTitle: "50번째 백분위", data: getData("p50_latency") },
+      { tabTitle: "75번째 백분위", data: getData("p75_latency") },
+      { tabTitle: "90번째 백분위", data: getData("p90_latency") },
+      { tabTitle: "95번째 백분위", data: getData("p95_latency") },
+      { tabTitle: "99번째 백분위", data: getData("p99_latency") },
     ] as const;
   }, [latencies.data, selectedModels]);
 

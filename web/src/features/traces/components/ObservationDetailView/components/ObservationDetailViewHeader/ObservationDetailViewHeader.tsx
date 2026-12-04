@@ -138,7 +138,7 @@ export const ObservationDetailViewHeader = memo(
         metrics.push({
           id: "ttft",
           type: "value",
-          label: "ttft",
+          label: "첫 Token까지",
           text: formatIntervalSeconds(observation.timeToFirstToken),
           searchText: `ttft time to first token ${observation.timeToFirstToken}`,
         });
@@ -152,7 +152,7 @@ export const ObservationDetailViewHeader = memo(
           type: "link",
           href: `/project/${projectId}/evals/v2/${encodeURIComponent(evaluatorId)}`,
           newTab: true,
-          label: "evaluator",
+          label: "평가자",
           text: evaluator.data?.name ?? evaluatorId,
           searchText: `evaluator ${evaluator.data?.name ?? ""} ${evaluatorId}`,
         });
@@ -179,7 +179,7 @@ export const ObservationDetailViewHeader = memo(
         });
       } else if (displayedTotalCost != null && displayedCostDetails) {
         const text = formatMetricCost(displayedTotalCost);
-        const title = `exact $${displayedTotalCost.toFixed(6)}`;
+        const title = `정확한 값 $${displayedTotalCost.toFixed(6)}`;
         if (hasBreakdown(displayedCostDetails)) {
           const hasProvidedCostDetails =
             Object.keys(observation.providedCostDetails).length > 0;
@@ -278,8 +278,8 @@ export const ObservationDetailViewHeader = memo(
 
     const commentLabel =
       commentCount && !commentDrawerControl.disabled
-        ? `Comments (${commentCount})`
-        : "Comment";
+        ? `의견 (${commentCount})`
+        : "의견";
     return (
       <UpsertModelFormDialogController
         action="create"
@@ -378,7 +378,7 @@ export const ObservationDetailViewHeader = memo(
                               {
                                 id: "add-to",
                                 type: "dropdown",
-                                label: "Add to",
+                                label: "추가하기",
                                 icon: PlusIcon,
                                 disabled: !observationWithIO,
                                 items: addToItems,
@@ -388,7 +388,7 @@ export const ObservationDetailViewHeader = memo(
                                     {
                                       id: "annotate",
                                       type: "button" as const,
-                                      label: "Annotate",
+                                      label: "사람 평가하기",
                                       icon: annotationDisabled
                                         ? LockIcon
                                         : SquarePen,
@@ -410,7 +410,7 @@ export const ObservationDetailViewHeader = memo(
                               {
                                 id: "options",
                                 type: "dropdown",
-                                label: "Options",
+                                label: "설정",
                                 icon: EllipsisVertical,
                                 iconOnly: true,
                                 placement: "trailing",

@@ -3,8 +3,8 @@ import { SelectDropdown } from "@/src/components/design-system/SelectDropdown/Se
 import type { EvaluatorFilterExperience } from "@/src/features/evals/v2/types/evaluatorFilterExperience";
 
 const FILTER_MODE_OPTIONS = [
-  { value: "query", label: "Query" },
-  { value: "builder", label: "Builder" },
+  { value: "query", label: "검색식" },
+  { value: "builder", label: "고르기" },
 ] as const satisfies ReadonlyArray<{
   value: EvaluatorFilterExperience;
   label: string;
@@ -23,7 +23,7 @@ export function EvaluatorFilterModeDropdown({
 }) {
   return (
     <SelectDropdown
-      aria-label="Filter editor mode"
+      aria-label="필터 편집 방식"
       value={mode}
       options={FILTER_MODE_OPTIONS}
       onValueChange={onChange}

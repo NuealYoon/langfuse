@@ -10,12 +10,12 @@ import {
 } from "@langfuse/shared";
 
 const categoricalOptionSchema = z.object({
-  value: z.string().trim().min(1, "Enter a category value"),
+  value: z.string().trim().min(1, "분류 값을 입력하세요"),
 });
 
 export const templateFormSchema = z
   .object({
-    name: z.string().min(1, "Enter a name"),
+    name: z.string().min(1, "이름을 입력하세요"),
     type: z
       .enum([EvalTemplateType.LLM_AS_JUDGE, EvalTemplateType.CODE])
       .default(EvalTemplateType.LLM_AS_JUDGE),
@@ -33,11 +33,9 @@ export const templateFormSchema = z
           return false;
         });
         return !matches.includes(false);
-      }, "Variables must only contain letters and underscores (_)"),
+      }, "변수에는 영문자와 밑줄(_)만 쓸 수 있습니다"),
 
-    variables: z.array(
-      z.string().min(1, "Variables must have at least one character"),
-    ),
+    variables: z.array(z.string().min(1, "변수는 한 글자 이상이어야 합니다")),
     sourceCode: z.string().optional(),
     sourceCodeLanguage: z
       .enum([
@@ -67,7 +65,7 @@ export const templateFormSchema = z
           : "TypeScript";
       ctx.addIssue({
         code: "custom",
-        message: `Enter ${languageLabel} source code`,
+        message: `${languageLabel} 코드를 입력하세요`,
         path: ["sourceCode"],
       });
     }
@@ -79,21 +77,21 @@ export const templateFormSchema = z
       if (!value.prompt?.trim()) {
         ctx.addIssue({
           code: "custom",
-          message: "Enter a prompt",
+          message: "Prompt를 입력하세요",
           path: ["prompt"],
         });
       }
       if (!value.reasoningDescription?.trim()) {
         ctx.addIssue({
           code: "custom",
-          message: "Enter a reasoning function",
+          message: "점수 이유 Prompt를 입력하세요",
           path: ["reasoningDescription"],
         });
       }
       if (!value.scoreDescription?.trim()) {
         ctx.addIssue({
           code: "custom",
-          message: "Enter a score function",
+          message: "점수 출력 Prompt를 입력하세요",
           path: ["scoreDescription"],
         });
       }
@@ -108,7 +106,7 @@ export const templateFormSchema = z
             message:
               violation.type === "minimum_count"
                 ? getMinimumCategoricalCategoriesMessage()
-                : "Categories must be unique",
+                : "분류는 서로 달라야 합니다",
             path:
               violation.type === "minimum_count"
                 ? ["categories"]

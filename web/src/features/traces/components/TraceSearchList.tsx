@@ -50,9 +50,9 @@ export function TraceSearchList() {
     return (
       <div className="flex h-full flex-col items-center justify-center p-8 text-center">
         <div className="space-y-4">
-          <p className="text-muted-foreground">No results found</p>
+          <p className="text-muted-foreground">찾은 것이 없습니다</p>
           <p className="text-muted-foreground text-sm">
-            Try searching by type, title, or id
+            종류, 제목, ID로 찾아보세요
           </p>
           <Button
             variant="outline"
@@ -60,7 +60,7 @@ export function TraceSearchList() {
             onClick={() => setSearchInputValue("")}
           >
             <XIcon size="base" color="default" __rawClassName="mr-2" />
-            Clear search
+            찾는 글 지우기
           </Button>
         </div>
       </div>

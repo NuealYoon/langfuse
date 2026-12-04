@@ -54,7 +54,7 @@ export function ExperimentFilterSidebarView({
       <div className="flex h-full justify-center pt-2">
         <IconButton
           icon={Filter}
-          label="Open filters"
+          label="필터 열기"
           size="md"
           onClick={handleOpen}
         />
@@ -64,7 +64,7 @@ export function ExperimentFilterSidebarView({
   return (
     <>
       <aside
-        aria-label="Experiment filters"
+        aria-label="평가 실행 필터"
         className={cn(
           "flex min-w-0 flex-col",
           layout === "panel" && "h-full overflow-hidden",
@@ -73,11 +73,11 @@ export function ExperimentFilterSidebarView({
         {layout === "panel" && (
           <div className="flex items-center justify-between gap-2 border-b p-3">
             <span className="text-sm font-bold">
-              Filters{filters.length > 0 && ` (${filters.length})`}
+              필터{filters.length > 0 && ` (${filters.length})`}
             </span>
             <IconButton
               icon={PanelLeftClose}
-              label="Collapse filters"
+              label="필터 접기"
               size="sm"
               onClick={handleCollapse}
             />
@@ -99,11 +99,11 @@ export function ExperimentFilterSidebarView({
                 checked={showOnlyActive}
                 onCheckedChange={handleActiveOnlyChange}
               />
-              Show only active
+              쓰는 것만 보기
             </label>
             {filters.length > 0 && (
               <Button
-                text="Clear all"
+                text="모두 지우기"
                 variant="ghost"
                 size="sm"
                 onClick={onClearAll}
@@ -114,7 +114,7 @@ export function ExperimentFilterSidebarView({
             <div role="alert" className="flex flex-col gap-2 text-xs">
               <p>{optionsError}</p>
               <Button
-                text="Retry options"
+                text="목록 다시 불러오기"
                 variant="secondary"
                 size="sm"
                 onClick={onRetryOptions}
@@ -123,7 +123,7 @@ export function ExperimentFilterSidebarView({
           )}
           {filters.length === 0 && (
             <p className="text-muted-foreground py-3 text-center text-xs">
-              No active filters.
+              쓰는 필터가 없습니다.
             </p>
           )}
           {filterBlocks.map(({ filter, index, key }) => (

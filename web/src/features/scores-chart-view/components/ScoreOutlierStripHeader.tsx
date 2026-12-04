@@ -66,7 +66,7 @@ export function ScoreOutlierStripHeader({
   // rows, so flag that explicitly rather than leaving it a silent gap.
   const valueModeInfo =
     mode === "value" ? (
-      <DocPopup description="Categorical and text scores have no numeric value, so they're excluded from Value.">
+      <DocPopup description="분류 점수와 글 점수는 숫자 값이 없어 「값」에서 뺍니다.">
         {({ getTriggerProps }) => (
           <DocPopupTrigger triggerProps={getTriggerProps()} />
         )}
@@ -76,7 +76,7 @@ export function ScoreOutlierStripHeader({
   const modeMenu = (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Chart mode: ${modeLabel(mode)}`}
+        aria-label={`그래프 보기: ${modeLabel(mode)}`}
         className="text-foreground hover:text-muted-foreground flex items-center gap-0.5 text-xs leading-none font-bold"
       >
         {modeLabel(mode)}
@@ -107,7 +107,7 @@ export function ScoreOutlierStripHeader({
       <span className="flex items-baseline gap-1">
         <DropdownMenu>
           <DropdownMenuTrigger
-            aria-label={`${def.shortLabel} aggregation: ${aggregation}`}
+            aria-label={`${def.shortLabel} 집계: ${aggregation}`}
             className="text-muted-foreground hover:text-foreground flex items-center gap-0.5 text-xs leading-none underline-offset-2 hover:underline"
           >
             {aggregation}

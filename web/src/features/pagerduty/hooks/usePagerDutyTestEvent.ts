@@ -22,8 +22,8 @@ export function usePagerDutyTestEvent(
       setIsTestAlertOpen(false);
       showSuccessToast({
         operation: "automations.sendPagerDutyTestEvent",
-        title: "Test event resolved",
-        description: "PagerDuty accepted the resolve of the test alert.",
+        title: "시험 이벤트를 해결했습니다",
+        description: "PagerDuty가 시험 알림의 해결을 받았습니다.",
       });
     },
   });
@@ -42,8 +42,8 @@ export function usePagerDutyTestEvent(
       setIsTestAlertOpen(true);
       showSuccessToast({
         operation: "automations.sendPagerDutyTestEvent",
-        title: "Test event sent",
-        description: "PagerDuty accepted the critical test alert.",
+        title: "시험 이벤트를 보냈습니다",
+        description: "PagerDuty가 심각 등급의 시험 알림을 받았습니다.",
       });
     },
     onResetSend: () => sendTestEvent.reset(),

@@ -92,22 +92,22 @@ export function getQuestionDraftErrors(
   for (const draft of drafts) {
     const own: DecisionModelQuestionDraftErrors = {};
     if (!draft.instructions.trim()) {
-      own.instructions = "Every question needs instructions.";
+      own.instructions = "질문 내용을 입력하세요.";
     }
     const scoreName = draft.scoreName.trim();
     if (!scoreName) {
-      own.scoreName = "Every question needs a score name.";
+      own.scoreName = "질문의 점수 이름을 입력하세요.";
     } else if ((scoreNameCounts.get(scoreName) ?? 0) > 1) {
-      own.scoreName = `Another question already writes “${scoreName}”.`;
+      own.scoreName = `다른 질문이 이미 「${scoreName}」 점수를 남깁니다.`;
     }
     if (draft.type === DecisionModelQuestionType.CHOICE) {
       const values = draft.options.map((option) => option.value.trim());
       if (values.length < DECISION_MODEL_LIMITS.minChoiceOptions) {
-        own.options = `Add at least ${DECISION_MODEL_LIMITS.minChoiceOptions} options.`;
+        own.options = `선택지를 ${DECISION_MODEL_LIMITS.minChoiceOptions}개 이상 추가하세요.`;
       } else if (values.some((value) => !value)) {
-        own.options = "Every option needs a label.";
+        own.options = "모든 선택지에 이름표를 입력하세요.";
       } else if (new Set(values).size !== values.length) {
-        own.options = "Option labels must be unique.";
+        own.options = "선택지 이름표는 서로 달라야 합니다.";
       }
     }
     if (draft.type === DecisionModelQuestionType.SCORE) {
@@ -115,9 +115,9 @@ export function getQuestionDraftErrors(
         level.description.trim(),
       );
       if (descriptions.length < DECISION_MODEL_LIMITS.minScoreLevels) {
-        own.levels = `Add at least ${DECISION_MODEL_LIMITS.minScoreLevels} levels.`;
+        own.levels = `단계를 ${DECISION_MODEL_LIMITS.minScoreLevels}개 이상 추가하세요.`;
       } else if (descriptions.some((description) => !description)) {
-        own.levels = "Every level needs a description.";
+        own.levels = "모든 단계에 설명을 입력하세요.";
       }
     }
     if (Object.keys(own).length > 0) errors[draft.id] = own;

@@ -34,12 +34,12 @@ export function TestMediaObjectDialog({
   return (
     <Dialog
       closeOnInteractionOutside
-      title="Test external media object"
+      title="외부 미디어 시험"
       actions={[
         {
           disabled: !uri.trim(),
           form: formId,
-          label: "Test",
+          label: "시험",
           loading: isPending,
           type: "submit",
         },
@@ -47,7 +47,8 @@ export function TestMediaObjectDialog({
     >
       <Dialog.Body>
         <p className="text-muted-foreground text-sm">
-          Enter an s3:// URI to check object access and browser CORS.
+          s3:// URI를 적으면 파일에 접근할 수 있는지와 브라우저 CORS를
+          확인합니다.
         </p>
         <form id={formId} className="grid gap-2" onSubmit={handleSubmit}>
           <Label htmlFor={inputId}>S3 URI</Label>
@@ -84,8 +85,7 @@ function MediaObjectPreview({
   const [hasLoadError, setHasLoadError] = useState(false);
   const descriptor = classifyMediaValue(uri);
   const contentType = descriptor?.contentType ?? "application/octet-stream";
-  const fileName =
-    parseS3Uri(uri)?.key.split("/").pop() || "external media object";
+  const fileName = parseS3Uri(uri)?.key.split("/").pop() || "외부 미디어";
   const mediaType = contentType.split("/")[0];
 
   const previewContent = (() => {
@@ -95,7 +95,7 @@ function MediaObjectPreview({
           <Image
             className="max-h-80 max-w-full rounded border object-contain"
             src={signedUrl}
-            alt={`Preview ${fileName}`}
+            alt={`${fileName} 미리 보기`}
             width={640}
             height={360}
             unoptimized
@@ -105,7 +105,7 @@ function MediaObjectPreview({
       case "audio":
         return (
           <audio
-            aria-label={`Preview ${fileName}`}
+            aria-label={`${fileName} 미리 보기`}
             controls
             className="w-full"
             preload="metadata"
@@ -116,7 +116,7 @@ function MediaObjectPreview({
       case "video":
         return (
           <video
-            aria-label={`Preview ${fileName}`}
+            aria-label={`${fileName} 미리 보기`}
             controls
             className="w-full"
             preload="metadata"
@@ -140,11 +140,11 @@ function MediaObjectPreview({
 
   return (
     <div className="flex flex-col gap-2" aria-live="polite">
-      <p className="text-sm font-bold">Preview</p>
+      <p className="text-sm font-bold">미리 보기</p>
       {previewContent}
       {hasLoadError ? (
         <p className="text-destructive text-sm">
-          The media preview could not be loaded.
+          미디어 미리 보기를 불러오지 못했습니다.
         </p>
       ) : null}
     </div>

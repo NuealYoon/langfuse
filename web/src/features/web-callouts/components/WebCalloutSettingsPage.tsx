@@ -75,7 +75,7 @@ const webCalloutFormSchema = z
       if (!WEB_CALLOUT_HEADER_NAME_PATTERN.test(name)) {
         ctx.addIssue({
           code: "custom",
-          message: "Invalid header name.",
+          message: "올바른 헤더 이름이 아닙니다.",
           path: ["headers", index, "name"],
         });
       }
@@ -83,7 +83,7 @@ const webCalloutFormSchema = z
       if (WEB_CALLOUT_BLOCKED_HEADER_NAMES.has(lowerName)) {
         ctx.addIssue({
           code: "custom",
-          message: "This header is set by Langfuse and cannot be customized.",
+          message: "Langfuse가 정하는 헤더라서 바꿀 수 없습니다.",
           path: ["headers", index, "name"],
         });
       }
@@ -91,7 +91,7 @@ const webCalloutFormSchema = z
       if (seenHeaderNames.has(lowerName)) {
         ctx.addIssue({
           code: "custom",
-          message: "Header names must be unique.",
+          message: "헤더 이름은 서로 달라야 합니다.",
           path: ["headers", index, "name"],
         });
       }
@@ -114,9 +114,9 @@ export function WebCalloutSettingsPage(props: { projectId: string }) {
     return (
       <div>
         <Alert>
-          <Alert.Title>Access Denied</Alert.Title>
+          <Alert.Title>볼 권한이 없습니다</Alert.Title>
           <Alert.Description>
-            You do not have permission to manage integrations for this project.
+            이 프로젝트의 연동을 관리할 권한이 없습니다.
           </Alert.Description>
         </Alert>
       </div>
@@ -126,18 +126,18 @@ export function WebCalloutSettingsPage(props: { projectId: string }) {
   return (
     <div>
       <p className="text-primary mb-4 text-sm">
-        Configure a project-level callout. Your users can trigger a POST to an
-        endpoint on trace, observation, and session detail screens. This can be
-        used to integrate with your services to trigger workflows. See the docs{" "}
+        프로젝트의 외부 호출을 설정합니다. 사용자가 Trace, Observation, Session
+        자세히 보기 화면에서 엔드포인트로 POST 요청을 보낼 수 있습니다. 내
+        서비스와 이어 작업을 시작하게 할 수 있습니다. 자세한 내용은{" "}
         <a
           href="https://langfuse.com/docs/observability/features/web-callouts"
           target="_blank"
           rel="noreferrer"
           className="underline underline-offset-2"
         >
-          here
-        </a>{" "}
-        for more info.
+          문서
+        </a>
+        를 보세요.
       </p>
 
       <DialogController<{ endpoint: WebCalloutEndpoint | null }>
@@ -182,15 +182,15 @@ function WebCalloutEndpointDialog(props: {
           ? "web_callout_endpoint.update"
           : "web_callout_endpoint.create",
         title: props.endpoint
-          ? "Callout endpoint updated"
-          : "Callout endpoint created",
-        description: "Web callout configuration was saved.",
+          ? "외부 호출 엔드포인트를 고쳤습니다"
+          : "외부 호출 엔드포인트를 만들었습니다",
+        description: "외부 호출 설정을 저장했습니다.",
       });
       props.closeDialog();
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to save callout endpoint",
+        "외부 호출 엔드포인트를 저장하지 못했습니다",
         error.message,
         classifyTrpcToastError(
           error,
@@ -233,20 +233,20 @@ function WebCalloutEndpointDialog(props: {
     <DialogContent size="lg">
       <DialogHeader>
         <DialogTitle>
-          {props.endpoint ? "Edit Callout Endpoint" : "Add Callout Endpoint"}
+          {props.endpoint
+            ? "외부 호출 엔드포인트 고치기"
+            : "외부 호출 엔드포인트 추가"}
         </DialogTitle>
         <DialogDescription>
-          Langfuse sends a backend JSON POST when a user clicks a web callout
-          action.{" "}
+          사용자가 외부 호출을 누르면 Langfuse 서버가 JSON POST 요청을 보냅니다.{" "}
           <a
             href="https://langfuse.com/docs/observability/features/web-callouts"
             target="_blank"
             rel="noreferrer"
             className="underline underline-offset-2"
           >
-            View docs
+            문서 보기
           </a>
-          .
         </DialogDescription>
       </DialogHeader>
 
@@ -261,7 +261,7 @@ function WebCalloutEndpointDialog(props: {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>이름</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -275,7 +275,7 @@ function WebCalloutEndpointDialog(props: {
               name="url"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Endpoint URL</FormLabel>
+                  <FormLabel>엔드포인트 URL</FormLabel>
                   <FormControl>
                     <Input
                       placeholder="https://example.com/langfuse/callout"
@@ -283,8 +283,8 @@ function WebCalloutEndpointDialog(props: {
                     />
                   </FormControl>
                   <FormDescription>
-                    HTTP or HTTPS URL. Custom ports are allowed. The endpoint is
-                    called from the Langfuse backend.
+                    HTTP나 HTTPS URL입니다. 포트를 직접 정할 수 있습니다.
+                    Langfuse 서버가 이 엔드포인트를 부릅니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -297,10 +297,10 @@ function WebCalloutEndpointDialog(props: {
               render={({ field }) => (
                 <FormItem className="flex items-center justify-between rounded-md border p-3">
                   <div>
-                    <FormLabel>Enabled</FormLabel>
+                    <FormLabel>켜기</FormLabel>
                     <FormDescription>
-                      Shows the callout action in trace, observation, and
-                      session detail headers.
+                      Trace, Observation, Session 자세히 보기 화면의 위쪽에 외부
+                      호출을 보입니다.
                     </FormDescription>
                   </div>
                   <FormControl>
@@ -318,12 +318,12 @@ function WebCalloutEndpointDialog(props: {
               name="toastMessage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Toast message</FormLabel>
+                  <FormLabel>알림 글</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
                   <FormDescription>
-                    Shown after the backend callout succeeds.
+                    외부 호출이 성공하면 보입니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -331,13 +331,13 @@ function WebCalloutEndpointDialog(props: {
             />
 
             <div>
-              <FormLabel>Headers</FormLabel>
+              <FormLabel>헤더</FormLabel>
               <FormDescription className="mb-2">
-                Optional headers added to the backend POST. Content-Type is set
-                automatically. Leave values empty for existing header names to
-                keep encrypted values.
+                POST 요청에 더 넣을 헤더입니다(선택). Content-Type은 자동으로
+                정해집니다. 이미 있는 헤더의 값을 비워 두면 저장된 암호화 값을
+                그대로 씁니다.
                 {isUrlChanged
-                  ? " Re-enter all header values when changing the endpoint URL."
+                  ? " 엔드포인트 URL을 바꿀 때는 모든 헤더 값을 다시 적으세요."
                   : ""}
               </FormDescription>
               <div className="space-y-2">
@@ -362,7 +362,7 @@ function WebCalloutEndpointDialog(props: {
                         render={({ field }) => (
                           <FormItem>
                             <FormControl>
-                              <Input placeholder="Header name" {...field} />
+                              <Input placeholder="헤더 이름" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -395,7 +395,7 @@ function WebCalloutEndpointDialog(props: {
                             <X size="base" color="default" />
                           </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Remove header</TooltipContent>
+                        <TooltipContent>헤더 빼기</TooltipContent>
                       </Tooltip>
                     </div>
                   );
@@ -413,17 +413,17 @@ function WebCalloutEndpointDialog(props: {
                 }
               >
                 <Plus size="base" color="default" __rawClassName="mr-1" />
-                Add header
+                헤더 추가
               </Button>
             </div>
           </DialogBody>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={props.closeDialog}>
-              Cancel
+              취소
             </Button>
             <Button type="submit" loading={upsertMutation.isPending}>
-              Save endpoint
+              엔드포인트 저장
             </Button>
           </DialogFooter>
         </form>
@@ -463,10 +463,10 @@ const getHeaderValuePlaceholder = ({
   isUrlChanged: boolean;
 }) => {
   if (!isExistingHeader) {
-    return "Header value";
+    return "헤더 값";
   }
 
-  return isUrlChanged ? "Re-enter header value" : "***";
+  return isUrlChanged ? "헤더 값 다시 적기" : "***";
 };
 
 const hasExistingHeaderName = (

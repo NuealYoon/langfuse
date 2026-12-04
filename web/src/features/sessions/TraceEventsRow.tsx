@@ -168,19 +168,19 @@ const ViewMismatchNotice = ({
     <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-500">
       <FilterX size="base" />
       {viewLabel
-        ? `No observation matches the "${viewLabel}" view in this trace`
-        : "No observation matches the current filter in this trace"}
+        ? `이 Trace에는 「${viewLabel}」 보기에 맞는 Observation이 없습니다`
+        : "이 Trace에는 지금 필터에 맞는 Observation이 없습니다"}
     </div>
     <p className="text-muted-foreground text-xs">
-      Its content is hidden by the current view, not missing.{" "}
+      내용이 없는 것이 아니라 지금 보기 때문에 가려져 있습니다.{" "}
       <button
         type="button"
         onClick={onCustomizeView}
         className="text-primary underline underline-offset-2 hover:no-underline"
       >
-        Switch the view
+        보기를 바꾸면
       </button>{" "}
-      to see it.
+      볼 수 있습니다.
     </p>
   </div>
 );
@@ -351,7 +351,7 @@ export const TraceEventsRow = React.memo(
               <div className="bg-background/95 sticky top-0 z-10 -mx-6 mb-5 flex min-w-0 items-center justify-between gap-3 px-6 py-3 backdrop-blur">
                 <button
                   type="button"
-                  aria-label={`Open trace ${trace.name ?? "Trace"} (${trace.id})`}
+                  aria-label={`Trace ${trace.name ?? "Trace"} (${trace.id}) 열기`}
                   className="group focus-visible:ring-ring flex min-w-0 items-center gap-2 rounded-sm text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                   onClick={() => openPeek(trace.id, trace)}
                 >
@@ -378,7 +378,7 @@ export const TraceEventsRow = React.memo(
               <JsonSkeleton className="h-full w-full" numRows={8} />
             ) : observationsQuery.isError ? (
               <div className="text-destructive p-2 text-xs">
-                Failed to load observations.
+                Observation을 불러오지 못했습니다.
               </div>
             ) : visibleObservations && visibleObservations.length > 0 ? (
               <div className="flex flex-col gap-4">
@@ -437,16 +437,16 @@ export const TraceEventsRow = React.memo(
                 })}
                 {hasMoreObservations && (
                   <p className="text-muted-foreground text-xs">
-                    Only the first {SESSION_CARD_OBSERVATIONS_NOTICE_COUNT}{" "}
-                    observations are shown here.{" "}
+                    여기에는 처음 Observation{" "}
+                    {SESSION_CARD_OBSERVATIONS_NOTICE_COUNT}개만 보입니다.{" "}
                     <button
                       type="button"
                       onClick={() => openPeek(trace.id, trace)}
                       className="text-primary underline underline-offset-2 hover:no-underline"
                     >
-                      Open the trace
+                      Trace를 열면
                     </button>{" "}
-                    to see all of them.
+                    모두 볼 수 있습니다.
                   </p>
                 )}
               </div>
@@ -454,7 +454,7 @@ export const TraceEventsRow = React.memo(
               filterState.length === 0 ? (
               // No filter and the trace genuinely has no observations.
               <div className="text-muted-foreground p-2 text-xs">
-                This trace has no observations.
+                이 Trace에는 Observation이 없습니다.
               </div>
             ) : (
               // The selected view/filter matched nothing (or hid the only
@@ -503,7 +503,7 @@ export const TraceEventsRow = React.memo(
                   />
                 </div>
                 <div className="flex-1">
-                  <p className="mb-1 font-bold">Scores</p>
+                  <p className="mb-1 font-bold">점수</p>
                   <div className="flex flex-wrap content-start items-start gap-1">
                     <GroupedScoreBadges scores={trace.scores} />
                   </div>

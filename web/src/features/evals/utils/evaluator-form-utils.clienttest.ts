@@ -8,28 +8,25 @@ describe("getJsonPathCompatibilityWarning", () => {
   it.each([
     {
       selector: "$.items[?(@.status === 'active')]",
-      expected:
-        "Filter expressions ([?...]) are not supported and will not be applied.",
+      expected: "필터 식([?...])은 지원하지 않아 적용하지 않습니다.",
     },
     {
       selector: "$.items[?@.status]",
-      expected:
-        "Filter expressions ([?...]) are not supported and will not be applied.",
+      expected: "필터 식([?...])은 지원하지 않아 적용하지 않습니다.",
     },
     {
       selector: "$.items[(@.length - 1)]",
       expected:
-        "Script expressions ([(...)]) are not supported. The evaluator will use the unfiltered value instead.",
+        "스크립트 식([(...)])은 지원하지 않습니다. 평가자는 거르지 않은 값을 씁니다.",
     },
     {
       selector: "$.items[-1]",
       expected:
-        "Negative array indices (for example, [-1]) are not supported. Use a slice such as [-1:] instead.",
+        "음수 배열 위치(예: [-1])는 지원하지 않습니다. [-1:]처럼 범위로 적으세요.",
     },
     {
       selector: "$[‘items’][?@.a]",
-      expected:
-        "Filter expressions ([?...]) are not supported and will not be applied.",
+      expected: "필터 식([?...])은 지원하지 않아 적용하지 않습니다.",
     },
   ])("warns about unsupported selector $selector", ({ selector, expected }) => {
     expect(getJsonPathCompatibilityWarning(selector)).toBe(expected);
@@ -78,8 +75,7 @@ describe("evalConfigFormSchema", () => {
       expect(result.error.issues).toContainEqual(
         expect.objectContaining({
           path: ["mapping", 0, "jsonSelector"],
-          message:
-            "Filter expressions ([?...]) are not supported and will not be applied.",
+          message: "필터 식([?...])은 지원하지 않아 적용하지 않습니다.",
         }),
       );
     }

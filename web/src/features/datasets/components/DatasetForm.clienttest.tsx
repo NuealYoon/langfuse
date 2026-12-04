@@ -83,25 +83,25 @@ describe("DatasetForm submission ownership", () => {
         onCreateDatasetSuccess={created}
       />,
     );
-    fireEvent.change(screen.getByLabelText("Name"), {
+    fireEvent.change(screen.getByLabelText("이름"), {
       target: { value: "Review dataset" },
     });
-    fireEvent.change(screen.getByLabelText("Metadata (optional)"), {
+    fireEvent.change(screen.getByLabelText("덧붙인 정보 (적지 않아도 됨)"), {
       target: { value: '{"reviewed":true}' },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Create dataset" }));
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋 만들기" }));
     await waitFor(() => expect(createDataset).toHaveBeenCalledTimes(1));
     expect(pending).toHaveBeenLastCalledWith(true);
-    expect(screen.getByLabelText("Name")).toBeDisabled();
-    expect(screen.getByLabelText("Metadata (optional)")).toHaveAttribute(
-      "readonly",
-    );
-    expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
-    fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
+    expect(screen.getByLabelText("이름")).toBeDisabled();
+    expect(
+      screen.getByLabelText("덧붙인 정보 (적지 않아도 됨)"),
+    ).toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "뒤로" })).toBeDisabled();
+    fireEvent.submit(screen.getByLabelText("이름").closest("form")!);
     await act(async () => rejectSubmission(new Error("Temporary failure")));
     expect(screen.getByRole("alert")).toHaveTextContent("Temporary failure");
-    expect(screen.getByLabelText("Name")).toHaveValue("Review dataset");
-    expect(screen.getByLabelText("Name")).not.toBeDisabled();
+    expect(screen.getByLabelText("이름")).toHaveValue("Review dataset");
+    expect(screen.getByLabelText("이름")).not.toBeDisabled();
     expect(createDataset).toHaveBeenCalledTimes(1);
     expect(created).not.toHaveBeenCalled();
     const dataset = {
@@ -111,7 +111,7 @@ describe("DatasetForm submission ownership", () => {
       expectedOutputSchema: null,
     };
     createDataset.mockResolvedValueOnce({ success: true, dataset });
-    fireEvent.click(screen.getByRole("button", { name: "Create dataset" }));
+    fireEvent.click(screen.getByRole("button", { name: "데이터셋 만들기" }));
     await waitFor(() => expect(created).toHaveBeenCalledWith(dataset));
     expect(createDataset).toHaveBeenLastCalledWith({
       projectId: "project",

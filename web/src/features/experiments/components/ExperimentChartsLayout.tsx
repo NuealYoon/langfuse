@@ -69,10 +69,10 @@ function ChartsLayout({
   });
   const isLoading = isExternalLoading || isMetricOptionsLoading;
   const addChartTitle = (() => {
-    if (canAdd) return "Add chart";
+    if (canAdd) return "그래프 추가";
     if (charts.length >= MAX_EXPERIMENT_CHARTS)
-      return `Maximum of ${MAX_EXPERIMENT_CHARTS} charts`;
-    return "All available metrics are already shown";
+      return `그래프는 ${MAX_EXPERIMENT_CHARTS}개까지입니다`;
+    return "쓸 수 있는 지표를 모두 보이고 있습니다";
   })();
   const handleAddChart = () => {
     addChart();
@@ -129,9 +129,9 @@ function ChartsLayout({
     if (metricOptionsError)
       return (
         <div className="flex h-full items-center justify-center gap-2 text-xs">
-          <span>Could not load chart metrics.</span>
+          <span>그래프 지표를 불러오지 못했습니다.</span>
           <Button
-            text="Retry"
+            text="다시 시도"
             variant="ghost"
             size="sm"
             onClick={onRetryMetricOptions}
@@ -142,7 +142,7 @@ function ChartsLayout({
       return (
         <div
           className="bg-muted h-full animate-pulse"
-          aria-label="Loading charts"
+          aria-label="그래프를 불러오는 중"
         />
       );
     return (
@@ -153,7 +153,7 @@ function ChartsLayout({
         <div className="shrink-0 border-l pt-1" title={addChartTitle}>
           <IconButton
             icon={Plus}
-            label="Add chart"
+            label="그래프 추가"
             size="sm"
             disabled={!canAdd}
             onClick={handleAddChart}
@@ -177,7 +177,7 @@ function ChartsLayout({
       >
         <div className="h-full border-t">{renderCharts()}</div>
       </ResizablePanel>
-      <ResizableHandle withHandle aria-label="Resize charts and table" />
+      <ResizableHandle withHandle aria-label="그래프와 표의 크기 바꾸기" />
       <ResizablePanel id="table" minSize="150px">
         <div className="flex h-full min-h-0 flex-col overflow-hidden">
           {children}

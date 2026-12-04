@@ -203,7 +203,7 @@ export function DataCard({
                     {({ getTriggerProps }) => (
                       <button
                         type="button"
-                        aria-label="Widget actions"
+                        aria-label="위젯 작업"
                         className="hover:text-foreground"
                         {...getTriggerProps()}
                       >
@@ -235,7 +235,7 @@ export function DataCard({
             <Tabs.List
               variant="underline"
               overflow="menu"
-              aria-label={`${title} tabs`}
+              aria-label={`${title} 탭`}
             >
               {tabs.options.map((option) => (
                 <Tabs.Trigger

@@ -112,7 +112,7 @@ export function SessionConversationTimelineTrace({
                   type="button"
                   onClick={onToggleCollapsed}
                   aria-expanded={!isCollapsed}
-                  aria-label={`${isCollapsed ? "Expand" : "Collapse"} trace ${trace.name ?? "Trace"}`}
+                  aria-label={`Trace ${trace.name ?? "Trace"} ${isCollapsed ? "펼치기" : "접기"}`}
                   className="text-muted-foreground hover:text-foreground ph-no-capture absolute -inset-1 flex items-center justify-center opacity-0 group-focus-within/trace-header:opacity-100 group-hover/trace-header:opacity-100"
                 >
                   {isCollapsed ? (
@@ -140,18 +140,16 @@ export function SessionConversationTimelineTrace({
             className="text-muted-foreground hover:text-foreground hidden shrink-0 font-mono text-xs group-focus-within/trace-header:block group-hover/trace-header:block hover:underline"
             onClick={onOpenTrace}
           >
-            Open trace
+            Trace 열기
           </button>
           {variant !== "single-trace" && hiddenThreadCount > 0 && (
-            <Tooltip
-              label={`${hiddenThreadCount} nested ${hiddenThreadCount === 1 ? "thread" : "threads"} hidden`}
-            >
+            <Tooltip label={`안쪽 Thread ${hiddenThreadCount}개를 숨겼습니다`}>
               {({ getTriggerProps }) => (
                 <button
                   {...getTriggerProps()}
                   type="button"
                   className="bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors"
-                  aria-label={`${hiddenThreadCount} nested ${hiddenThreadCount === 1 ? "thread" : "threads"} hidden`}
+                  aria-label={`안쪽 Thread ${hiddenThreadCount}개를 숨겼습니다`}
                 >
                   <GitBranch size="base" aria-hidden="true" />
                 </button>
@@ -159,13 +157,13 @@ export function SessionConversationTimelineTrace({
             </Tooltip>
           )}
           {state.type === "transcript" && state.result.cutoff && (
-            <Tooltip label="Some messages may be missing because the observation limit was reached.">
+            <Tooltip label="Observation 한도를 넘어 메시지 일부가 빠졌을 수 있습니다.">
               {({ getTriggerProps }) => (
                 <button
                   {...getTriggerProps()}
                   type="button"
                   className="bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors"
-                  aria-label="Some messages may be missing"
+                  aria-label="메시지 일부가 빠졌을 수 있습니다"
                 >
                   <MessageSquareOff size="base" aria-hidden="true" />
                 </button>
@@ -196,7 +194,7 @@ export function SessionConversationTimelineTrace({
                     className="text-muted-foreground hover:text-foreground shrink-0 font-mono text-xs opacity-0 group-focus-within/thread-header:opacity-100 group-hover/thread-header:opacity-100 hover:underline focus-visible:opacity-100"
                     onClick={onOpenTrace}
                   >
-                    Open trace
+                    Trace 열기
                   </button>
                 </>
               )}
@@ -206,7 +204,7 @@ export function SessionConversationTimelineTrace({
           {state.type === "loading" && (
             <div
               role="status"
-              aria-label="Loading messages"
+              aria-label="메시지를 불러오는 중"
               className="flex flex-col gap-5 py-2"
             >
               <div className="flex items-center gap-2 py-1">
@@ -239,12 +237,12 @@ export function SessionConversationTimelineTrace({
           )}
           {state.type === "error" && (
             <div className="border-destructive/40 bg-destructive/5 text-foreground rounded-lg border p-4 text-xs">
-              Failed to load messages.
+              메시지를 불러오지 못했습니다.
             </div>
           )}
           {state.type === "empty" && (
             <div className="text-muted-foreground flex items-center justify-between gap-4 rounded-lg border border-dashed p-4 text-xs">
-              <span>This trace has no messages.</span>
+              <span>이 Trace에는 메시지가 없습니다.</span>
             </div>
           )}
           {state.type === "transcript" && (

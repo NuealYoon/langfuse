@@ -51,8 +51,7 @@ export const webhookSchema = z.object({
           return !WebhookProtectedHeaders.includes(name.trim().toLowerCase());
         },
         {
-          message:
-            "This header is automatically added by Langfuse and cannot be customized",
+          message: "Langfuse가 자동으로 넣는 헤더라서 바꿀 수 없습니다",
         },
       ),
       value: z.string(),
@@ -120,7 +119,7 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
       <FormField
         control={form.control}
         name="webhook.url"
-        rules={{ required: "Webhook URL is required" }}
+        rules={{ required: "Webhook URL을 적으세요" }}
         render={({ field }) => (
           <FormItem>
             <FormLabel className="flex items-center">
@@ -134,10 +133,10 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
               />
             </FormControl>
             <FormDescription>
-              The HTTP URL to call when the trigger fires. We will send a POST
-              request to this URL. Only HTTPS URLs are allowed for security.
+              시작 조건에 맞을 때 부를 URL입니다. 이 URL로 POST 요청을 보냅니다.
+              보안을 위해 HTTPS만 쓸 수 있습니다.
               {isUrlChanged
-                ? " Re-enter the values of secret headers when changing the URL."
+                ? " URL을 바꿀 때는 비밀 헤더의 값을 다시 적으세요."
                 : ""}
             </FormDescription>
             <FormMessage />
@@ -146,12 +145,12 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
       />
 
       <div>
-        <FormLabel>Headers</FormLabel>
+        <FormLabel>헤더</FormLabel>
 
         {/* Default Headers Section */}
         <div className="mb-4">
           <FormDescription className="mb-2">
-            Default headers (automatically added by Langfuse):
+            기본 헤더(Langfuse가 자동으로 넣습니다):
           </FormDescription>
           {Object.entries({
             ...WebhookDefaultHeaders,
@@ -181,7 +180,7 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
 
         {/* Custom Headers Section */}
         <FormDescription className="mb-2">
-          Optional custom headers to include in the webhook request:
+          Webhook 요청에 더 넣을 헤더(선택):
         </FormDescription>
 
         {customHeaderFields.map((field) => {
@@ -200,8 +199,8 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
           );
           const valuePlaceholder =
             wasSecret && isUrlChanged
-              ? "Re-enter secret value"
-              : displayValue || "Value";
+              ? "비밀 값 다시 적기"
+              : displayValue || "값";
 
           return (
             <div
@@ -215,7 +214,7 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
                   <FormItem>
                     <FormControl>
                       <Input
-                        placeholder="Header Name"
+                        placeholder="헤더 이름"
                         {...field}
                         disabled={disabled}
                       />
@@ -247,7 +246,9 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
                 size="icon"
                 onClick={() => toggleHeaderSecret(originalIndex)}
                 disabled={disabled}
-                title={isSecret ? "Make header public" : "Make header secret"}
+                title={
+                  isSecret ? "헤더를 공개로 바꾸기" : "헤더를 비밀로 바꾸기"
+                }
               >
                 {isSecret ? (
                   <Lock size="base" __rawClassName="text-orange-500" />
@@ -276,16 +277,16 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
           className="mt-2"
         >
           <Plus size="base" color="default" __rawClassName="mr-1" />
-          Add Custom Header
+          헤더 추가
         </Button>
       </div>
 
       {/* Webhook Secret Section */}
       <div>
-        <FormLabel>Webhook Secret</FormLabel>
+        <FormLabel>Webhook 비밀 키</FormLabel>
         <FormDescription className="mb-2">
-          Use this secret to verify webhook signatures for security. The secret
-          is automatically included in the x-langfuse-signature header.
+          이 비밀 키로 Webhook 서명을 확인하세요. 비밀 키는 x-langfuse-signature
+          헤더에 자동으로 들어갑니다.
         </FormDescription>
 
         {action?.id ? (
@@ -307,13 +308,12 @@ export const WebhookActionForm: React.FC<WebhookActionFormProps> = ({
               </div>
             </div>
             <div className="text-muted-foreground mt-1 text-xs">
-              Secret is encrypted and can only be viewed when generated or
-              regenerated
+              비밀 키는 암호화되어 있어 만들거나 다시 만들 때만 볼 수 있습니다
             </div>
           </div>
         ) : (
           <div className="bg-muted/50 text-muted-foreground rounded-md border p-3 text-sm">
-            Webhook secret will be generated when the automation is created.
+            자동 실행을 만들 때 Webhook 비밀 키도 만들어집니다.
           </div>
         )}
       </div>
@@ -340,8 +340,8 @@ const RegenerateWebhookSecretButton = ({
       onSuccess: (data) => {
         showSuccessToast({
           operation: "webhook_secret.regenerate",
-          title: "Webhook Secret Regenerated",
-          description: "Your webhook secret has been successfully regenerated.",
+          title: "Webhook 비밀 키를 다시 만들었습니다",
+          description: "새 Webhook 비밀 키를 쓸 수 있습니다.",
         });
         setRegeneratedSecret(data.webhookSecret);
         setShowRegenerateDialog(true);
@@ -381,15 +381,14 @@ const RegenerateWebhookSecretButton = ({
                 regenerateSecretMutation.isPending && "animate-spin",
               )}
             />
-            Regenerate
+            다시 만들기
           </Button>
         </PopoverTrigger>
         <PopoverContent>
-          <h2 className="mb-3 font-bold">Please confirm</h2>
+          <h2 className="mb-3 font-bold">정말 다시 만들까요?</h2>
           <p className="mb-3 max-w-sm text-sm">
-            This action will invalidate the current webhook secret and generate
-            a new one. Any existing integrations using the old secret will stop
-            working until updated.
+            지금 Webhook 비밀 키를 못 쓰게 하고 새로 만듭니다. 옛 비밀 키를 쓰는
+            연동은 키를 바꿀 때까지 동작하지 않습니다.
           </p>
           <div className="flex justify-end space-x-4">
             <Button
@@ -398,7 +397,7 @@ const RegenerateWebhookSecretButton = ({
               onClick={() => setShowConfirmPopover(false)}
               disabled={regenerateSecretMutation.isPending}
             >
-              Cancel
+              취소
             </Button>
             <Button
               type="button"
@@ -406,7 +405,7 @@ const RegenerateWebhookSecretButton = ({
               loading={regenerateSecretMutation.isPending}
               onClick={handleRegenerateSecret}
             >
-              Regenerate Secret
+              비밀 키 다시 만들기
             </Button>
           </div>
         </PopoverContent>
@@ -419,10 +418,10 @@ const RegenerateWebhookSecretButton = ({
       >
         <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle>Webhook Secret Regenerated</DialogTitle>
+            <DialogTitle>Webhook 비밀 키를 다시 만들었습니다</DialogTitle>
             <DialogDescription>
-              Your webhook secret has been regenerated. Please copy the new
-              secret below - it will only be shown once.
+              Webhook 비밀 키를 다시 만들었습니다. 아래 새 비밀 키를 복사해
+              두세요. 한 번만 보입니다.
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -437,7 +436,7 @@ const RegenerateWebhookSecretButton = ({
                 setRegeneratedSecret(null);
               }}
             >
-              {"I've saved the secret"}
+              {"비밀 키를 저장했습니다"}
             </Button>
           </DialogFooter>
         </DialogContent>

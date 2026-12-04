@@ -111,7 +111,7 @@ function DefaultEvalModelFields({
   return (
     <>
       <ModelParameters
-        customHeader={<p className="leading-none font-bold">LLM connection</p>}
+        customHeader={<p className="leading-none font-bold">LLM 연결</p>}
         modelParams={setup.modelParams}
         availableModels={setup.availableModels}
         providerModelCombinations={setup.providerModelCombinations}
@@ -121,11 +121,11 @@ function DefaultEvalModelFields({
         formDisabled={!setup.hasWriteAccess}
       />
       <p className="text-muted-foreground text-xs">
-        Select a model which supports function calling.
+        도구 호출(function calling)을 지원하는 모델을 고르세요.
       </p>
       {setup.formError ? (
         <p className={errorClassName}>
-          <span className="font-bold">Error:</span> {setup.formError}
+          <span className="font-bold">오류:</span> {setup.formError}
         </p>
       ) : null}
     </>
@@ -148,8 +148,8 @@ export function DefaultEvalModelSetup({
     },
     successMessage: {
       operation: "evaluation_model.update",
-      title: "Default evaluation model updated",
-      description: "All running evaluators will use the new model.",
+      title: "기본 평가 모델을 바꿨습니다",
+      description: "실행 중인 모든 평가자가 새 모델을 씁니다.",
     },
   });
 
@@ -161,23 +161,21 @@ export function DefaultEvalModelSetup({
     <>
       <Card className="mt-3 flex flex-col gap-6">
         <CardContent>
-          <p className="my-2 text-lg font-bold">
-            Set up LLM connection to use for evaluations
-          </p>
+          <p className="my-2 text-lg font-bold">평가에 쓸 LLM 연결 만들기</p>
           <ManageDefaultEvalModel
             projectId={projectId}
             variant="color-coded"
             setUpMessage={
               <>
-                LLM-as-a-judge evaluations require an LLM connection for
-                scoring. You can also specify a custom model for each evaluator.{" "}
+                LLM-as-a-judge 평가로 점수를 매기려면 LLM 연결이 필요합니다.
+                평가자마다 다른 모델을 정할 수도 있습니다.{" "}
                 <a
                   href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge#how-llm-as-a-judge-works"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
                 >
-                  Learn more.
+                  더 알아보기
                 </a>
               </>
             }
@@ -212,18 +210,16 @@ export function DefaultEvalModelSetup({
               }}
             >
               <Pencil size="base" __rawClassName="mr-2" />
-              {setup.selectedModel ? "Edit" : "Set up"}
+              {setup.selectedModel ? "고치기" : "정하기"}
             </Button>
           </DialogTrigger>
           <DialogContent className="px-3 py-10">
-            <DialogTitle className="sr-only">
-              Default evaluation model
-            </DialogTitle>
+            <DialogTitle className="sr-only">기본 평가 모델</DialogTitle>
             <div className="flex flex-col gap-2">
               <DefaultEvalModelFields setup={setup} />
               <div className="mt-2 flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setIsEditing(false)}>
-                  Cancel
+                  취소
                 </Button>
                 {setup.selectedModel ? (
                   <UpdateButton
@@ -239,7 +235,7 @@ export function DefaultEvalModelSetup({
                     }
                     onClick={setup.executeUpsertMutation}
                   >
-                    Save
+                    저장
                   </Button>
                 )}
               </div>
@@ -254,7 +250,7 @@ export function DefaultEvalModelSetup({
 export function InlineDefaultEvalModelSetup({
   projectId,
   onSuccess,
-  submitLabel = "Save",
+  submitLabel = "저장",
 }: {
   projectId: string;
   onSuccess?: () => void;
@@ -265,8 +261,8 @@ export function InlineDefaultEvalModelSetup({
     onSuccess,
     successMessage: {
       operation: "evaluation_model.set",
-      title: "Default evaluation model set",
-      description: "LLM-as-a-judge evaluators can now use this model.",
+      title: "기본 평가 모델을 정했습니다",
+      description: "이제 LLM-as-a-judge 평가자가 이 모델을 쓸 수 있습니다.",
     },
   });
 
@@ -313,10 +309,10 @@ function UpdateButton({
 
   return (
     <ConfirmationDialogController
-      title="Update default model?"
-      text="Updating the default model will impact any currently running evaluators that use it. Please confirm that you want to proceed with this change."
-      confirmationText="update"
-      confirmLabel="Confirm"
+      title="기본 모델을 바꿀까요?"
+      text="기본 모델을 바꾸면 이 모델을 쓰는 실행 중인 평가자가 모두 바뀝니다. 계속하려면 확인해 주세요."
+      confirmationText="바꾸기"
+      confirmLabel="확인"
       variant="default"
       loading={isLoading}
       error={error}
@@ -330,7 +326,7 @@ function UpdateButton({
             openDialog();
           }}
         >
-          Update
+          바꾸기
         </Button>
       )}
     </ConfirmationDialogController>

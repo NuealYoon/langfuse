@@ -74,7 +74,7 @@ export function DecisionModelSelector({
           selectedConnection.adapter,
           selectedModel.model,
         ) ??
-        `Connection "${selectedConnection.provider}" is not a decision-model connection. Use ${DECISION_MODEL_CONNECTIONS_HINT}.`)
+        `「${selectedConnection.provider}」 연결로는 판정 모델을 쓸 수 없습니다. 쓸 수 있는 연결: ${DECISION_MODEL_CONNECTIONS_HINT}.`)
       : null;
   // Shown until the user picks a model. The store stays untouched.
   const displayedModel = selectedModel ?? preferredDecisionModel(rows);
@@ -86,7 +86,7 @@ export function DecisionModelSelector({
   ) {
     return (
       <Button type="button" variant="outline" onClick={onConfigureProviders}>
-        Add an OpenAI, Google AI Studio or TypeSafe connection
+        OpenAI · Google AI Studio · TypeSafe 연결 추가
       </Button>
     );
   }

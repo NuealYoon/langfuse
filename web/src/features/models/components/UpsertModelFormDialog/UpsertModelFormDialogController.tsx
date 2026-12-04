@@ -59,7 +59,7 @@ type ModelFormSource =
 type UpsertModelDialogProps = ModelFormSource & { children: DialogChild };
 
 const DISCARD_CHANGES_MESSAGE =
-  "Discard your unsaved changes to this model definition?";
+  "저장하지 않은 모델 정의의 변경 내용을 버릴까요?";
 
 export const UpsertModelFormDialogController = (({
   children,
@@ -142,8 +142,9 @@ export function UpsertModelFormDialogContent({
       utils.models.invalidate();
       showSuccessToast({
         operation: props.action === "edit" ? "model.update" : "model.create",
-        title: `Model ${props.action === "edit" ? "updated" : "created"}`,
-        description: `The model '${upsertedModel.modelName}' has been successfully ${props.action === "edit" ? "updated" : "created"}. New generations will use these model prices.`,
+        title:
+          props.action === "edit" ? "모델을 고쳤습니다" : "모델을 만들었습니다",
+        description: `'${upsertedModel.modelName}' 모델을 ${props.action === "edit" ? "고쳤습니다" : "만들었습니다"}. 새 generation부터 이 가격을 씁니다.`,
       });
 
       // Editing is a checkpoint, not an exit: keep the dialog and its context.
@@ -172,17 +173,17 @@ export function UpsertModelFormDialogContent({
       <DialogHeader>
         <DialogTitle>
           {props.action === "create"
-            ? "Create Model"
+            ? "모델 새로 만들기"
             : props.action === "clone"
-              ? "Clone Model"
-              : "Edit Model"}
+              ? "모델 복제"
+              : "모델 고치기"}
         </DialogTitle>
         {props.action === "edit" && (
           <DialogDescription>{props.modelData.modelName}</DialogDescription>
         )}
         {props.action === "create" && (
           <DialogDescription>
-            Create a new model configuration to track generation costs.
+            generation의 비용을 알아보기 위한 모델 설정을 만듭니다.
           </DialogDescription>
         )}
       </DialogHeader>
@@ -198,11 +199,11 @@ export function UpsertModelFormDialogContent({
               disabled={props.action === "edit"}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Model Name</FormLabel>
+                  <FormLabel>모델 이름</FormLabel>
                   <FormDescription>
-                    The name of the model. This will be used to reference the
-                    model in the API. You can track price changes of models by
-                    using the same name and match pattern.
+                    모델의 이름입니다. API에서 이 이름으로 모델을 가리킵니다.
+                    같은 이름과 맞춤 패턴을 쓰면 모델의 가격 변화를 기록할 수
+                    있습니다.
                   </FormDescription>
                   <FormControl>
                     <Input
@@ -237,12 +238,11 @@ export function UpsertModelFormDialogContent({
               name="matchPattern"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Match pattern</FormLabel>
+                  <FormLabel>맞춤 패턴</FormLabel>
                   <FormDescription>
-                    Regular expression (Postgres syntax) to match ingested
-                    generations (model attribute) to this model definition. For
-                    an exact, case-insensitive match to a model name, use the
-                    expression: (?i)^(modelname)$
+                    들어온 generation의 model 값을 이 모델 정의에 맞추는
+                    정규식(Postgres 문법)입니다. 대소문자 구분 없이 모델 이름과
+                    똑같은 것만 맞추려면 이렇게 쓰세요: (?i)^(modelname)$
                   </FormDescription>
                   <FormControl>
                     <Input {...field} />
@@ -257,17 +257,17 @@ export function UpsertModelFormDialogContent({
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={closeDialog}>
-              Cancel
+              취소
             </Button>
 
             <Button type="submit" loading={upsertModelMutation.isPending}>
-              {props.action === "edit" ? "Save" : "Submit"}
+              {props.action === "edit" ? "저장" : "만들기"}
             </Button>
           </DialogFooter>
         </form>
         {formError ? (
           <p className="text-destructive my-2 text-center text-sm font-bold">
-            <span className="font-bold">Error:</span> {formError}
+            <span className="font-bold">오류:</span> {formError}
           </p>
         ) : null}
       </Form>

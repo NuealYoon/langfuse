@@ -19,10 +19,10 @@ export function RuleEvaluatorCostEstimate({
       <TooltipTrigger asChild>
         <span className="cursor-help font-mono text-sm tabular-nums underline decoration-dotted underline-offset-4">
           {estimate.estimatedCostUsd === null
-            ? "Unavailable"
+            ? "알 수 없음"
             : estimate.period === "selection"
               ? `≈ ${usdFormatter(estimate.estimatedCostUsd, 2, 2)}`
-              : `≈ ${usdFormatter(estimate.estimatedCostUsd, 2, 2)} / week`}
+              : `≈ 주 ${usdFormatter(estimate.estimatedCostUsd, 2, 2)}`}
         </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-72">

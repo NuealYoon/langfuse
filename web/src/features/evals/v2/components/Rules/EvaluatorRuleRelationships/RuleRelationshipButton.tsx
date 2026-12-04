@@ -24,14 +24,12 @@ export function RuleRelationshipButton({
       type="button"
       variant="outline"
       title={
-        shouldCallAttention
-          ? "Attach this evaluator to a rule"
-          : "View attached rules"
+        shouldCallAttention ? "이 평가자를 규칙에 붙이기" : "붙은 규칙 보기"
       }
       onClick={onClick}
     >
       <ListTree size="base" color="default" __rawClassName="mr-2" />
-      Rules
+      규칙
       {shouldCallAttention ? (
         <span
           aria-hidden="true"

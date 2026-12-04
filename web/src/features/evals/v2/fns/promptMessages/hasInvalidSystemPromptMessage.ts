@@ -1,9 +1,9 @@
 import type { EvaluatorPromptMessage } from "@langfuse/shared";
 
 export const EMPTY_PROMPT_MESSAGE_ERROR =
-  "Add content to every prompt message before saving.";
+  "저장하기 전에 모든 Prompt 메시지에 내용을 입력하세요.";
 export const INVALID_SYSTEM_PROMPT_MESSAGE_ERROR =
-  "System messages are only allowed as the first prompt message.";
+  "system 메시지는 맨 앞에만 둘 수 있습니다.";
 
 function hasInvalidSystemPromptMessage(
   messages: EvaluatorPromptMessage[],

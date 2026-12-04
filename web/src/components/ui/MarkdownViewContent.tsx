@@ -429,8 +429,8 @@ function MarkdownRenderer({
       <div className={cn("space-y-2 overflow-x-auto text-sm", className)}>
         <div className="text-muted-foreground flex items-center gap-1 text-xs">
           <Info size="sm" />
-          Content is too large or deeply nested to render as markdown.
-          Displaying as plain text.
+          내용이 너무 크거나 복잡해 Markdown으로 보일 수 없습니다. 일반 글로
+          보입니다.
         </div>
         <pre className="text-sm break-words whitespace-pre-wrap">
           {markdown}
@@ -470,7 +470,7 @@ function MarkdownRenderer({
       <>
         <div className="text-muted-foreground flex items-center gap-1 text-xs">
           <Info size="sm" />
-          Markdown parsing failed. Displaying raw JSON.
+          Markdown을 읽지 못했습니다. JSON 원문을 보입니다.
         </div>
         <JSONView json={markdown} className="min-w-0" />
       </>
@@ -518,7 +518,7 @@ export function MarkdownViewContent({ state }: { state: MarkdownViewState }) {
       {remainingMedia.length > 0 && (
         <>
           <div className="text-muted-foreground border-t py-1 text-xs">
-            Media
+            미디어
           </div>
           <div className="flex flex-wrap gap-2">
             {remainingMedia.map((m) => (
@@ -584,7 +584,7 @@ export function MarkdownViewContent({ state }: { state: MarkdownViewState }) {
           key={index}
           className="grid grid-cols-[auto_1fr] items-center gap-2"
         >
-          <span title="<Base64 data URI>" className="h-4 w-4">
+          <span title="<Base64 데이터 URI>" className="h-4 w-4">
             <ImageOff size="base" />
           </span>
           <span className="truncate text-sm" title={imageUrl.toString()}>

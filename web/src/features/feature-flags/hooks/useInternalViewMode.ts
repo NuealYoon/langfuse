@@ -19,7 +19,7 @@ export function useInternalViewMode() {
     },
     onError: (error) =>
       showErrorToast(
-        "Failed to update view mode",
+        "보기 방식을 바꾸지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "account_view_mode.update"),
       ),

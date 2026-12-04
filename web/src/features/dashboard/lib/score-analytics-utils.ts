@@ -8,14 +8,14 @@ export const RESOURCE_METRICS = [
     key: "latency",
     value: "Latency",
     objectKey: "avgLatency",
-    label: "Latency",
+    label: "걸린 시간",
     maxFractionDigits: 2,
   },
   {
     key: "cost",
     value: "Cost",
     objectKey: "avgTotalCost",
-    label: "Average Total Cost ($)",
+    label: "평균 전체 비용($)",
     maxFractionDigits: 5,
   },
 ];
@@ -266,7 +266,7 @@ export function transformCategoricalScoresToChartData(
   if (!agg) {
     const { categoryCounts, labels } = aggregateCategoricalScoreData(data);
     return {
-      chartData: [{ ...categoryCounts, binLabel: "Aggregation" }] as ChartBin[],
+      chartData: [{ ...categoryCounts, binLabel: "모은 값" }] as ChartBin[],
       chartLabels: uniqueAndSort(labels),
     };
   }

@@ -46,8 +46,8 @@ export const UserAssignmentSection = ({
         utils.annotationQueues.invalidate();
         showSuccessToast({
           operation: "annotation_queue_assignment.remove",
-          title: "Removed assignment",
-          description: "User removed from queue successfully",
+          title: "담당자에서 뺐습니다",
+          description: "사용자를 목록에서 뺐습니다",
         });
       },
     });
@@ -100,7 +100,7 @@ export const UserAssignmentSection = ({
         searchResults={userSearch.searchResults}
         isLoading={userSearch.isLoading}
         disabled={!hasQueueAssignmentWriteAccess}
-        placeholder="Search users to add..."
+        placeholder="추가할 사용자 찾기..."
         hasMoreResults={userSearch.hasMoreResults}
         getItemKey={(user) => user.id}
         onOpenChange={(open) => {
@@ -133,7 +133,7 @@ export const UserAssignmentSection = ({
           );
         }}
         renderItem={(user, isSelected, onToggle) => {
-          const userName = user.name || "Unnamed User";
+          const userName = user.name || "이름 없는 사용자";
 
           return (
             <div
@@ -166,12 +166,12 @@ export const UserAssignmentSection = ({
         queueAssignmentsQuery.data?.totalCount > 0 && (
           <div className="space-y-2">
             <h4 className="text-muted-foreground text-sm">
-              Assigned to ({queueAssignmentsQuery.data?.totalCount})
+              담당자 ({queueAssignmentsQuery.data?.totalCount})
             </h4>
             <div className="bg-background max-h-32 overflow-y-auto rounded-md border">
               {queueAssignmentsQuery.data?.assignments.map(
                 (user: any, index: number) => {
-                  const userName = user.name || "Unnamed User";
+                  const userName = user.name || "이름 없는 사용자";
 
                   return (
                     <div key={user.id}>
@@ -219,8 +219,8 @@ export const UserAssignmentSection = ({
                   <div className="min-w-0 flex-1">
                     <p className="text-xs italic">
                       {queueAssignmentsQuery.data.totalCount -
-                        queueAssignmentsQuery.data.assignments.length}{" "}
-                      more assigned users
+                        queueAssignmentsQuery.data.assignments.length}
+                      명이 더 있습니다
                     </p>
                   </div>
                 </div>

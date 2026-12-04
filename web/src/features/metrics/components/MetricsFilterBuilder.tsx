@@ -66,9 +66,9 @@ export function MetricsFilterBuilder({
     <div className="space-y-2">
       {unsupportedColumns.length > 0 && (
         <Alert variant="warning" icon={AlertCircle}>
-          <Alert.Title>Unsupported filters</Alert.Title>
+          <Alert.Title>쓸 수 없는 필터</Alert.Title>
           <Alert.Description>
-            {`These filter columns are not supported for ${startCase(view)} and were dropped: ${unsupportedColumns}. Switch back to a compatible view to restore them.`}
+            {`${startCase(view)}에서 쓸 수 없는 필터 열이라 뺐습니다: ${unsupportedColumns}. 쓸 수 있는 보기로 돌아가면 되살아납니다.`}
           </Alert.Description>
         </Alert>
       )}

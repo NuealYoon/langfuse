@@ -73,7 +73,7 @@ function CommentField({
   return (
     <div className="relative">
       <div className="mb-1 flex items-center justify-between">
-        <FormLabel className="text-sm">Score Comment</FormLabel>
+        <FormLabel className="text-sm">점수 의견</FormLabel>
         <div className="relative">
           {savedComment && (
             <PopoverClose asChild>
@@ -114,7 +114,7 @@ function CommentField({
                 onValueChange(null);
               }}
             >
-              Discard Changes
+              고친 것 버리기
             </Button>
           </PopoverClose>
           <PopoverClose asChild>
@@ -129,7 +129,7 @@ function CommentField({
                 onValueChange(null);
               }}
             >
-              Save Changes
+              고친 것 저장
             </Button>
           </PopoverClose>
         </div>
@@ -268,7 +268,7 @@ export function AnnotationScoreRow({
                       variant="link"
                       type="button"
                       size="xs"
-                      title="Add or view score comment"
+                      title="점수 의견 추가 · 보기"
                       // Center the comment icon vertically
                       // against the score label instead of stretching
                       // to the full (possibly multi-line) row height,
@@ -352,7 +352,7 @@ export function AnnotationScoreRow({
                         maxLength={TEXT_SCORE_MAX_LENGTH}
                         className="text-xs"
                         disabled={config.isArchived || locked}
-                        placeholder="Enter free form text..."
+                        placeholder="글을 자유롭게 적으세요..."
                         onBlur={(event) => {
                           field.onBlur();
                           if (!isMovingToScoreActions(event))
@@ -459,7 +459,7 @@ export function AnnotationScoreRow({
           </div>
           {locked ? (
             <p className="text-muted-foreground mt-1 text-xs">
-              Saved scores cannot be edited in this project.
+              이 프로젝트에서는 저장한 점수를 고칠 수 없습니다.
             </p>
           ) : null}
           {hasScoreValue || invalid || canRemove || targetOptions.length > 0 ? (
@@ -487,12 +487,11 @@ export function AnnotationScoreRow({
                   {targetOptions.length > 0 ? (
                     <>
                       <DropdownMenuLabel>
-                        Applies to: {target.label}
+                        적용할 곳: {target.label}
                       </DropdownMenuLabel>
                       {score.id ? (
                         <div className="text-muted-foreground px-2 pb-2 text-xs">
-                          This score is saved on the{" "}
-                          {target.label.toLowerCase()} and cannot be moved.
+                          이 점수는 {target.label}에 저장되어 옮길 수 없습니다.
                         </div>
                       ) : (
                         targetOptions.map(
@@ -516,8 +515,8 @@ export function AnnotationScoreRow({
                                 else deferredInput.current = input;
                               }}
                             >
-                              Score {destination.label.toLowerCase()} instead
-                              {hasField ? " (already selected)" : ""}
+                              대신 {destination.label}에 점수 매기기{" "}
+                              {hasField ? " (이미 고름)" : ""}
                             </DropdownMenuItem>
                           ),
                         )
@@ -536,8 +535,8 @@ export function AnnotationScoreRow({
                               if (nextKey) focusFieldKey.current = nextKey;
                             }}
                           >
-                            Also score {destination.label.toLowerCase()}
-                            {hasField ? " (already selected)" : ""}
+                            {destination.label}에도 점수 매기기{" "}
+                            {hasField ? " (이미 고름)" : ""}
                           </DropdownMenuItem>
                         ),
                       )}
@@ -555,7 +554,7 @@ export function AnnotationScoreRow({
                         onRemove();
                       }}
                     >
-                      Remove score
+                      점수 빼기
                     </DropdownMenuItem>
                   ) : null}
                   {hasScoreValue || invalid ? (
@@ -566,7 +565,7 @@ export function AnnotationScoreRow({
                         actions.clear(fieldKey, target);
                       }}
                     >
-                      Clear score
+                      점수 비우기
                     </DropdownMenuItem>
                   ) : null}
                 </>
@@ -584,8 +583,8 @@ export function AnnotationScoreRow({
                       if (event.currentTarget.dataset.state !== "open")
                         commitDeferredScore();
                     }}
-                    aria-label={`Score actions for ${score.name}${showTarget ? ` (${target.label})` : ""}`}
-                    title="Score actions"
+                    aria-label={`${score.name} 점수 작업${showTarget ? ` (${target.label})` : ""}`}
+                    title="점수 작업"
                   >
                     <MoreHorizontal size="sm" color="default" />
                   </Button>

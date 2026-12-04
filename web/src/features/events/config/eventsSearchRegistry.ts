@@ -41,7 +41,7 @@ export function eventsSearchRegistry(
       ? ["id"]
       : EVENTS_FIELD_REGISTRY.defaultSearchType,
     freeTextScopeLabel: useHostSearchScopes
-      ? "IDs, user IDs and names"
+      ? "ID, 사용자 ID, 이름"
       : EVENTS_FIELD_REGISTRY.freeTextScopeLabel,
     // A scoped registry cannot use the full events AI vocabulary.
     aiFilterPrompt: omitted.size === 0,

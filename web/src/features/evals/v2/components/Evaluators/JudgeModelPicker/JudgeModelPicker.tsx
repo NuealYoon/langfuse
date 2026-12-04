@@ -106,7 +106,7 @@ export const JudgeModelPickerTrigger = forwardRef<
   ) => {
     const customSelectionLabel = selectedModel
       ? `${selectedModel.provider} / ${selectedModel.model}`
-      : "Select a model";
+      : "모델 고르기";
     const customSelectionIsDefault =
       mode === "custom" &&
       selectedModel !== null &&
@@ -123,7 +123,7 @@ export const JudgeModelPickerTrigger = forwardRef<
           size="base"
           __rawClassName="text-dark-yellow"
         />
-        <span className="sr-only">Model connection missing.</span>
+        <span className="sr-only">모델 연결이 없습니다.</span>
       </>
     ) : null;
 
@@ -154,13 +154,13 @@ export const JudgeModelPickerTrigger = forwardRef<
               >
                 {defaultModel.provider} / {defaultModel.model}
               </span>
-              <Badge color="filled" text="Project default" />
+              <Badge color="filled" text="프로젝트 기본값" />
             </span>
           ) : (
             <span className="flex items-center gap-1.5">
               <TriangleAlert size="base" __rawClassName="text-dark-yellow" />
               <span className="text-muted-foreground">
-                {missingDefaultLabel ?? "Select a model"}
+                {missingDefaultLabel ?? "모델 고르기"}
               </span>
             </span>
           )
@@ -171,7 +171,7 @@ export const JudgeModelPickerTrigger = forwardRef<
               {customSelectionLabel}
             </span>
             {customSelectionIsDefault ? (
-              <Badge color="filled" text="Project default" />
+              <Badge color="filled" text="프로젝트 기본값" />
             ) : null}
           </span>
         )}
@@ -229,9 +229,9 @@ export function JudgeModelPicker(props: JudgeModelPickerProps) {
         align={selectsProjectDefault ? "end" : "start"}
       >
         <Command>
-          <CommandInput placeholder="Find a model..." />
+          <CommandInput placeholder="모델 찾기…" />
           <CommandList>
-            <CommandEmpty>No model found.</CommandEmpty>
+            <CommandEmpty>모델이 없습니다.</CommandEmpty>
             {props.purpose !== "decision" &&
             props.purpose !== "projectDefault" &&
             props.defaultModel ? (
@@ -258,7 +258,7 @@ export function JudgeModelPicker(props: JudgeModelPickerProps) {
                       {props.defaultModel.provider} / {props.defaultModel.model}
                     </span>
                     <span className="ml-auto flex shrink-0">
-                      <Badge color="filled" text="Project default" />
+                      <Badge color="filled" text="프로젝트 기본값" />
                     </span>
                   </CommandItem>
                 </CommandGroup>
@@ -321,7 +321,7 @@ export function JudgeModelPicker(props: JudgeModelPickerProps) {
               onClick={() => selectAndClose(onConfigureProviders)}
             >
               <Plug size="base" color="muted" __rawClassName="mr-2" />
-              Configure AI providers
+              AI 제공자 설정
               <ExternalLink
                 size="base"
                 color="muted"
@@ -341,10 +341,10 @@ export function JudgeModelPicker(props: JudgeModelPickerProps) {
                 onClick={() => selectAndClose(props.onConfigureModel)}
               >
                 <Settings2 size="base" color="muted" __rawClassName="mr-2" />
-                Model configuration
+                모델 설정
                 {hasModelConfiguration ? (
                   <>
-                    <span className="sr-only">Customized</span>
+                    <span className="sr-only">직접 정함</span>
                     <span
                       aria-hidden="true"
                       className="relative ml-auto inline-flex h-2.5 w-2.5"
@@ -371,7 +371,7 @@ export function JudgeModelPicker(props: JudgeModelPickerProps) {
                 onClick={() => selectAndClose(props.onSetProjectDefault)}
               >
                 <Sparkles size="base" color="muted" __rawClassName="mr-2" />
-                Set selected model as project default
+                고른 모델을 프로젝트 기본값으로 정하기
               </Button>
             ) : null}
           </div>

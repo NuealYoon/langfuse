@@ -37,7 +37,7 @@ export default function DatasetsPage() {
           title: "데이터셋",
           help: {
             description:
-              "Datasets in Langfuse are a collection of inputs (and expected outputs) of an LLM application. They are used to benchmark new releases before deployment to production. See docs to learn more.",
+              "Langfuse의 데이터셋은 LLM 앱의 입력과 기대 답을 모은 것입니다. 새 버전을 배포하기 전에 성능을 재는 데 씁니다. 자세한 내용은 문서를 보세요.",
             href: "https://langfuse.com/docs/evaluation/dataset-runs/datasets",
           },
         }}
@@ -54,7 +54,7 @@ export default function DatasetsPage() {
         title: "데이터셋",
         help: {
           description:
-            "Datasets in Langfuse are a collection of inputs (and expected outputs) of an LLM application. They are used to benchmark new releases before deployment to production. See docs to learn more.",
+            "Langfuse의 데이터셋은 LLM 앱의 입력과 기대 답을 모은 것입니다. 새 버전을 배포하기 전에 성능을 재는 데 씁니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/evaluation/dataset-runs/datasets",
         },
         actionButtonsRight: (

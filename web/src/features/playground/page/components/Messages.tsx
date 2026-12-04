@@ -64,7 +64,7 @@ const SubmitButton = () => {
         }}
         loading={isStreaming}
       >
-        <p>Submit</p>
+        <p>보내기</p>
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -83,11 +83,11 @@ const SubmitButton = () => {
             onClick={(e) => e.preventDefault()}
           >
             <div className="flex flex-col">
-              <span className="font-bold">Stream responses</span>
+              <span className="font-bold">답을 이어서 받기</span>
               <span className="text-muted-foreground text-xs">
                 {streamingEnabled
-                  ? "Real-time response streaming"
-                  : "Complete response at once"}
+                  ? "답이 만들어지는 대로 보여 줍니다"
+                  : "답이 다 만들어지면 한 번에 보여 줍니다"}
               </span>
             </div>
             <Switch

@@ -92,9 +92,9 @@ export function CategoricalScoreInput({
             value: category.label,
             disabled: category.isOutdated,
           }))}
-          placeholder="Select category"
-          searchPlaceholder="Search categories..."
-          emptyText="No category found."
+          placeholder="분류 고르기"
+          searchPlaceholder="분류 찾기..."
+          emptyText="분류가 없습니다."
           footer={
             canAddCategory
               ? ({ search, close }) => addCategoryButton(search, close)
@@ -152,7 +152,7 @@ export function CategoricalScoreInput({
               type="button"
               variant="ghost"
               size="icon-xs"
-              title="Add new category"
+              title="분류 새로 추가"
               onClick={() => setPendingLabel("")}
             >
               <Plus size="sm" color="default" />

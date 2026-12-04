@@ -79,8 +79,8 @@ export function DatasetVersionHistoryPanel({
     navigator.clipboard.writeText(isoTimestamp);
     showSuccessToast({
       operation: "dataset_version_timestamp.copy",
-      title: "Copied!",
-      description: `Version timestamp: ${isoTimestamp}`,
+      title: "복사했습니다",
+      description: `버전 시간: ${isoTimestamp}`,
     });
   };
 
@@ -106,7 +106,7 @@ export function DatasetVersionHistoryPanel({
       <div className="flex h-full items-center justify-center p-4">
         <div className="text-muted-foreground text-center text-sm">
           <Clock size="xl" __rawClassName="mx-auto mb-2" />
-          <p>No versions found</p>
+          <p>버전이 없습니다</p>
         </div>
       </div>
     );
@@ -152,7 +152,7 @@ export function DatasetVersionHistoryPanel({
               {isItemVersion && (
                 <span
                   className="bg-primary h-1.5 w-1.5 shrink-0 rounded-full"
-                  title="Item modified in this version"
+                  title="이 버전에서 항목이 바뀌었습니다"
                 />
               )}
               <span
@@ -164,7 +164,7 @@ export function DatasetVersionHistoryPanel({
             </div>
             {isLatest && (
               <span className="bg-accent-light-green text-accent-dark-green dark:bg-accent-dark-green dark:text-accent-light-green shrink-0 rounded-md px-2 py-0.5 text-xs font-bold">
-                Latest
+                최신
               </span>
             )}
           </div>
@@ -186,7 +186,7 @@ export function DatasetVersionHistoryPanel({
               onClick={(e) => e.stopPropagation()}
             >
               <MoreVertical size="base" color="default" />
-              <span className="sr-only">Version actions</span>
+              <span className="sr-only">버전 작업</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -197,7 +197,7 @@ export function DatasetVersionHistoryPanel({
               }}
             >
               <Copy size="base" color="default" __rawClassName="mr-2" />
-              Copy version timestamp (UTC)
+              버전 시간 복사 (UTC)
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={(e) => {
@@ -206,7 +206,7 @@ export function DatasetVersionHistoryPanel({
               }}
             >
               <ExternalLink size="base" color="default" __rawClassName="mr-2" />
-              How to use in experiments
+              평가 실행에서 쓰는 법
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -218,9 +218,9 @@ export function DatasetVersionHistoryPanel({
     <div className="flex h-full w-full flex-col">
       {/* Header */}
       <div className="border-b p-4">
-        <h3 className="text-lg font-bold">Version History</h3>
+        <h3 className="text-lg font-bold">버전 기록</h3>
         <p className="text-muted-foreground text-sm">
-          {versions.length} version{versions.length !== 1 ? "s" : ""}
+          버전 {versions.length}개
         </p>
       </div>
 
@@ -232,7 +232,7 @@ export function DatasetVersionHistoryPanel({
             <Accordion.Item value="today">
               <div className="px-2">
                 <Accordion.Trigger size="sm">
-                  Today ({groupedVersions.today.length})
+                  오늘 ({groupedVersions.today.length})
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="flex flex-col gap-1 pb-4">
@@ -250,7 +250,7 @@ export function DatasetVersionHistoryPanel({
             <Accordion.Item value="yesterday">
               <div className="px-2">
                 <Accordion.Trigger size="sm">
-                  Yesterday ({groupedVersions.yesterday.length})
+                  어제 ({groupedVersions.yesterday.length})
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="flex flex-col gap-1 pb-4">
@@ -268,7 +268,7 @@ export function DatasetVersionHistoryPanel({
             <Accordion.Item value="last7days">
               <div className="px-2">
                 <Accordion.Trigger size="sm">
-                  Last 7 Days ({groupedVersions.last7Days.length})
+                  지난 7일 ({groupedVersions.last7Days.length})
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="flex flex-col gap-1 pb-4">
@@ -286,7 +286,7 @@ export function DatasetVersionHistoryPanel({
             <Accordion.Item value="last30days">
               <div className="px-2">
                 <Accordion.Trigger size="sm">
-                  Last 30 Days ({groupedVersions.last30Days.length})
+                  지난 30일 ({groupedVersions.last30Days.length})
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="flex flex-col gap-1 pb-4">
@@ -304,7 +304,7 @@ export function DatasetVersionHistoryPanel({
             <Accordion.Item value="older">
               <div className="px-2">
                 <Accordion.Trigger size="sm">
-                  Older ({groupedVersions.older.length})
+                  그 이전 ({groupedVersions.older.length})
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="flex flex-col gap-1 pb-4">

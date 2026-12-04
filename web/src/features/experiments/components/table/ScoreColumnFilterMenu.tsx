@@ -24,9 +24,9 @@ export type ScoreComparisonTarget = {
 };
 
 const OPERATOR_LABELS: Record<ScoreComparisonOperator, string> = {
-  lower: "Worse than",
-  higher: "Better than",
-  differs: "Different from",
+  lower: "이보다 나쁨:",
+  higher: "이보다 좋음:",
+  differs: "이와 다름:",
 };
 
 const ORDERED_OPERATORS: ScoreComparisonOperator[] = [
@@ -53,7 +53,7 @@ export const ScoreColumnFilterMenuTrigger = forwardRef<
 >(({ isActive, ...triggerProps }, ref) => (
   <button
     ref={ref}
-    aria-label="Filter items by this score"
+    aria-label="이 점수로 항목 필터하기"
     className={cn(
       "hover:bg-muted mt-0.5 shrink-0 rounded-sm p-0.5",
       isActive
@@ -108,7 +108,7 @@ export const ScoreColumnFilterMenu = ({
       maxWidth="16rem"
       renderMenu={() => (
         <>
-          <DropdownMenuLabel>Show only items</DropdownMenuLabel>
+          <DropdownMenuLabel>이런 항목만 보기</DropdownMenuLabel>
           {operators.map((operator) =>
             targets.length === 1 ? (
               <DropdownMenuItem
@@ -166,14 +166,14 @@ export const ScoreColumnFilterMenu = ({
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={onClear}>
                 <span className="mr-2 h-4 w-4 shrink-0" />
-                Remove this score&apos;s filter
+                이 점수의 필터 빼기
               </DropdownMenuItem>
             </>
           )}
           <DropdownMenuSeparator />
           <span className="text-muted-foreground block px-2 py-1.5 text-[10px]">
-            Compares the items loaded on this page — page through to check the
-            rest of the run.
+            이 쪽에 불러온 항목만 견줍니다. 나머지는 다음 쪽으로 넘겨
+            확인하세요.
           </span>
         </>
       )}

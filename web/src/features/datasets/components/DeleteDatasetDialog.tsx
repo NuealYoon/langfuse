@@ -41,10 +41,10 @@ export function DeleteDatasetDialog({
 
   return (
     <ConfirmationDialogController
-      title="Please confirm"
-      text="This action cannot be undone and removes all the data associated with this dataset."
+      title="확인하세요"
+      text="이 데이터셋에 딸린 자료를 모두 지웁니다. 되돌릴 수 없습니다."
       confirmationText={datasetName}
-      confirmLabel="Delete dataset"
+      confirmLabel="데이터셋 지우기"
       variant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={handleDelete}

@@ -32,7 +32,7 @@ export function ThinkingBlock({
             expanded && "rotate-90",
           )}
         />
-        <span className="text-xs font-bold">Thinking</span>
+        <span className="text-xs font-bold">생각</span>
         {!expanded && (
           <span className="ph-no-capture line-clamp-1 text-xs italic">
             {displayContent}

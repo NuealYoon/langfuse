@@ -61,7 +61,7 @@ type MultiSelectKeyValuesProps<
 export function MultiSelectKeyValues<
   T extends { key: string; value: string } | string,
 >({
-  title = "Select",
+  title = "고르기",
   placeholder,
   values,
   onValueChange,
@@ -69,7 +69,7 @@ export function MultiSelectKeyValues<
   groupedOptions,
   className,
   disabled,
-  items = "items",
+  items = "고른 것",
   align = "center",
   controlButtons,
   hideClearButton = false,
@@ -275,7 +275,7 @@ export function MultiSelectKeyValues<
                 (group) => filterOptions(group.options).length > 0,
               )) && (
               <div className="text-muted-foreground px-2 py-1.5 text-sm">
-                No results found.
+                찾은 것이 없습니다.
               </div>
             )}
 
@@ -288,7 +288,7 @@ export function MultiSelectKeyValues<
                   onValueChange([]);
                 }}
               >
-                Clear {items}
+                {items} 모두 풀기
               </DropdownMenuItem>
             </>
           )}

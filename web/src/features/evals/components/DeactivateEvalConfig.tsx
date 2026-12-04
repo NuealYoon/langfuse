@@ -74,13 +74,13 @@ export function DeactivateEvalConfig({
 
   return (
     <ConfirmationDialogController
-      title={isActive ? "Deactivate evaluator?" : "Activate evaluator?"}
+      title={isActive ? "평가자를 끌까요?" : "평가자를 켤까요?"}
       text={
         isActive
-          ? "This action will deactivate the evaluator. No more traces will be evaluated based on this evaluator."
-          : "This action will activate the evaluator. New traces will be evaluated based on this evaluator."
+          ? "평가자를 끕니다. 이 평가자로는 더 이상 Trace를 평가하지 않습니다."
+          : "평가자를 켭니다. 새로 들어오는 Trace를 이 평가자로 평가합니다."
       }
-      confirmLabel={isActive ? "Deactivate" : "Activate"}
+      confirmLabel={isActive ? "끄기" : "켜기"}
       variant={isActive ? "destructive" : "default"}
       loading={mutEvaluator.isPending}
       onConfirm={onConfirm}
@@ -99,7 +99,7 @@ export function DeactivateEvalConfig({
             onClick={openDialog}
             {...(reactivationBlocked && {
               title:
-                "Deprecated evaluators cannot be reactivated. Migrate to the new evaluators instead.",
+                "옛 방식의 평가자는 다시 켤 수 없습니다. 새 평가자로 옮기세요.",
             })}
           />
         </div>

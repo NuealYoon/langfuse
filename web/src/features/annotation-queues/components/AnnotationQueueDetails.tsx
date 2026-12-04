@@ -21,19 +21,19 @@ function describeScoreField(config: ScoreField): string {
   switch (config.dataType) {
     case "NUMERIC":
       if (config.minValue != null && config.maxValue != null) {
-        return `Numeric · ${config.minValue} to ${config.maxValue}`;
+        return `숫자 · ${config.minValue} ~ ${config.maxValue}`;
       }
-      if (config.minValue != null) return `Numeric · ≥ ${config.minValue}`;
-      if (config.maxValue != null) return `Numeric · ≤ ${config.maxValue}`;
-      return "Numeric";
+      if (config.minValue != null) return `숫자 · ≥ ${config.minValue}`;
+      if (config.maxValue != null) return `숫자 · ≤ ${config.maxValue}`;
+      return "숫자";
     case "CATEGORICAL": {
       const count = config.categories?.length ?? 0;
-      return `Categorical · ${count} option${count === 1 ? "" : "s"}`;
+      return `분류 · 선택지 ${count}개`;
     }
     case "BOOLEAN":
-      return "Boolean · True / False";
+      return "참 · 거짓";
     case "TEXT":
-      return "Text";
+      return "글";
   }
 }
 
@@ -54,7 +54,7 @@ export function AnnotationQueueDetails({
     <div className="flex h-full min-h-0 w-full flex-col">
       {description && (
         <section className="shrink-0 border-b p-4">
-          <h3 className="text-xs font-bold">Description</h3>
+          <h3 className="text-xs font-bold">설명</h3>
           <p
             className="text-muted-foreground mt-2 line-clamp-4 text-xs leading-relaxed wrap-anywhere whitespace-pre-wrap"
             title={description}
@@ -65,12 +65,12 @@ export function AnnotationQueueDetails({
       )}
       <section
         className="flex min-h-0 flex-1 flex-col"
-        aria-label="Queue score configs"
+        aria-label="목록의 점수 설정"
       >
         <div className="flex shrink-0 flex-col gap-3 p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
-              <h3 className="text-xs font-bold">Score configs</h3>
+              <h3 className="text-xs font-bold">점수 설정</h3>
               <Metric value={String(scoreConfigs.length)} />
             </div>
           </div>
@@ -80,13 +80,13 @@ export function AnnotationQueueDetails({
               value={search}
               onChange={setSearch}
               onSubmit={setSearch}
-              placeholder="Find a score config..."
+              placeholder="점수 설정 찾기..."
             />
           )}
         </div>
         <ul
           className="min-h-0 flex-1 overflow-y-auto px-4 pb-4"
-          aria-label="Queue score config order"
+          aria-label="목록의 점수 설정 순서"
         >
           {visibleConfigs.map((config) => (
             <li
@@ -112,12 +112,12 @@ export function AnnotationQueueDetails({
               >
                 {config.name}
               </span>
-              {config.isArchived && <Badge text="Archived" size="sm" />}
+              {config.isArchived && <Badge text="보관됨" size="sm" />}
             </li>
           ))}
           {search && visibleConfigs.length === 0 && (
             <li className="text-muted-foreground py-2 text-xs">
-              No matching score configs.
+              맞는 점수 설정이 없습니다.
             </li>
           )}
         </ul>

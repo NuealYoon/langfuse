@@ -44,18 +44,18 @@ export function MentionAutocomplete({
     <div
       className="ph-no-capture min-w-0"
       role="region"
-      aria-label="User mention suggestions"
+      aria-label="언급할 사용자 추천"
     >
       <Command
         className="rounded-md"
         value={selectedUserId}
         shouldFilter={false}
-        aria-label="Mention user autocomplete"
+        aria-label="언급할 사용자 자동 완성"
       >
         <CommandList
           role="listbox"
           className="max-h-44"
-          aria-label="People to mention"
+          aria-label="언급할 사람"
         >
           {isLoading && (
             <div
@@ -64,16 +64,16 @@ export function MentionAutocomplete({
               aria-live="polite"
             >
               <Spinner size="sm" />
-              <span className="sr-only">Loading users...</span>
+              <span className="sr-only">사용자를 불러오는 중...</span>
             </div>
           )}
           {!isLoading && users.length === 0 && (
-            <CommandEmpty role="status">No users found</CommandEmpty>
+            <CommandEmpty role="status">사용자가 없습니다</CommandEmpty>
           )}
           {!isLoading && users.length > 0 && (
             <CommandGroup>
               {users.map((user, index) => {
-                const displayName = user.name || user.email || "User";
+                const displayName = user.name || user.email || "사용자";
                 const isSelected = index === selectedIndex;
                 const userLabel = displayName;
                 return (

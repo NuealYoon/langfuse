@@ -388,7 +388,7 @@ export function EventsOutlierStrip({
           {({ Trigger }) => (
             <Trigger asChild>
               <MetricStripTrigger
-                ariaLabel={`Chart mode: ${modeLabel(mode)}`}
+                ariaLabel={`그래프 보기: ${modeLabel(mode)}`}
                 label={modeLabel(mode)}
                 variant="metric"
               />
@@ -408,7 +408,7 @@ export function EventsOutlierStrip({
               <span className="flex items-baseline gap-1">
                 <Trigger asChild>
                   <MetricStripTrigger
-                    ariaLabel={`${def.shortLabel} aggregation: ${aggregation}`}
+                    ariaLabel={`${def.shortLabel} 집계: ${aggregation}`}
                     label={aggregation}
                     variant="aggregation"
                   />
@@ -450,7 +450,7 @@ export function EventsOutlierStrip({
           stepMs={stepMs}
           metric={mode}
           widthPx={chartWidth}
-          disabledReason="Chart unavailable for the current filters"
+          disabledReason="지금 필터로는 그래프를 볼 수 없습니다"
         />
       ) : (
         <OutlierBarStrip

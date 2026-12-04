@@ -60,7 +60,7 @@ export function ExpandButton({
         opacity: isToggling ? 0.5 : 0.3,
       }}
       aria-label={
-        isToggling ? "Processing..." : isExpanded ? "Collapse" : "Expand"
+        isToggling ? "처리하는 중..." : isExpanded ? "접기" : "펼치기"
       }
       disabled={isToggling}
     >

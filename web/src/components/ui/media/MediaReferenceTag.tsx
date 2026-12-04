@@ -111,13 +111,13 @@ function LangfuseRefMediaTag({
       status={status}
       url={url}
       contentLength={contentLength}
-      label={isOversizedField ? "Full value attached" : undefined}
+      label={isOversizedField ? "전체 값 첨부" : undefined}
       description={
         isOversizedField
-          ? "This field was too large to process inline, so Langfuse saved the complete original value as an attachment at ingestion."
+          ? "값이 너무 커서 이 자리에서 다룰 수 없습니다. Langfuse가 자료를 받을 때 원래 값 전체를 첨부 파일로 저장했습니다."
           : undefined
       }
-      openActionLabel={isOversizedField ? "Open original" : undefined}
+      openActionLabel={isOversizedField ? "원본 열기" : undefined}
       intent={isOversizedField ? "attachment" : undefined}
       open={peek.open}
       onOpenChange={handleOpenChange}

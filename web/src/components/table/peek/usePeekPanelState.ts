@@ -311,7 +311,7 @@ export function usePeekPanelState({
     resizeHandleProps: {
       role: "separator",
       "aria-orientation": "vertical",
-      "aria-label": "Resize peek view",
+      "aria-label": "미리 보기 너비 바꾸기",
       "aria-valuemin": Math.round(minimumWidthFraction * 100),
       "aria-valuemax": 100,
       "aria-valuenow": widthPercent,

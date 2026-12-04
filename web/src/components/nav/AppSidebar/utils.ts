@@ -15,46 +15,46 @@ export type SidebarNotification = {
 export const SIDEBAR_NOTIFICATIONS: SidebarNotification[] = [
   {
     id: "lw5-1",
-    title: "Launch Week: Day 1",
+    title: "출시 주간: 1일째",
     description:
-      "Run experiments inside GitHub Actions to test every PR against a Langfuse dataset.",
+      "GitHub Actions에서 평가를 실행해 PR마다 Langfuse 데이터셋으로 시험합니다.",
     link: "https://langfuse.com/changelog/2026-05-25-experiment-ci-cd-gates",
-    linkTitle: "Learn more",
+    linkTitle: "더 알아보기",
     createdAt: "2026-05-25",
   },
   {
     id: "lw5-2",
-    title: "Launch Week: Day 2",
+    title: "출시 주간: 2일째",
     description:
-      "Langfuse agent skill turns Langfuse into a headless platform to evaluate, query and instrument your application.",
+      "Langfuse agent skill을 쓰면 화면 없이도 앱을 평가하고 조회하고 기록할 수 있습니다.",
     link: "https://langfuse.com/changelog/2026-05-26-langfuse-agent-skill",
-    linkTitle: "Learn more",
+    linkTitle: "더 알아보기",
     createdAt: "2026-05-26",
   },
   {
     id: "lw5-3",
-    title: "Launch Week: Day 3",
-    description: "Fast full-text search on observation I/O via the UI and API",
+    title: "출시 주간: 3일째",
+    description: "화면과 API에서 Observation의 입력과 출력을 빠르게 찾습니다",
     link: "https://langfuse.com/changelog/2026-05-27-clickhouse-full-text-search-fast-mode",
-    linkTitle: "Learn more",
+    linkTitle: "더 알아보기",
     createdAt: "2026-05-27",
   },
   {
     id: "lw5-4",
-    title: "Launch Week: Day 4",
+    title: "출시 주간: 4일째",
     description:
-      "Code evaluators let you score observations and experiments with Python/TypeScript checks.",
+      "코드 평가자로 Observation과 평가 실행에 점수를 매깁니다. Python과 TypeScript를 쓸 수 있습니다.",
     link: "https://langfuse.com/changelog/2026-05-28-code-evaluators",
-    linkTitle: "Learn more",
+    linkTitle: "더 알아보기",
     createdAt: "2026-05-28",
   },
   {
     id: "lw5-5",
-    title: "Launch Week: Day 5",
+    title: "출시 주간: 5일째",
     description:
-      "Langfuse MCP now covers observations, metrics, scores, datasets, comments, and more.",
+      "Langfuse MCP에서 Observation, 지표, 점수, 데이터셋, 의견 등을 쓸 수 있습니다.",
     link: "https://langfuse.com/changelog/2026-05-29-mcp-update",
-    linkTitle: "Learn more",
+    linkTitle: "더 알아보기",
     createdAt: "2026-05-29",
   },
 ];

@@ -49,7 +49,7 @@ export function CsvUploadDialog({
       <DialogContent className="flex h-[80dvh] max-w-7xl flex-col overflow-hidden">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            Upload CSV
+            CSV 올리기
             {csvFile && (
               <Tooltip>
                 <TooltipTrigger asChild>

@@ -135,7 +135,7 @@ const TagManager = ({
           }
         }}
       >
-        <Label className="text-base capitalize">{itemName} Tags</Label>
+        <Label className="text-base capitalize">{itemName} 태그</Label>
         <Command
           shouldFilter={false} // we do not use cmdk's filter feature as it does not support virtualization for large lists
         >
@@ -148,7 +148,7 @@ const TagManager = ({
           />
           <CommandList>
             <CommandGroup
-              heading={filteredTags.length > 0 ? "Available Tags" : ""}
+              heading={filteredTags.length > 0 ? "쓸 수 있는 태그" : ""}
               className={cn(
                 "mt-2 max-h-52 overflow-auto text-sm font-bold *:[[cmdk-group-heading]]:mb-2",
                 filteredTags.length > 0 && "mb-2",
@@ -170,7 +170,7 @@ const TagManager = ({
                 className="text-muted-foreground hover:bg-secondary/80 flex min-h-8 cursor-pointer items-center rounded-sm px-3 py-1 text-sm"
                 onSelect={handleItemCreate}
               >
-                Create new tag: &quot;{inputValue.trim()}&quot;
+                새 태그 만들기: 「{inputValue.trim()}」
               </CommandItem>
             )}
           </CommandList>

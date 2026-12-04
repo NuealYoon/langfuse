@@ -29,17 +29,17 @@ export function ScoreAnalyticsNoticeBanner(
           <div className="flex-1 space-y-1">
             <div className="text-sm font-bold">
               {showLargeDataset
-                ? "Processing large dataset..."
-                : "Loading analytics..."}
+                ? "많은 자료를 처리하는 중..."
+                : "분석을 불러오는 중..."}
             </div>
             {estimate && (
               <div className="text-muted-foreground text-sm">
                 {estimate.mode === "single"
-                  ? `Analyzing ~${estimate.score1Count.toLocaleString()} scores`
-                  : `Analyzing ~${estimate.score1Count.toLocaleString()} (Score 1) and ~${estimate.score2Count.toLocaleString()} (Score 2) scores`}
-                {estimate.willSample && " • Sampling will be applied"}
+                  ? `점수 약 ${estimate.score1Count.toLocaleString()}개를 분석합니다`
+                  : `점수 1 약 ${estimate.score1Count.toLocaleString()}개, 점수 2 약 ${estimate.score2Count.toLocaleString()}개를 분석합니다`}
+                {estimate.willSample && " • 표본만 뽑아 씁니다"}
                 {estimate.estimatedQueryTime && (
-                  <> • Est. time: {estimate.estimatedQueryTime}</>
+                  <> • 예상 시간: {estimate.estimatedQueryTime}</>
                 )}
               </div>
             )}
@@ -58,7 +58,7 @@ export function ScoreAnalyticsNoticeBanner(
           <Info size="base" color="muted" __rawClassName="mt-0.5" />
           <div className="flex-1 space-y-1">
             <div className="flex items-center gap-2 text-sm font-bold">
-              Sampled Data
+              표본 자료
               <SamplingDetailsHoverCard
                 samplingMetadata={data.samplingMetadata}
                 mode={data.metadata.mode}
@@ -66,8 +66,8 @@ export function ScoreAnalyticsNoticeBanner(
             </div>
             <div className="text-muted-foreground text-sm">
               {data.metadata.mode === "single"
-                ? `Results based on a ${(data.samplingMetadata.samplingRate * 100).toFixed(2)}% sample of ~${data.samplingMetadata.preflightEstimates?.score1Count.toLocaleString()} scores.`
-                : `Results based on a ${(data.samplingMetadata.samplingRate * 100).toFixed(2)}% sample of ~${data.samplingMetadata.preflightEstimates?.score1Count.toLocaleString()} Score 1 and ~${data.samplingMetadata.preflightEstimates?.score2Count.toLocaleString()} Score 2 data.`}
+                ? `점수 약 ${data.samplingMetadata.preflightEstimates?.score1Count.toLocaleString()}개에서 ${(data.samplingMetadata.samplingRate * 100).toFixed(2)}%를 뽑은 결과입니다.`
+                : `점수 1 약 ${data.samplingMetadata.preflightEstimates?.score1Count.toLocaleString()}개와 점수 2 약 ${data.samplingMetadata.preflightEstimates?.score2Count.toLocaleString()}개에서 ${(data.samplingMetadata.samplingRate * 100).toFixed(2)}%를 뽑은 결과입니다.`}
             </div>
           </div>
         </div>

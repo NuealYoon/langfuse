@@ -349,10 +349,9 @@ export const TraceLogView = ({
           role="status"
           className="text-muted-foreground bg-muted/40 shrink-0 border-b px-3 py-2 text-xs"
         >
-          Logs may be incomplete. Only the first{" "}
-          {truncatedAtObservations.toLocaleString()} observations in this
-          session are loaded, ordered by start time. Find later observations in
-          the observations table.
+          기록이 다 나오지 않았을 수 있습니다. 이 Session에서 시작 시각이 빠른
+          Observation {truncatedAtObservations.toLocaleString()}개만
+          불러왔습니다. 뒤쪽은 Observation 표에서 찾으세요.
         </div>
       )}
       {/* Toolbar with search and actions */}
@@ -386,7 +385,7 @@ export const TraceLogView = ({
       {hasNoObservations && (
         <div className="flex flex-1 items-center justify-center">
           <div className="text-muted-foreground text-sm">
-            No observations in this trace
+            이 Trace에는 Observation이 없습니다
           </div>
         </div>
       )}
@@ -394,7 +393,7 @@ export const TraceLogView = ({
       {hasNoSearchResults && (
         <div className="flex flex-1 items-center justify-center">
           <div className="text-muted-foreground text-sm">
-            No observations match &quot;{searchQuery}&quot;
+            「{searchQuery}」에 맞는 Observation이 없습니다
           </div>
         </div>
       )}

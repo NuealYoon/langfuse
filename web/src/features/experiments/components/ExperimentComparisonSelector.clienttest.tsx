@@ -79,7 +79,7 @@ describe("ExperimentComparisonSelector analytics", () => {
       />,
     );
 
-    fireEvent.focus(screen.getByPlaceholderText("Search experiments..."));
+    fireEvent.focus(screen.getByPlaceholderText("평가 실행 찾기..."));
 
     expect(h.capture).toHaveBeenCalledTimes(1);
     expect(h.capture).toHaveBeenCalledWith(
@@ -112,7 +112,7 @@ describe("ExperimentComparisonSelector analytics", () => {
       />,
     );
 
-    fireEvent.focus(screen.getByPlaceholderText("Search experiments..."));
+    fireEvent.focus(screen.getByPlaceholderText("평가 실행 찾기..."));
     h.capture.mockClear();
 
     fireEvent.click(screen.getByTitle("My Experiment B"));

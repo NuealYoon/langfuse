@@ -77,7 +77,7 @@ export function EvaluatorSetupFooter({
   const hasUnsavedChanges = currentSnapshot !== initialSnapshot;
   const disabledReason = (() => {
     if (nameMissing && !nameAIAssistanceAvailable) {
-      return "Add an evaluator name before saving.";
+      return "저장하기 전에 평가자 이름을 입력하세요.";
     }
     if (promptMessagesReason) {
       return promptMessagesReason;
@@ -90,7 +90,7 @@ export function EvaluatorSetupFooter({
       !codeValidation.isPending &&
       !codeValidation.isValid
     ) {
-      return "Fix the code validation errors before saving.";
+      return "저장하기 전에 코드 검사에서 나온 오류를 고치세요.";
     }
     return null;
   })();
@@ -104,8 +104,8 @@ export function EvaluatorSetupFooter({
     isSaving;
 
   const sharedProps = {
-    closeLabel: hasUnsavedChanges ? "Cancel" : "Close",
-    saveLabel: isEditing ? "Save changes" : "Create evaluator",
+    closeLabel: hasUnsavedChanges ? "취소" : "닫기",
+    saveLabel: isEditing ? "바뀐 내용 저장" : "평가자 만들기",
     isSaving,
     saveDisabled,
     disabledReason,
@@ -119,9 +119,9 @@ export function EvaluatorSetupFooter({
 
   return (
     <ConfirmationDialogController
-      title="Create evaluator without a model?"
-      text="This evaluator won't be able to run until a model is configured. Do you want to create it anyway?"
-      confirmLabel="Create anyway"
+      title="모델 없이 평가자를 만들까요?"
+      text="모델을 정할 때까지 이 평가자는 실행되지 않습니다. 그래도 만들까요?"
+      confirmLabel="그래도 만들기"
       variant="default"
       loading={isSaving}
       onConfirm={onSave}

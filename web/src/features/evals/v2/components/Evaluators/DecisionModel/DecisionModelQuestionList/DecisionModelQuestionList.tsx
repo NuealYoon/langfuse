@@ -122,17 +122,17 @@ export function DecisionModelQuestionList({
   return (
     <div className="flex flex-col gap-3">
       <Label className="flex items-baseline gap-1.5">
-        Questions
+        질문
         <span className="inline-flex self-center">
-          <InfoTooltip label="About questions">
-            Each question is one snap judgment about the state and writes one
-            score. All questions are answered in a single model call, so a
-            second or tenth question costs only its own tokens.
+          <InfoTooltip label="질문 설명">
+            질문 하나는 자료를 보고 바로 판단하는 것 하나이며 점수를 하나
+            남깁니다. 모든 질문을 모델 호출 한 번에 답하므로, 질문이 늘어도 그
+            질문의 Token만 더 듭니다.
           </InfoTooltip>
         </span>
         {questions.length > 40 ? (
           <span className="text-muted-foreground text-xs leading-none font-normal">
-            {questions.length} of {DECISION_MODEL_LIMITS.maxQuestions}
+            {questions.length} / {DECISION_MODEL_LIMITS.maxQuestions}
           </span>
         ) : null}
       </Label>
@@ -140,8 +140,8 @@ export function DecisionModelQuestionList({
       {questions.length === 0 ? (
         <div className="text-muted-foreground flex flex-col items-start gap-3 rounded-md border border-dashed p-4 text-sm">
           <p>
-            No questions yet. Start from an example to see the shape of each
-            type, or add a blank question.
+            아직 질문이 없습니다. 보기에서 시작해 종류마다 어떻게 생겼는지
+            보거나 빈 질문을 추가하세요.
           </p>
           <div className="flex flex-wrap gap-2">
             {Object.values(DecisionModelQuestionType).map((type) => {
@@ -166,7 +166,7 @@ export function DecisionModelQuestionList({
           items={questions}
           getId={(question) => question.id}
           getLabel={(question, index) =>
-            question.scoreName || `question ${index + 1}`
+            question.scoreName || `질문 ${index + 1}`
           }
           onReorder={onReorder}
           gap="md"
@@ -190,9 +190,9 @@ export function DecisionModelQuestionList({
       )}
 
       <div className="flex flex-wrap items-center gap-1.5">
-        <TextActionButton text="Add question" onClick={onAdd} />
+        <TextActionButton text="질문 추가" onClick={onAdd} />
         <span className="text-muted-foreground inline-flex h-6 items-center text-xs leading-none">
-          One call; extra questions add only their own tokens.
+          호출은 한 번입니다. 질문을 더하면 그 질문의 Token만 늘어납니다.
         </span>
       </div>
     </div>

@@ -36,7 +36,7 @@ export default function NewEvaluatorPage() {
   }
 
   if (template.isNotFound) {
-    return <div className="p-6">Evaluator template not found</div>;
+    return <div className="p-6">평가자 틀을 찾을 수 없습니다</div>;
   }
 
   const initialType = requestedEvaluatorType(router.query.type);

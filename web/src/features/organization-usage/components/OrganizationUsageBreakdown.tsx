@@ -53,6 +53,12 @@ const GRANULARITY_LABELS: Record<UsageBreakdown["granularity"], string> = {
   week: "weekly",
   month: "monthly",
 };
+const GRANULARITY_TEXTS: Record<UsageBreakdown["granularity"], string> = {
+  hour: "시간별",
+  day: "일별",
+  week: "주별",
+  month: "월별",
+};
 
 /**
  * Turns the breakdown rows into one series per project or unit type. Every
@@ -181,7 +187,7 @@ export const OrganizationUsageBreakdown = ({ orgId }: { orgId: string }) => {
   });
   const content: Visualization = (() => {
     if (breakdown.isError)
-      return { type: "error", message: "Failed to load usage breakdown" };
+      return { type: "error", message: "사용량 내역을 불러오지 못했습니다" };
     if (chart && chart.total > 0) {
       if (shouldWarn)
         return { ...LARGE_DATASET_CONFIRMATION, onConfirm: proceed };
@@ -196,11 +202,11 @@ export const OrganizationUsageBreakdown = ({ orgId }: { orgId: string }) => {
     <Card className="flex flex-col gap-3 p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="font-bold">Usage breakdown</h3>
+          <h3 className="font-bold">사용량 내역</h3>
           <p className="text-muted-foreground text-sm">
             {chart && breakdown.data
-              ? `${numberFormatter(chart.total, 0)} units, ${GRANULARITY_LABELS[breakdown.data.granularity]} buckets (UTC)`
-              : "Units (traces, observations, scores)"}
+              ? `${numberFormatter(chart.total, 0)}개, ${GRANULARITY_TEXTS[breakdown.data.granularity]} 묶음(UTC)`
+              : "Trace · Observation · 점수의 개수"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -208,9 +214,13 @@ export const OrganizationUsageBreakdown = ({ orgId }: { orgId: string }) => {
             value={groupBy}
             onValueChange={(value) => setGroupBy(value as GroupBy)}
           >
-            <Tabs.List variant="inset" size="md" aria-label="Group usage by">
-              <Tabs.Trigger value="project" label="By project" />
-              <Tabs.Trigger value="type" label="By type" />
+            <Tabs.List
+              variant="inset"
+              size="md"
+              aria-label="사용량을 묶는 기준"
+            >
+              <Tabs.Trigger value="project" label="프로젝트별" />
+              <Tabs.Trigger value="type" label="종류별" />
             </Tabs.List>
           </Tabs>
           <TimeRangePicker
@@ -219,12 +229,12 @@ export const OrganizationUsageBreakdown = ({ orgId }: { orgId: string }) => {
             timeRangePresets={TIME_RANGE_PRESETS}
             maxRangeMs={USAGE_BREAKDOWN_MAX_RANGE_MS}
           />
-          <Tooltip label="Download as CSV">
+          <Tooltip label="CSV로 내려받기">
             {({ getTriggerProps }) => (
               <IconButton
                 {...getTriggerProps()}
                 icon={DownloadIcon}
-                label="Download usage breakdown as CSV"
+                label="사용량 내역을 CSV로 내려받기"
                 variant="outline"
                 disabled={!chart || chart.total === 0}
                 onClick={() => {

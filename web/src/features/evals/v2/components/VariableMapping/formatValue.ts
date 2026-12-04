@@ -33,7 +33,7 @@ function structuredPreview(value: unknown, depth: number): string {
 }
 
 export function previewOf(value: unknown) {
-  if (value === undefined) return "No sample value available";
+  if (value === undefined) return "표본 값이 없습니다";
   if (typeof value === "string") {
     return value.length > MAX_PREVIEW_LENGTH
       ? `${value.slice(0, MAX_PREVIEW_LENGTH)}…`
@@ -56,12 +56,12 @@ export function objectEntriesForPreview(value: Record<string, unknown>) {
 }
 
 export function typeBadge(value: unknown) {
-  if (value === undefined) return "no value";
-  if (Array.isArray(value)) return `list · ${value.length}`;
+  if (value === undefined) return "값 없음";
+  if (Array.isArray(value)) return `목록 · ${value.length}`;
   if (value === null) return "null";
-  if (typeof value === "object") return `object · ${Object.keys(value).length}`;
-  if (typeof value === "string") return "text";
-  if (typeof value === "number") return "number";
-  if (typeof value === "boolean") return "bool";
+  if (typeof value === "object") return `객체 · ${Object.keys(value).length}`;
+  if (typeof value === "string") return "글";
+  if (typeof value === "number") return "숫자";
+  if (typeof value === "boolean") return "참 · 거짓";
   return typeof value;
 }

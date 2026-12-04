@@ -78,7 +78,7 @@ function SingleTraceMessagesView() {
       key={trace.id}
       fallback={
         <div className="text-muted-foreground p-3 text-sm">
-          Unprocessable content.
+          처리할 수 없는 내용입니다.
         </div>
       }
     >
@@ -88,23 +88,20 @@ function SingleTraceMessagesView() {
             role="status"
             className="text-muted-foreground flex shrink-0 items-center justify-between gap-3 rounded-md border p-3 text-sm"
           >
-            <span>
-              {hiddenThreadCount} nested{" "}
-              {hiddenThreadCount === 1 ? "thread is" : "threads are"} hidden.
-            </span>
+            <span>안쪽 Thread {hiddenThreadCount}개를 숨겼습니다.</span>
             <button
               type="button"
               className="text-foreground shrink-0 underline underline-offset-4"
               onClick={() => setExpandedTraceId(messageTrace.id)}
             >
-              Show nested threads
+              안쪽 Thread 보기
             </button>
           </div>
         )}
         {data?.cutoff && (!data.transcript || entries.length <= 1) && (
           <div className="text-muted-foreground p-3 text-sm">
-            This trace exceeds the observation cap. Later observations are not
-            part of the transcript.
+            이 Trace는 Observation 한도를 넘었습니다. 뒤쪽 Observation은 대화
+            기록에 없습니다.
           </div>
         )}
         <SessionConversationTimeline

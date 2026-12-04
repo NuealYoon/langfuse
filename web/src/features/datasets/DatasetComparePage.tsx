@@ -74,10 +74,10 @@ function DatasetCompareLegacy() {
   return (
     <Page
       headerProps={{
-        title: `Compare runs: ${dataset.data?.name ?? datasetId}`,
+        title: `평가 실행 견주기: ${dataset.data?.name ?? datasetId}`,
         breadcrumb: [
           {
-            name: "Datasets",
+            name: "데이터셋",
             href: `/project/${projectId}/datasets`,
           },
           {
@@ -85,12 +85,12 @@ function DatasetCompareLegacy() {
             href: `/project/${projectId}/datasets/${datasetId}`,
           },
           {
-            name: "Experiments",
+            name: "평가 실행",
             href: `/project/${projectId}/datasets/${datasetId}/experiments`,
           },
         ],
         help: {
-          description: "Compare your dataset runs side by side",
+          description: "데이터셋의 평가 실행을 나란히 견줍니다",
         },
         tabsProps: {
           tabs: getDatasetRunCompareTabs(projectId, datasetId),
@@ -110,7 +110,7 @@ function DatasetCompareLegacy() {
                   onClick={() => capture("dataset_run:new_form_open")}
                 >
                   <FlaskConical size="base" color="default" />
-                  <span className="ml-2 hidden md:block">New experiment</span>
+                  <span className="ml-2 hidden md:block">새 평가 실행</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] overflow-y-auto">
@@ -128,9 +128,9 @@ function DatasetCompareLegacy() {
             </Dialog>
             <MultiSelectKeyValues
               key="select-runs"
-              title="Experiments"
+              title="평가 실행"
               showSelectedValueStrings={false}
-              placeholder="Select runs to compare"
+              placeholder="견줄 평가 실행을 고르세요"
               className="w-fit"
               variant="outline"
               hideClearButton
@@ -201,7 +201,7 @@ function DatasetCompareLegacy() {
             open: activeCell !== null,
             onOpenChange: handlePanelOpenChange,
           }}
-          mobileTitle="Annotate"
+          mobileTitle="사람 평가하기"
         >
           <SidePanelContent className="h-full">
             {activeCell ? (
@@ -209,7 +209,7 @@ function DatasetCompareLegacy() {
             ) : (
               <div className="flex items-center justify-center p-4">
                 <span className="text-muted-foreground text-sm">
-                  Loading annotation data...
+                  사람 평가 자료를 불러오는 중...
                 </span>
               </div>
             )}

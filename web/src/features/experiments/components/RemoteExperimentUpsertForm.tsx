@@ -120,8 +120,8 @@ export const RemoteExperimentUpsertForm = ({
       onSuccess: (data) => {
         showSuccessToast({
           operation: "remote_experiment.configure",
-          title: "Setup successfully",
-          description: "Your changes have been saved.",
+          title: "설정했습니다",
+          description: "바뀐 내용을 저장했습니다.",
         });
         utils.datasets.getRemoteExperiment.invalidate({
           projectId,
@@ -135,8 +135,8 @@ export const RemoteExperimentUpsertForm = ({
       },
       onError: (error) => {
         showErrorToast(
-          error.message || "Failed to setup",
-          "Please check your URL and config and try again.",
+          error.message || "설정하지 못했습니다",
+          "URL과 설정을 확인하고 다시 시도하세요.",
           classifyTrpcToastError(error, "remote_experiment.update"),
         );
       },
@@ -147,9 +147,9 @@ export const RemoteExperimentUpsertForm = ({
       onSuccess: () => {
         showSuccessToast({
           operation: "remote_experiment.delete",
-          title: "Deleted successfully",
+          title: "지웠습니다",
           description:
-            "The remote dataset run trigger has been removed from this dataset.",
+            "이 데이터셋에서 원격 평가 실행의 시작 설정을 지웠습니다.",
         });
         setShowRemoteExperimentUpsertForm(false);
         utils.datasets.getRemoteExperiment.invalidate({
@@ -159,8 +159,8 @@ export const RemoteExperimentUpsertForm = ({
       },
       onError: (error) => {
         showErrorToast(
-          error.message || "Failed to delete remote dataset run trigger",
-          "Please try again.",
+          error.message || "원격 평가 실행의 시작 설정을 지우지 못했습니다",
+          "다시 시도하세요.",
           classifyTrpcToastError(error, "remote_experiment.delete"),
         );
       },
@@ -172,7 +172,7 @@ export const RemoteExperimentUpsertForm = ({
         JSON.parse(data.defaultPayload);
       } catch {
         form.setError("defaultPayload", {
-          message: "Invalid JSON format",
+          message: "JSON 형식이 올바르지 않습니다",
         });
         return;
       }
@@ -185,7 +185,7 @@ export const RemoteExperimentUpsertForm = ({
       if (!name) continue;
       if (WebhookProtectedHeaders.includes(name.toLowerCase())) {
         form.setError(`headers.${index}.name`, {
-          message: `"${name}" is set by Langfuse and cannot be overridden`,
+          message: `"${name}"은(는) Langfuse가 정하는 값이라 바꿀 수 없습니다`,
         });
         return;
       }
@@ -207,11 +207,7 @@ export const RemoteExperimentUpsertForm = ({
   };
 
   const handleDelete = () => {
-    if (
-      confirm(
-        "Are you sure you want to delete this remote dataset run trigger?",
-      )
-    ) {
+    if (confirm("원격 평가 실행의 시작 설정을 지울까요?")) {
       deleteRemoteExperimentMutation.mutate({
         projectId,
         datasetId,
@@ -231,12 +227,12 @@ export const RemoteExperimentUpsertForm = ({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>Save your signing secret</DialogTitle>
+          <DialogTitle>서명용 비밀 값을 저장하세요</DialogTitle>
           <DialogDescription>
-            Langfuse signs every remote experiment request with this secret via
-            the <code>x-langfuse-signature</code> header. Store it in your
-            service to verify that requests come from Langfuse. It can only be
-            viewed once.
+            Langfuse는 원격 평가 요청마다 이 비밀 값으로 서명해{" "}
+            <code>x-langfuse-signature</code> 헤더에 넣습니다. 요청이
+            Langfuse에서 온 것인지 확인할 수 있게 이 값을 내 서비스에
+            저장하세요. 이 값은 한 번만 볼 수 있습니다.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
@@ -247,7 +243,7 @@ export const RemoteExperimentUpsertForm = ({
             type="button"
             onClick={() => setShowRemoteExperimentUpsertForm(false)}
           >
-            {"I've saved the secret"}
+            {"비밀 값을 저장했습니다"}
           </Button>
         </DialogFooter>
       </>
@@ -268,15 +264,15 @@ export const RemoteExperimentUpsertForm = ({
           }}
           className="inline-block self-start"
         >
-          ← Back
+          ← 뒤로
         </Button>
         <DialogTitle>
           {existingRemoteExperiment
-            ? "Edit remote experiment trigger"
-            : "Set up remote experiment trigger in UI"}
+            ? "원격 평가의 시작 설정 고치기"
+            : "화면에서 원격 평가의 시작 설정 만들기"}
         </DialogTitle>
         <DialogDescription>
-          Enable your team to run custom experiments on dataset{" "}
+          팀이 직접 만든 평가를 실행할 데이터셋:{" "}
           <strong>
             {dataset.isSuccess ? (
               <>&quot;{dataset.data?.name}&quot;</>
@@ -284,9 +280,9 @@ export const RemoteExperimentUpsertForm = ({
               <Spinner size="sm" display="inline" />
             )}
           </strong>
-          . Configure a webhook URL to trigger remote custom experiments from
-          UI. We will send dataset info (name, id) and config to your service,
-          which can run against the dataset and post results to Langfuse.
+          . 화면에서 원격 평가를 시작할 Webhook URL을 설정하세요. 데이터셋
+          정보(이름, ID)와 설정을 내 서비스로 보내면, 서비스가 데이터셋으로
+          평가를 실행하고 결과를 Langfuse에 올립니다.
         </DialogDescription>
       </DialogHeader>
 
@@ -300,8 +296,7 @@ export const RemoteExperimentUpsertForm = ({
                 <FormItem>
                   <FormLabel>URL</FormLabel>
                   <FormDescription>
-                    The URL that will be called when the remote experiment is
-                    triggered.
+                    원격 평가를 시작할 때 부를 URL입니다.
                   </FormDescription>
                   <FormControl>
                     <Input
@@ -311,9 +306,9 @@ export const RemoteExperimentUpsertForm = ({
                   </FormControl>
                   {field.value.startsWith("http://") && (
                     <p className="text-dark-yellow text-sm">
-                      This endpoint uses plain HTTP: the payload and all headers
-                      — including secret headers — will be sent unencrypted. Use
-                      HTTPS for production endpoints.
+                      이 주소는 암호화하지 않는 HTTP입니다. 보내는 내용과
+                      헤더(비밀 헤더 포함)가 암호화되지 않습니다. 실제
+                      서비스에서는 HTTPS를 쓰세요.
                     </p>
                   )}
                   <FormMessage />
@@ -326,11 +321,10 @@ export const RemoteExperimentUpsertForm = ({
               name="defaultPayload"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Default config</FormLabel>
+                  <FormLabel>기본 설정</FormLabel>
                   <FormDescription>
-                    Set a default config that will be sent to the remote
-                    experiment run URL. This can be modified before starting a
-                    new run. View docs for more details.
+                    원격 평가 실행 URL에 보낼 기본 설정을 정하세요. 새로
+                    실행하기 전에 바꿀 수 있습니다. 자세한 내용은 문서를 보세요.
                   </FormDescription>
                   <CodeMirrorEditor
                     value={field.value}
@@ -351,13 +345,13 @@ export const RemoteExperimentUpsertForm = ({
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
                   <div className="space-y-0.5">
-                    <FormLabel>Sign requests</FormLabel>
+                    <FormLabel>요청에 서명하기</FormLabel>
                     <FormDescription>
                       {field.value
                         ? existingRemoteExperiment?.displaySecretKey
-                          ? "Requests include an x-langfuse-signature header so your service can verify they come from Langfuse."
-                          : "A signing secret will be generated when you save and shown once."
-                        : "Requests will be sent without an x-langfuse-signature header."}
+                          ? "요청에 x-langfuse-signature 헤더를 넣어, Langfuse에서 온 것인지 내 서비스가 확인할 수 있습니다."
+                          : "저장하면 서명용 비밀 값을 만들어 한 번만 보여 줍니다."
+                        : "요청에 x-langfuse-signature 헤더를 넣지 않습니다."}
                     </FormDescription>
                     {field.value &&
                       existingRemoteExperiment?.displaySecretKey && (
@@ -369,8 +363,8 @@ export const RemoteExperimentUpsertForm = ({
                             content={existingRemoteExperiment.displaySecretKey}
                           />
                           <div className="text-muted-foreground mt-1 text-xs">
-                            Secret is encrypted and can only be viewed when
-                            generated
+                            비밀 값은 암호화해 저장하며, 만들 때만 볼 수
+                            있습니다
                           </div>
                         </div>
                       )}
@@ -390,17 +384,17 @@ export const RemoteExperimentUpsertForm = ({
                 <AccordionPrimitive.Header className="flex">
                   <AccordionPrimitive.Trigger className="flex flex-1 items-center justify-start gap-2 py-2 text-sm font-bold transition-all hover:underline [&>svg]:order-first [&>svg]:-rotate-90 [&[data-state=open]>svg]:rotate-0">
                     <DropdownIndicator nudge />
-                    Advanced Options
+                    고급 설정
                   </AccordionPrimitive.Trigger>
                 </AccordionPrimitive.Header>
                 <AccordionPrimitive.Content className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm transition-all">
                   <div className="space-y-6 px-1 pt-2 pb-4">
                     <div>
-                      <FormLabel>Custom headers</FormLabel>
+                      <FormLabel>직접 정한 헤더</FormLabel>
                       <FormDescription className="mb-2">
-                        Optional headers to include in the request, e.g. for
-                        authenticating with your service. Secret header values
-                        are stored encrypted and shown masked.
+                        요청에 넣을 헤더입니다(적지 않아도 됨). 예를 들어 내
+                        서비스의 인증에 씁니다. 비밀 헤더의 값은 암호화해
+                        저장하고 가려서 보입니다.
                       </FormDescription>
 
                       {headerFields.map((field, index) => {
@@ -422,10 +416,7 @@ export const RemoteExperimentUpsertForm = ({
                               render={({ field }) => (
                                 <FormItem>
                                   <FormControl>
-                                    <Input
-                                      placeholder="Header Name"
-                                      {...field}
-                                    />
+                                    <Input placeholder="헤더 이름" {...field} />
                                   </FormControl>
                                   <FormMessage />
                                 </FormItem>
@@ -438,7 +429,7 @@ export const RemoteExperimentUpsertForm = ({
                                 <FormItem>
                                   <FormControl>
                                     <Input
-                                      placeholder={displayValue || "Value"}
+                                      placeholder={displayValue || "값"}
                                       {...field}
                                       type={isSecret ? "password" : "text"}
                                     />
@@ -459,8 +450,8 @@ export const RemoteExperimentUpsertForm = ({
                               }
                               title={
                                 isSecret
-                                  ? "Make header public"
-                                  : "Make header secret"
+                                  ? "헤더를 공개로 바꾸기"
+                                  : "헤더를 비밀로 바꾸기"
                               }
                             >
                               {isSecret ? (
@@ -502,7 +493,7 @@ export const RemoteExperimentUpsertForm = ({
                           color="default"
                           __rawClassName="mr-1"
                         />
-                        Add Custom Header
+                        헤더 추가
                       </Button>
                     </div>
 
@@ -512,11 +503,11 @@ export const RemoteExperimentUpsertForm = ({
                       render={({ field }) => (
                         <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
                           <div className="space-y-0.5">
-                            <FormLabel>Enabled</FormLabel>
+                            <FormLabel>켜짐</FormLabel>
                             <FormDescription>
                               {field.value
-                                ? "Trigger is active. You can disable anytime to pause without losing your configuration."
-                                : "Trigger is paused. Enable to allow running remote experiments."}
+                                ? "시작 설정이 켜져 있습니다. 언제든 꺼서 멈출 수 있고, 설정은 그대로 남습니다."
+                                : "시작 설정이 멈춰 있습니다. 원격 평가를 실행하려면 켜세요."}
                             </FormDescription>
                           </div>
                           <FormControl>
@@ -548,7 +539,7 @@ export const RemoteExperimentUpsertForm = ({
                       <Spinner size="sm" />
                     </div>
                   )}
-                  Delete
+                  지우기
                 </Button>
               )}
               <Button
@@ -561,7 +552,7 @@ export const RemoteExperimentUpsertForm = ({
                     <Spinner size="sm" />
                   </div>
                 ) : null}
-                {existingRemoteExperiment ? "Update" : "Set up"}
+                {existingRemoteExperiment ? "고치기" : "설정하기"}
               </Button>
             </div>
           </DialogFooter>

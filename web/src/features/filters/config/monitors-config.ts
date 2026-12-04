@@ -5,13 +5,13 @@ const baseFacets: FilterConfig["facets"] = [
   {
     type: "categorical" as const,
     column: "severity",
-    label: "Severity",
+    label: "심각도",
     disableTextFilter: true,
   },
   {
     type: "categorical" as const,
     column: "tags",
-    label: "Tags",
+    label: "태그",
   },
 ];
 
@@ -36,7 +36,7 @@ export const getMonitorFilterConfig = (
           {
             type: "categorical" as const,
             column: "evaluatorId",
-            label: "Evaluator",
+            label: "평가자",
             disableTextFilter: true,
             getOptionTitle: (value, displayLabel) =>
               `${displayLabel} (${value})`,

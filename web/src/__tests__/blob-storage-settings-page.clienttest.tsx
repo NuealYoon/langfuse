@@ -104,7 +104,7 @@ describe("BlobStorageIntegrationPage entitlement gate", () => {
     render(<BlobStorageIntegrationPage />);
 
     expect(
-      screen.getByText("This feature is not available in your current plan."),
+      screen.getByText("지금 요금제에서는 쓸 수 없는 기능입니다."),
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading configuration")).not.toBeInTheDocument();
     expect(screen.queryByText("Blob storage form")).not.toBeInTheDocument();
@@ -121,9 +121,7 @@ describe("BlobStorageIntegrationPage entitlement gate", () => {
     render(<BlobStorageIntegrationPage />);
 
     expect(
-      screen.getByText(
-        /Your current role does not grant you access to these settings/,
-      ),
+      screen.getByText(/지금 역할로는 이 설정을 볼 수 없습니다/),
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading configuration")).not.toBeInTheDocument();
     expect(mocks.useQuery).toHaveBeenCalledWith(

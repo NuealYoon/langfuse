@@ -396,9 +396,8 @@ export function EvaluatorSetupPage(
     onSuccess: async () => {
       showSuccessToast({
         operation: "evaluator.reactivate",
-        title: "Evaluator reactivated",
-        description:
-          "The model test succeeded and the evaluator is active again.",
+        title: "평가자를 다시 켰습니다",
+        description: "모델 시험에 성공해 평가자가 다시 켜졌습니다.",
       });
       if (initialEvaluator) {
         await utils.evalsV2.get.invalidate({
@@ -409,7 +408,7 @@ export function EvaluatorSetupPage(
     },
     onError: (error) => {
       showErrorToast(
-        "Reactivation failed",
+        "다시 켜지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "evaluator.reactivate"),
       );
@@ -425,8 +424,8 @@ export function EvaluatorSetupPage(
       });
       showSuccessToast({
         operation: "evaluator.delete",
-        title: "Evaluator deleted",
-        description: "The evaluator and all of its versions were deleted.",
+        title: "평가자를 지웠습니다",
+        description: "평가자와 모든 버전을 지웠습니다.",
       });
       await router.push(`/project/${projectId}/evals`);
     },
@@ -494,8 +493,8 @@ export function EvaluatorSetupPage(
       );
       if (!applied && showFailureToast) {
         showErrorToast(
-          "Couldn't generate an evaluator name",
-          "Please enter a name manually.",
+          "평가자 이름을 만들지 못했습니다",
+          "이름을 직접 입력하세요.",
           {
             operation: "evaluator_name.generate",
             errorOrigin: "backend",
@@ -506,8 +505,8 @@ export function EvaluatorSetupPage(
     } catch (error) {
       if (!showFailureToast) throw error;
       showErrorToast(
-        "Couldn't generate an evaluator name",
-        "Please enter a name manually.",
+        "평가자 이름을 만들지 못했습니다",
+        "이름을 직접 입력하세요.",
         classifyTrpcToastError(error, "evaluator_name.generate"),
       );
     }
@@ -523,15 +522,15 @@ export function EvaluatorSetupPage(
       if (applied) return;
     } catch (error) {
       showErrorToast(
-        "Couldn't generate an evaluator description",
-        "Please enter a description manually.",
+        "평가자 설명을 만들지 못했습니다",
+        "설명을 직접 입력하세요.",
         classifyTrpcToastError(error, "evaluator_description.generate"),
       );
       return;
     }
     showErrorToast(
-      "Couldn't generate an evaluator description",
-      "Please enter a description manually.",
+      "평가자 설명을 만들지 못했습니다",
+      "설명을 직접 입력하세요.",
       {
         operation: "evaluator_description.generate",
         errorOrigin: "backend",
@@ -592,8 +591,8 @@ export function EvaluatorSetupPage(
       });
       if (!metadata) {
         showErrorToast(
-          "Evaluator name required",
-          "We couldn't generate a name. Please enter one manually and try again.",
+          "평가자 이름이 필요합니다",
+          "이름을 만들지 못했습니다. 직접 입력하고 다시 시도하세요.",
           {
             operation: "evaluator.save",
             errorOrigin: "frontend",
@@ -644,8 +643,8 @@ export function EvaluatorSetupPage(
         });
         showSuccessToast({
           operation: "evaluator.save",
-          title: "Evaluator saved",
-          description: "Your evaluator changes are saved.",
+          title: "평가자를 저장했습니다",
+          description: "바뀐 내용을 저장했습니다.",
         });
         initialSnapshot.current = getCurrentSnapshot(state);
         utils.evalsV2.get.setData(
@@ -872,10 +871,8 @@ export function EvaluatorSetupPage(
   return (
     <Page
       headerProps={{
-        title: initialEvaluator ? "Configure evaluator" : "New evaluator",
-        breadcrumb: [
-          { name: "Evaluators", href: `/project/${projectId}/evals` },
-        ],
+        title: initialEvaluator ? "평가자 설정" : "새 평가자",
+        breadcrumb: [{ name: "평가자", href: `/project/${projectId}/evals` }],
         actionButtonsRight: initialEvaluator ? (
           <div className="flex gap-2">
             <EvaluatorRuleRelationships
@@ -898,7 +895,7 @@ export function EvaluatorSetupPage(
             <Button
               type="button"
               variant="outline"
-              title="View version history"
+              title="버전 기록 보기"
               onClick={() => {
                 capture("evaluators:version_history_interaction", {
                   action: "open",
@@ -907,12 +904,12 @@ export function EvaluatorSetupPage(
               }}
             >
               <History size="base" color="default" __rawClassName="mr-2" />
-              Version history
+              버전 기록
             </Button>
             <Button
               type="button"
               variant="outline"
-              title="Delete evaluator"
+              title="평가자 지우기"
               onClick={() => setDeleteOpen(true)}
             >
               <Trash2 size="base" color="destructive" />
@@ -1039,9 +1036,9 @@ export function EvaluatorSetupPage(
         <ConfirmDialog
           open={deleteOpen}
           onOpenChange={setDeleteOpen}
-          title="Delete evaluator?"
-          description="This deletes the evaluator and its complete version history. This action cannot be undone."
-          confirmLabel="Delete evaluator"
+          title="평가자를 지울까요?"
+          description="평가자와 모든 버전 기록을 지웁니다. 되돌릴 수 없습니다."
+          confirmLabel="평가자 지우기"
           onConfirm={() =>
             deleteEvaluator.mutate({
               projectId,
@@ -1057,9 +1054,9 @@ export function EvaluatorSetupPage(
       <ConfirmDialog
         open={discardOpen}
         onOpenChange={setDiscardOpen}
-        title="Discard unsaved changes?"
-        description="Your evaluator changes will be lost."
-        confirmLabel="Discard changes"
+        title="저장하지 않은 내용을 버릴까요?"
+        description="바꾼 평가자 내용이 사라집니다."
+        confirmLabel="바뀐 내용 버리기"
         onConfirm={close}
       />
       <EvaluatorVersionConflictDialog

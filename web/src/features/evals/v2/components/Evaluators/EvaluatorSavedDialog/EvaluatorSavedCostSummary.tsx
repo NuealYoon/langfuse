@@ -64,11 +64,10 @@ export function EvaluatorSavedCostSummary({
     <div className="space-y-5">
       <section className="space-y-2">
         <div className="flex items-center gap-1.5">
-          <h3 className="text-sm font-bold">Sampling</h3>
+          <h3 className="text-sm font-bold">표본 뽑기</h3>
           {!onSamplingChange ? (
-            <InfoTooltip label="Sampling is set by the selected rule">
-              The sampling rate is inherited from the selected rule. You can
-              edit it directly in the rule.
+            <InfoTooltip label="표본 뽑기는 고른 규칙을 따릅니다">
+              표본 비율은 고른 규칙을 따릅니다. 규칙에서 바로 고칠 수 있습니다.
             </InfoTooltip>
           ) : null}
         </div>
@@ -86,7 +85,7 @@ export function EvaluatorSavedCostSummary({
 
       {evaluatorType === EvalTemplateTypeEnum.CODE ? (
         <section>
-          <h3 className="text-sm font-bold">Matches</h3>
+          <h3 className="text-sm font-bold">조건에 맞는 것</h3>
           {isEstimating ? (
             <div className="mt-2 space-y-2">
               <Skeleton className="h-5 w-24" />
@@ -95,10 +94,10 @@ export function EvaluatorSavedCostSummary({
           ) : (
             <>
               <p className="mt-1 font-mono text-base font-bold tabular-nums">
-                {compactNumberFormatter(matchingObservations, 1)} / week
+                주 {compactNumberFormatter(matchingObservations, 1)}개
               </p>
               <p className="text-muted-foreground text-xs tabular-nums">
-                {compactNumberFormatter(sampledObservations, 1)} sampled
+                표본 {compactNumberFormatter(sampledObservations, 1)}개
               </p>
             </>
           )}
@@ -115,15 +114,15 @@ export function EvaluatorSavedCostSummary({
           ) : (
             <>
               <p className="text-muted-foreground mb-1 font-mono text-[10px] tracking-wider uppercase">
-                Recurring
+                되풀이
               </p>
               <div className="flex items-center gap-1.5">
                 <span className="font-mono text-lg font-bold tabular-nums">
                   {estimatedCostUsd === null
-                    ? "Unavailable"
+                    ? "알 수 없음"
                     : `≈ ${usdFormatter(estimatedCostUsd, 2, 2)}`}
                 </span>
-                <InfoTooltip label="How estimated LLM costs are calculated">
+                <InfoTooltip label="LLM 예상 비용 계산 방법">
                   <EvaluatorCostCalculationTooltipContent
                     {...formatEvaluatorCostCalculation({
                       matchingObservations,
@@ -136,12 +135,11 @@ export function EvaluatorSavedCostSummary({
                 </InfoTooltip>
               </div>
               <p className="text-muted-foreground text-xs">
-                estimated LLM costs / week
+                주마다 드는 LLM 예상 비용
               </p>
               {unavailableEstimateCount > 0 ? (
                 <p className="text-muted-foreground mt-2 text-xs">
-                  No recent cost-bearing evaluator trace or successful fallback
-                  test was available.
+                  비용이 든 최근 평가 Trace도, 성공한 시험 실행도 없습니다.
                 </p>
               ) : null}
             </>
@@ -159,15 +157,15 @@ export function EvaluatorSavedCostSummary({
           ) : (
             <>
               <p className="text-muted-foreground mb-1 font-mono text-[10px] tracking-wider uppercase">
-                One-time backfill
+                지난 Observation 한 번 평가
               </p>
               <div className="flex items-center gap-1.5">
                 <span className="font-mono text-lg font-bold tabular-nums">
                   {backfillEstimatedCostUsd !== null
                     ? `≈ ${usdFormatter(backfillEstimatedCostUsd, 2, 2)}`
-                    : "Unavailable"}
+                    : "알 수 없음"}
                 </span>
-                <InfoTooltip label="How estimated backfill costs are calculated">
+                <InfoTooltip label="지난 Observation 평가 예상 비용 계산 방법">
                   <EvaluatorCostCalculationTooltipContent
                     {...formatEvaluatorCostCalculation({
                       matchingObservations: backfillObservationCount,
@@ -181,7 +179,7 @@ export function EvaluatorSavedCostSummary({
                 </InfoTooltip>
               </div>
               <p className="text-muted-foreground text-xs">
-                estimated LLM costs, once
+                한 번 드는 LLM 예상 비용
               </p>
             </>
           )}

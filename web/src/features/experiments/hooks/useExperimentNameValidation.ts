@@ -31,6 +31,6 @@ export function useExperimentNameValidation({
     currentName: form.watch("name"),
     allNames: allExperimentNames,
     form,
-    errorMessage: "Experiment name already exists for this dataset.",
+    errorMessage: "이 데이터셋에 같은 이름의 평가 실행이 이미 있습니다.",
   });
 }

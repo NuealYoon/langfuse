@@ -84,12 +84,12 @@ export function prepareEvaluatorGallery({
       label: category.label,
       count: managedByCategory.get(category.key)?.length ?? 0,
     })),
-    // Projects without saved evaluators get no empty "Your templates" entry.
+    // Projects without saved evaluators get no empty "내 틀" entry.
     ...(hasCustomTemplates
       ? [
           {
             key: EVALUATOR_GALLERY_PROJECT_SECTION_KEY,
-            label: "Your templates",
+            label: "내 틀",
             count: customTemplateCount,
           },
         ]
@@ -116,8 +116,8 @@ export function prepareEvaluatorGallery({
       ? [
           {
             key: EVALUATOR_GALLERY_PROJECT_SECTION_KEY,
-            label: "Your templates",
-            description: "Start from a template this project already created.",
+            label: "내 틀",
+            description: "이 프로젝트에서 만든 틀로 시작합니다.",
             totalCount: customTemplateCount,
             templates: filteredCustom.map((template) => ({
               source: "custom" as const,

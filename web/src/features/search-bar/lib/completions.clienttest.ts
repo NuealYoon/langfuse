@@ -533,7 +533,7 @@ describe("planInputCompletions", () => {
 
     expect(option).toMatchObject({
       label: "scores.flag",
-      detail: "boolean score",
+      detail: "참 · 거짓 점수",
     });
   });
 
@@ -1002,7 +1002,7 @@ describe("planInputCompletions", () => {
       expect(sec?.options[0]).toMatchObject({
         kind: "pattern",
         insert: "toolNames:mcp",
-        detail: "Available tool names",
+        detail: "쓸 수 있는 도구 이름",
         replaceSpan: { from: 0, to: 3 },
       });
       // Free-text stays the primary path: Enter is unarmed (commits the text)

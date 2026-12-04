@@ -63,7 +63,7 @@ function ToolCallArgumentsList({
           >
             <div className="mb-1.5 flex min-w-0 items-center justify-between gap-2">
               <div className="text-muted-foreground text-xs font-bold">
-                Call {toolCall.invocationNumber}
+                호출 {toolCall.invocationNumber}
               </div>
               {toolCall.id && (
                 <div
@@ -81,7 +81,7 @@ function ToolCallArgumentsList({
               />
             ) : (
               <div className="text-muted-foreground rounded-sm border px-2 py-1.5 text-xs">
-                No arguments
+                인수 없음
               </div>
             )}
           </div>
@@ -140,7 +140,7 @@ function ToolDefinitionRow({
             {tool.description && (
               <div>
                 <div className="text-muted-foreground mb-1.5 text-xs font-bold">
-                  Description
+                  설명
                 </div>
                 <div className="ph-no-capture text-muted-foreground text-sm">
                   {tool.description}
@@ -152,7 +152,7 @@ function ToolDefinitionRow({
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <div className="text-muted-foreground text-xs font-bold">
-                    Parameters
+                    매개변수
                   </div>
                   {/* Switches the parameters table only. */}
                   <Tabs
@@ -162,8 +162,8 @@ function ToolDefinitionRow({
                     }
                   >
                     <Tabs.List variant="inset" size="sm">
-                      <Tabs.Trigger value="formatted" label="Formatted" />
-                      <Tabs.Trigger value="json" label="Raw" />
+                      <Tabs.Trigger value="formatted" label="정리해서" />
+                      <Tabs.Trigger value="json" label="원본" />
                     </Tabs.List>
                   </Tabs>
                 </div>
@@ -177,7 +177,7 @@ function ToolDefinitionRow({
             {toolCalls.length > 0 && (
               <div>
                 <div className="text-muted-foreground mb-1.5 text-xs font-bold">
-                  Tool call arguments
+                  도구 호출 인수
                 </div>
                 <ToolCallArgumentsList toolCalls={toolCalls} />
               </div>
@@ -187,7 +187,7 @@ function ToolDefinitionRow({
               !tool.parameters &&
               toolCalls.length === 0 && (
                 <div className="text-muted-foreground text-sm">
-                  No additional details available
+                  더 볼 내용이 없습니다
                 </div>
               )}
           </div>

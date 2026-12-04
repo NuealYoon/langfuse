@@ -50,14 +50,14 @@ export function DropzoneController({
       try {
         if (rejections.length) {
           throw new Error(
-            rejections[0]?.errors[0]?.message ?? "Could not read files.",
+            rejections[0]?.errors[0]?.message ?? "파일을 읽지 못했습니다.",
           );
         }
         onProcessingChange?.(true);
         await onDrop(files);
       } catch (error) {
         onError?.(
-          error instanceof Error ? error : new Error("Could not read files."),
+          error instanceof Error ? error : new Error("파일을 읽지 못했습니다."),
         );
       } finally {
         onProcessingChange?.(false);

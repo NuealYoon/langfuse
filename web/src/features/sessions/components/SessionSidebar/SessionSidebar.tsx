@@ -39,8 +39,8 @@ export function SessionSidebar({
                 disabled={search.disabled}
                 value={search.search}
                 onChange={(event) => search.onSearchChange(event.target.value)}
-                aria-label="Search session"
-                placeholder="Search session"
+                aria-label="Session에서 찾기"
+                placeholder="Session에서 찾기"
                 className="h-8 rounded-sm bg-transparent pl-7 font-mono text-xs"
               />
             </div>

@@ -125,8 +125,8 @@ export function CreateRuleDialogContent({
     if (successNotification === "toast") {
       showSuccessToast({
         operation: "evaluation_rule.create",
-        title: "Rule created",
-        description: `${rule.name} is active.`,
+        title: "규칙을 만들었습니다",
+        description: `${rule.name} 규칙이 켜졌습니다.`,
       });
     }
     await Promise.all([
@@ -158,9 +158,9 @@ export function CreateRuleDialogContent({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="xl" className="max-w-6xl" closeOnInteractionOutside>
         <DialogHeader>
-          <DialogTitle>New rule</DialogTitle>
+          <DialogTitle>새 규칙</DialogTitle>
           <DialogDescription>
-            Select which incoming observations should trigger evaluators.
+            들어오는 Observation 중 평가자를 실행할 것을 고르세요.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>

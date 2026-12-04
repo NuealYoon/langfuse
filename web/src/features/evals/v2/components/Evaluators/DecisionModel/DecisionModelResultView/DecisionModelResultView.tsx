@@ -60,9 +60,9 @@ function ConfidenceBadge({ confidence }: { confidence: number }) {
   return (
     <span
       className="text-muted-foreground shrink-0 font-mono text-xs"
-      title="How concentrated the distribution is (0–1). Not the winner's probability."
+      title="확률이 한곳에 얼마나 몰렸는지 나타냅니다(0–1). 고른 답의 확률이 아닙니다."
     >
-      confidence {percent(confidence)}
+      확신도 {percent(confidence)}
     </span>
   );
 }
@@ -174,12 +174,12 @@ function NoulGauge({ probability }: { probability: number }) {
         <span
           className={leaning === "no" ? "font-bold" : "text-muted-foreground"}
         >
-          no
+          아니요
         </span>
         <span
           className={leaning === "yes" ? "font-bold" : "text-muted-foreground"}
         >
-          yes
+          예
         </span>
       </div>
       <div className="bg-muted relative h-2 rounded-full">
@@ -208,7 +208,7 @@ function resultValue(result: DecisionModelQuestionResult) {
       return result.levels[nearest] || String(nearest);
     }
     case "noul":
-      return result.probability >= 0.5 ? "yes" : "no";
+      return result.probability >= 0.5 ? "예" : "아니요";
   }
 }
 

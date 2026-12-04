@@ -119,7 +119,7 @@ describe("DecisionModelSelector", () => {
     renderWithSelectedModel("claude-sonnet-5");
 
     expect(
-      screen.getByText(/"jev" is not a decision-model connection/),
+      screen.getByText(/「jev」 연결로는 판정 모델을 쓸 수 없습니다/),
     ).toBeInTheDocument();
   });
 });

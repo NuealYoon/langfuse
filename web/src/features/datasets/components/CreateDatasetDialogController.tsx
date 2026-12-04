@@ -26,7 +26,7 @@ export function CreateDatasetDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to create a dataset." };
+    : { reason: "데이터셋을 만들 권한이 없습니다." };
 
   const openDialog = () => {
     if (!hasAccess) return;

@@ -68,14 +68,14 @@ export function DeleteEvalTemplateDialog({
     onSuccess: () => {
       showSuccessToast({
         operation: "evaluator.delete",
-        title: "Evaluator deleted",
-        description: `Evaluator "${templateName}" was deleted.`,
+        title: "평가자를 지웠습니다",
+        description: `평가자 "${templateName}" 항목을 지웠습니다.`,
       });
       utils.evals.invalidate();
     },
     onError: (error) =>
       showErrorToast(
-        "Failed to delete evaluator",
+        "평가자를 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "evaluator.delete"),
       ),
@@ -120,13 +120,13 @@ export function DeleteEvalTemplateDialog({
       open={open}
       onOpenChange={handleOpenChange}
       size="lg"
-      title={isBlocked ? "Cannot delete" : "Please confirm"}
+      title={isBlocked ? "지울 수 없습니다" : "확인해 주세요"}
       description={
         isBlocked
-          ? `This evaluator is used by ${usageCount} running evaluator${usageCount === 1 ? "" : "s"}. Delete those running evaluators first.`
-          : "This action cannot be undone. It permanently deletes all versions of this evaluator. Scores already produced by it will not be deleted."
+          ? `실행 중인 평가자 ${usageCount}개가 이 평가자를 쓰고 있습니다. 실행 중인 평가자를 먼저 지우세요.`
+          : "되돌릴 수 없습니다. 이 평가자의 모든 버전을 완전히 지웁니다. 이미 매긴 점수는 지우지 않습니다."
       }
-      confirmLabel="Delete evaluator"
+      confirmLabel="평가자 지우기"
       loading={templateMutation.isPending}
       confirmDisabled={isBlocked || confirmationInput !== templateName}
       onConfirm={handleConfirm}
@@ -153,7 +153,7 @@ export function DeleteEvalTemplateDialog({
       ) : (
         <div className="grid w-full gap-1.5">
           <Label htmlFor="delete-evaluator-confirmation">
-            Type &quot;{templateName}&quot; to confirm
+            확인하려면 &quot;{templateName}&quot;을(를) 입력하세요
           </Label>
           <Input
             id="delete-evaluator-confirmation"

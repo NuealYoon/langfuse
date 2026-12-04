@@ -41,7 +41,7 @@ export const groupDataByTimeDimension = (
   // First, group by time_dimension
   const timeGroups = data.reduce(
     (acc: Record<string, Record<string, number | null>>, item: DataPoint) => {
-      const time = item.time_dimension || "Unknown";
+      const time = item.time_dimension || "모름";
       if (!acc[time]) {
         acc[time] = {};
       }
@@ -153,25 +153,25 @@ export function getChartTypeDisplayName(
 ): string {
   switch (chartType) {
     case "LINE_TIME_SERIES":
-      return "Line Chart (Time Series)";
+      return "Line 그래프(시간별)";
     case "AREA_TIME_SERIES":
-      return "Area Chart (Time Series)";
+      return "영역 그래프(시간별)";
     case "BAR_TIME_SERIES":
-      return "Bar Chart (Time Series)";
+      return "막대 그래프(시간별)";
     case "HORIZONTAL_BAR":
-      return "Horizontal Bar Chart (Total Value)";
+      return "가로 막대 그래프(전체 값)";
     case "VERTICAL_BAR":
-      return "Vertical Bar Chart (Total Value)";
+      return "세로 막대 그래프(전체 값)";
     case "PIE":
-      return "Pie Chart (Total Value)";
+      return "원 그래프(전체 값)";
     case "NUMBER":
-      return "Big Number (Total Value)";
+      return "큰 숫자(전체 값)";
     case "HISTOGRAM":
-      return "Histogram (Total Value)";
+      return "히스토그램(전체 값)";
     case "PIVOT_TABLE":
-      return "Pivot Table (Total Value)";
+      return "피벗 표(전체 값)";
     default:
-      return "Unknown Chart Type";
+      return "모르는 그래프 종류";
   }
 }
 

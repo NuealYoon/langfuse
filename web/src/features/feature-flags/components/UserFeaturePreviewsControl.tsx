@@ -62,17 +62,15 @@ export function UserFeaturePreviewsControl({
       }
       showSuccessToast({
         operation: "user_feature_preview.update",
-        title: "Feature preview updated",
-        description: `${featurePreviewLabels[variables.flag]} was ${
-          variables.enabled ? "enabled" : "disabled"
-        } for this user.`,
+        title: "미리 써 보기를 고쳤습니다",
+        description: `이 사용자에게 「${featurePreviewLabels[variables.flag]}」을(를) ${variables.enabled ? "켰습니다" : "껐습니다"}.`,
       });
     },
     onError: async (error) => {
       await utils.members.allFromOrg.invalidate();
       showErrorToast(
-        "Failed to update feature preview",
-        "Your access may have changed. Refresh and try again.",
+        "미리 써 보기를 고치지 못했습니다",
+        "권한이 바뀌었을 수 있습니다. 새로 고친 뒤 다시 시도하세요.",
         classifyTrpcToastError(error, "user_feature_preview.update"),
       );
     },
@@ -91,8 +89,8 @@ export function UserFeaturePreviewsControl({
         content={
           <div className="w-64 p-3">
             <p id={descriptionId} className="text-xs">
-              You can only change this user&apos;s feature flags if you are an
-              administrator in every organization they belong to.
+              이 사용자가 속한 모든 조직의 관리자여야 이 설정을 바꿀 수
+              있습니다.
             </p>
           </div>
         }
@@ -124,9 +122,9 @@ export function UserFeaturePreviewsControl({
       <PopoverContent align="end" className="w-80">
         <div className="flex flex-col gap-3">
           <div>
-            <h4 className="text-sm font-bold">Feature previews</h4>
+            <h4 className="text-sm font-bold">미리 써 보기</h4>
             <p className="text-muted-foreground text-xs">
-              Changes apply to this user in every organization.
+              바꾼 내용은 모든 조직에서 이 사용자에게 적용됩니다.
             </p>
           </div>
           {userFeaturePreviewFlags.map((flag) => {
@@ -148,14 +146,14 @@ export function UserFeaturePreviewsControl({
                       id={`${descriptionId}-${flag}`}
                       className="text-muted-foreground text-xs"
                     >
-                      Disabled for this organization. Enable the organization
-                      default before changing this user&apos;s preference.
+                      이 조직에서는 꺼져 있습니다. 이 사용자의 설정을 바꾸려면
+                      먼저 조직 기본값을 켜세요.
                     </p>
                   ) : null}
                 </div>
                 <Switch
                   size="sm"
-                  aria-label={`Toggle ${featurePreviewLabels[flag]} for user`}
+                  aria-label={`이 사용자의 ${featurePreviewLabels[flag]} 켜고 끄기`}
                   aria-describedby={
                     disabledByOrganization
                       ? `${descriptionId}-${flag}`

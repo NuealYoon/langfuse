@@ -97,14 +97,14 @@ const copyPermalinkAndToast = (href: string) => {
     .then(() =>
       showSuccessToast({
         operation: "saved_view.permalink_copy",
-        title: "Permalink copied to clipboard",
-        description: "You can now share the permalink with others",
+        title: "링크를 복사했습니다",
+        description: "이제 다른 사람에게 링크를 보낼 수 있습니다",
       }),
     )
     .catch(() =>
       showErrorToast(
-        "Failed to copy permalink",
-        "Could not write to the clipboard. Please copy the page URL manually.",
+        "링크를 복사하지 못했습니다",
+        "클립보드에 쓸 수 없습니다. 주소창의 주소를 직접 복사하세요.",
         {
           operation: "saved_view.permalink_copy",
           errorOrigin: "frontend",
@@ -124,7 +124,7 @@ interface SystemPreset {
 const SYSTEM_PRESETS: { DEFAULT: SystemPreset } = {
   DEFAULT: {
     id: "__langfuse_default__",
-    name: "My view (default)",
+    name: "내 보기(기본)",
     isSystem: true,
   },
 };
@@ -201,7 +201,7 @@ const useTableViewPresetsDrawerData = ({
 };
 
 function formatOrderBy(orderBy?: OrderByState) {
-  return orderBy?.column ? `${orderBy.column} ${orderBy.order}` : "none";
+  return orderBy?.column ? `${orderBy.column} ${orderBy.order}` : "없음";
 }
 
 function buildSystemFilterPresetState(
@@ -273,10 +273,10 @@ export function TableViewPresetsDrawer({
                   name: selectedView.name,
                   defaultLabel:
                     selectedView.id === defaultAssignments?.userDefaultViewId
-                      ? "Your default"
+                      ? "내 기본 보기"
                       : selectedView.id ===
                           defaultAssignments?.projectDefaultViewId
-                        ? "Project default"
+                        ? "프로젝트 기본 보기"
                         : null,
                 }
               : null
@@ -396,7 +396,7 @@ function TableViewPresetsDrawerContentBody({
     currentName: form.watch("name"),
     allNames: allViewNames,
     form,
-    errorMessage: "View name already exists.",
+    errorMessage: "같은 이름의 보기가 이미 있습니다.",
   });
 
   const handleSelectView = (view: TableViewPresetState & { id: string }) => {
@@ -577,8 +577,8 @@ function TableViewPresetsDrawerContentBody({
       });
     } else {
       showErrorToast(
-        "Failed to generate permalink",
-        "Please reach out to langfuse support and report this issue.",
+        "링크를 만들지 못했습니다",
+        "Langfuse 지원팀에 이 문제를 알려 주세요.",
         {
           operation: "saved_view.permalink_generate",
           errorOrigin: "frontend",
@@ -595,13 +595,13 @@ function TableViewPresetsDrawerContentBody({
         <div className="mx-auto w-full">
           <DrawerHeader className="bg-modal flex flex-row items-center justify-between rounded-sm px-3 py-1.5">
             <DrawerTitle className="flex flex-row items-center gap-1">
-              Views{" "}
+              보기{" "}
               <a
                 href="https://github.com/orgs/langfuse/discussions/4657"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center"
-                title="Saving table view presets is currently in beta. Click here to provide feedback!"
+                title="표 보기 저장은 베타 기능입니다. 눌러서 의견을 보내 주세요!"
               ></a>
             </DrawerTitle>
             <DrawerClose asChild>
@@ -614,13 +614,13 @@ function TableViewPresetsDrawerContentBody({
 
           <Command className="h-fit rounded-none border-none pb-1 shadow-none">
             <CommandInput
-              placeholder="Search views..."
+              placeholder="보기 찾기..."
               value={searchQuery}
               onValueChange={setSearchQueryLocal}
               className="h-9 border-none focus:ring-0"
             />
             <CommandList className="max-h-[calc(100vh-150px)]">
-              <CommandEmpty>No views found</CommandEmpty>
+              <CommandEmpty>찾는 보기가 없습니다</CommandEmpty>
               <CommandGroup className="pb-0">
                 {/* System Preset: Langfuse Default - hidden when page-specific presets exist */}
                 {!systemFilterPresets?.length && (
@@ -631,14 +631,14 @@ function TableViewPresetsDrawerContentBody({
                       "hover:bg-muted/50 group mt-1 flex cursor-pointer items-center justify-between rounded-md p-2 transition-colors",
                       selectedViewId === null && "bg-muted",
                     )}
-                    title="Reflects your current table settings without applying any saved custom table views"
+                    title="저장한 보기를 쓰지 않고 지금 표 설정 그대로 봅니다"
                   >
                     <div className="flex flex-col">
                       <span className="text-muted-foreground text-sm">
                         {SYSTEM_PRESETS.DEFAULT.name}
                       </span>
                       <span className="text-muted-foreground w-fit pl-0 text-xs">
-                        Your working view
+                        지금 보고 있는 보기
                       </span>
                     </div>
                   </CommandItem>
@@ -705,8 +705,10 @@ function TableViewPresetsDrawerContentBody({
                             {isSystemView && <LangfuseIcon size={14} />}
                             {view.name}
                           </span>
-                          {isUserDefault && <Badge text="Your default" />}
-                          {isProjectDefault && <Badge text="Project default" />}
+                          {isUserDefault && <Badge text="내 기본 보기" />}
+                          {isProjectDefault && (
+                            <Badge text="프로젝트 기본 보기" />
+                          )}
                         </div>
                         {isSystemView ? (
                           view.description ? (
@@ -741,7 +743,7 @@ function TableViewPresetsDrawerContentBody({
                             }}
                             disabled={!hasWriteAccess}
                           >
-                            Update view with current filters
+                            지금 필터로 보기 고치기
                           </Button>
                         )}
                       </div>
@@ -819,13 +821,13 @@ function TableViewPresetsDrawerContentBody({
                                             __rawClassName="mr-2"
                                           />
                                         )}
-                                        Rename
+                                        이름 바꾸기
                                       </Button>
                                     </PopoverTrigger>
                                     <PopoverContent
                                       onClick={(e) => e.stopPropagation()}
                                     >
-                                      <h2 className="mb-3 font-bold">Edit</h2>
+                                      <h2 className="mb-3 font-bold">고치기</h2>
                                       <Form {...form}>
                                         <form
                                           onSubmit={form.handleSubmit(
@@ -838,7 +840,7 @@ function TableViewPresetsDrawerContentBody({
                                             name="name"
                                             render={({ field }) => (
                                               <FormItem>
-                                                <FormLabel>View name</FormLabel>
+                                                <FormLabel>보기 이름</FormLabel>
                                                 <FormControl>
                                                   <Input
                                                     defaultValue={view.name}
@@ -860,7 +862,7 @@ function TableViewPresetsDrawerContentBody({
                                                 !!form.formState.errors.name
                                               }
                                             >
-                                              Save
+                                              저장
                                             </Button>
                                           </div>
                                         </form>
@@ -884,12 +886,12 @@ function TableViewPresetsDrawerContentBody({
                               disabled={isSettingDefault}
                             >
                               {isUserDefault ? (
-                                <>Remove as my default</>
+                                <>내 기본 보기에서 빼기</>
                               ) : (
-                                <>Set as my default</>
+                                <>내 기본 보기로 정하기</>
                               )}
                             </DropdownMenuItem>
-                            {/* Set as project default - requires write access */}
+                            {/* 프로젝트 기본 보기로 정하기 - requires write access */}
                             <DropdownMenuItem
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -903,9 +905,9 @@ function TableViewPresetsDrawerContentBody({
                               disabled={!hasWriteAccess || isSettingDefault}
                             >
                               {isProjectDefault ? (
-                                <>Remove as project default</>
+                                <>프로젝트 기본 보기에서 빼기</>
                               ) : (
-                                <>Set as project default</>
+                                <>프로젝트 기본 보기로 정하기</>
                               )}
                               {!hasWriteAccess && (
                                 <Lock
@@ -923,7 +925,7 @@ function TableViewPresetsDrawerContentBody({
                                     itemId={view.id}
                                     projectId={projectId}
                                     scope="TableViewPresets:CUD"
-                                    entityToDeleteName="view"
+                                    entityToDeleteName="보기"
                                     executeDeleteMutation={async () => {
                                       await handleDeleteView(view.id);
                                     }}
@@ -954,7 +956,7 @@ function TableViewPresetsDrawerContentBody({
                               displayName={
                                 view.createdByUser?.name?.trim() ||
                                 view.createdByUser?.email?.trim() ||
-                                "User"
+                                "사용자"
                               }
                               email={view.createdByUser?.email ?? undefined}
                             />
@@ -981,7 +983,7 @@ function TableViewPresetsDrawerContentBody({
                 className="w-full justify-start px-1"
               >
                 <Plus size="base" color="default" __rawClassName="mr-2" />
-                Create Custom View
+                새 보기 만들기
               </Button>
             </DrawerClose>
           </div>
@@ -1000,7 +1002,7 @@ function TableViewPresetsDrawerContentBody({
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Save Current Table View</DialogTitle>
+            <DialogTitle>지금 표 보기 저장</DialogTitle>
           </DialogHeader>
           <Form {...form}>
             <form
@@ -1013,7 +1015,7 @@ function TableViewPresetsDrawerContentBody({
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>View name</FormLabel>
+                      <FormLabel>보기 이름</FormLabel>
                       <FormControl>
                         <Input {...field} />
                       </FormControl>
@@ -1023,18 +1025,12 @@ function TableViewPresetsDrawerContentBody({
                 />
 
                 <div className="text-muted-foreground mt-4 text-sm">
-                  <p>This will save the current:</p>
+                  <p>지금의 다음 설정을 저장합니다:</p>
                   <ul className="mt-2 list-disc pl-5">
-                    <li>
-                      Column arrangement ({currentState.columnOrder.length}{" "}
-                      columns)
-                    </li>
-                    <li>Filters ({currentState.filters.length} active)</li>
-                    <li>
-                      Sort order ({formatOrderBy(currentState.orderBy)}{" "}
-                      criteria)
-                    </li>
-                    {currentState.searchQuery && <li>Search term</li>}
+                    <li>열 배치({currentState.columnOrder.length}개 열)</li>
+                    <li>필터({currentState.filters.length}개 걸림)</li>
+                    <li>정렬 순서({formatOrderBy(currentState.orderBy)})</li>
+                    {currentState.searchQuery && <li>찾는 글</li>}
                   </ul>
                 </div>
               </DialogBody>
@@ -1044,7 +1040,7 @@ function TableViewPresetsDrawerContentBody({
                   variant="outline"
                   onClick={() => setIsCreateDialogOpen(false)}
                 >
-                  Cancel
+                  취소
                 </Button>
                 <Button
                   type="submit"
@@ -1057,7 +1053,7 @@ function TableViewPresetsDrawerContentBody({
                   {!hasWriteAccess && (
                     <Lock size="base" __rawClassName="mr-2" />
                   )}
-                  {createMutation.isPending ? "Saving..." : "Save View"}
+                  {createMutation.isPending ? "저장하는 중…" : "보기 저장"}
                 </Button>
               </DialogFooter>
             </form>

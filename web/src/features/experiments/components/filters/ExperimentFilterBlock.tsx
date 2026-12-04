@@ -60,14 +60,14 @@ export function ExperimentFilterBlock({
   return (
     <form
       className="ph-no-capture flex min-w-0 flex-col gap-2 rounded-md border p-3"
-      aria-label={`${state.title} filter`}
+      aria-label={`${state.title} 필터`}
       onSubmit={handleSubmit}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold">{state.title}</span>
         <IconButton
           icon={X}
-          label={`Remove ${state.title} filter`}
+          label={`${state.title} 필터 빼기`}
           size="sm"
           onClick={handleRemove}
         />
@@ -77,33 +77,33 @@ export function ExperimentFilterBlock({
           htmlFor={`${id}-target`}
           className="text-muted-foreground text-xs"
         >
-          Experiment
+          평가 실행
         </label>
         <SelectInput
           id={`${id}-target`}
-          aria-label="Filter experiment"
+          aria-label="필터할 평가 실행"
           value={draft.target}
           options={state.targets}
           onValueChange={handleTargetChange}
-          placeholder="Select experiment"
-          search={{ placeholder: "Search experiments" }}
+          placeholder="평가 실행을 고르세요"
+          search={{ placeholder: "평가 실행 찾기" }}
           error={!state.target}
         />
       </div>
       {!state.target && (
         <p role="alert" className="text-destructive text-xs">
-          Select an available experiment to apply this filter.
+          이 필터를 쓰려면 쓸 수 있는 평가 실행을 고르세요.
         </p>
       )}
       {state.isScore && (
         <>
           <SelectInput
-            aria-label="Score name"
+            aria-label="점수 이름"
             value={draft.key}
             options={state.scoreNames}
             onValueChange={handleScoreChange}
-            placeholder="Select score"
-            search={{ placeholder: "Search scores" }}
+            placeholder="점수를 고르세요"
+            search={{ placeholder: "점수 찾기" }}
             emptyMessage={state.emptyScoresMessage}
             error={state.invalidType}
           />
@@ -118,20 +118,20 @@ export function ExperimentFilterBlock({
       )}
       {state.isMetadata && (
         <Input
-          aria-label="Metadata key"
-          placeholder="Metadata key"
+          aria-label="덧붙인 정보의 키"
+          placeholder="덧붙인 정보의 키"
           {...form.register("key")}
         />
       )}
       <SelectInput
-        aria-label="Filter operator"
+        aria-label="필터 조건"
         value={draft.operator}
         options={filterOperators[draft.type].map((value) => ({
           value,
           label: value,
         }))}
         onValueChange={handleOperatorChange}
-        placeholder="Select operator"
+        placeholder="조건을 고르세요"
       />
       {!state.isPresence && (
         <ExperimentFilterValueEditor
@@ -142,17 +142,17 @@ export function ExperimentFilterBlock({
       )}
       {state.invalidType && (
         <p role="alert" className="text-destructive text-xs">
-          This score has a different type. Choose a compatible score.
+          이 점수는 종류가 다릅니다. 맞는 점수를 고르세요.
         </p>
       )}
       {state.isWaiting && (
         <p role="status" className="text-muted-foreground text-xs">
-          Waiting for score options before applying.
+          점수 목록을 기다린 뒤 적용합니다.
         </p>
       )}
       {isDirty && (
         <Button
-          text="Apply changes"
+          text="바뀐 내용 적용"
           type="submit"
           size="sm"
           disabled={!state.canApply}
@@ -191,11 +191,11 @@ function prepareBlockState(
   if (!target)
     availableTargets.push({
       value: draft.target,
-      label: `Unavailable experiment (${draft.target})`,
+      label: `쓸 수 없는 평가 실행 (${draft.target})`,
     });
-  let emptyScoresMessage = "Loading scores…";
-  if (options) emptyScoresMessage = "No scores of this type";
-  if (optionsError) emptyScoresMessage = "Score options unavailable";
+  let emptyScoresMessage = "점수를 불러오는 중…";
+  if (options) emptyScoresMessage = "이 종류의 점수가 없습니다";
+  if (optionsError) emptyScoresMessage = "점수 목록을 불러올 수 없습니다";
   return {
     title: kind?.label ?? draft.column,
     target,

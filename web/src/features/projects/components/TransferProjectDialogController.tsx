@@ -51,9 +51,8 @@ export function TransferProjectDialogController({
     onSuccess: async () => {
       showSuccessToast({
         operation: "project.transfer",
-        title: "Project transferred",
-        description:
-          "The project is successfully transferred to the new organization. Redirecting...",
+        title: "프로젝트를 옮겼습니다",
+        description: "새 조직으로 옮겼습니다. 화면을 옮기는 중…",
       });
       await new Promise((resolve) => setTimeout(resolve, 5000));
       session.update();
@@ -65,7 +64,7 @@ export function TransferProjectDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to transfer this project." };
+    : { reason: "이 프로젝트를 옮길 권한이 없습니다." };
 
   const onConfirm = (organizationId: string) => {
     capture("project_settings:project_delete");

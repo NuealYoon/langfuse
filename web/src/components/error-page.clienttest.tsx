@@ -76,6 +76,6 @@ describe("ErrorPageWithSentry", () => {
 
     expect(screen.getByText("Authentication Error")).toBeInTheDocument();
     expect(screen.getByText("Verification")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sign In" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "로그인" })).toBeInTheDocument();
   });
 });

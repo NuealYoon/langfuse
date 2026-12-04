@@ -16,7 +16,7 @@ export function EvaluatorPromptPreview(props: EvaluatorPromptPreviewProps) {
       content={
         <div className="w-[520px] max-w-[85vw] p-3">
           <p className="text-muted-foreground mb-2 text-xs">
-            Prompt preview with the first selected observation
+            고른 것 가운데 첫 Observation을 넣은 Prompt 미리 보기
           </p>
           <pre className="bg-muted/20 max-h-[320px] overflow-y-auto rounded-md border p-2 text-xs wrap-break-word whitespace-pre-wrap">
             {previewContent}

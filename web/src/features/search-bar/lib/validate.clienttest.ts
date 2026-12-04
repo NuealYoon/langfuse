@@ -15,7 +15,7 @@ function warnings(query: string): string[] {
 describe("semanticDiagnostics — has: polarity", () => {
   it("positive has: on a non-nullable field matches everything", () => {
     expect(warnings("has:level")).toContain(
-      '"level" always has a value — this filter matches everything',
+      '"level"에는 언제나 값이 있습니다 — 이 필터에 모두 맞습니다',
     );
   });
 
@@ -24,19 +24,19 @@ describe("semanticDiagnostics — has: polarity", () => {
   // form. The warning must flip with polarity.
   it("negated has: on a non-nullable field matches nothing (dash form)", () => {
     expect(warnings("-has:level")).toContain(
-      '"level" always has a value — this filter matches nothing',
+      '"level"에는 언제나 값이 있습니다 — 이 필터에 맞는 것이 없습니다',
     );
   });
 
   it("negated has: on a non-nullable field matches nothing (NOT keyword)", () => {
     expect(warnings("NOT has:level")).toContain(
-      '"level" always has a value — this filter matches nothing',
+      '"level"에는 언제나 값이 있습니다 — 이 필터에 맞는 것이 없습니다',
     );
   });
 
   it("double negation matches everything again", () => {
     expect(warnings("NOT NOT has:level")).toContain(
-      '"level" always has a value — this filter matches everything',
+      '"level"에는 언제나 값이 있습니다 — 이 필터에 모두 맞습니다',
     );
   });
 });
@@ -65,15 +65,15 @@ describe("validateQuery — merged-diagnostic dedup", () => {
   // two messages must be identical so dedup collapses them to ONE (two
   // different strings would both survive — the prior bug).
   it.each([
-    ["level:", 'Missing value after "level:"'],
-    ["tags:", 'Missing value after "tags:"'],
-    ["metadata.region:", 'Missing value after "metadata.region:"'],
-    ["has:", 'Missing value after "has:"'],
+    ["level:", '"level:" 뒤에 값이 빠졌습니다'],
+    ["tags:", '"tags:" 뒤에 값이 빠졌습니다'],
+    ["metadata.region:", '"metadata.region:" 뒤에 값이 빠졌습니다'],
+    ["has:", '"has:" 뒤에 값이 빠졌습니다'],
     // textSearch column with no value; operator-prefix forms carry the prefix
     // in the parser's wording — both previously doubled.
-    ["input:", 'Missing value after "input:"'],
-    ["level:=", 'Missing value after "level:="'],
-    ["latency:>", 'Missing value after "latency:>"'],
+    ["input:", '"input:" 뒤에 값이 빠졌습니다'],
+    ["level:=", '"level:=" 뒤에 값이 빠졌습니다'],
+    ["latency:>", '"latency:>" 뒤에 값이 빠졌습니다'],
   ])(
     "surfaces exactly one empty-value diagnostic for %s",
     (query, expected) => {
@@ -93,7 +93,7 @@ describe("validateQuery — compatibility scope diagnostics", () => {
         from: query.indexOf("in:unknown"),
         to: query.indexOf("in:unknown") + "in:unknown".length,
         severity: "error",
-        message: expect.stringContaining("Unsupported search scope"),
+        message: expect.stringContaining("쓸 수 없는 찾기 범위입니다"),
       },
     ]);
   });
@@ -106,7 +106,7 @@ describe("validateQuery — compatibility scope diagnostics", () => {
         from: query.indexOf("in:id"),
         to: query.length,
         severity: "error",
-        message: "Add search text after in:",
+        message: "in: 뒤에 찾을 말을 넣으세요",
       },
     ]);
   });
@@ -126,7 +126,7 @@ describe("validateQuery — compatibility scope diagnostics", () => {
         from: query.indexOf("in:content"),
         to: query.length,
         severity: "error",
-        message: "Only one in: scope selection is supported",
+        message: "in: 범위는 하나만 고르세요",
       },
     ]);
   });
@@ -140,7 +140,7 @@ describe("validateQuery — compatibility scope diagnostics", () => {
         to: query.length,
         severity: "error",
         message:
-          "Only one search phrase is supported — use either bare text or one scoped search",
+          "찾을 말은 하나만 넣으세요 — 그냥 글이나 범위를 정한 찾기 가운데 하나만 쓰세요",
       },
     ]);
   });
@@ -163,16 +163,16 @@ describe("validateQuery — incomplete bare field token (LFE-11017)", () => {
     "flags a lone bare field word %s as an incomplete filter",
     (query) => {
       expect(isValid(query)).toBe(false);
-      expect(errors(query).some((m) => m.startsWith("Incomplete filter"))).toBe(
-        true,
-      );
+      expect(
+        errors(query).some((m) => m.startsWith("필터를 덜 적었습니다")),
+      ).toBe(true);
     },
   );
 
   it("flags a bare field word appended after an existing filter (the repro)", () => {
     expect(isValid("name:foo type")).toBe(false);
     expect(
-      errors("name:foo type").some((m) => m.startsWith("Incomplete filter")),
+      errors("name:foo type").some((m) => m.startsWith("필터를 덜 적었습니다")),
     ).toBe(true);
   });
 
@@ -191,7 +191,7 @@ describe("validateQuery — incomplete bare field token (LFE-11017)", () => {
     expect(isValid("type name:foo error")).toBe(false);
     expect(
       errors("type name:foo error").some((m) =>
-        m.startsWith("Incomplete filter"),
+        m.startsWith("필터를 덜 적었습니다"),
       ),
     ).toBe(true);
   });
@@ -220,8 +220,8 @@ describe("validateQuery — incomplete bare field token (LFE-11017)", () => {
   it("still flags the colon-but-no-value form (unchanged existing error)", () => {
     // `type:` keeps its own "Missing value" error — NOT the incomplete-filter one.
     const msgs = errors("type:");
-    expect(msgs).toContain('Missing value after "type:"');
-    expect(msgs.some((m) => m.startsWith("Incomplete filter"))).toBe(false);
+    expect(msgs).toContain('"type:" 뒤에 값이 빠졌습니다');
+    expect(msgs.some((m) => m.startsWith("필터를 덜 적었습니다"))).toBe(false);
   });
 
   it("accepts a complete expression", () => {

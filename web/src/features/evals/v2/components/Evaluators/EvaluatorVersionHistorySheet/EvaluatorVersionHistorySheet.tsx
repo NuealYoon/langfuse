@@ -80,9 +80,9 @@ export function EvaluatorVersionHistorySheet({
     >
       <SheetContent className="flex flex-col gap-5 overflow-y-auto sm:max-w-2xl">
         <SheetHeader>
-          <SheetTitle>Evaluator versions</SheetTitle>
+          <SheetTitle>평가자 버전</SheetTitle>
           <SheetDescription>
-            Review or restore saved definition versions for {evaluatorName}.
+            {evaluatorName}의 저장된 버전을 보거나 되돌립니다.
           </SheetDescription>
         </SheetHeader>
         <EvaluatorVersionHistoryList
@@ -105,7 +105,7 @@ export function EvaluatorVersionHistorySheet({
             {isLoadingMore ? (
               <>
                 <Spinner size="sm" variant="muted" />
-                <span className="sr-only">Loading more versions</span>
+                <span className="sr-only">버전을 더 불러오는 중</span>
               </>
             ) : null}
           </div>
@@ -116,9 +116,9 @@ export function EvaluatorVersionHistorySheet({
         onOpenChange={(open) => {
           if (!open) setVersionToRestore(null);
         }}
-        title={`Restore version ${versionToRestore?.version}?`}
-        description={`This will replace the current evaluator definition with version ${versionToRestore?.version}. It won't be saved until you click "Save changes".`}
-        confirmLabel="Restore version"
+        title={`버전 ${versionToRestore?.version}(으)로 되돌릴까요?`}
+        description={`지금 평가자 내용을 버전 ${versionToRestore?.version}의 내용으로 바꿉니다. 「바뀐 내용 저장」을 눌러야 저장됩니다.`}
+        confirmLabel="이 버전으로 되돌리기"
         confirmVariant="default"
         onConfirm={() => {
           if (!versionToRestore) return;

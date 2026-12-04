@@ -61,8 +61,8 @@ export function DeleteProjectDialogController({
         if (isGatewayIngestionProject && !canManageGateway) {
           return (
             <Dialog
-              title="Project cannot be deleted"
-              text="This project receives the organization's AI Gateway traces. Only members who can manage the AI Gateway can delete it."
+              title="프로젝트를 지울 수 없습니다"
+              text="조직의 AI Gateway Trace를 받는 프로젝트입니다. AI Gateway를 관리할 수 있는 구성원만 지울 수 있습니다."
             />
           );
         }

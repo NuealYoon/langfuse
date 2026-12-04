@@ -62,10 +62,10 @@ describe("groupConsecutiveTools", () => {
     expect(
       groupConsecutiveTools(rows, {
         ...options,
-        summaryBudget: 22,
+        summaryBudget: 19,
         measureSummary,
       })[0],
-    ).toMatchObject({ summary: "iiii · +1 more", title: "iiii · WWWW" });
+    ).toMatchObject({ summary: "iiii · 외 1개", title: "iiii · WWWW" });
     expect(
       groupConsecutiveTools(rows, {
         ...options,
@@ -76,10 +76,10 @@ describe("groupConsecutiveTools", () => {
     expect(
       groupConsecutiveTools(rows, {
         ...options,
-        summaryBudget: 19,
+        summaryBudget: 16,
         measureSummary,
       })[0],
-    ).toMatchObject({ summary: "ii… · +1 more" });
+    ).toMatchObject({ summary: "ii… · 외 1개" });
   });
 
   it("reserves measured repetition counts, ellipsis, and omitted calls at the boundary", () => {
@@ -96,17 +96,17 @@ describe("groupConsecutiveTools", () => {
     expect(
       groupConsecutiveTools(rows, {
         ...options,
-        summaryBudget: 22,
+        summaryBudget: 19,
         measureSummary,
       })[0],
-    ).toMatchObject({ summary: "2x W… · +1 more", title: "2x WWWW · read" });
+    ).toMatchObject({ summary: "2x W… · 외 1개", title: "2x WWWW · read" });
     expect(
       groupConsecutiveTools(rows, {
         ...options,
-        summaryBudget: 21,
+        summaryBudget: 18,
         measureSummary,
       })[0],
-    ).toMatchObject({ summary: "2x … · +1 more" });
+    ).toMatchObject({ summary: "2x … · 외 1개" });
   });
 
   it("counts all tool calls in mixed groups", () => {
@@ -134,12 +134,12 @@ describe("groupConsecutiveTools", () => {
     const group = groupConsecutiveTools(rows, options)[0]!;
     expect(group.type).toBe("tools");
     if (group.type !== "tools") return;
-    expect(group.summary).toBe("very_long_tool_name_0 · +6 more");
+    expect(group.summary).toBe("very_long_tool_name_0 · 외 6개");
     expect(group.summary.length).toBeLessThanOrEqual(36);
     expect(group.title).toBe(rows.map((row) => row.name).join(" · "));
     expect(
-      groupConsecutiveTools(rows, { ...options, summaryBudget: 16 })[0],
-    ).toMatchObject({ summary: "very_… · +6 more" });
+      groupConsecutiveTools(rows, { ...options, summaryBudget: 13 })[0],
+    ).toMatchObject({ summary: "very_… · 외 6개" });
   });
 
   it("ranks by frequency with stable ties and counts omitted calls", () => {
@@ -157,10 +157,10 @@ describe("groupConsecutiveTools", () => {
     ].map((name) => ({ role: "tool", name, boundary: 0 }));
     const group = groupConsecutiveTools(rows, {
       ...options,
-      summaryBudget: 27,
+      summaryBudget: 24,
     })[0]!;
     expect(group).toMatchObject({
-      summary: "4x search · +6 more",
+      summary: "4x search · 외 6개",
       title: "4x search · 3x read · 2x last · other",
     });
   });
@@ -176,7 +176,7 @@ describe("groupConsecutiveTools", () => {
         ...options,
         getToolName: (row) => row.name,
       })[0],
-    ).toMatchObject({ summary: "3x Tool", title: "3x Tool" });
+    ).toMatchObject({ summary: "3x 도구", title: "3x 도구" });
   });
 
   it("does not group across messages or original run boundaries", () => {

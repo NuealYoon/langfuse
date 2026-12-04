@@ -64,20 +64,20 @@ export const ExportFieldGroupsField = ({
       name="exportFieldGroups"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Export Field Groups</FormLabel>
+          <FormLabel>내보낼 항목 묶음</FormLabel>
           <FormDescription>
-            Choose which field groups to include in the exports. Deselect large
-            groups (e.g. Input / Output) to reduce export size, or
-            privacy-sensitive groups (e.g. Metadata) to avoid storing user data.
+            내보낼 항목 묶음을 고르세요. 큰 묶음(예: 입력 · 출력)을 빼면 크기가
+            줄고, 개인 정보가 들어갈 수 있는 묶음(예: 덧붙인 정보)을 빼면 사용자
+            데이터를 저장하지 않습니다.
             {includesLegacyExport
               ? isLegacyOnlyExport
-                ? " Field groups that only exist on the enriched observations (e.g. Trace Context) are not available for this export source."
-                : " Fields that only exist on the enriched observations (e.g. Trace Context) are omitted from the legacy observations export."
+                ? " 보강된 Observation에만 있는 묶음(예: Trace Context)은 지금 고른 데이터에서 쓸 수 없습니다."
+                : " 보강된 Observation에만 있는 항목(예: Trace Context)은 옛 방식의 Observation을 내보낼 때 빠집니다."
               : ""}
           </FormDescription>
           {includesLegacyExport && (
             <>
-              <div className="text-sm font-bold">Traces</div>
+              <div className="text-sm font-bold">Trace</div>
               <div className="mt-2 space-y-2">
                 {TRACE_EXPORT_FIELD_GROUP_OPTIONS.map((option) =>
                   option.value === "trace_core" ? (
@@ -102,14 +102,14 @@ export const ExportFieldGroupsField = ({
               </div>
               <Alert variant="warning" size="sm" icon={AlertTriangle}>
                 <Alert.Description>
-                  Trace field groups can only be set here. The public API
-                  doesn&apos;t show them, and updating field groups through the
-                  API keeps this selection.
+                  Trace의 항목 묶음은 여기서만 정할 수 있습니다. 공개 API에는
+                  나오지 않고, API로 항목 묶음을 고쳐도 여기서 고른 것은
+                  그대로입니다.
                 </Alert.Description>
               </Alert>
             </>
           )}
-          <div className="text-sm font-bold">Observations</div>
+          <div className="text-sm font-bold">Observation</div>
           <div className="mt-2 space-y-2">
             {EXPORT_FIELD_GROUP_OPTIONS.filter(
               // Hide no-op groups (no legacy columns) for legacy-only
@@ -137,7 +137,7 @@ export const ExportFieldGroupsField = ({
               ),
             )}
           </div>
-          <div className="text-sm font-bold">Scores</div>
+          <div className="text-sm font-bold">점수</div>
           <div className="mt-2 space-y-2">
             <FieldGroupCheckbox
               id="field-group-score-core"

@@ -87,8 +87,8 @@ export function getCustomerDataWarning(
 export function customerDataWarningText(warning: CustomerDataWarning): string {
   const target =
     warning.scope === "project"
-      ? `customer project (${warning.organizationName} / ${warning.projectName})`
-      : `customer organization (${warning.organizationName})`;
+      ? `고객 프로젝트(${warning.organizationName} / ${warning.projectName})를`
+      : `고객 조직(${warning.organizationName})을`;
 
-  return `You are viewing a ${target}. Treat all data as confidential.`;
+  return `${target} 보고 있습니다. 모든 데이터를 비밀로 다루세요.`;
 }

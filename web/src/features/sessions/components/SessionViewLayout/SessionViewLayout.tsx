@@ -38,7 +38,7 @@ export function SessionViewLayout({
         <div className="flex shrink-0 items-center gap-1 border-b px-2 py-2.5">
           <DialogController
             renderDialog={({ closeDialog }) => (
-              <Dialog title="Search session" closeOnInteractionOutside>
+              <Dialog title="Session에서 찾기" closeOnInteractionOutside>
                 <div className="min-h-0 flex-1 sm:h-[60dvh] sm:flex-none">
                   {renderSidebar(closeDialog)}
                 </div>
@@ -51,7 +51,7 @@ export function SessionViewLayout({
                   disabled={isLoading}
                   onClick={() => openDialog()}
                   icon={Search}
-                  text={search || "Search session"}
+                  text={search || "Session에서 찾기"}
                   size="default"
                   variant="outline"
                 />
@@ -78,7 +78,7 @@ export function SessionViewLayout({
           </ResizablePanel>
         )}
         {showSidebar && (
-          <ResizableHandle withHandle aria-label="Resize session sidebar" />
+          <ResizableHandle withHandle aria-label="Session 옆 칸 크기 바꾸기" />
         )}
         <ResizablePanel id="timeline" minSize={showSidebar ? "300px" : "0%"}>
           {children}

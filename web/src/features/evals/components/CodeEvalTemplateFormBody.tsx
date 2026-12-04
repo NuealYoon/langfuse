@@ -93,7 +93,7 @@ const ctxMatcher = new MatchDecorator({
       Decoration.mark({
         class: "cursor-help underline decoration-dotted underline-offset-2",
         attributes: {
-          "aria-label": "Hover to preview the evaluation context",
+          "aria-label": "마우스를 올려 평가에 쓰는 정보 미리 보기",
         },
       }),
     );
@@ -165,7 +165,7 @@ function createCodeEvalHoverExtension({
 
         const label = document.createElement("div");
         label.className = "mt-2 mb-1 font-sans font-bold";
-        label.textContent = "Selected sample data:";
+        label.textContent = "고른 표본 데이터:";
         dom.append(label);
 
         const sampleContainer = document.createElement("div");
@@ -244,10 +244,10 @@ export function CodeEvalTemplateFormBody({
     editable && validationResult !== null && !validationResult.hasErrors;
   const formatDisabledReason = (() => {
     if (validationResult === null) {
-      return "Wait for code validation to finish before formatting.";
+      return "코드 검사가 끝난 뒤에 정리할 수 있습니다.";
     }
     if (validationResult.hasErrors) {
-      return "Fix the code validation errors before formatting.";
+      return "코드 검사에서 나온 오류를 먼저 고치세요.";
     }
     return null;
   })();
@@ -317,10 +317,10 @@ export function CodeEvalTemplateFormBody({
       handleSourceCodeChange(formatted.trimEnd());
     } catch (error) {
       showErrorToast(
-        "Formatting failed",
+        "코드를 정리하지 못했습니다",
         error instanceof Error
           ? error.message
-          : "The formatter could not process this code.",
+          : "이 코드는 정리할 수 없습니다.",
         {
           operation: "evaluator_code.format",
           errorOrigin: "frontend",
@@ -421,7 +421,7 @@ export function CodeEvalTemplateFormBody({
           __rawClassName="mr-1.5 animate-spin"
         />
       )}
-      Format
+      코드 정리
       <span className="ml-2 hidden md:inline-flex">
         <KeyboardShortcut size="sm" keys={["Shift", "Alt", "F"]} />
       </span>
@@ -461,15 +461,15 @@ export function CodeEvalTemplateFormBody({
         className="ph-no-capture overflow-hidden rounded-md border text-xs"
       />
       <p className="text-muted-foreground text-xs">
-        Hover over <code className="font-mono">ctx</code> to preview its type
-        and selected sample data.{" "}
+        <code className="font-mono">ctx</code>에 마우스를 올리면 종류와 고른
+        표본 데이터를 볼 수 있습니다.{" "}
         <a
           href={FUNCTION_CONTRACT_DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="underline"
         >
-          See full type definitions.
+          전체 종류 정의 보기
         </a>
       </p>
     </div>

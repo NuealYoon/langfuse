@@ -39,13 +39,13 @@ export function ControlledFeaturePreviewModal({
         });
         showSuccessToast({
           operation: "user_feature_preview.update",
-          title: "Feature preview updated",
-          description: `${featurePreviewLabels[variables.flag]} preview has been ${variables.enabled ? "enabled" : "disabled"}.`,
+          title: "미리 써 보기를 고쳤습니다",
+          description: `「${featurePreviewLabels[variables.flag]}」을(를) ${variables.enabled ? "켰습니다" : "껐습니다"}.`,
         });
       },
       onError: (error) => {
         showErrorToast(
-          "Failed to update feature preview",
+          "미리 써 보기를 고치지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "user_feature_preview.update"),
         );
@@ -75,7 +75,7 @@ export function ControlledFeaturePreviewModal({
                 true,
             disabled: !isV4,
             warningReason: !isV4
-              ? `Unified Trace and Session View requires ${V4_PREVIEW_LABEL}.`
+              ? `Trace · Session 통합 화면을 쓰려면 ${V4_PREVIEW_LABEL}이(가) 켜져 있어야 합니다.`
               : undefined,
             onToggle: onToggle("unifiedTraceSessionView"),
             isToggling: setFeaturePreviewEnabled.isPending,
@@ -88,7 +88,7 @@ export function ControlledFeaturePreviewModal({
             enabled: isTopicsEnabled,
             disabled: internalViewEnabled,
             warningReason: internalViewEnabled
-              ? "Topics is enabled by Internal view. Switching to External view hides it unless it has been enabled for you separately."
+              ? "내부 보기라서 Topics가 켜져 있습니다. 따로 켜 두지 않았다면 외부 보기로 바꿀 때 숨겨집니다."
               : undefined,
             onToggle: onToggle("langfuseTopics"),
             isToggling: setFeaturePreviewEnabled.isPending,
@@ -101,9 +101,9 @@ export function ControlledFeaturePreviewModal({
         !isV4 ||
         authSession.data?.environment.enableExperimentalFeatures === true,
       warningReason: !isV4
-        ? `Redesigned Session View is only available on the events-backed session view. Turn on ${V4_PREVIEW_LABEL} to enable it.`
+        ? `새 Session 화면은 이벤트 기반 Session 화면에서만 쓸 수 있습니다. 쓰려면 ${V4_PREVIEW_LABEL}을(를) 켜세요.`
         : authSession.data?.environment.enableExperimentalFeatures === true
-          ? "This preview is enabled by LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES, so a per-user opt-out does not disable it."
+          ? "LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES로 켜져 있어서 사용자가 따로 꺼도 꺼지지 않습니다."
           : undefined,
       onToggle: onToggle("sessionViewV2"),
       isToggling: setFeaturePreviewEnabled.isPending,
@@ -117,11 +117,11 @@ export function ControlledFeaturePreviewModal({
         !isModernSessionEnabled ||
         authSession.data?.environment.enableExperimentalFeatures === true,
       warningReason: !isV4
-        ? `Redesigned Session View is only available on the events-backed session view. Turn on ${V4_PREVIEW_LABEL} to enable it.`
+        ? `새 Session 화면은 이벤트 기반 Session 화면에서만 쓸 수 있습니다. 쓰려면 ${V4_PREVIEW_LABEL}을(를) 켜세요.`
         : !isModernSessionEnabled
-          ? "Enable Redesigned Session View before enabling the Session Timeline."
+          ? "Session 시간 순서를 켜기 전에 새 Session 화면을 먼저 켜세요."
           : authSession.data?.environment.enableExperimentalFeatures === true
-            ? "This preview is enabled by LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES, so a per-user opt-out does not disable it."
+            ? "LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES로 켜져 있어서 사용자가 따로 꺼도 꺼지지 않습니다."
             : undefined,
       onToggle: onToggle("sessionViewV2Timeline"),
       isToggling: setFeaturePreviewEnabled.isPending,

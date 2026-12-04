@@ -23,9 +23,9 @@ export function DefaultModelChangeConfirmationDialog({
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Set project default model"
-      description="Evaluators that follow the project default will use the new model on their next run. Evaluators with their own model are untouched. New evaluators start on the default."
-      confirmLabel={currentModel ? "Update default" : "Set default"}
+      title="프로젝트 기본 모델 정하기"
+      description="프로젝트 기본값을 따르는 평가자는 다음 실행부터 새 모델을 씁니다. 모델을 따로 정한 평가자는 그대로입니다. 새 평가자는 기본값으로 시작합니다."
+      confirmLabel={currentModel ? "기본값 바꾸기" : "기본값 정하기"}
       confirmVariant="default"
       loading={loading}
       onConfirm={onConfirm}

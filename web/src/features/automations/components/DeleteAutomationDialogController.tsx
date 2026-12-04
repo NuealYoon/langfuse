@@ -33,8 +33,8 @@ export const DeleteAutomationDialogController = ({
       onSuccess: () => {
         showSuccessToast({
           operation: "automation.delete",
-          title: "Automation deleted",
-          description: "The automation has been deleted successfully.",
+          title: "자동 실행을 지웠습니다",
+          description: "자동 실행이 완전히 지워졌습니다.",
         });
 
         onSuccess?.();
@@ -46,7 +46,7 @@ export const DeleteAutomationDialogController = ({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to delete this automation." };
+    : { reason: "이 자동 실행을 지울 권한이 없습니다." };
 
   const handleDelete = async (closeDialog: () => void) => {
     try {

@@ -18,22 +18,17 @@ export function SessionFiltersBanner({
     >
       <span className="min-w-56 flex-1">{message}</span>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          text="Edit filters"
-          onClick={onEdit}
-        />
+        <Button variant="ghost" size="sm" text="필터 고치기" onClick={onEdit} />
         {onClear && (
           <Button
             variant="ghost"
             size="sm"
-            text="Clear filters"
+            text="필터 모두 지우기"
             onClick={onClear}
           />
         )}
         {onSave && (
-          <Button variant="ghost" size="sm" text="Save view" onClick={onSave} />
+          <Button variant="ghost" size="sm" text="보기 저장" onClick={onSave} />
         )}
       </div>
     </div>

@@ -44,7 +44,7 @@ export function SessionToolTooltip({
         <div className="flex flex-col gap-2">
           {variant === "sidebar" && content.type === "group" && (
             <>
-              <h4 className="text-sm font-bold">Tool calls</h4>
+              <h4 className="text-sm font-bold">도구 호출</h4>
               <div className="whitespace-pre-line">{content.title}</div>
             </>
           )}
@@ -60,11 +60,11 @@ export function SessionToolTooltip({
             const presentation = (
               {
                 error: {
-                  label: "Errors",
+                  label: "오류",
                   level: "ERROR",
                 },
                 warning: {
-                  label: "Warnings",
+                  label: "경고",
                   level: "WARNING",
                 },
               } satisfies Record<

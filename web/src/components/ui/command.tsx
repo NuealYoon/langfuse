@@ -56,7 +56,7 @@ const CommandDialog = ({
         showCloseButton={false}
       >
         <DialogHeader className="sr-only p-0">
-          <DialogTitle>Search</DialogTitle>
+          <DialogTitle>찾기</DialogTitle>
         </DialogHeader>
         <DialogBody className="p-0">
           <Command

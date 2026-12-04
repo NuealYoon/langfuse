@@ -23,7 +23,7 @@ describe("chartConfigToWidgetInput", () => {
     expect(w.metrics).toEqual([{ measure: "count", agg: "count" }]);
     expect(w.chartType).toBe("LINE_TIME_SERIES");
     expect(w.chartConfig).toEqual({ type: "LINE_TIME_SERIES" });
-    expect(w.name).toBe("Count of events by model over time");
+    expect(w.name).toBe("시간별 모델별 개수");
   });
 
   it("maps a ranked cost-by-model chart with a row limit", () => {
@@ -35,7 +35,7 @@ describe("chartConfigToWidgetInput", () => {
     });
     expect(w.metrics).toEqual([{ measure: "totalCost", agg: "sum" }]);
     expect(w.chartConfig).toEqual({ type: "HORIZONTAL_BAR", row_limit: 20 });
-    expect(w.name).toBe("Sum cost by model");
+    expect(w.name).toBe("모델별 비용 합");
   });
 
   it("drops the breakdown for a big number", () => {

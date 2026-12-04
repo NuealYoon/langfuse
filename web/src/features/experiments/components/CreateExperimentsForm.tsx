@@ -165,7 +165,8 @@ export const CreateExperimentsForm = ({
         <DialogHeader>
           <DialogTitle>평가 한 번 돌리기</DialogTitle>
           <DialogDescription>
-            평가 한 번은 데이터셋으로 앱이나 프롬프트를 고친 판들을 시험해 보는 것입니다. 평가 한 번에 대해 더 알아보려면{" "}
+            평가 한 번은 데이터셋으로 앱이나 프롬프트를 고친 판들을 시험해 보는
+            것입니다. 평가 한 번에 대해 더 알아보려면{" "}
             <Link
               href="https://langfuse.com/docs/evaluation/dataset-runs/datasets"
               target="_blank"
@@ -203,7 +204,9 @@ export const CreateExperimentsForm = ({
                     setShowRemoteExperimentUpsertForm(false);
                     setShowRemoteExperimentTriggerModal(false);
                   }}
-                >설정하기</Button>
+                >
+                  설정하기
+                </Button>
                 <Button
                   variant="outline"
                   className="w-full"
@@ -212,7 +215,9 @@ export const CreateExperimentsForm = ({
                     capture("dataset_run:view_prompt_experiment_docs")
                   }
                 >
-                  <Link href="https://langfuse.com/docs/evaluation/dataset-runs/native-run">문서 보기</Link>
+                  <Link href="https://langfuse.com/docs/evaluation/dataset-runs/native-run">
+                    문서 보기
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -224,7 +229,9 @@ export const CreateExperimentsForm = ({
                   웹훅으로 하기
                 </CardTitle>
                 <CardDescription>
-                  웹훅을 설정해 두면 Langfuse에서 바깥 서비스의 평가를 시작할 수 있습니다. 서비스는 고른 데이터셋과 실행 설정을 받아 평가를 돌리고, 결과를 Langfuse로 돌려보냅니다.
+                  웹훅을 설정해 두면 Langfuse에서 바깥 서비스의 평가를 시작할 수
+                  있습니다. 서비스는 고른 데이터셋과 실행 설정을 받아 평가를
+                  돌리고, 결과를 Langfuse로 돌려보냅니다.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -252,10 +259,10 @@ export const CreateExperimentsForm = ({
                           className="w-full justify-between gap-2 px-2 font-normal"
                         >
                           {remoteExperimentDatasets.isPending
-                            ? "Loading datasets"
+                            ? "데이터셋을 불러오는 중"
                             : (selectedRemoteExperimentDataset?.name ??
                               remoteExperimentDataset?.name ??
-                              "Select a dataset")}
+                              "데이터셋을 고르세요")}
                           <DropdownIndicator />
                         </Button>
                       </PopoverTrigger>
@@ -265,13 +272,13 @@ export const CreateExperimentsForm = ({
                       >
                         <InputCommand>
                           <InputCommandInput
-                            placeholder="Search datasets..."
+                            placeholder="데이터셋 찾기..."
                             className="h-9"
                             variant="bottom"
                           />
                           <InputCommandList>
                             <InputCommandEmpty>
-                              No dataset found.
+                              데이터셋이 없습니다.
                             </InputCommandEmpty>
                             <InputCommandGroup>
                               {remoteExperimentDatasets.data?.map((dataset) => (
@@ -318,10 +325,10 @@ export const CreateExperimentsForm = ({
                       }
                       title={
                         !hasDatasetAccess
-                          ? "You do not have permission to run remote experiments"
+                          ? "원격 평가를 실행할 권한이 없습니다"
                           : isRemoteExperimentEnabled
                             ? undefined
-                            : "please edit and enable webhook"
+                            : "Webhook을 고쳐서 켜세요"
                       }
                       onClick={() => {
                         if (
@@ -332,11 +339,13 @@ export const CreateExperimentsForm = ({
                           return;
                         setShowRemoteExperimentTriggerModal(true);
                       }}
-                    >돌리기</Button>
+                    >
+                      돌리기
+                    </Button>
                     <Button
-                      aria-label="Edit remote trigger settings"
+                      aria-label="원격 시작 설정 고치기"
                       className="rounded-l-none rounded-r-md border-l-2 px-2"
-                      title="Edit remote trigger settings"
+                      title="원격 시작 설정 고치기"
                       onClick={() => setShowRemoteExperimentUpsertForm(true)}
                     >
                       <Cog size="base" />
@@ -365,7 +374,9 @@ export const CreateExperimentsForm = ({
                   <Link
                     href="https://langfuse.com/docs/evaluation/dataset-runs/remote-run"
                     target="_blank"
-                  >문서 보기</Link>
+                  >
+                    문서 보기
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>

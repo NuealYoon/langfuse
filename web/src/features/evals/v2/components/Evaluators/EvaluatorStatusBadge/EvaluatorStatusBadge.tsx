@@ -67,24 +67,24 @@ export function EvaluatorStatusBadge({
         blockMessage ??
         (blockReason
           ? getEvaluatorBlockMetadata(blockReason).message
-          : "This evaluator is blocked.")
+          : "이 평가자는 막혀 있습니다.")
       );
     }
     if (ruleCount === 0) {
-      return "No rule is attached to this evaluator.";
+      return "이 평가자에 붙은 규칙이 없습니다.";
     }
     if (status === "Unknown") {
-      return "Execution status is unavailable.";
+      return "실행 상태를 알 수 없습니다.";
     }
     if (status === "Inactive") {
-      return "No execution traces in the last 7 days.";
+      return "최근 7일 동안 실행 Trace가 없습니다.";
     }
     if (status === "Healthy") {
       return summary?.total === 1
-        ? "The only run in the last 7 days passed."
-        : `The ${summary?.total} most recent runs in the last 7 days passed.`;
+        ? "최근 7일 동안 한 번 실행했고 성공했습니다."
+        : `최근 7일 동안 마지막 ${summary?.total}번의 실행이 모두 성공했습니다.`;
     }
-    return `${summary?.failed} of the ${summary?.total} most recent execution traces in the last 7 days failed.`;
+    return `최근 7일 동안 마지막 실행 Trace ${summary?.total}개 중 ${summary?.failed}개가 실패했습니다.`;
   }, [status, blockMessage, blockReason, ruleCount, summary]);
 
   const badge = (
@@ -106,7 +106,7 @@ export function EvaluatorStatusBadge({
               onClick={(event) => event.stopPropagation()}
               className="text-primary mt-2 inline-block underline"
             >
-              View executions
+              실행 기록 보기
             </Link>
           )}
         </div>
@@ -119,7 +119,7 @@ export function EvaluatorStatusBadge({
               onClick: (event) => event.stopPropagation(),
             })}
             href={executionsHref}
-            aria-label={`View executions: ${status}`}
+            aria-label={`실행 기록 보기: ${labels[status]}`}
             className="focus-visible:ring-ring inline-flex rounded-sm focus-visible:ring-2 focus-visible:outline-none"
           >
             {badge}

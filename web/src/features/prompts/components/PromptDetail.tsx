@@ -246,10 +246,10 @@ export const PromptDetail = ({
     utils.datasets.runsByDatasetId.invalidate();
     showSuccessToast({
       operation: "experiment.trigger",
-      title: "Experiment triggered successfully",
-      description: "Waiting for experiment to complete...",
+      title: "평가 실행을 시작했습니다",
+      description: "평가 실행이 끝나기를 기다리는 중...",
       link: {
-        text: "View experiment",
+        text: "평가 실행 보기",
         href: `/project/${projectId}/datasets/${data.datasetId}/compare?runs=${data.runId}`,
       },
     });
@@ -293,7 +293,7 @@ export const PromptDetail = ({
   }, [prompt?.id]);
 
   if (!promptHistory.data || !prompt) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중...</div>;
   }
 
   const extractedVariables = prompt
@@ -330,7 +330,7 @@ export const PromptDetail = ({
         <CommandInput
           showBorder={false}
           variant="toolbar"
-          placeholder="Search"
+          placeholder="찾기"
           className="border-none py-0 focus:ring-0"
         />
 
@@ -355,7 +355,7 @@ export const PromptDetail = ({
               __rawClassName={cn(mobile ? "mr-2" : "lg:mr-2")}
             />
             <span className={cn(mobile ? "inline" : "hidden lg:inline")}>
-              New version
+              새 버전
             </span>
           </Link>
         </Button>
@@ -419,11 +419,11 @@ export const PromptDetail = ({
       headerProps={{
         title: prompt.name,
         titleTooltip:
-          "Prompt names cannot be changed. Instead, duplicate this prompt to a different name.",
+          "Prompt 이름은 바꿀 수 없습니다. 대신 이 Prompt를 다른 이름으로 복제하세요.",
         itemType: "PROMPT",
         help: {
           description:
-            "You can use this prompt within your application through the Langfuse SDKs and integrations. Refer to the documentation for more information.",
+            "이 Prompt는 Langfuse SDK와 연동 기능으로 내 앱에서 쓸 수 있습니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/prompts",
         },
         breadcrumb: [
@@ -487,7 +487,7 @@ export const PromptDetail = ({
                     className="mb-3 w-full min-w-0 justify-start gap-2 px-3"
                   >
                     <History size="base" color="default" />
-                    <span className="shrink-0">Version #{prompt.version}</span>
+                    <span className="shrink-0">버전 #{prompt.version}</span>
                     <span
                       className="text-muted-foreground min-w-0 flex-1 truncate text-left font-normal"
                       title={prompt.commitMessage ?? prompt.name}
@@ -499,9 +499,9 @@ export const PromptDetail = ({
                 </DrawerTrigger>
                 <DrawerContent className="max-h-[85dvh]">
                   <DrawerHeader className="shrink-0 border-b text-left">
-                    <DrawerTitle>Prompt versions</DrawerTitle>
+                    <DrawerTitle>Prompt 버전</DrawerTitle>
                     <DrawerDescription>
-                      Select a version of {prompt.name}.
+                      {prompt.name}의 버전을 고르세요.
                     </DrawerDescription>
                   </DrawerHeader>
                   <div className="min-h-0 flex-1 overflow-hidden p-4 pt-2">
@@ -559,7 +559,7 @@ export const PromptDetail = ({
                         )}
                       >
                         <Terminal size="base" color="default" />
-                        <span className="hidden md:inline">Playground</span>
+                        <span className="hidden md:inline">시험해 보기</span>
                         <DropdownIndicator size="sm" nudge />
                       </Button>
                     </Trigger>
@@ -579,7 +579,7 @@ export const PromptDetail = ({
                       >
                         <FlaskConical size="base" color="default" />
                         <span className="hidden md:ml-2 md:inline">
-                          Run experiment
+                          평가 실행하기
                         </span>
                       </Button>
                     </DialogTrigger>
@@ -630,7 +630,7 @@ export const PromptDetail = ({
                       ) : (
                         <>
                           <MessageSquare size="base" color="default" />
-                          <span>Add comment</span>
+                          <span>의견 추가</span>
                           {getNumberFromMap(commentCounts, prompt.id) ? (
                             <ActionButtonCountBadge
                               count={
@@ -647,7 +647,7 @@ export const PromptDetail = ({
                   <DropdownMenuTrigger asChild>
                     <IconButton
                       icon={MoreVertical}
-                      label="More actions"
+                      label="다른 작업"
                       size="sm"
                     />
                   </DropdownMenuTrigger>
@@ -675,12 +675,12 @@ export const PromptDetail = ({
             <div className="max-w-full min-w-0 shrink-0 overflow-x-auto">
               <Tabs.List variant="underline">
                 <Tabs.Trigger value="prompt" label="Prompt" />
-                <Tabs.Trigger value="config" label="Config" />
+                <Tabs.Trigger value="config" label="설정" />
                 <Tabs.Trigger
                   value="linked-generations"
-                  label="Linked Generations"
+                  label="이어진 generation"
                 />
-                <Tabs.Trigger value="use-prompt" label="Use Prompt" />
+                <Tabs.Trigger value="use-prompt" label="Prompt 쓰는 법" />
               </Tabs.List>
             </div>
             <Tabs.Content value="linked-generations" layout="fill">
@@ -716,9 +716,12 @@ export const PromptDetail = ({
                       <Tabs.List variant="inset" gap="sm" size="md">
                         <Tabs.Trigger
                           value="resolved"
-                          label="Resolved prompt"
+                          label="참조를 채운 Prompt"
                         />
-                        <Tabs.Trigger value="tagged" label="Tagged prompt" />
+                        <Tabs.Trigger
+                          value="tagged"
+                          label="참조 태그가 있는 Prompt"
+                        />
                       </Tabs.List>
                     </Tabs>
                   </div>
@@ -753,11 +756,11 @@ export const PromptDetail = ({
                     resolutionMode === "resolved" &&
                     promptGraph.data?.resolvedPrompt ? (
                       <CodeSection
-                        title="Text Prompt (resolved)"
+                        title="글 Prompt (참조 채움)"
                         content={String(promptGraph.data.resolvedPrompt)}
                       />
                     ) : (
-                      <CodeSection title="Text Prompt" content={prompt.prompt}>
+                      <CodeSection title="글 Prompt" content={prompt.prompt}>
                         {renderRichPromptContent(prompt.prompt)}
                       </CodeSection>
                     )
@@ -772,11 +775,7 @@ export const PromptDetail = ({
             </Tabs.Content>
             <Tabs.Content value="config" layout="fill">
               <div className="flex max-h-full min-h-0 w-full flex-col overflow-y-auto px-4 pt-3 pb-4">
-                <JSONView
-                  json={prompt.config}
-                  title="Config"
-                  className="pb-2"
-                />
+                <JSONView json={prompt.config} title="설정" className="pb-2" />
               </div>
             </Tabs.Content>
             <Tabs.Content value="use-prompt" layout="fill">
@@ -786,17 +785,15 @@ export const PromptDetail = ({
                 )}
                 {jsCode && <CodeSection title="JS/TS" content={jsCode} />}
                 <p className="text-muted-foreground text-xs">
-                  See{" "}
+                  Langchain 같은 프레임워크에서 Prompt를 쓰는 법:{" "}
                   <a
                     href="https://langfuse.com/docs/prompts"
                     className="underline"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    documentation
-                  </a>{" "}
-                  for more details on how to use prompts in frameworks such as
-                  Langchain.
+                    문서 보기
+                  </a>
                 </p>
               </div>
             </Tabs.Content>

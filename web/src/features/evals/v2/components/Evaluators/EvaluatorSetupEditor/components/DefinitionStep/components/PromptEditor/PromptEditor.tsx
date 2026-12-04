@@ -190,7 +190,7 @@ export function PromptEditorContent({
           ))}
         </SortableContext>
         <TextActionButton
-          text="Add message"
+          text="메시지 추가"
           width="fill"
           onClick={() => {
             state.actions.setPromptPreviewEnabled(false);
@@ -218,9 +218,9 @@ export function PromptEditorContent({
             />
             <span
               className="min-w-0 truncate text-xs"
-              title={activeMessage.content || "Empty message"}
+              title={activeMessage.content || "빈 메시지"}
             >
-              {activeMessage.content || "Empty message"}
+              {activeMessage.content || "빈 메시지"}
             </span>
           </div>
         ) : null}
@@ -270,8 +270,8 @@ function SortablePromptMessage({
           __rawClassName="text-dark-yellow"
           aria-label={
             hasEmptyContent
-              ? "Empty prompt message"
-              : "Invalid system message position"
+              ? "빈 Prompt 메시지"
+              : "system 메시지의 자리가 올바르지 않습니다"
           }
         />
       ) : null}
@@ -304,8 +304,8 @@ function SortablePromptMessage({
         <button
           type="button"
           className="text-muted-foreground hover:text-foreground absolute inset-y-0 right-full flex w-7 cursor-grab touch-none items-start justify-center pt-2 opacity-0 transition-opacity group-hover/prompt-message:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
-          aria-label={`Reorder ${message.role} prompt message`}
-          title="Drag to reorder message"
+          aria-label={`${message.role} Prompt 메시지 순서 바꾸기`}
+          title="끌어서 메시지 순서 바꾸기"
           {...attributes}
           {...listeners}
         >
@@ -332,8 +332,8 @@ function SortablePromptMessage({
               size="icon-xs"
               className="shrink-0"
               aria-expanded={expanded}
-              aria-label={`${expanded ? "Collapse" : "Expand"} ${message.role} prompt message`}
-              title={`${expanded ? "Collapse" : "Expand"} prompt message`}
+              aria-label={`${message.role} Prompt 메시지 ${expanded ? "접기" : "펼치기"}`}
+              title={`Prompt 메시지 ${expanded ? "접기" : "펼치기"}`}
               onClick={() => setExpanded((current) => !current)}
             >
               <ChevronDown
@@ -362,9 +362,9 @@ function SortablePromptMessage({
             {!expanded ? (
               <span
                 className="text-muted-foreground min-w-0 flex-1 truncate px-1 text-xs leading-none"
-                title={message.content || "Empty message"}
+                title={message.content || "빈 메시지"}
               >
-                {message.content || "Empty message"}
+                {message.content || "빈 메시지"}
               </span>
             ) : null}
           </>
@@ -377,15 +377,15 @@ function SortablePromptMessage({
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                aria-label="Prompt message settings"
-                title="Prompt message settings"
+                aria-label="Prompt 메시지 설정"
+                title="Prompt 메시지 설정"
               >
                 <MoreVertical size="sm" color="default" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
               <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[10px] font-bold tracking-wider uppercase">
-                Role
+                역할
               </DropdownMenuLabel>
               {ROLES.map((role) => {
                 const disabledReason =
@@ -414,7 +414,7 @@ function SortablePromptMessage({
                 }}
               >
                 <Copy size="base" color="default" __rawClassName="mr-2" />
-                Copy prompt
+                Prompt 복사
               </DropdownMenuItem>
               {messageCount > 1 ? (
                 <DropdownMenuItem
@@ -422,7 +422,7 @@ function SortablePromptMessage({
                   onSelect={onRemove}
                 >
                   <Trash2 size="base" __rawClassName="mr-2" />
-                  Delete message
+                  메시지 지우기
                 </DropdownMenuItem>
               ) : null}
             </DropdownMenuContent>

@@ -29,7 +29,7 @@ export function EvaluatorCodeLanguageSelector({
 }) {
   return (
     <SelectDropdown
-      aria-label="Code language"
+      aria-label="코드 언어"
       value={value}
       options={LANGUAGE_OPTIONS}
       onValueChange={onValueChange}

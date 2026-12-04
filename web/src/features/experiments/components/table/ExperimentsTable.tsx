@@ -221,13 +221,13 @@ function ExperimentsMultiSelectActionMenu({
     {
       id: ActionId.ExperimentCompare,
       type: BatchActionType.Create,
-      label: "Compare",
-      description: "Compare selected experiments",
+      label: "견주기",
+      description: "고른 평가 실행 견주기",
       icon: <GitCompareArrows size="base" __rawClassName="sm:mr-2" />,
       customDialog: true,
       disabled: tooManySelected,
       disabledReason: tooManySelected
-        ? `Select only up to ${MAX_SELECTED_EXPERIMENTS} experiments to compare`
+        ? `평가 실행은 ${MAX_SELECTED_EXPERIMENTS}개까지만 골라 견줄 수 있습니다`
         : undefined,
       accessCheck: {
         scope: "project:read",
@@ -238,8 +238,8 @@ function ExperimentsMultiSelectActionMenu({
           {
             id: ActionId.ObservationBatchEvaluation,
             type: BatchActionType.Create,
-            label: "Run Evaluator",
-            description: "Run evaluators on selected experiments",
+            label: "평가자 돌리기",
+            description: "고른 평가 실행에 평가자를 돌립니다",
             icon: <LightbulbIcon size="base" __rawClassName="sm:mr-2" />,
             customDialog: true,
             accessCheck: {
@@ -678,7 +678,7 @@ export default function ExperimentsTable({
                 },
               ],
             })}
-            aria-label={`View ${formatted} failing items`}
+            aria-label={`통과하지 못한 항목 ${formatted}개 보기`}
           >
             <Badge color="error" text={formatted} />
           </Link>
@@ -1044,11 +1044,11 @@ export default function ExperimentsTable({
           nonStickyContent={
             isShowingMostRecent ? (
               <div className="text-muted-foreground border-t px-3 py-1.5 text-xs">
-                No experiments started in the selected time range. Showing the{" "}
+                고른 기간에 시작한 평가 실행이 없습니다. 대신{" "}
                 {mostRecentCount === 1
-                  ? "most recent run"
-                  : `${mostRecentCount} most recent runs`}{" "}
-                instead.
+                  ? "가장 최근 평가 실행 1개를"
+                  : `가장 최근 평가 실행 ${mostRecentCount}개를`}{" "}
+                보여 줍니다.
               </div>
             ) : null
           }

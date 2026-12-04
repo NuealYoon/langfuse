@@ -130,8 +130,8 @@ export function CommentConversation({
             />
             <Input
               ref={searchInputRef}
-              aria-label="Search comments"
-              placeholder="Search comments…"
+              aria-label="의견 찾기"
+              placeholder="의견 찾기…"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               className="h-9 pr-9 pl-9"
@@ -141,7 +141,7 @@ export function CommentConversation({
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                title="Clear search"
+                title="찾는 글 지우기"
                 className="absolute top-1/2 right-2 -translate-y-1/2"
                 onClick={() => setSearchQuery("")}
               >
@@ -151,8 +151,8 @@ export function CommentConversation({
           </div>
           <p className="text-muted-foreground text-xs" aria-live="polite">
             {query
-              ? `${filteredComments.length} of ${comments.length} comments`
-              : `${comments.length} comment${comments.length === 1 ? "" : "s"}`}
+              ? `의견 ${comments.length}개 중 ${filteredComments.length}개`
+              : `의견 ${comments.length}개`}
           </p>
         </div>
       )}
@@ -163,7 +163,9 @@ export function CommentConversation({
         <div className="flex min-h-full flex-col justify-end gap-4">
           {filteredComments.length === 0 && (
             <p className="text-muted-foreground py-6 text-sm">
-              {query ? "No comments match your search." : "No comments yet."}
+              {query
+                ? "찾는 글에 맞는 의견이 없습니다."
+                : "아직 의견이 없습니다."}
             </p>
           )}
           {filteredComments.map((comment) => (
@@ -171,7 +173,7 @@ export function CommentConversation({
               key={comment.id}
               id={comment.id}
               authorName={
-                comment.authorUserName ?? comment.authorUserId ?? "User"
+                comment.authorUserName ?? comment.authorUserId ?? "사용자"
               }
               authorImage={comment.authorUserImage}
               timestamp={getRelativeTimestampFromNow(comment.createdAt)}
@@ -198,14 +200,10 @@ export function CommentConversation({
                     type="button"
                     size="icon-xs"
                     variant="ghost"
-                    title="Delete comment"
+                    title="의견 지우기"
                     loading={deleteComment.isPending}
                     onClick={() => {
-                      if (
-                        window.confirm(
-                          "Are you sure you want to delete this comment?",
-                        )
-                      )
+                      if (window.confirm("이 의견을 지울까요?"))
                         deleteComment.mutate({
                           commentId: comment.id,
                           projectId,

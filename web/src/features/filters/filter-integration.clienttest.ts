@@ -963,7 +963,7 @@ describe("Saved view validation", () => {
         internal: "positionInTrace",
       },
     ];
-    // LFE-10520: the default view is "All observations with I/O", expressed as
+    // LFE-10520: the default view is "입력 · 출력이 있는 모든 Observation", expressed as
     // a real, renderable boolean filter (not a hidden flag). Selecting a
     // LLM-call preset still applies its positionInTrace filters.
     const defaultPreset = getSessionDetailPresetToApply({
@@ -972,7 +972,7 @@ describe("Saved view validation", () => {
       isTimelineEnabled: false,
     });
     expect(defaultPreset).toEqual(SESSION_DETAIL_SYSTEM_PRESETS[0]);
-    expect(defaultPreset?.name).toBe("All observations with I/O");
+    expect(defaultPreset?.name).toBe("입력 · 출력이 있는 모든 Observation");
     expect(defaultPreset?.filters).toEqual([
       {
         column: "hasInput",
@@ -994,7 +994,7 @@ describe("Saved view validation", () => {
     ).toEqual(defaultPreset?.filters ?? []);
 
     const firstLlmCallPreset = SESSION_DETAIL_SYSTEM_PRESETS.find(
-      (preset) => preset.name === "First LLM Call per Trace",
+      (preset) => preset.name === "Trace마다 첫 LLM 호출",
     );
     const appliedFirstLlmCall = getSessionDetailPresetToApply({
       selectedViewId: firstLlmCallPreset?.id ?? null,
@@ -1002,7 +1002,7 @@ describe("Saved view validation", () => {
       isTimelineEnabled: true,
     });
     const lastPreset = SESSION_DETAIL_SYSTEM_PRESETS.find(
-      (preset) => preset.name === "Last LLM Call per Trace",
+      (preset) => preset.name === "Trace마다 마지막 LLM 호출",
     );
 
     expect(appliedFirstLlmCall).toEqual(firstLlmCallPreset);

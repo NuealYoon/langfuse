@@ -54,9 +54,9 @@ describe("MarkdownView composition", () => {
   it("renders content without a section header", () => {
     renderMarkdown("A **content-only** message");
     expect(screen.getByText("content-only")).toBeInTheDocument();
-    expect(screen.queryByTitle("Copy to clipboard")).not.toBeInTheDocument();
+    expect(screen.queryByTitle("복사")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /Collapse/ }),
+      screen.queryByRole("button", { name: /접기/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -77,14 +77,14 @@ describe("MarkdownView composition", () => {
     );
     expect(screen.getByText("First")).toBeInTheDocument();
     expect(screen.getByText("Second")).toBeInTheDocument();
-    fireEvent.click(screen.getByTitle("Copy to clipboard"));
+    fireEvent.click(screen.getByTitle("복사"));
     expect(copyTextToClipboard).toHaveBeenLastCalledWith("First\nSecond");
   });
 
   it("renders MarkdownJsonView without section controls", () => {
     render(<MarkdownJsonView content="Message body" />);
     expect(screen.getByText("Message body")).toBeInTheDocument();
-    expect(screen.queryByTitle("Copy to clipboard")).not.toBeInTheDocument();
+    expect(screen.queryByTitle("복사")).not.toBeInTheDocument();
   });
 
   it("renders multimodal content without a section", () => {
@@ -127,7 +127,7 @@ describe("MarkdownView external S3 media", () => {
     renderMarkdown(uri);
 
     expect(
-      screen.getByRole("button", { name: "PNG media" }),
+      screen.getByRole("button", { name: "PNG 미디어" }),
     ).toBeInTheDocument();
     expect(resolveExternalMediaQueryMock).toHaveBeenCalledWith(
       { projectId: "project-1", uri },
@@ -141,7 +141,7 @@ describe("MarkdownView external S3 media", () => {
     renderMarkdown(`![Product photo](${uri})`);
 
     expect(
-      screen.getByRole("button", { name: "Product photo media" }),
+      screen.getByRole("button", { name: "Product photo 미디어" }),
     ).toBeInTheDocument();
   });
 
@@ -155,7 +155,7 @@ describe("MarkdownView external S3 media", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "PNG media" }),
+      screen.getByRole("button", { name: "PNG 미디어" }),
     ).toBeInTheDocument();
   });
 });

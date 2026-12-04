@@ -47,7 +47,7 @@ export function OrganizationSettingsTile({
           {isGatewayState(state) && (
             <Waypoints size="base" color="default" aria-hidden="true" />
           )}
-          {isGatewayState(state) ? "AI Gateway" : "No projects"}
+          {isGatewayState(state) ? "AI Gateway" : "프로젝트 없음"}
         </CardTitle>
         <CardDescription>
           {state === "gatewayLoading" ? (
@@ -72,15 +72,15 @@ function tileDescription(
 ) {
   switch (state) {
     case "noProjects":
-      return "This organization has no projects yet.";
+      return "이 조직에는 아직 프로젝트가 없습니다.";
     case "noProjectAccess":
-      return "You don't have access to any projects in this organization.";
+      return "이 조직에서 볼 수 있는 프로젝트가 없습니다.";
     case "gatewaySetupPending":
-      return `The AI Gateway of ${orgName} isn't ready yet. Your admin is still setting it up, so check back soon.`;
+      return `${orgName}의 AI Gateway가 아직 준비되지 않았습니다. 관리자가 설정하고 있으니 나중에 다시 확인하세요.`;
     case "gatewayNoKey":
-      return `You've been invited to use the AI Gateway of ${orgName}. Create your personal gateway key to start using your team's AI models.`;
+      return `${orgName}의 AI Gateway에 초대되었습니다. 팀의 AI 모델을 쓰려면 내 게이트웨이 키를 만드세요.`;
     case "gatewayHasKey":
-      return `You're set up with the AI Gateway of ${orgName}. Manage your gateway keys or see which AI models you can use.`;
+      return `${orgName}의 AI Gateway를 쓸 수 있습니다. 게이트웨이 키를 관리하거나 쓸 수 있는 AI 모델을 보세요.`;
   }
 }
 
@@ -90,7 +90,7 @@ function tileActions(state: OrganizationSettingsTileState, orgId: string) {
       variant="secondary"
       href={`/organization/${orgId}/settings`}
       icon={Settings}
-      text="Organization settings"
+      text="조직 설정"
     />
   );
   const keysHref = buildGatewayPagePath(orgId, "api-keys");
@@ -99,7 +99,7 @@ function tileActions(state: OrganizationSettingsTileState, orgId: string) {
       variant="secondary"
       href={GATEWAY_OVERVIEW_DOCS_URL}
       icon={BookOpen}
-      text="What's the AI Gateway?"
+      text="AI Gateway란?"
     />
   );
 
@@ -110,7 +110,7 @@ function tileActions(state: OrganizationSettingsTileState, orgId: string) {
           <Button
             href={createProjectRoute(orgId)}
             icon={PlusIcon}
-            text="New project"
+            text="새 프로젝트"
           />
           {settingsButton}
         </>
@@ -124,7 +124,7 @@ function tileActions(state: OrganizationSettingsTileState, orgId: string) {
     case "gatewayNoKey":
       return (
         <>
-          <Button href={keysHref} icon={KeyRound} text="Create gateway key" />
+          <Button href={keysHref} icon={KeyRound} text="게이트웨이 키 만들기" />
           {docsButton}
         </>
       );
@@ -135,12 +135,12 @@ function tileActions(state: OrganizationSettingsTileState, orgId: string) {
             variant="secondary"
             href={keysHref}
             icon={KeyRound}
-            text="Manage gateway keys"
+            text="게이트웨이 키 관리"
           />
           <Button
             variant="secondary"
             href={buildGatewayPagePath(orgId, "models")}
-            text="View models"
+            text="모델 보기"
           />
         </>
       );

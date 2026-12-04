@@ -4,10 +4,10 @@ import { Stepper } from "@/src/components/design-system/Stepper/Stepper";
 
 const COPY = {
   variables: {
-    title: "Map variables to data",
+    title: "변수를 데이터에 연결하기",
   },
   state: {
-    title: "Build the state",
+    title: "모델에 보낼 자료 정하기",
   },
 } as const;
 

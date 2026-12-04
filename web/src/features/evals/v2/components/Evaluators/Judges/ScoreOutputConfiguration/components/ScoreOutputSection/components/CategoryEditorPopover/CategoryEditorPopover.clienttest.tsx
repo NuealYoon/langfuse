@@ -26,7 +26,7 @@ describe("CategoryEditorPopover", () => {
       </CategoryEditorPopover>,
     );
 
-    fireEvent.keyDown(screen.getByRole("textbox", { name: "Category label" }), {
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "분류 이름표" }), {
       key: "Enter",
     });
 

@@ -81,10 +81,9 @@ export function TestModelMatchDialogContent({
     <DialogContent size="lg" className="min-h-[62vh] overflow-y-auto">
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
         <DialogHeader>
-          <DialogTitle>Test Model Match</DialogTitle>
+          <DialogTitle>모델 맞춤 시험</DialogTitle>
           <DialogDescription className="mt-1">
-            Test which model and pricing tier your ingestion data would match
-            against.
+            보낸 데이터가 어떤 모델과 가격 단계에 맞는지 시험합니다.
           </DialogDescription>
         </DialogHeader>
 
@@ -94,12 +93,12 @@ export function TestModelMatchDialogContent({
             <div className="space-y-6">
               {/* Model Name Input */}
               <div className="space-y-2">
-                <div className="text-sm font-bold">Model Name *</div>
+                <div className="text-sm font-bold">모델 이름 *</div>
                 <div className="text-muted-foreground text-sm">
-                  The model name on your generations.
+                  generation에 적힌 모델 이름입니다.
                 </div>
                 <Input
-                  placeholder="e.g. gpt-4-turbo"
+                  placeholder="예: gpt-4-turbo"
                   value={modelName}
                   onChange={(e) => setModelName(e.target.value.trim())}
                   autoFocus
@@ -114,15 +113,15 @@ export function TestModelMatchDialogContent({
               />
 
               <StringMapEditor
-                title="Model Parameters"
-                description="Add top-level model parameters used by pricing tier conditions."
+                title="모델 설정값"
+                description="가격 단계의 조건에 쓰는 맨 위 단계의 모델 설정값을 추가하세요."
                 entries={modelParameterEntries}
                 onChange={setModelParameterEntries}
               />
 
               <StringMapEditor
-                title="Metadata"
-                description="Add top-level metadata used by pricing tier conditions."
+                title="덧붙인 정보"
+                description="가격 단계의 조건에 쓰는 맨 위 단계의 덧붙인 정보를 추가하세요."
                 entries={metadataEntries}
                 onChange={setMetadataEntries}
               />
@@ -136,14 +135,14 @@ export function TestModelMatchDialogContent({
                 onClick={onClose}
                 className="flex-1"
               >
-                Close
+                닫기
               </Button>
               <Button
                 type="submit"
                 disabled={!modelName.trim() || isLoading}
                 className="flex-1"
               >
-                Test Match
+                맞춤 시험
               </Button>
             </div>
           </div>
@@ -159,13 +158,13 @@ export function TestModelMatchDialogContent({
                   {isLoading && (
                     <div className="bg-muted/30 text-muted-foreground flex min-h-[300px] items-center justify-center gap-2 rounded-lg border p-6">
                       <Spinner size="md" />
-                      <span>Testing match...</span>
+                      <span>맞춤을 시험하는 중…</span>
                     </div>
                   )}
 
                   {error && (
                     <div className="border-destructive/50 bg-destructive/5 text-destructive rounded-lg border p-4 text-sm">
-                      Error: {error.message}
+                      오류: {error.message}
                     </div>
                   )}
 
@@ -180,7 +179,7 @@ export function TestModelMatchDialogContent({
                             __rawClassName="text-green-600 dark:text-green-400"
                           />
                           <span className="text-sm font-bold text-green-900 dark:text-green-100">
-                            Match Found
+                            맞는 것을 찾았습니다
                           </span>
                         </div>
                         <MatchedModelCard model={data.model} />
@@ -201,7 +200,7 @@ export function TestModelMatchDialogContent({
                     href={`/project/${projectId}/settings/models/${data.model.id}?pricingTier=${data.matchedTier.id}`}
                     target="_blank"
                   >
-                    View Model Details
+                    모델 자세히 보기
                     <SquareArrowOutUpRight
                       size="base"
                       color="default"

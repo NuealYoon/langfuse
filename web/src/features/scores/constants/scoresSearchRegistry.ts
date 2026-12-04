@@ -26,18 +26,18 @@ export function scoresFieldRegistry(config: FilterConfig) {
       fields: {
         name: {
           aliases: ["scoreName", "score_name"],
-          label: "Score name",
-          description: "Search within score names",
+          label: "점수 이름",
+          description: "점수 이름에서 찾기",
           syncMode: "textSearch",
           suggestObservedValues: true,
         },
         environment: { aliases: ["env"] },
         dataType: { aliases: ["type", "data_type"] },
-        value: { label: "Numeric value" },
+        value: { label: "숫자 값" },
         booleanValue: { aliases: ["boolean_value"] },
         stringValue: {
           aliases: ["category", "string_value"],
-          label: "Categorical value",
+          label: "분류 값",
         },
         traceId: { aliases: ["trace_id"] },
         sessionId: { aliases: ["session_id"] },

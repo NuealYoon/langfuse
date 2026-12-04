@@ -9,11 +9,11 @@ export function HostNameProject() {
   const hostName = `${uiCustomization?.hostname ?? window.origin}${env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
   return (
     <div>
-      <Header title="Host Name" />
+      <Header title="서버 주소" />
       <Card className="mb-4 p-3">
         <div className="">
           <div className="mb-2 text-sm">
-            When connecting to Langfuse, use this hostname / baseurl.
+            Langfuse에 연결할 때 이 주소(hostname / baseurl)를 쓰세요.
           </div>
           <CodeSection variant="outline" content={hostName} />
         </div>

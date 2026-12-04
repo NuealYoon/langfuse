@@ -70,7 +70,7 @@ describe("DataTableToolbar select-all banner gate", () => {
 
       expect(
         screen.getByRole("button", {
-          name: "Select all 500 items across 10 pages",
+          name: "10쪽에 있는 항목 500개 모두 고르기",
         }),
       ).toBeInTheDocument();
     });
@@ -87,9 +87,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(
-        screen.queryByText(/items on this page are selected/),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/이 쪽의 항목/)).not.toBeInTheDocument();
     });
 
     it("shows no banner when all rows fit on one page", () => {
@@ -104,9 +102,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(
-        screen.queryByText(/items on this page are selected/),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/이 쪽의 항목/)).not.toBeInTheDocument();
     });
   });
 
@@ -127,7 +123,7 @@ describe("DataTableToolbar select-all banner gate", () => {
       );
 
       const selectAllButton = screen.getByRole("button", {
-        name: "Select all matching items",
+        name: "조건에 맞는 항목 모두 고르기",
       });
       fireEvent.click(selectAllButton);
       expect(setSelectAll).toHaveBeenCalledWith(true);
@@ -147,7 +143,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(screen.getByText(/items are selected/)).toBeInTheDocument();
+      expect(screen.getByText(/모두 골랐습니다/)).toBeInTheDocument();
     });
 
     it("shows the exact count once the lazy count resolves after select-all", () => {
@@ -164,8 +160,8 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(screen.getByText("823")).toBeInTheDocument();
-      expect(screen.getByText(/items are selected/)).toBeInTheDocument();
+      expect(screen.getByText("항목 823개")).toBeInTheDocument();
+      expect(screen.getByText(/모두 골랐습니다/)).toBeInTheDocument();
     });
 
     it("shows no banner on the last page (no more matching rows)", () => {
@@ -181,9 +177,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(
-        screen.queryByText(/items on this page are selected/),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/이 쪽의 항목/)).not.toBeInTheDocument();
     });
 
     it("shows no banner when the page is only partially selected", () => {
@@ -199,9 +193,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(
-        screen.queryByText(/items on this page are selected/),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/이 쪽의 항목/)).not.toBeInTheDocument();
     });
 
     it("shows no banner beyond the first page", () => {
@@ -218,9 +210,7 @@ describe("DataTableToolbar select-all banner gate", () => {
         />,
       );
 
-      expect(
-        screen.queryByText(/items on this page are selected/),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/이 쪽의 항목/)).not.toBeInTheDocument();
     });
   });
 });
@@ -238,9 +228,7 @@ describe("DataTableToolbar presentation controls", () => {
   it("renders Columns and row height as separate controls by default", () => {
     render(<DataTableToolbar {...settingsProps} />);
 
-    expect(
-      screen.getByRole("button", { name: /^열/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^열/ })).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Table settings" }),
     ).not.toBeInTheDocument();
@@ -267,23 +255,21 @@ describe("DataTableToolbar presentation controls", () => {
     );
 
     expect(
-      screen.queryByRole("menuitem", { name: "Off — values only" }),
+      screen.queryByRole("menuitem", { name: "끔 — 값만 보기" }),
     ).toBeNull();
-    fireEvent.keyDown(screen.getByRole("button", { name: "Display" }), {
+    fireEvent.keyDown(screen.getByRole("button", { name: "보기 설정" }), {
       key: "Enter",
     });
-    fireEvent.click(
-      screen.getByRole("menuitem", { name: "Off — values only" }),
-    );
+    fireEvent.click(screen.getByRole("menuitem", { name: "끔 — 값만 보기" }));
     expect(onDiffModeChange).toHaveBeenCalledExactlyOnceWith("off");
     fireEvent.click(screen.getByRole("button", { name: /^열/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Row height" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Display" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "줄 높이" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "보기 설정" })).toBeVisible();
   });
 
   function openRowHeightMenu() {
-    const button = screen.getByRole("button", { name: /Row height/ });
+    const button = screen.getByRole("button", { name: /줄 높이/ });
     act(() => {
       // Radix opens the menu on pointerdown. jsdom has no PointerEvent, so
       // this is a MouseEvent that still carries button and coordinates.
@@ -304,10 +290,10 @@ describe("DataTableToolbar presentation controls", () => {
     openRowHeightMenu();
 
     expect(
-      screen.getByRole("menuitemcheckbox", { name: "Small" }),
+      screen.getByRole("menuitemcheckbox", { name: "작게" }),
     ).toBeChecked();
     expect(
-      screen.queryByRole("menuitemcheckbox", { name: /^Custom/ }),
+      screen.queryByRole("menuitemcheckbox", { name: /^직접 정함/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -329,17 +315,17 @@ describe("DataTableToolbar presentation controls", () => {
     openRowHeightMenu();
 
     expect(
-      screen.getByRole("menuitemcheckbox", { name: "Custom (640px)" }),
+      screen.getByRole("menuitemcheckbox", { name: "직접 정함 (640px)" }),
     ).toBeChecked();
     expect(
-      screen.getByRole("menuitemcheckbox", { name: "Large" }),
+      screen.getByRole("menuitemcheckbox", { name: "크게" }),
     ).not.toBeChecked();
 
-    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "Small" }));
+    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "작게" }));
     expect(setRowHeight).toHaveBeenCalledExactlyOnceWith("s");
 
     fireEvent.click(
-      screen.getByRole("menuitemcheckbox", { name: "Custom (640px)" }),
+      screen.getByRole("menuitemcheckbox", { name: "직접 정함 (640px)" }),
     );
     // Already the active height, so choosing it again is a no-op.
     expect(onSelect).not.toHaveBeenCalled();
@@ -361,10 +347,10 @@ describe("DataTableToolbar presentation controls", () => {
     openRowHeightMenu();
 
     expect(
-      screen.getByRole("menuitemcheckbox", { name: "Medium" }),
+      screen.getByRole("menuitemcheckbox", { name: "보통" }),
     ).toBeChecked();
     const custom = screen.getByRole("menuitemcheckbox", {
-      name: "Custom (800px)",
+      name: "직접 정함 (800px)",
     });
     expect(custom).not.toBeChecked();
     fireEvent.click(custom);
@@ -385,7 +371,7 @@ describe("DataTableToolbar presentation controls", () => {
     openRowHeightMenu();
 
     expect(
-      screen.queryByRole("menuitemcheckbox", { name: /^Custom/ }),
+      screen.queryByRole("menuitemcheckbox", { name: /^직접 정함/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -416,13 +402,13 @@ describe("DataTableToolbar presentation controls", () => {
 
     expect(screen.getByRole("dialog", { name: "필터" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Add filter" }),
+      screen.getByRole("button", { name: "필터 추가" }),
     ).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole("textbox", { name: "Mobile search" }), {
       target: { value: "unsubmitted draft" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 닫기" }));
     fireEvent.click(screen.getAllByRole("button", { name: "필터" })[0]!);
 
     expect(screen.getByRole("textbox", { name: "Mobile search" })).toHaveValue(

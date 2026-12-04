@@ -20,10 +20,10 @@ export const usePromptNameValidation = ({
       .includes(currentName);
 
     if (!isNewPrompt) {
-      form.setError("name", { message: "Prompt name already exists." });
+      form.setError("name", { message: "같은 이름의 Prompt가 이미 있습니다." });
     } else {
       const currentError = form.getFieldState("name").error;
-      if (currentError?.message === "Prompt name already exists.") {
+      if (currentError?.message === "같은 이름의 Prompt가 이미 있습니다.") {
         form.clearErrors("name");
       }
     }

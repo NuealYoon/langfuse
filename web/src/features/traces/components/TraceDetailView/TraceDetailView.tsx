@@ -308,8 +308,8 @@ function LoadedTraceDetailView({
                 tabs={tabs}
                 logViewDescription={
                   isLogViewVirtualized
-                    ? `Shows all ${observations.length} observations with virtualization enabled.`
-                    : "Shows all observations concatenated. Great for quickly scanning through them."
+                    ? `Observation ${observations.length}개를 모두 보입니다. 빠르게 보려고 보이는 부분만 그립니다.`
+                    : "모든 Observation을 이어서 보입니다. 빠르게 훑어볼 때 좋습니다."
                 }
                 trailingControls={
                   /* View toggle where it applies; invisible on other tabs so the row keeps its width. */
@@ -339,7 +339,7 @@ function LoadedTraceDetailView({
                           onCheckedChange={handleBetaToggle}
                         />
                         <span className="text-muted-foreground text-xs">
-                          Optimized
+                          빠르게 보기
                         </span>
                       </div>
                     )}
@@ -363,7 +363,7 @@ function LoadedTraceDetailView({
                         }}
                       >
                         <Tabs.List variant="inset" size="sm">
-                          <Tabs.Trigger value="pretty" label="Formatted" />
+                          <Tabs.Trigger value="pretty" label="정리해서" />
                           {selectedTab === "log" && isLogViewVirtualized ? (
                             <HoverCard
                               openDelay={200}
@@ -372,15 +372,15 @@ function LoadedTraceDetailView({
                               content={
                                 <div className="w-64 p-3 text-sm">
                                   <p className="font-bold">
-                                    Raw view unavailable
+                                    원본을 볼 수 없습니다
                                   </p>
                                   <p className="text-muted-foreground mt-1">
-                                    Disabled for traces with{" "}
+                                    빠르게 보도록 Observation이{" "}
                                     {
                                       TRACE_VIEW_CONFIG.logView
                                         .virtualizationThreshold
                                     }
-                                    + observations to maintain performance.
+                                    개 이상인 Trace에서는 껐습니다.
                                   </p>
                                 </div>
                               }
@@ -390,13 +390,13 @@ function LoadedTraceDetailView({
                                   <Tabs.Trigger
                                     value="json"
                                     disabled
-                                    label="Raw"
+                                    label="원본"
                                   />
                                 </span>
                               )}
                             </HoverCard>
                           ) : (
-                            <Tabs.Trigger value="json" label="Raw" />
+                            <Tabs.Trigger value="json" label="원본" />
                           )}
                         </Tabs.List>
                       </Tabs>

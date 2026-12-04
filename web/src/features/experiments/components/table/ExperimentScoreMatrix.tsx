@@ -73,7 +73,7 @@ const MatrixCell = ({
   const notComparable = movement?.notComparable ?? 0;
 
   if (!baseline)
-    return <span className="text-muted-foreground">not scored</span>;
+    return <span className="text-muted-foreground">점수 없음</span>;
 
   return (
     <span className="flex flex-wrap items-center gap-x-1 gap-y-0.5 tabular-nums">
@@ -97,7 +97,7 @@ const MatrixCell = ({
           hover to move the count into — the words are all the reader gets. */}
       {hasBaselineColumn && notComparable > 0 && (
         <span className="text-muted-foreground opacity-70">
-          {notComparable} not scored
+          {notComparable}개 점수 없음
         </span>
       )}
     </span>
@@ -221,7 +221,7 @@ export const ExperimentScoreMatrix = ({
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="flex flex-1 items-center justify-center p-4">
           <span className="text-muted-foreground text-sm">
-            No score columns are visible for the items in view.
+            보이는 항목에 점수 열이 없습니다.
           </span>
         </div>
         <MatrixFooter
@@ -242,7 +242,7 @@ export const ExperimentScoreMatrix = ({
           <thead>
             <tr>
               <th className="bg-background text-muted-foreground sticky top-0 left-0 z-20 min-w-[220px] border-b p-2 text-left font-normal">
-                Score
+                점수
               </th>
               {experiments.map((experiment) => {
                 // Same run, same colour as everywhere else — and no marker at
@@ -373,10 +373,8 @@ const MatrixFooter = ({
 }) => (
   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-2 py-1.5">
     <span className="text-muted-foreground text-[10px]">
-      {scoreCount} score{scoreCount === 1 ? "" : "s"} × {experimentCount} run
-      {experimentCount === 1 ? "" : "s"}, aggregated over the {itemCount} item
-      {itemCount === 1 ? "" : "s"} on this page. Deltas are measured against the
-      baseline column.
+      점수 {scoreCount}개 × 평가 실행 {experimentCount}개, 이 쪽의 항목{" "}
+      {itemCount}개로 계산했습니다. 차이는 기준 열과 견준 값입니다.
     </span>
     <DataTablePagination
       table={paginationTable}

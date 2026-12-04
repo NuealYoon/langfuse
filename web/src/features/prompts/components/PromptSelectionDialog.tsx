@@ -98,18 +98,17 @@ export function PromptSelectionDialog({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add inline prompt reference</DialogTitle>
+          <DialogTitle>글 안에 Prompt 참조 추가</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-col gap-4">
             <p className="text-muted-foreground text-sm">
-              Referenced prompts are dynamically resolved and inserted when
-              fetched via API/SDK. This enables modular design—create complex
-              prompts from reusable, independently maintained components.
+              참조한 Prompt는 API/SDK로 가져올 때 내용이 채워집니다. 따로
+              관리하는 Prompt를 다시 써서 복잡한 Prompt를 조립할 수 있습니다.
             </p>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="prompt-name">Prompt name</Label>
+              <Label htmlFor="prompt-name">Prompt 이름</Label>
               <SelectInput
                 id="prompt-name"
                 value={selectedPromptName}
@@ -117,7 +116,7 @@ export function PromptSelectionDialog({
                   setSelectedPromptName(value);
                   setSelectedVersionOrLabel("");
                 }}
-                placeholder="Select a text prompt"
+                placeholder="글 Prompt를 고르세요"
                 options={
                   promptOptions?.map((prompt) => ({
                     value: prompt.name,
@@ -126,13 +125,13 @@ export function PromptSelectionDialog({
                 }
               />
               <p className="text-muted-foreground text-xs">
-                Only text prompts can be referenced inline.
+                글 안에는 글 Prompt만 참조할 수 있습니다.
               </p>
             </div>
 
             {selectedPromptName && (
               <div className="flex flex-col gap-2">
-                <Label htmlFor="selection-type">Reference by</Label>
+                <Label htmlFor="selection-type">참조 방법</Label>
                 <SelectInput
                   id="selection-type"
                   value={selectionType}
@@ -140,10 +139,10 @@ export function PromptSelectionDialog({
                     setSelectionType(value);
                     setSelectedVersionOrLabel("");
                   }}
-                  placeholder="Select link type"
+                  placeholder="이을 방법을 고르세요"
                   options={[
-                    { value: "label", label: "Label" },
-                    { value: "version", label: "Version" },
+                    { value: "label", label: "이름표" },
+                    { value: "version", label: "버전" },
                   ]}
                 />
               </div>
@@ -152,7 +151,7 @@ export function PromptSelectionDialog({
             {selectedPromptName && (
               <div className="flex flex-col gap-2">
                 <Label htmlFor="version-or-label">
-                  {selectionType === "version" ? "Version" : "Label"}
+                  {selectionType === "version" ? "버전" : "이름표"}
                 </Label>
                 <div className="flex gap-2">
                   <SelectInput
@@ -161,8 +160,8 @@ export function PromptSelectionDialog({
                     onValueChange={setSelectedVersionOrLabel}
                     placeholder={
                       selectionType === "version"
-                        ? "Select a version"
-                        : "Select a label"
+                        ? "버전을 고르세요"
+                        : "이름표를 고르세요"
                     }
                     options={
                       selectionType === "version"
@@ -194,7 +193,7 @@ export function PromptSelectionDialog({
 
           {selectedTag && (
             <div className="space-y-2">
-              <Label>Tag preview</Label>
+              <Label>태그 미리 보기</Label>
               <div className="relative">
                 <div className="bg-muted rounded-md border p-3 pr-10 font-mono text-xs">
                   {selectedTag}
@@ -211,8 +210,8 @@ export function PromptSelectionDialog({
               </div>
               <p className="text-muted-foreground text-xs">
                 {onSelect
-                  ? "This tag will be inserted into the prompt content."
-                  : "This tag will be copied to clipboard to be then inserted into the prompt"}
+                  ? "이 태그를 Prompt 내용에 넣습니다."
+                  : "이 태그를 클립보드에 복사합니다. 복사한 뒤 Prompt에 붙여 넣으세요"}
               </p>
             </div>
           )}
@@ -220,10 +219,10 @@ export function PromptSelectionDialog({
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>
-            Cancel
+            취소
           </Button>
           <Button type="button" onClick={handleConfirm} disabled={!selectedTag}>
-            {onSelect ? "Insert" : "Copy and close"}
+            {onSelect ? "넣기" : "복사하고 닫기"}
           </Button>
         </DialogFooter>
       </DialogContent>

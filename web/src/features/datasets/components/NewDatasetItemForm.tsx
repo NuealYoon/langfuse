@@ -56,14 +56,14 @@ import { DatasetForm } from "./DatasetForm";
 import { submitDatasetItems } from "./submitDatasetItems";
 
 const formSchema = z.object({
-  datasetIds: z.array(z.string()).min(1, "Select at least one dataset"),
+  datasetIds: z.array(z.string()).min(1, "데이터셋을 하나 이상 고르세요"),
   input: z.string().refine(
     (value) => {
       return isValidDatasetJson(value);
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
   expectedOutput: z.string().refine(
@@ -72,7 +72,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
   metadata: z.string().refine(
@@ -81,7 +81,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
 });
@@ -195,13 +195,13 @@ export function NewDatasetItemForm(props: NewDatasetItemFormProps) {
   if (datasets.isError && !datasets.data) {
     return (
       <div className="flex flex-col items-start gap-2">
-        <p>Datasets could not be loaded.</p>
+        <p>데이터셋을 불러오지 못했습니다.</p>
         <Button
           type="button"
           variant="outline"
           onClick={() => datasets.refetch()}
         >
-          Try again
+          다시 시도
         </Button>
       </div>
     );
@@ -282,8 +282,8 @@ function InitializedNewDatasetItemForm({
       if (submissionOwner.current.pending) return null;
       if (!uploadDatasetId) {
         showErrorToast(
-          "Select a dataset first",
-          "Choose a dataset before attaching media.",
+          "데이터셋을 먼저 고르세요",
+          "미디어를 붙이기 전에 데이터셋을 고르세요.",
           {
             operation: "dataset_item_media.upload",
             errorOrigin: "frontend",
@@ -446,10 +446,10 @@ function InitializedNewDatasetItemForm({
                   name="datasetIds"
                   render={({ field }) => (
                     <FormItem className="flex min-w-0 flex-1 flex-col">
-                      <FormLabel>Target datasets</FormLabel>
+                      <FormLabel>넣을 데이터셋</FormLabel>
                       <FormControl>
                         <MultiSelectTagInput
-                          aria-label="Target datasets"
+                          aria-label="넣을 데이터셋"
                           disabled={isPending}
                           value={field.value}
                           options={datasets.map((dataset) => ({
@@ -457,16 +457,16 @@ function InitializedNewDatasetItemForm({
                             label: dataset.name,
                             secondaryLabel:
                               dataset.id === props.currentDatasetId
-                                ? "(current)"
+                                ? "(지금 데이터셋)"
                                 : undefined,
                           }))}
                           onValueChange={(datasetIds) => {
                             field.onChange(datasetIds);
                             selectDatasets(datasetIds);
                           }}
-                          placeholder="Select datasets"
-                          searchPlaceholder="Search datasets..."
-                          emptyMessage="No datasets found."
+                          placeholder="데이터셋을 고르세요"
+                          searchPlaceholder="데이터셋 찾기..."
+                          emptyMessage="데이터셋이 없습니다."
                         />
                       </FormControl>
                       <FormMessage />
@@ -474,7 +474,7 @@ function InitializedNewDatasetItemForm({
                   )}
                 />
                 <DesignSystemButton
-                  text="Create dataset"
+                  text="데이터셋 만들기"
                   icon={Plus}
                   variant="secondary"
                   disabled={isPending || pendingUploads.length > 0}
@@ -489,7 +489,7 @@ function InitializedNewDatasetItemForm({
                 render={({ field }) => (
                   <FormItem className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
-                      <FormLabel>Input</FormLabel>
+                      <FormLabel>입력</FormLabel>
                       {hasInputSchema &&
                         selectedDatasets
                           .filter((d) => d.inputSchema)
@@ -540,7 +540,7 @@ function InitializedNewDatasetItemForm({
                 render={({ field }) => (
                   <FormItem className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
-                      <FormLabel>Expected output</FormLabel>
+                      <FormLabel>기대 답</FormLabel>
                       {hasOutputSchema &&
                         selectedDatasets
                           .filter((d) => d.expectedOutputSchema)
@@ -593,7 +593,7 @@ function InitializedNewDatasetItemForm({
                 render={({ field }) => (
                   <FormItem className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
-                      <FormLabel>Metadata</FormLabel>
+                      <FormLabel>덧붙인 정보</FormLabel>
                       <DatasetItemFieldToolbar
                         copyValue={field.value}
                         disabled={isPending}
@@ -633,7 +633,7 @@ function InitializedNewDatasetItemForm({
             />
             {formError ? (
               <p className="mt-2 text-center">
-                <span className="font-bold">Error:</span> {formError}
+                <span className="font-bold">오류:</span> {formError}
               </p>
             ) : null}
           </div>
@@ -739,10 +739,9 @@ const AddItemsButton = ({
         pendingUploads.length > 0
       }
     >
-      Add
       {selectedDatasetCount > 1
-        ? ` to ${selectedDatasetCount} datasets`
-        : " to dataset"}
+        ? `데이터셋 ${selectedDatasetCount}개에 추가`
+        : "데이터셋에 추가"}
     </Button>
   );
 };

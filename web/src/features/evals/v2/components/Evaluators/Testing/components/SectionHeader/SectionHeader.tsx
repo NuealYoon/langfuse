@@ -26,7 +26,7 @@ export function SectionHeader({
           {title}
         </h3>
         {meta}
-        <InfoTooltip label={`About ${title}`}>{tooltip}</InfoTooltip>
+        <InfoTooltip label={`${title} 설명`}>{tooltip}</InfoTooltip>
       </div>
       {description || trailing ? (
         <div

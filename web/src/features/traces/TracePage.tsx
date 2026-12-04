@@ -48,15 +48,15 @@ export function TracePage({
   );
 
   if (trace.isUnauthorized)
-    return <ErrorPage message="You do not have access to this trace." />;
+    return <ErrorPage message="이 Trace를 볼 권한이 없습니다." />;
 
   if (trace.isNotFound)
     return (
       <ErrorPage
-        title="Trace not found"
-        message="The trace is either still being processed or has been deleted."
+        title="Trace가 없습니다"
+        message="아직 처리하는 중이거나 지워진 Trace입니다."
         additionalButton={{
-          label: "Retry",
+          label: "다시 시도",
           onClick: () => window.location.reload(),
         }}
       />
@@ -75,7 +75,7 @@ export function TracePage({
             asChild
             size="sm"
             variant="outline"
-            title="Back to Langfuse"
+            title="Langfuse로 돌아가기"
             className="px-3"
           >
             <Link href="/">Langfuse</Link>
@@ -87,11 +87,11 @@ export function TracePage({
           asChild
           size="sm"
           variant="default"
-          title="Sign in to Langfuse"
+          title="Langfuse에 로그인"
           className="px-3"
         >
           <Link href={`/auth/sign-in?targetPath=${encodedTargetPath}`}>
-            Sign in
+            로그인
           </Link>
         </Button>
       );
@@ -100,7 +100,7 @@ export function TracePage({
   })();
   const traceContext = router.query.peek !== undefined ? "peek" : "fullscreen";
   const sharedBadge = showPublicIndicators ? (
-    <Badge color="outline" text="Public" />
+    <Badge color="outline" text="공개" />
   ) : undefined;
   const sessionId = trace.data?.sessionId;
   const { canSelectSession, isSessionScope, showScopeToggle } =

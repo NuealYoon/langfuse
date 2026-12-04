@@ -87,7 +87,7 @@ export function EvaluatorVersionHistoryList({
 
   if (versions.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">No saved versions found.</p>
+      <p className="text-muted-foreground text-sm">저장된 버전이 없습니다.</p>
     );
   }
 
@@ -110,28 +110,28 @@ export function EvaluatorVersionHistoryList({
             disabled={false}
             triggerTitle={
               expandedVersionId === version.id
-                ? `Collapse version ${version.version}`
-                : `Show the definition saved as version ${version.version}`
+                ? `버전 ${version.version} 접기`
+                : `버전 ${version.version}에 저장된 내용 보기`
             }
             header={
               <>
                 <span className="shrink-0 font-bold">
-                  Version {version.version}
+                  버전 {version.version}
                 </span>
                 {version.id === currentVersionId ? (
-                  <Badge color="success" text="Current" />
+                  <Badge color="success" text="현재" />
                 ) : null}
                 <span className="text-muted-foreground flex min-w-0 shrink-0 items-center gap-1 text-xs">
                   <span
                     className="min-w-0 truncate"
-                    title={`Created by ${author}`}
+                    title={`만든 사람: ${author}`}
                   >
                     {author}
                   </span>
                   <span aria-hidden>·</span>
                   <span
                     className="shrink-0"
-                    title={`Saved ${version.createdAt.toLocaleString()}`}
+                    title={`저장한 때: ${version.createdAt.toLocaleString()}`}
                   >
                     {saved}
                   </span>
@@ -145,8 +145,8 @@ export function EvaluatorVersionHistoryList({
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    aria-label={`Restore version ${version.version}`}
-                    title={`Restore version ${version.version}`}
+                    aria-label={`버전 ${version.version}(으)로 되돌리기`}
+                    title={`버전 ${version.version}(으)로 되돌리기`}
                     onClick={() => onRestoreVersion(version)}
                   >
                     <RotateCcw size="sm" color="default" />

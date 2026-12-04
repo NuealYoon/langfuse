@@ -20,15 +20,15 @@ export function SessionDuplicateViewDialog({
 }) {
   const formId = useId();
   const form = useForm({
-    defaultValues: { name: `${view.name} (copy)` },
+    defaultValues: { name: `${view.name} (복사본)` },
     mode: "onChange",
   });
   return (
     <Dialog
-      title="Duplicate view"
+      title="보기 복제"
       actions={[
         {
-          label: "Save view",
+          label: "보기 저장",
           type: "submit",
           form: formId,
           loading: isPending,
@@ -45,7 +45,7 @@ export function SessionDuplicateViewDialog({
             await onSubmit(name);
           })}
         >
-          <Form.Field label="View name">
+          <Form.Field label="보기 이름">
             {({ id }) => (
               <Input
                 id={id}

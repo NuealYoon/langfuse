@@ -61,8 +61,8 @@ export function LargeJsonFieldFallback({
   // Beta viewer (node/tree-build cost), characters for the plain view.
   const sizeSummary =
     rowCount != null
-      ? `${compactNumberFormatter(rowCount, 1)} rows`
-      : `${compactNumberFormatter(charCount, 1)} characters`;
+      ? `${compactNumberFormatter(rowCount, 1)}줄`
+      : `${compactNumberFormatter(charCount, 1)}자`;
 
   const previewText = useMemo(
     () =>
@@ -92,7 +92,7 @@ export function LargeJsonFieldFallback({
           <span>{sizeSummary}</span>
           <Button variant="outline" size="sm" onClick={onDownload}>
             <Download size="base" color="default" __rawClassName="mr-1" />
-            Download {title}
+            {title} 내려받기
           </Button>
         </div>
       </div>
@@ -106,12 +106,12 @@ export function LargeJsonFieldFallback({
           {!hideTitle && (
             <span className="text-foreground font-bold">{title}</span>
           )}
-          <span>{sizeSummary} — too large to render in JSON view</span>
+          <span>{sizeSummary} - 너무 커서 JSON 보기로 보일 수 없습니다</span>
         </div>
         <p className="text-muted-foreground text-xs">
-          Rendering this much JSON at once freezes the tab. Use the{" "}
-          <span className="font-bold">Formatted</span> view for the full
-          payload, or download it below.
+          이렇게 큰 JSON을 한꺼번에 그리면 탭이 멈춥니다. 전체는{" "}
+          <span className="font-bold">정리해서</span> 보거나 아래에서
+          내려받으세요.
         </p>
         <pre className="bg-muted/50 max-h-40 overflow-hidden rounded-md border p-2 font-mono text-xs break-all whitespace-pre-wrap">
           {previewText}
@@ -119,7 +119,7 @@ export function LargeJsonFieldFallback({
         <div>
           <Button variant="outline" size="sm" onClick={onDownload}>
             <Download size="base" color="default" __rawClassName="mr-1" />
-            Download {title}
+            {title} 내려받기
           </Button>
         </div>
       </div>

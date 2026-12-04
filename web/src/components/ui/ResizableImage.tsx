@@ -93,7 +93,7 @@ export const ResizableImage = ({
     return (
       <ImageErrorDisplay
         src={src}
-        displayError="Images not rendered on public traces and observations"
+        displayError="공개 Trace와 Observation에서는 이미지를 보이지 않습니다"
       />
     );
   }
@@ -101,12 +101,12 @@ export const ResizableImage = ({
   if (isValidImage.isLoading && isImageVisible) {
     return (
       <Skeleton className="h-8 w-1/2 items-center p-2 text-xs">
-        <span className="opacity-80">Loading image...</span>
+        <span className="opacity-80">이미지를 불러오는 중…</span>
       </Skeleton>
     );
   }
 
-  const displayError = `Cannot load image. ${src.includes("http") ? "Http images are not rendered in Langfuse for security reasons" : "Invalid image URL"}`;
+  const displayError = `이미지를 불러오지 못했습니다. ${src.includes("http") ? "보안 때문에 http 이미지는 보이지 않습니다" : "이미지 URL이 잘못되었습니다"}`;
 
   return (
     <div
@@ -172,14 +172,14 @@ export const ResizableImage = ({
           ) : (
             <div className="bg-muted/30 text-muted-foreground/60 flex w-full items-center gap-2 rounded border border-dashed p-2 text-xs">
               <Button
-                title="Render image"
+                title="이미지 보기"
                 type="button"
                 size="sm"
                 variant="secondary"
                 onClick={() => setIsImageVisible(!isImageVisible)}
                 disabled={!safeSrc}
               >
-                Load Image
+                이미지 불러오기
               </Button>
               <div className="flex min-w-0 flex-1 items-center overflow-hidden">
                 {safeSrc ? (

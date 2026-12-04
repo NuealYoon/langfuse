@@ -31,7 +31,7 @@ export function UserIdBadge({
   userId: string;
   projectId: string;
 }) {
-  const label = "user";
+  const label = "사용자";
   const text = userId;
 
   return (
@@ -65,13 +65,13 @@ export function TargetTraceBadge({
 }
 
 export function EnvironmentBadge({ environment }: { environment: string }) {
-  return <Metric label="env" value={environment} />;
+  return <Metric label="환경" value={environment} />;
 }
 
 export function ReleaseBadge({ release }: { release: string }) {
-  return <Metric label="release" value={release} />;
+  return <Metric label="릴리스" value={release} />;
 }
 
 export function VersionBadge({ version }: { version: string }) {
-  return <Metric label="version" value={version} />;
+  return <Metric label="버전" value={version} />;
 }

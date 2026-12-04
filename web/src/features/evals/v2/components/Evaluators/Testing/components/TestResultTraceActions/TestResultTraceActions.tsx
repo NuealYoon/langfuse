@@ -12,7 +12,7 @@ import {
 export const TestResultTraceActionsTrigger = forwardRef<
   HTMLButtonElement,
   ComponentProps<typeof Button>
->(function TestResultTraceActionsTrigger({ title = "More", ...props }, ref) {
+>(function TestResultTraceActionsTrigger({ title = "더 보기", ...props }, ref) {
   return (
     <Button
       {...props}
@@ -48,7 +48,7 @@ export function TestResultTraceActions({
         {openExecutionTrace ? (
           <DropdownMenuItem onClick={openExecutionTrace}>
             <ExternalLink size="base" color="default" __rawClassName="mr-2" />
-            Open execution trace
+            실행 Trace 열기
           </DropdownMenuItem>
         ) : null}
       </DropdownMenuContent>

@@ -20,12 +20,12 @@ import {
 
 export const blobStorageIntegrationFormSchemaBase = z.object({
   type: z.enum(BlobStorageIntegrationType),
-  bucketName: z.string().min(1, { message: "Bucket name is required" }),
+  bucketName: z.string().min(1, { message: "버킷 이름을 적으세요" }),
   endpoint: z.url().optional().nullable(),
   region: z
     .string()
     .trim()
-    .min(1, { message: "Region is required" })
+    .min(1, { message: "리전을 적으세요" })
     .regex(BLOB_STORAGE_REGION_REGEX, {
       message: BLOB_STORAGE_REGION_INVALID_MESSAGE,
     })
@@ -39,7 +39,7 @@ export const blobStorageIntegrationFormSchemaBase = z.object({
     .string()
     .trim()
     .refine((value) => !value || value === "" || value.endsWith("/"), {
-      message: "Prefix must end with a forward slash (/)",
+      message: "경로 앞부분은 슬래시(/)로 끝나야 합니다",
     })
     .optional()
     .or(z.literal("")),

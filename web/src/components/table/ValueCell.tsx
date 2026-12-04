@@ -72,7 +72,7 @@ function getValueType(value: unknown): JsonTableRow["type"] {
 }
 
 function arrayPreviewText(arr: unknown[]): string {
-  if (arr.length === 0) return "empty list";
+  if (arr.length === 0) return "빈 목록";
 
   if (arr.length <= SMALL_ARRAY_THRESHOLD) {
     // Show inline values for small arrays
@@ -106,7 +106,7 @@ function arrayPreviewText(arr: unknown[]): string {
       return String(item);
     })
     .join(", ");
-  return `[${preview}, ...${arr.length - ARRAY_PREVIEW_ITEMS} more]`;
+  return `[${preview}, ...${arr.length - ARRAY_PREVIEW_ITEMS}개 더]`;
 }
 
 function renderPreview(text: string): JSX.Element {
@@ -130,8 +130,8 @@ function formatShortObjectPreview(obj: Record<string, unknown>): string | null {
 
 function objectPreviewText(obj: Record<string, unknown>): string {
   const keys = Object.keys(obj);
-  if (keys.length === 0) return "empty object";
-  return formatShortObjectPreview(obj) ?? `${keys.length} items`;
+  if (keys.length === 0) return "빈 객체";
+  return formatShortObjectPreview(obj) ?? `${keys.length}개 항목`;
 }
 
 function getValueStringLength(value: unknown): number {
@@ -370,14 +370,14 @@ export const ValueCell = memo(
             <DropdownMenu
               items={rowActions(row)}
               placement="bottom-end"
-              ariaLabel="Value actions"
+              ariaLabel="값 작업"
             >
               {({ getTriggerProps }) => (
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Value actions"
-                  title="Actions"
+                  aria-label="값 작업"
+                  title="작업"
                   className={cn(
                     ROW_ACTION_BUTTON_CLASSES,
                     "-right-1.5 aria-expanded:opacity-100",
@@ -395,8 +395,8 @@ export const ValueCell = memo(
             size="icon"
             className={cn(ROW_ACTION_BUTTON_CLASSES, ROW_COPY_OFFSET)}
             onClick={handleCopy}
-            title="Copy value"
-            aria-label="Copy cell value"
+            title="값 복사"
+            aria-label="칸의 값 복사"
           >
             {showCopySuccess ? (
               <Check size="base" color="default" />

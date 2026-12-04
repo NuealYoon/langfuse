@@ -63,11 +63,9 @@ export function AnnotationQueueSubmenuItemController(
     >
       {({ disabled: createQueueDisabled, openDialog: openQueueDialog }) => (
         <ConfirmationDialogController<QueueRemoval>
-          title="Remove from annotation queue"
-          text={({ queueName }) =>
-            `Are you sure you want to remove this item from the queue "${queueName}"?`
-          }
-          confirmLabel="Remove"
+          title="사람 평가 목록에서 빼기"
+          text={({ queueName }) => `이 항목을 "${queueName}" 목록에서 뺄까요?`}
+          confirmLabel="빼기"
           variant="destructive"
           loading={removeFromQueueMutation.isPending}
           error={removeFromQueueMutation.error?.message}
@@ -184,15 +182,15 @@ function AnnotationQueueSubmenuItemControllerContent({
     () => ({
       type: "submenu",
       id: "annotation-queue",
-      title: "Annotation queue",
+      title: "사람 평가 목록",
       icon: ListPlus,
-      search: { placeholder: "Search annotation queues…" },
+      search: { placeholder: "사람 평가 목록 찾기…" },
       disabled:
         !hasAnnotationQueueAccess || queuesAreLoading
           ? {
               reason: !hasAnnotationQueueAccess
-                ? "You don't have permission to add items to annotation queues."
-                : "Annotation queues are loading.",
+                ? "사람 평가 목록에 항목을 추가할 권한이 없습니다."
+                : "사람 평가 목록을 불러오는 중입니다.",
             }
           : undefined,
       items: queuesAreLoading
@@ -215,9 +213,9 @@ function AnnotationQueueSubmenuItemControllerContent({
                   {
                     id: "no-queues",
                     type: "item" as const,
-                    title: "No queues defined",
+                    title: "목록이 없습니다",
                     disabled: {
-                      reason: "No annotation queues are defined.",
+                      reason: "사람 평가 목록이 없습니다.",
                     },
                     onClick: () => undefined,
                   },
@@ -232,7 +230,7 @@ function AnnotationQueueSubmenuItemControllerContent({
                   {
                     id: "create-queue",
                     type: "item" as const,
-                    title: "Create new queue",
+                    title: "새 목록 만들기",
                     icon: PlusIcon,
                     onClick: openQueueDialog,
                   },

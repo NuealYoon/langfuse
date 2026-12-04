@@ -45,8 +45,8 @@ export function StatisticsCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Statistics</CardTitle>
-          <CardDescription>Loading statistics...</CardDescription>
+          <CardTitle>통계</CardTitle>
+          <CardDescription>통계를 불러오는 중...</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center py-12">
           <Spinner size="xl" variant="muted" />
@@ -60,11 +60,11 @@ export function StatisticsCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Statistics</CardTitle>
-          <CardDescription>No data available</CardDescription>
+          <CardTitle>통계</CardTitle>
+          <CardDescription>자료가 없습니다</CardDescription>
         </CardHeader>
         <CardContent className="text-muted-foreground py-12 text-center text-sm">
-          Select a score to view statistics
+          점수를 고르면 통계를 볼 수 있습니다
         </CardContent>
       </Card>
     );
@@ -110,7 +110,7 @@ export function StatisticsCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          Statistics
+          통계
           {data.samplingMetadata.isSampled && (
             <SamplingDetailsHoverCard
               samplingMetadata={data.samplingMetadata}
@@ -122,7 +122,7 @@ export function StatisticsCard() {
         <CardDescription>
           {score2
             ? `${score1.name} vs ${score2.name}`
-            : `${score1.name} - Select a second score for comparison`}
+            : `${score1.name} - 비교하려면 둘째 점수를 고르세요`}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -134,18 +134,18 @@ export function StatisticsCard() {
           {dataType === "NUMERIC" ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <MetricCard
-                label="Total"
+                label="전체"
                 value={
                   showScore1Data
                     ? statistics.score1.total.toLocaleString()
                     : "--"
                 }
-                helpText={`Total number of ${score1.name} scores`}
+                helpText={`${score1.name} 점수의 전체 개수`}
                 isPlaceholder={!showScore1Data}
                 isContext
               />
               <MetricCard
-                label="Mean"
+                label="평균"
                 value={
                   showScore1Data && statistics.score1.mean !== null
                     ? statistics.score1.mean.toFixed(2)
@@ -153,12 +153,12 @@ export function StatisticsCard() {
                       ? "--"
                       : "N/A"
                 }
-                helpText={`Average value for ${score1.name}`}
+                helpText={`${score1.name} 값의 평균`}
                 isPlaceholder={!showScore1Data}
                 isContext
               />
               <MetricCard
-                label="Std Dev"
+                label="표준 편차"
                 value={
                   showScore1Data && statistics.score1.std !== null
                     ? statistics.score1.std.toFixed(2)
@@ -166,7 +166,7 @@ export function StatisticsCard() {
                       ? "--"
                       : "N/A"
                 }
-                helpText={`Standard deviation for ${score1.name}`}
+                helpText={`${score1.name} 값의 표준 편차`}
                 isPlaceholder={!showScore1Data}
                 isContext
               />
@@ -174,18 +174,18 @@ export function StatisticsCard() {
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <MetricCard
-                label="Total"
+                label="전체"
                 value={
                   showScore1Data
                     ? statistics.score1.total.toLocaleString()
                     : "--"
                 }
-                helpText={`Total number of ${score1.name} scores`}
+                helpText={`${score1.name} 점수의 전체 개수`}
                 isPlaceholder={!showScore1Data}
                 isContext
               />
               <MetricCard
-                label="Mode"
+                label="최빈값"
                 value={
                   showScore1Data && statistics.score1.mode
                     ? `${statistics.score1.mode.category} (${statistics.score1.mode.count.toLocaleString()})`
@@ -193,12 +193,12 @@ export function StatisticsCard() {
                       ? "--"
                       : "N/A"
                 }
-                helpText="Most frequent category and its count"
+                helpText="가장 많이 나온 분류와 그 개수"
                 isPlaceholder={!showScore1Data}
                 isContext
               />
               <MetricCard
-                label="Mode %"
+                label="최빈값 비율"
                 value={
                   showScore1Data && statistics.score1.modePercentage !== null
                     ? `${statistics.score1.modePercentage.toFixed(1)}%`
@@ -206,7 +206,7 @@ export function StatisticsCard() {
                       ? "--"
                       : "N/A"
                 }
-                helpText="Percentage of observations with the most frequent category"
+                helpText="가장 많이 나온 분류가 차지하는 비율"
                 isPlaceholder={!showScore1Data}
                 isContext
               />
@@ -218,24 +218,24 @@ export function StatisticsCard() {
         {showScore2Section && (
           <div>
             <h4 className="mb-2 text-xs font-bold">
-              {score2?.name ?? "Score 2"}
+              {score2?.name ?? "점수 2"}
               {score2?.source ? ` (${score2.source})` : ""}
             </h4>
             {dataType === "NUMERIC" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <MetricCard
-                  label="Total"
+                  label="전체"
                   value={
                     showScore2Data && statistics.score2
                       ? statistics.score2.total.toLocaleString()
                       : "--"
                   }
-                  helpText={`Total number of ${score2?.name ?? "Score 2"} scores`}
+                  helpText={`${score2?.name ?? "점수 2"} 점수의 전체 개수`}
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
                 <MetricCard
-                  label="Mean"
+                  label="평균"
                   value={
                     showScore2Data &&
                     statistics.score2 &&
@@ -245,12 +245,12 @@ export function StatisticsCard() {
                         ? "--"
                         : "N/A"
                   }
-                  helpText={`Average value for ${score2?.name ?? "Score 2"}`}
+                  helpText={`${score2?.name ?? "점수 2"} 값의 평균`}
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
                 <MetricCard
-                  label="Std Dev"
+                  label="표준 편차"
                   value={
                     showScore2Data &&
                     statistics.score2 &&
@@ -260,7 +260,7 @@ export function StatisticsCard() {
                         ? "--"
                         : "N/A"
                   }
-                  helpText={`Standard deviation for ${score2?.name ?? "Score 2"}`}
+                  helpText={`${score2?.name ?? "점수 2"} 값의 표준 편차`}
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
@@ -268,18 +268,18 @@ export function StatisticsCard() {
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <MetricCard
-                  label="Total"
+                  label="전체"
                   value={
                     showScore2Data && statistics.score2
                       ? statistics.score2.total.toLocaleString()
                       : "--"
                   }
-                  helpText={`Total number of ${score2?.name ?? "Score 2"} scores`}
+                  helpText={`${score2?.name ?? "점수 2"} 점수의 전체 개수`}
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
                 <MetricCard
-                  label="Mode"
+                  label="최빈값"
                   value={
                     showScore2Data && statistics.score2?.mode
                       ? `${statistics.score2.mode.category} (${statistics.score2.mode.count.toLocaleString()})`
@@ -287,12 +287,12 @@ export function StatisticsCard() {
                         ? "--"
                         : "N/A"
                   }
-                  helpText="Most frequent category and its count"
+                  helpText="가장 많이 나온 분류와 그 개수"
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
                 <MetricCard
-                  label="Mode %"
+                  label="최빈값 비율"
                   value={
                     showScore2Data &&
                     statistics.score2 &&
@@ -302,7 +302,7 @@ export function StatisticsCard() {
                         ? "--"
                         : "N/A"
                   }
-                  helpText="Percentage of observations with the most frequent category"
+                  helpText="가장 많이 나온 분류가 차지하는 비율"
                   isPlaceholder={!showScore2Data}
                   isContext
                 />
@@ -314,19 +314,19 @@ export function StatisticsCard() {
         {/* Section 3: Comparison Metrics - Always show to set expectations */}
         {showComparisonSection && (
           <div>
-            <h4 className="mb-2 text-xs font-bold">Comparison</h4>
+            <h4 className="mb-2 text-xs font-bold">비교</h4>
             {dataType === "NUMERIC" ? (
               <div className="space-y-4">
                 {/* First row: Matched, Pearson, Spearman */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <MetricCard
-                    label="Matched"
+                    label="짝이 맞는 것"
                     value={
                       showComparisonMetrics && statistics.comparison
                         ? statistics.comparison.matchedCount.toLocaleString()
                         : "--"
                     }
-                    helpText="Number of observations with both scores"
+                    helpText="두 점수가 모두 있는 것의 개수"
                     warning={
                       hasCartesianProduct
                         ? {
@@ -334,20 +334,20 @@ export function StatisticsCard() {
                             content: (
                               <div className="space-y-2 text-xs">
                                 <p className="font-bold">
-                                  Matched count exceeds individual score counts
-                                  due to Cartesian product
+                                  점수끼리 모두 짝을 지어, 짝의 수가 점수 하나의
+                                  개수보다 많습니다
                                 </p>
                                 <p>
-                                  This occurs when multiple scores of the same
-                                  name/source exist on a single attachment point
-                                  (trace/observation/session/run). Each
-                                  combination creates a match.
+                                  점수가 달린 곳 하나(Trace · Observation ·
+                                  Session · 평가 실행)에 이름과 출처가 같은
+                                  점수가 여럿이면 생깁니다. 조합마다 짝이 하나씩
+                                  생깁니다.
                                 </p>
                                 <p className="text-muted-foreground">
-                                  <strong>Example:</strong> If one trace has 2
-                                  &quot;gpt4&quot; scores and 3
-                                  &quot;gemini&quot; scores, this creates 6
-                                  matched pairs (2 × 3 = 6).
+                                  <strong>예:</strong> Trace 하나에
+                                  &quot;gpt4&quot; 점수 2개와 &quot;gemini&quot;
+                                  점수 3개가 있으면 짝이 6쌍 생깁니다(2 × 3 =
+                                  6).
                                 </p>
                               </div>
                             ),
@@ -377,7 +377,7 @@ export function StatisticsCard() {
                           )
                         : undefined
                     }
-                    helpText="Linear correlation (-1 to 1)"
+                    helpText="직선 상관(-1에서 1)"
                     isPlaceholder={!showComparisonMetrics}
                   />
                   <MetricCard
@@ -400,7 +400,7 @@ export function StatisticsCard() {
                           )
                         : undefined
                     }
-                    helpText="Rank correlation (-1 to 1)"
+                    helpText="순위 상관(-1에서 1)"
                     isPlaceholder={!showComparisonMetrics}
                   />
                 </div>
@@ -425,7 +425,7 @@ export function StatisticsCard() {
                         ? interpretMAE(statistics.comparison.mae)
                         : undefined
                     }
-                    helpText="Mean Absolute Error"
+                    helpText="평균 절대 오차"
                     isPlaceholder={!showComparisonMetrics}
                   />
                   <MetricCard
@@ -446,7 +446,7 @@ export function StatisticsCard() {
                         ? interpretRMSE(statistics.comparison.rmse)
                         : undefined
                     }
-                    helpText="Root Mean Square Error"
+                    helpText="평균 제곱근 오차"
                     isPlaceholder={!showComparisonMetrics}
                   />
                 </div>
@@ -456,13 +456,13 @@ export function StatisticsCard() {
                 {/* First row: Matched, Agreement */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <MetricCard
-                    label="Matched"
+                    label="짝이 맞는 것"
                     value={
                       showComparisonMetrics && statistics.comparison
                         ? statistics.comparison.matchedCount.toLocaleString()
                         : "--"
                     }
-                    helpText="Number of observations with both scores"
+                    helpText="두 점수가 모두 있는 것의 개수"
                     warning={
                       hasCartesianProduct
                         ? {
@@ -470,20 +470,20 @@ export function StatisticsCard() {
                             content: (
                               <div className="space-y-2 text-xs">
                                 <p className="font-bold">
-                                  Matched count exceeds individual score counts
-                                  due to Cartesian product
+                                  점수끼리 모두 짝을 지어, 짝의 수가 점수 하나의
+                                  개수보다 많습니다
                                 </p>
                                 <p>
-                                  This occurs when multiple scores of the same
-                                  name/source exist on a single attachment point
-                                  (trace/observation/session/run). Each
-                                  combination creates a match.
+                                  점수가 달린 곳 하나(Trace · Observation ·
+                                  Session · 평가 실행)에 이름과 출처가 같은
+                                  점수가 여럿이면 생깁니다. 조합마다 짝이 하나씩
+                                  생깁니다.
                                 </p>
                                 <p className="text-muted-foreground">
-                                  <strong>Example:</strong> If one trace has 2
-                                  &quot;gpt4&quot; scores and 3
-                                  &quot;gemini&quot; scores, this creates 6
-                                  matched pairs (2 × 3 = 6).
+                                  <strong>예:</strong> Trace 하나에
+                                  &quot;gpt4&quot; 점수 2개와 &quot;gemini&quot;
+                                  점수 3개가 있으면 짝이 6쌍 생깁니다(2 × 3 =
+                                  6).
                                 </p>
                               </div>
                             ),
@@ -494,7 +494,7 @@ export function StatisticsCard() {
                     isPlaceholder={!showComparisonMetrics}
                   />
                   <MetricCard
-                    label="Agreement"
+                    label="일치"
                     value={
                       showComparisonMetrics && overallAgreement !== null
                         ? `${(overallAgreement * 100).toFixed(1)}%`
@@ -507,7 +507,7 @@ export function StatisticsCard() {
                         ? interpretOverallAgreement(overallAgreement)
                         : undefined
                     }
-                    helpText="Overall agreement percentage"
+                    helpText="전체에서 서로 같은 비율"
                     isPlaceholder={!showComparisonMetrics}
                   />
                 </div>
@@ -528,11 +528,11 @@ export function StatisticsCard() {
                         ? interpretCohensKappa(cohensKappa)
                         : undefined
                     }
-                    helpText="Inter-rater reliability (-1 to 1)"
+                    helpText="매긴 사람끼리의 일치도(-1에서 1)"
                     isPlaceholder={!showComparisonMetrics}
                   />
                   <MetricCard
-                    label="F1 Score"
+                    label="F1 점수"
                     value={
                       showComparisonMetrics && f1Score !== null
                         ? f1Score.toFixed(3)
@@ -545,7 +545,7 @@ export function StatisticsCard() {
                         ? interpretF1Score(f1Score)
                         : undefined
                     }
-                    helpText="Weighted F1 score (0 to 1)"
+                    helpText="가중 F1 점수(0에서 1)"
                     isPlaceholder={!showComparisonMetrics}
                   />
                 </div>

@@ -47,7 +47,7 @@ describe("describeConfig", () => {
         breakdown: "model",
         chartType: "LINE_TIME_SERIES",
       }),
-    ).toBe("Count of events by model over time");
+    ).toBe("시간별 모델별 개수");
   });
 
   it("includes the aggregation for numeric metrics", () => {
@@ -59,7 +59,7 @@ describe("describeConfig", () => {
         breakdown: "model",
         chartType: "HORIZONTAL_BAR",
       }),
-    ).toBe("p95 latency by model");
+    ).toBe("모델별 걸린 시간 p95");
   });
 
   it("omits the breakdown for a big number (it shows a single total)", () => {
@@ -70,6 +70,6 @@ describe("describeConfig", () => {
         breakdown: "model",
         chartType: "NUMBER",
       }),
-    ).toBe("Count of events");
+    ).toBe("개수");
   });
 });

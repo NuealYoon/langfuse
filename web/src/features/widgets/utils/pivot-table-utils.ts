@@ -203,7 +203,7 @@ function processLevelRecursively(
 
       // Create label from dimension path (all parent dimension values)
       const label =
-        dimensionPath.length > 0 ? dimensionPath.join(" - ") : "Data";
+        dimensionPath.length > 0 ? dimensionPath.join(" - ") : "자료";
 
       return {
         id: `data-${dataLevel}-${dimensionPath.join("-")}-${index}`,
@@ -649,7 +649,7 @@ export function createSubtotalRow(
     id: generateRowId(dimensionValues, "subtotal", level),
     type: "subtotal",
     level,
-    label: `${dimensionValue} (Subtotal)`,
+    label: `${dimensionValue} (소계)`,
     values: subtotalValues,
     isSubtotal: true,
     dimensionValues,
@@ -674,7 +674,7 @@ export function createGrandTotalRow(
     id: generateRowId(dimensionValues, "total", 0),
     type: "total",
     level: 0,
-    label: "Total",
+    label: "합계",
     values: grandTotalValues,
     isTotal: true,
     dimensionValues,

@@ -19,24 +19,24 @@ export const CsvImportValidationError: React.FC<
   return (
     <div className="mt-4">
       <Alert variant="destructive">
-        <Alert.Title>Schema Validation Failed</Alert.Title>
+        <Alert.Title>스키마 검사를 통과하지 못했습니다</Alert.Title>
         <Alert.Description>
           <div className="mt-2 flex flex-col gap-3">
             <p className="text-sm">
               {hasMoreThan10
-                ? `${errorCount}+ items failed validation. Showing first ${errorCount} errors.`
-                : `${errorCount} item${errorCount === 1 ? "" : "s"} failed validation.`}
+                ? `항목 ${errorCount}개 이상이 검사를 통과하지 못했습니다. 처음 오류 ${errorCount}개를 보여 줍니다.`
+                : `항목 ${errorCount}개가 검사를 통과하지 못했습니다.`}
             </p>
             <p className="text-muted-foreground text-sm">
-              The CSV data does not match the required schema for this dataset.
-              Fix the errors in your CSV file and try importing again.
+              CSV 자료가 이 데이터셋의 스키마와 맞지 않습니다. CSV 파일의 오류를
+              고친 뒤 다시 가져오세요.
             </p>
 
             <ExpandToggle
               variant="icon"
               expanded={isExpanded}
-              label="Show error details"
-              expandedLabel="Hide error details"
+              label="오류 자세히 보기"
+              expandedLabel="오류 자세히 숨기기"
               onExpandedChange={setIsExpanded}
             />
 
@@ -52,12 +52,12 @@ export const CsvImportValidationError: React.FC<
                         #{idx + 1}
                       </span>
                       <span className="text-sm font-bold">
-                        CSV Row {error.itemIndex + 2}:{" "}
+                        CSV 줄 {error.itemIndex + 2}:{" "}
                         {error.field === "input"
-                          ? "Input"
+                          ? "입력"
                           : error.field === "metadata"
-                            ? "Metadata"
-                            : "Expected Output"}
+                            ? "덧붙인 정보"
+                            : "기대 답"}
                       </span>
                     </div>
 
@@ -78,8 +78,7 @@ export const CsvImportValidationError: React.FC<
 
                 {hasMoreThan10 && (
                   <p className="text-muted-foreground pt-2 text-xs">
-                    Fix these errors to see if there are additional validation
-                    issues.
+                    이 오류를 고친 뒤 다른 검사 문제가 있는지 확인하세요.
                   </p>
                 )}
               </div>

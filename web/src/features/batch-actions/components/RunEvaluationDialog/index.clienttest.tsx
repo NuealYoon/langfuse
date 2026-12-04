@@ -123,14 +123,16 @@ describe("Run evaluation lifecycle", () => {
     submit.mockRejectedValueOnce(new Error("Temporarily unavailable"));
     render(<SelectionHarness />);
     fireEvent.click(screen.getByRole("button", { name: "Select Accuracy" }));
-    fireEvent.click(screen.getByRole("button", { name: /Continue with/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Run Evaluation" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /계속 \(평가자 1개\)/ }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "평가 실행" }));
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
     expect(screen.getByText("2 rows selected")).toBeInTheDocument();
     expect(screen.getByText("Confirm evaluation")).toBeInTheDocument();
     expect(submitted).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Run Evaluation" }));
+    fireEvent.click(screen.getByRole("button", { name: "평가 실행" }));
     await waitFor(() => expect(submitted).toHaveBeenCalledTimes(1));
     expect(screen.getByText("0 rows selected")).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

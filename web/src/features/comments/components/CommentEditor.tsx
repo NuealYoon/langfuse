@@ -115,7 +115,7 @@ export const CommentEditor = forwardRef<
       commentEditorMentions,
       EditorView.lineWrapping,
       EditorView.contentAttributes.of({
-        "aria-label": "New comment",
+        "aria-label": "새 의견",
         "aria-multiline": "true",
         ...(id === undefined ? {} : { id }),
         ...(ariaInvalid === undefined
@@ -165,7 +165,7 @@ export const CommentEditor = forwardRef<
         editable={!disabled}
         readOnly={disabled}
         autoFocus={autoFocus}
-        placeholder="Add a comment..."
+        placeholder="의견 추가..."
       />
     </div>
   );

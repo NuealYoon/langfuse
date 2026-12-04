@@ -59,18 +59,16 @@ export function UsageDetailsEditor({
   return (
     <div className="space-y-4">
       <div>
-        <div className="pb-2 text-sm font-bold">Usage Details (optional)</div>
+        <div className="pb-2 text-sm font-bold">사용량 정보(선택)</div>
         <div className="text-muted-foreground text-sm">
-          Add usage details to test pricing tier matching. Leave empty to match
-          the default tier.
+          가격 단계가 맞는지 시험할 사용량 정보를 추가하세요. 비워 두면 기본
+          단계에 맞춥니다.
         </div>
       </div>
 
       {/* Template Buttons */}
       <div className="space-y-2">
-        <div className="text-muted-foreground text-sm">
-          Prefill from template:
-        </div>
+        <div className="text-muted-foreground text-sm">틀에서 채우기:</div>
         <div className="flex gap-2">
           <Button
             type="button"
@@ -106,14 +104,14 @@ export function UsageDetailsEditor({
       {entries.length > 0 ? (
         <div className="space-y-2 rounded-lg border p-3">
           <div className="grid grid-cols-[1fr_1fr_auto] gap-2 text-sm font-bold">
-            <div>Usage Type</div>
-            <div>Value</div>
+            <div>사용 종류</div>
+            <div>값</div>
             <div className="w-10" />
           </div>
           {entries.map((entry, index) => (
             <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
               <Input
-                placeholder="e.g. input"
+                placeholder="예: input"
                 value={entry.key}
                 onChange={(e) => handleKeyChange(index, e.target.value)}
               />
@@ -145,7 +143,7 @@ export function UsageDetailsEditor({
         className="w-full"
       >
         <PlusCircle size="base" color="default" __rawClassName="mr-2" />
-        Add Usage Type
+        사용 종류 추가
       </Button>
     </div>
   );

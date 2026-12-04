@@ -12,9 +12,9 @@ import {
 const NewPromptBaseSchema = z.object({
   name: PromptNameSchema,
   isActive: z.boolean({
-    error: "Enter whether the prompt should go live",
+    error: "Prompt를 바로 쓸지 정하세요",
   }),
-  config: z.string().refine(validateJson, "Config needs to be valid JSON"),
+  config: z.string().refine(validateJson, "설정은 올바른 JSON이어야 합니다"),
   commitMessage: z
     .string()
     .trim()
@@ -36,7 +36,7 @@ const NewChatPromptSchema = NewPromptBaseSchema.extend({
             PlaceholderMessageSchema.safeParse(message).success
           );
         }),
-      "Placeholder name must start with a letter and contain only alphanumeric characters and underscores",
+      "자리 표시 이름은 영문자로 시작하고, 영문자 · 숫자 · 밑줄만 쓸 수 있습니다",
     )
     .refine(
       (messages: Array<{ type?: ChatMessageType; content?: string }>) =>
@@ -44,7 +44,7 @@ const NewChatPromptSchema = NewPromptBaseSchema.extend({
           const isPlaceholder = message?.type === ChatMessageType.Placeholder;
           return isPlaceholder || Boolean(message?.content?.trim()?.length);
         }),
-      "Enter a chat message or remove the empty message",
+      "대화 글을 적거나 빈 글을 빼세요",
     ),
   textPrompt: z.string(),
 });

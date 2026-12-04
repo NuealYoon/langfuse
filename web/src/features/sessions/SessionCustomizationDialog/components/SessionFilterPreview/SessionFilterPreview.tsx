@@ -40,12 +40,12 @@ function PreviewRow({
     <div className="flex min-w-0 flex-1 items-center gap-2 py-1">
       <span
         className={matches ? "truncate" : "truncate opacity-35"}
-        title={name ?? "Unnamed"}
+        title={name ?? "이름 없음"}
       >
         {column === "traceName" ? "Trace: " : ""}
-        {name ?? "Unnamed"}
+        {name ?? "이름 없음"}
       </span>
-      {!matches ? <span className="sr-only">Excluded by filters</span> : null}
+      {!matches ? <span className="sr-only">필터로 빠짐</span> : null}
       <DropdownMenu
         disabled={disabled || name === null}
         placement="bottom-end"
@@ -53,7 +53,7 @@ function PreviewRow({
           {
             id: "include-by-name",
             type: "item",
-            title: "Include by name",
+            title: "이 이름만 보기",
             onClick: () => {
               if (name !== null)
                 onFilter({
@@ -67,7 +67,7 @@ function PreviewRow({
           {
             id: "exclude-by-name",
             type: "item",
-            title: "Exclude by name",
+            title: "이 이름 빼기",
             onClick: () => {
               if (name !== null)
                 onFilter({
@@ -84,7 +84,7 @@ function PreviewRow({
           <button
             type="button"
             disabled={disabled || name === null}
-            aria-label={`Filter ${column === "traceName" ? "trace" : "observation"} ${name ?? "Unnamed"}`}
+            aria-label={`${column === "traceName" ? "Trace" : "Observation"} ${name ?? "이름 없음"} 거르기`}
             className="ml-auto shrink-0 rounded px-2"
             {...getTriggerProps({
               onClick: (event) => event.stopPropagation(),
@@ -111,7 +111,7 @@ function TracePreviewHeader({
   onFilter,
   isFirst,
 }: PreviewNodeRenderProps & { isFirst: boolean }) {
-  const collapseLabel = isCollapsed ? "Expand" : "Collapse";
+  const collapseLabel = isCollapsed ? "펼치기" : "접기";
   return (
     <header className={isFirst ? "" : "pt-2"}>
       <h4 className="bg-muted/50 hover:bg-accent dark:text-muted-foreground flex min-w-0 items-center rounded pl-2 text-xs">
@@ -126,7 +126,7 @@ function TracePreviewHeader({
           {node.children.length > 0 && (
             <button
               type="button"
-              aria-label={`${collapseLabel} trace ${node.name ?? "Unnamed"}`}
+              aria-label={`Trace ${node.name ?? "이름 없음"} ${collapseLabel}`}
               aria-expanded={!isCollapsed}
               onClick={onToggleCollapse}
               className="text-muted-foreground hover:text-foreground hover:bg-primary/10 focus-visible:ring-ring inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
@@ -156,7 +156,7 @@ function ObservationPreviewRow({
   onFilter,
 }: PreviewNodeRenderProps) {
   return (
-    <div role="group" aria-label={`Observation ${node.name ?? "Unnamed"}`}>
+    <div role="group" aria-label={`Observation ${node.name ?? "이름 없음"}`}>
       <VirtualizedTreeNodeWrapper
         className="rounded-md [&_[data-expand-button]>span]:inline-flex [&_[data-expand-button]>span]:items-center [&_[data-expand-button]>span]:justify-center"
         metadata={{
@@ -286,20 +286,20 @@ export function SessionFilterPreview({
     });
   return (
     <section
-      aria-label="Filter preview"
+      aria-label="필터 미리 보기"
       className="ph-no-capture bg-muted/30 flex min-w-0 flex-col border-t md:min-h-0 md:overflow-hidden md:border-t-0 md:border-l"
     >
       <header className="bg-modal sticky top-0 z-10 flex shrink-0 flex-col gap-2 border-b p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-baseline gap-2">
-            <h3 className="shrink-0 font-bold">Filter preview</h3>
+            <h3 className="shrink-0 font-bold">필터 미리 보기</h3>
             {navigation ? (
               <span
                 className="text-muted-foreground truncate text-xs"
                 title={navigation.sessionId}
               >
                 {navigation.isCurrentSession
-                  ? "(Current session)"
+                  ? "(지금 Session)"
                   : `(Session: ${navigation.sessionId})`}
               </span>
             ) : null}
@@ -307,11 +307,11 @@ export function SessionFilterPreview({
           {navigation ? (
             <div
               className="ml-auto flex shrink-0 items-center gap-2"
-              aria-label="Preview session navigation"
+              aria-label="미리 볼 Session 옮기기"
             >
               <button
                 type="button"
-                aria-label="Previous session"
+                aria-label="앞 Session"
                 className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex h-7 w-7 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
                 disabled={!navigation.onPrevious}
                 onClick={navigation.onPrevious}
@@ -326,7 +326,7 @@ export function SessionFilterPreview({
               </span>
               <button
                 type="button"
-                aria-label="Next session"
+                aria-label="다음 Session"
                 className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex h-7 w-7 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
                 disabled={!navigation.onNext}
                 onClick={navigation.onNext}
@@ -337,8 +337,8 @@ export function SessionFilterPreview({
           ) : null}
         </div>
         <p className="text-muted-foreground text-xs">
-          Previewing the first 5 traces, with up to 200 observations per trace.
-          Observations that don’t match your filters are dimmed.
+          처음 Trace 5개를, Trace마다 Observation 200개까지 미리 봅니다. 필터에
+          맞지 않는 Observation은 흐리게 보입니다.
         </p>
       </header>
       <div
@@ -347,10 +347,10 @@ export function SessionFilterPreview({
       >
         {pending || error || traces?.length === 0 ? (
           <div className="space-y-2 p-4">
-            {pending ? <p role="status">Updating preview…</p> : null}
+            {pending ? <p role="status">미리 보기를 고치는 중…</p> : null}
             {error ? <p role="alert">{error}</p> : null}
             {!pending && !error && traces?.length === 0 ? (
-              <p>No traces to preview.</p>
+              <p>미리 볼 Trace가 없습니다.</p>
             ) : null}
           </div>
         ) : null}

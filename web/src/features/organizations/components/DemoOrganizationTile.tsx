@@ -17,11 +17,11 @@ export const DemoOrganizationTile = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Try Langfuse Demo</CardTitle>
+        <CardTitle>Langfuse 시연 보기</CardTitle>
       </CardHeader>
       <CardContent>
-        We have built a Q&A chatbot that answers questions based on the Langfuse
-        Docs. Interact with it to see traces in Langfuse.
+        Langfuse 문서를 바탕으로 답하는 챗봇을 만들어 두었습니다. 질문해 보고
+        Langfuse에 남는 Trace를 보세요.
       </CardContent>
       <CardFooter>
         <Button asChild variant="secondary">
@@ -33,7 +33,7 @@ export const DemoOrganizationTile = () => {
               })
             }
           >
-            View Demo Project
+            시연 프로젝트 보기
           </Link>
         </Button>
       </CardFooter>

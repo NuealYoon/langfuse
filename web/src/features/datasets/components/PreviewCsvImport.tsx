@@ -249,22 +249,22 @@ export function PreviewCsvImport({
               htmlFor="wrapSingleColumn"
               className="cursor-pointer text-sm font-normal"
             >
-              Force Objects
+              객체로 감싸기
             </Label>
             <Tooltip>
               <TooltipTrigger asChild>
                 <InfoIcon size="base" color="muted" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[300px]">
-                When a single csv column is mapped to a dataset item field, wrap
-                its value in an object instead of using the raw value. Example:{" "}
-                {`{"columnName": "value"}`} instead of {`"value"`}
+                CSV 열 하나를 데이터셋 문항의 칸에 이을 때, 값을 그대로 쓰지
+                않고 객체로 감쌉니다. 예: {`"value"`} 대신{" "}
+                {`{"columnName": "value"}`}
               </TooltipContent>
             </Tooltip>
           </div>
         )}
         <Button variant="outline" onClick={handleCancel}>
-          Cancel
+          취소
         </Button>
         <Button
           disabled={
@@ -274,8 +274,8 @@ export function PreviewCsvImport({
           onClick={handleImport}
         >
           {csvImport.progress.status === "processing"
-            ? "Importing..."
-            : "Import"}
+            ? "가져오는 중..."
+            : "가져오기"}
         </Button>
         {csvImport.progress.status === "processing" && (
           <div className="mt-2">

@@ -57,7 +57,7 @@ export function DatePicker({
             {date ? (
               format(date, includeTimePicker ? "PPP pp" : "PPP")
             ) : (
-              <span>Pick a date</span>
+              <span>날짜 고르기</span>
             )}
           </Button>
         </PopoverTrigger>
@@ -78,7 +78,7 @@ export function DatePicker({
           variant="ghost"
           size="icon"
           onClick={() => onChange(undefined)}
-          title="reset date"
+          title="날짜 지우기"
         >
           <X size="base" color="default" />
         </Button>
@@ -321,7 +321,7 @@ export function TimeRangePicker({
     if (rangeType === "custom") {
       const customLabel = dateRange
         ? formatDateRange(dateRange.from, dateRange.to)
-        : "Select from calendar";
+        : "달력에서 고르기";
       // Compact: drop the icon and truncate, like the named branch — a custom
       // range's long formatted string would otherwise overflow the tight
       // mobile Filters header.
@@ -366,15 +366,15 @@ export function TimeRangePicker({
     // No time range selected
     if (compact) {
       return (
-        <span className="min-w-0 truncate" title="Select time range">
-          Select time range
+        <span className="min-w-0 truncate" title="기간 고르기">
+          기간 고르기
         </span>
       );
     }
     return (
       <div className="flex items-center gap-2">
         <CalendarIcon size="base" />
-        <span>Select time range</span>
+        <span>기간 고르기</span>
       </div>
     );
   };
@@ -424,7 +424,7 @@ export function TimeRangePicker({
               {internalDateRange?.from && internalDateRange.to && (
                 <div className="flex flex-col gap-3 border-t p-3">
                   <div className="flex flex-col gap-1">
-                    <p className="px-1 text-sm font-bold">Start time</p>
+                    <p className="px-1 text-sm font-bold">시작 시간</p>
                     <TimePicker
                       date={internalDateRange?.from}
                       setDate={onStartTimeSelection}
@@ -432,7 +432,7 @@ export function TimeRangePicker({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <p className="px-1 text-sm font-bold">End time</p>
+                    <p className="px-1 text-sm font-bold">끝 시간</p>
                     <TimePicker
                       date={internalDateRange?.to}
                       setDate={onEndTimeSelection}
@@ -473,7 +473,7 @@ export function TimeRangePicker({
                 <span className="bg-muted flex h-5 w-10 items-center justify-center rounded px-1.5 text-center text-xs">
                   <CalendarIcon size="sm" />
                 </span>
-                <span>Select from calendar</span>
+                <span>달력에서 고르기</span>
               </div>
             </div>
           )}

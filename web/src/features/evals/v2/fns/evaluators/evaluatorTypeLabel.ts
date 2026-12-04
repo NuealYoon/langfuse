@@ -4,11 +4,11 @@ import { EvalTemplateTypeEnum, type EvalTemplateType } from "@langfuse/shared";
 export function evaluatorTypeLabel(type: EvalTemplateType): string {
   switch (type) {
     case EvalTemplateTypeEnum.CODE:
-      return "Code";
+      return "코드";
     case EvalTemplateTypeEnum.DECISION_MODEL:
-      return "Decision model";
+      return "판정 모델";
     case EvalTemplateTypeEnum.LLM_AS_JUDGE:
-      return "LLM as a judge";
+      return "LLM-as-a-judge";
     case EvalTemplateTypeEnum.FACET:
       return "Facet";
   }

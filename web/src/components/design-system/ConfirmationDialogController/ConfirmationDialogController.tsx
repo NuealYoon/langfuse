@@ -110,7 +110,7 @@ function ConfirmationDialogController<TValue = undefined>({
             <p className="text-muted-foreground text-sm">{resolvedText}</p>
             {error ? (
               <div className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                <p className="font-bold">Error:</p>
+                <p className="font-bold">오류:</p>
                 <p className="whitespace-pre-wrap">{error}</p>
               </div>
             ) : null}
@@ -120,7 +120,7 @@ function ConfirmationDialogController<TValue = undefined>({
                   htmlFor={confirmationInputId}
                   className="flex flex-wrap items-center gap-1.5"
                 >
-                  <span>To confirm, enter the required value:</span>
+                  <span>확인을 위해 다음 값을 그대로 넣으세요:</span>
                   <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-sm leading-none">
                     {resolvedConfirmationText}
                   </code>

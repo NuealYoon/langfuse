@@ -22,7 +22,7 @@ export const ExperimentMetadataSection = ({
             type="button"
             className="flex w-full items-center justify-between text-left"
           >
-            <span className="text-sm font-bold">Metadata</span>
+            <span className="text-sm font-bold">덧붙인 정보</span>
             {isOpen ? (
               <DropdownIndicator />
             ) : (

@@ -112,27 +112,27 @@ export default function EvalLogTable({
   const columns = [
     createStatusTableColumn<JobExecutionRow, JobExecutionStatus>({
       accessorKey: "status",
-      header: "Status",
+      header: "상태",
       getStatus: (status) =>
         status ? jobExecutionStatusToStatus[status] : undefined,
     }),
     createDateTableColumn<JobExecutionRow>({
       accessorKey: "startTime",
-      header: "Start Time",
+      header: "시작 시간",
       enableHiding: true,
     }),
     createDateTableColumn<JobExecutionRow>({
       accessorKey: "endTime",
-      header: "End Time",
+      header: "끝난 시간",
       enableHiding: true,
     }),
     createIdTableColumn<JobExecutionRow>({
       accessorKey: "scoreName",
-      header: "Score Name",
+      header: "점수 이름",
       enableHiding: true,
     }),
     columnHelper.accessor("scoreValue", {
-      header: "Score Value",
+      header: "점수 값",
       id: "scoreValue",
       enableHiding: true,
       cell: (row) => {
@@ -148,7 +148,7 @@ export default function EvalLogTable({
     }),
     createIOTableColumn<JobExecutionRow>({
       accessorKey: "scoreComment",
-      header: "Score Comment",
+      header: "점수 의견",
       enableHiding: true,
       cellPadding: "none",
       compact: true,
@@ -156,7 +156,7 @@ export default function EvalLogTable({
     }),
     createIOTableColumn<JobExecutionRow>({
       accessorKey: "error",
-      header: "Error",
+      header: "오류",
       enableHiding: true,
       cellPadding: "none",
       compact: true,
@@ -164,7 +164,7 @@ export default function EvalLogTable({
     }),
     createLinkTableColumn<JobExecutionRow>({
       accessorKey: "traceId",
-      header: "Target Trace",
+      header: "대상 Trace",
       getCell: (traceId) => {
         if (traceId) {
           return {
@@ -181,7 +181,7 @@ export default function EvalLogTable({
     }),
     createLinkTableColumn<JobExecutionRow>({
       accessorKey: "executionTraceId",
-      header: "Execution Trace",
+      header: "평가 실행 Trace",
       enableHiding: true,
       getCell: (traceId) => {
         if (traceId) {
@@ -199,7 +199,7 @@ export default function EvalLogTable({
     }),
     createLinkTableColumn<JobExecutionRow>({
       accessorKey: "templateId",
-      header: "Template",
+      header: "틀",
       getCell: (templateId) => {
         if (templateId) {
           return {
@@ -220,7 +220,7 @@ export default function EvalLogTable({
     columns.push(
       createLinkTableColumn<JobExecutionRow>({
         accessorKey: "evaluatorId",
-        header: "Evaluator",
+        header: "평가자",
         getCell: (evaluatorId) => {
           if (evaluatorId) {
             return {

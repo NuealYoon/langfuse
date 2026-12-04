@@ -86,7 +86,7 @@ const jsonSchemaStringValidator = z.string().refine(
     }
   },
   {
-    message: "Must be a valid JSON Schema",
+    message: "올바른 JSON Schema여야 합니다",
   },
 );
 
@@ -106,7 +106,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
   inputSchema: jsonSchemaStringValidator,
@@ -177,7 +177,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
     currentName: form.watch("name"),
     allNames: allDatasetNames,
     form,
-    errorMessage: "Dataset name already exists.",
+    errorMessage: "같은 이름의 데이터셋이 이미 있습니다.",
     whitelistedName: props.mode === "update" ? props.datasetName : undefined,
   });
 
@@ -240,7 +240,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
       setFormError(
         error instanceof Error
           ? error.message
-          : "Could not save the dataset. Please try again.",
+          : "데이터셋을 저장하지 못했습니다. 다시 시도하세요.",
       );
       reportNonTrpcError(error, "datasets");
     } finally {
@@ -278,10 +278,10 @@ export const DatasetForm = (props: DatasetFormProps) => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>이름</FormLabel>
                   <FormDescription>
-                    Use slashes &apos;/&apos; in dataset names to organize them
-                    into <em>folders</em>.
+                    데이터셋 이름에 빗금(&apos;/&apos;)을 넣으면 <em>폴더</em>로
+                    묶입니다.
                   </FormDescription>
                   <FormControl>
                     <Input {...field} />
@@ -295,7 +295,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description (optional)</FormLabel>
+                  <FormLabel>설명 (적지 않아도 됨)</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -308,7 +308,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
               name="metadata"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Metadata (optional)</FormLabel>
+                  <FormLabel>덧붙인 정보 (적지 않아도 됨)</FormLabel>
                   <FormControl>
                     <CodeMirrorEditor
                       mode="json"
@@ -329,8 +329,8 @@ export const DatasetForm = (props: DatasetFormProps) => {
               render={({ field }) => (
                 <DatasetSchemaInput
                   disabled={pending}
-                  label="Input schema"
-                  description="Validate dataset item inputs against a JSON Schema. All new and existing items must conform to this schema."
+                  label="입력 스키마"
+                  description="데이터셋 문항의 입력을 JSON Schema로 검사합니다. 이미 있는 항목과 새 항목 모두 이 스키마에 맞아야 합니다."
                   value={field.value}
                   onChange={field.onChange}
                   initialValue={inputSchemaString}
@@ -343,8 +343,8 @@ export const DatasetForm = (props: DatasetFormProps) => {
               render={({ field }) => (
                 <DatasetSchemaInput
                   disabled={pending}
-                  label="Expected output schema"
-                  description="Validate dataset item expected outputs against a JSON Schema. All new and existing items must conform to this schema."
+                  label="기대 답 스키마"
+                  description="데이터셋 문항의 기대 답을 JSON Schema로 검사합니다. 이미 있는 항목과 새 항목 모두 이 스키마에 맞아야 합니다."
                   value={field.value}
                   onChange={field.onChange}
                   initialValue={expectedOutputSchemaString}
@@ -377,7 +377,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
                 onClick={props.onCancel}
                 disabled={pending}
               >
-                Back
+                뒤로
               </Button>
             )}
             <Button
@@ -385,7 +385,7 @@ export const DatasetForm = (props: DatasetFormProps) => {
               disabled={!!form.formState.errors.name}
               loading={pending}
             >
-              {props.mode === "create" ? "Create dataset" : "Update dataset"}
+              {props.mode === "create" ? "데이터셋 만들기" : "데이터셋 고치기"}
             </Button>
           </DialogFooter>
         )}

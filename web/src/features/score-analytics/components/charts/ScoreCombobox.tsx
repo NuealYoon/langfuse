@@ -28,7 +28,7 @@ export function ScoreCombobox({
   value,
   onChange,
   options,
-  placeholder = "Select score",
+  placeholder = "점수 고르기",
   filterByDataType,
   disabled = false,
   className,
@@ -57,9 +57,9 @@ export function ScoreCombobox({
     );
 
     const typeLabels: Record<string, string> = {
-      BOOLEAN: "Boolean",
-      CATEGORICAL: "Categorical",
-      NUMERIC: "Numeric",
+      BOOLEAN: "참 · 거짓",
+      CATEGORICAL: "분류",
+      NUMERIC: "숫자",
     };
     const typeOrder = ["BOOLEAN", "CATEGORICAL", "NUMERIC"];
 
@@ -90,8 +90,8 @@ export function ScoreCombobox({
         onValueChange={handleValueChange}
         options={groupedOptions}
         placeholder={placeholder}
-        searchPlaceholder="Search scores..."
-        emptyText="No scores found."
+        searchPlaceholder="점수 찾기..."
+        emptyText="점수가 없습니다."
         disabled={disabled}
         className={className}
       />
@@ -101,7 +101,7 @@ export function ScoreCombobox({
           variant="ghost"
           size="icon"
           onClick={handleClear}
-          title="Clear selection"
+          title="고른 것 지우기"
           className="h-6 w-6 shrink-0"
         >
           <X size="base" color="default" />

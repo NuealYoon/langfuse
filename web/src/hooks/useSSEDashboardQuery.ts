@@ -137,7 +137,7 @@ export async function fetchDashboardSSERows(
     }
 
     if (!resp.body) {
-      throw new Error("No response body");
+      throw new Error("서버의 답이 비어 있습니다");
     }
 
     const reader = resp.body.getReader();
@@ -175,7 +175,7 @@ export async function fetchDashboardSSERows(
       } else if (event.type === "error") {
         try {
           const err = JSON.parse(event.data);
-          errorMessage = err.message ?? "Unknown error";
+          errorMessage = err.message ?? "알 수 없는 오류";
         } catch {
           errorMessage = event.data;
         }
@@ -212,12 +212,12 @@ export async function fetchDashboardSSERows(
     // Partial rows must not land in the query cache as a fresh success and
     // silently render an incomplete chart — fail visibly instead.
     if (done !== "success") {
-      throw new Error("Stream ended unexpectedly");
+      throw new Error("조회가 갑자기 끊겼습니다");
     }
     return rows;
   } catch (error) {
     if (stalled) {
-      throw new Error("The query stream stalled and was aborted");
+      throw new Error("조회가 멈춰 그만두었습니다");
     }
     throw error;
   } finally {

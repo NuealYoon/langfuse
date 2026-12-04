@@ -17,16 +17,16 @@ export function OrganizationFeaturePreviewIntro({
             <Button
               key="personal-previews"
               variant="text"
-              text="Enable feature previews for only you here"
+              text="나에게만 미리 써 보기를 켜려면 여기를 누르세요"
               onClick={onOpenPersonalPreviews}
             />,
-            ", the table below toggles it for the entire organization.",
+            ". 아래 표는 조직 전체에 켜고 끕니다.",
           ]}
         </p>
       ) : null}
       <p className="text-muted-foreground text-sm">
-        Enable previews for everyone while they are using this organization. New
-        members inherit these defaults automatically.
+        이 조직을 쓰는 모든 사람에게 미리 써 보기를 켭니다. 새 구성원에게도
+        자동으로 적용됩니다.
       </p>
     </div>
   );

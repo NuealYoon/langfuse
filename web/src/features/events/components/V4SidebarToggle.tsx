@@ -22,10 +22,10 @@ import {
 export function V4SidebarToggle() {
   const { canToggleV4 } = useReadPath();
   // A locked toggle is only shown in the sidebar for one-way recovery.
-  const label = canToggleV4 ? V4_PREVIEW_LABEL : "Enable V4";
+  const label = canToggleV4 ? V4_PREVIEW_LABEL : "V4 켜기";
   const description = canToggleV4
     ? V4_PREVIEW_DESCRIPTION
-    : "Your account is using the legacy experience due to a configuration issue. Enable V4 to return to the default experience. This is a personal setting across all your projects.";
+    : "설정 문제로 이 계정은 옛 화면을 쓰고 있습니다. V4를 켜면 기본 화면으로 돌아갑니다. 모든 프로젝트에 적용되는 개인 설정입니다.";
   const {
     isChecked,
     isLoading,
@@ -66,7 +66,7 @@ export function V4SidebarToggle() {
                   onCheckedChange={handleSidebarToggle}
                   disabled={isLoading}
                   aria-label={
-                    canToggleV4 ? `Toggle ${V4_PREVIEW_LABEL}` : "Enable V4"
+                    canToggleV4 ? `${V4_PREVIEW_LABEL} 켜고 끄기` : "V4 켜기"
                   }
                   aria-describedby="v4-preview-sidebar-description"
                 />
@@ -126,7 +126,7 @@ export function V4PreviewToggleRow({ projectId }: { projectId?: string }) {
           checked={isChecked}
           onCheckedChange={handlePanelToggle}
           disabled={isLoading}
-          aria-label={`Toggle ${V4_PREVIEW_LABEL}`}
+          aria-label={`${V4_PREVIEW_LABEL} 켜고 끄기`}
           aria-describedby={descriptionId}
         />
         <Label

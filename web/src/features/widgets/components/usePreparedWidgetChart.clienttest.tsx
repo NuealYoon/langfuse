@@ -32,8 +32,8 @@ describe("usePreparedWidgetChart", () => {
     rerender({ points: largeData });
     expect(result.current.confirmation).toMatchObject({
       type: "confirmation",
-      title: "Large Dataset Warning",
-      actionLabel: "I understand, proceed to render the chart",
+      title: "자료가 많습니다",
+      actionLabel: "알겠습니다. 차트를 그립니다",
       onConfirm: expect.any(Function),
     });
     expect(result.current.visualization).toMatchObject({ data: [] });

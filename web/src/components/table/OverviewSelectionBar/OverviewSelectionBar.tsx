@@ -24,7 +24,7 @@ export function OverviewSelectionBar({
             variant="ghost"
             size="icon"
             className="h-8 w-8"
-            aria-label="Clear selection"
+            aria-label="고른 것 지우기"
             onClick={onClear}
           >
             <X size="base" color="default" />

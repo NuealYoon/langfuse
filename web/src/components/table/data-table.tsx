@@ -1614,7 +1614,7 @@ function TableBodyComponent<TData>({
             <div className="text-muted-foreground pointer-events-none absolute left-[50%] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center text-sm">
               {noResultsMessage ?? (
                 <>
-                  No results.{" "}
+                  결과가 없습니다.{" "}
                   {help && (
                     <DocPopup description={help.description} href={help.href}>
                       {({ getTriggerProps }) => (
@@ -1749,7 +1749,7 @@ function TableDataRow<TData>({
               }
               role={primary ? "slider" : undefined}
               aria-orientation={primary ? "vertical" : undefined}
-              aria-label={primary ? "Row height" : undefined}
+              aria-label={primary ? "줄 높이" : undefined}
               aria-valuemin={primary ? minRowHeightPx : undefined}
               aria-valuemax={primary ? MAX_CUSTOM_ROW_HEIGHT_PX : undefined}
               aria-valuenow={primary ? announcedPx : undefined}

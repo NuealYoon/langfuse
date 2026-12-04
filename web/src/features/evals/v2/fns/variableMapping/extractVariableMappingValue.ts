@@ -16,7 +16,7 @@ export function extractVariableMappingValue(
       return {
         value: "",
         error: new Error(
-          "This JSONPath cannot be applied because the selected sample value is not structured data.",
+          "고른 표본 값이 구조가 있는 데이터가 아니라 JSONPath를 쓸 수 없습니다.",
         ),
       };
     }
@@ -30,7 +30,7 @@ export function extractVariableMappingValue(
   if (jsonSelector && !extracted.error && !extracted.value) {
     return {
       value: "",
-      error: new Error("This JSONPath does not match the selected sample."),
+      error: new Error("이 JSONPath에 맞는 값이 고른 표본에 없습니다."),
     };
   }
 

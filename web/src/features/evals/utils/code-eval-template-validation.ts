@@ -643,7 +643,7 @@ export async function validateCodeEvalSourceWithPython(
       from: evaluatePosition,
       to: clampToSourceRange(source, evaluatePosition + "evaluate".length),
       severity: "error",
-      message: "Evaluator source must define an evaluate function.",
+      message: "평가자 코드에 evaluate 함수가 있어야 합니다.",
     });
   }
 
@@ -668,8 +668,8 @@ export async function validateCodeEvalSourceWithPython(
       severity: "error",
       message:
         error instanceof Error
-          ? `Failed to lint Python source with Ruff: ${error.message}`
-          : "Failed to lint Python source with Ruff.",
+          ? `Ruff로 Python 코드를 검사하지 못했습니다: ${error.message}`
+          : "Ruff로 Python 코드를 검사하지 못했습니다.",
     });
   }
 
@@ -719,7 +719,7 @@ function validateCodeEvalSource(
       from: evaluatePosition,
       to: clampToSourceRange(source, evaluatePosition + "evaluate".length),
       severity: "error",
-      message: "Evaluator source must define an evaluate function.",
+      message: "평가자 코드에 evaluate 함수가 있어야 합니다.",
     });
   }
 
@@ -880,7 +880,7 @@ function collectUnsupportedModuleSyntaxDiagnostics(
         from: node.getStart(sourceFile),
         to: node.getEnd(),
         severity: "error",
-        message: "Imports and exports are not supported in code evaluators.",
+        message: "코드 평가자에서는 import와 export를 쓸 수 없습니다.",
       });
     }
 
@@ -898,7 +898,7 @@ function collectUnsupportedModuleSyntaxDiagnostics(
         to: node.getEnd(),
         severity: "error",
         message:
-          "Exports are not supported. Define `function evaluate(ctx: EvaluationContext): EvaluationResult` instead.",
+          "export는 쓸 수 없습니다. 대신 `function evaluate(ctx: EvaluationContext): EvaluationResult`를 만드세요.",
       });
     }
 
@@ -1002,7 +1002,7 @@ function collectBasicSourceDiagnostics({
       from: 0,
       to: Math.max(1, source.length),
       severity: "error",
-      message: `Enter ${languageLabel} source code for the evaluator.`,
+      message: `평가자의 ${languageLabel} 코드를 입력하세요.`,
     });
   }
 
@@ -1011,7 +1011,7 @@ function collectBasicSourceDiagnostics({
       from: 0,
       to: Math.max(1, source.length),
       severity: "error",
-      message: `Source code must be ${CODE_EVAL_SOURCE_MAX_BYTES} bytes or less.`,
+      message: `코드는 ${CODE_EVAL_SOURCE_MAX_BYTES}바이트 이하여야 합니다.`,
     });
   }
 }
@@ -1032,7 +1032,7 @@ function collectPythonContractDiagnostics(
       to: clampToSourceRange(source, evaluatePosition + "evaluate".length),
       severity: "warning",
       message:
-        "Python evaluators should use `def evaluate(ctx: EvaluationContext) -> EvaluationResult:`.",
+        "Python 평가자는 `def evaluate(ctx: EvaluationContext) -> EvaluationResult:`를 써야 합니다.",
     });
   }
 }

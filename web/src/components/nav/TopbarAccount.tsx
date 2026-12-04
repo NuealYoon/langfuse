@@ -44,12 +44,12 @@ export const TopbarAccount = ({
           "focus-visible:ring-ring rounded-full focus-visible:ring-2 focus-visible:outline-hidden",
           className,
         )}
-        aria-label="Account menu"
+        aria-label="계정 메뉴"
       >
         <Avatar
           size="lg"
           src={user.image ?? undefined}
-          displayName={name || email || "User"}
+          displayName={name || email || "사용자"}
           email={email || undefined}
         />
       </DropdownMenuTrigger>
@@ -69,11 +69,11 @@ export const TopbarAccount = ({
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href={accountSettingsPath(organization?.id)}>Settings</Link>
+          <Link href={accountSettingsPath(organization?.id)}>설정</Link>
         </DropdownMenuItem>
         {showV4Migration ? (
           <DropdownMenuItem asChild>
-            <Link href="/v4-migration">V4 migration</Link>
+            <Link href="/v4-migration">V4로 옮기기</Link>
           </DropdownMenuItem>
         ) : null}
         {/* ThemeToggle stops propagation itself; keep the row from closing the
@@ -87,7 +87,7 @@ export const TopbarAccount = ({
             signOutCleanly().catch(() => {});
           }}
         >
-          Sign out
+          로그아웃
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

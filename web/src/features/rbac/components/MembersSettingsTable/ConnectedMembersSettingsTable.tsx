@@ -154,8 +154,8 @@ export function ConnectedMembersSettingsTable({
       if (data.userId === session.data?.user?.id) session.update();
       showSuccessToast({
         operation: "organization_role.update",
-        title: "Saved",
-        description: "Organization role updated successfully",
+        title: "저장했습니다",
+        description: "조직 역할을 고쳤습니다",
         duration: 2000,
       });
     },
@@ -167,8 +167,8 @@ export function ConnectedMembersSettingsTable({
       if (data.userId === session.data?.user?.id) session.update();
       showSuccessToast({
         operation: "project_role.update",
-        title: "Saved",
-        description: "Project role updated successfully",
+        title: "저장했습니다",
+        description: "프로젝트 역할을 고쳤습니다",
         duration: 2000,
       });
     },
@@ -211,9 +211,9 @@ export function ConnectedMembersSettingsTable({
   if (project ? !hasProjectViewAccess : !hasOrgViewAccess) {
     return (
       <Alert>
-        <Alert.Title>Access Denied</Alert.Title>
+        <Alert.Title>볼 권한이 없습니다</Alert.Title>
         <Alert.Description>
-          You do not have permission to view members of this organization.
+          이 조직의 구성원을 볼 권한이 없습니다.
         </Alert.Description>
       </Alert>
     );
@@ -248,8 +248,8 @@ export function ConnectedMembersSettingsTable({
             if (
               !confirm(
                 isCurrentUser
-                  ? "Are you sure you want to leave the organization?"
-                  : "Are you sure you want to remove this member from the organization?",
+                  ? "이 조직에서 나갈까요?"
+                  : "이 구성원을 조직에서 뺄까요?",
               )
             ) {
               return;
@@ -262,9 +262,7 @@ export function ConnectedMembersSettingsTable({
           onUpdateOrgRole={(member, role) => {
             if (
               member.meta.userId === session.data?.user?.id &&
-              !confirm(
-                "Are you sure that you want to change your own organization role?",
-              )
+              !confirm("내 조직 역할을 바꿀까요?")
             ) {
               return;
             }
@@ -288,9 +286,7 @@ export function ConnectedMembersSettingsTable({
             if (!project || projectRole === "AI_GATEWAY") return;
             if (
               member.meta.userId === session.data?.user?.id &&
-              !confirm(
-                "Are you sure that you want to change your own project role?",
-              )
+              !confirm("내 프로젝트 역할을 바꿀까요?")
             ) {
               return;
             }
@@ -330,8 +326,8 @@ export function ConnectedMembersSettingsTable({
             {
               id: "add-member",
               label: hasOnlySingleProjectAccess
-                ? "Add project member"
-                : "Add new member",
+                ? "프로젝트 구성원 추가"
+                : "새 구성원 추가",
               variant: "secondary",
               loading: isSubmitting,
               hasAccess,

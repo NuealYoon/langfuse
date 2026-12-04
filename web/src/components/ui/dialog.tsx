@@ -185,7 +185,7 @@ const DialogContent = React.forwardRef<
             <div className="[&:has(.dialog-header)]:hidden [&:not(:has(.dialog-header))]:absolute [&:not(:has(.dialog-header))]:top-3 [&:not(:has(.dialog-header))]:right-3 [&:not(:has(.dialog-header))]:z-20">
               <DialogPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
                 <X size="base" />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">닫기</span>
               </DialogPrimitive.Close>
             </div>
           )}
@@ -289,7 +289,7 @@ const DialogHeader = ({
         tabIndex={-1}
       >
         <X size="base" />
-        <span className="sr-only">Close</span>
+        <span className="sr-only">닫기</span>
       </DialogPrimitive.Close>
     </div>
   </div>

@@ -1,16 +1,16 @@
 import { singleFilter, type FilterState } from "@langfuse/shared";
 
 export const EXPERIMENT_FILTER_KINDS = [
-  { column: "level", type: "stringOptions", label: "Status" },
-  { column: "scores_avg", type: "numberObject", label: "Numeric score" },
+  { column: "level", type: "stringOptions", label: "상태" },
+  { column: "scores_avg", type: "numberObject", label: "숫자 점수" },
   {
     column: "score_categories",
     type: "categoryOptions",
-    label: "Categorical score",
+    label: "분류 점수",
   },
-  { column: "score_booleans", type: "booleanObject", label: "Boolean score" },
-  { column: "itemMetadata", type: "stringObject", label: "Item metadata" },
-  { column: "eventMetadata", type: "stringObject", label: "Metadata" },
+  { column: "score_booleans", type: "booleanObject", label: "참 · 거짓 점수" },
+  { column: "itemMetadata", type: "stringObject", label: "항목의 덧붙인 정보" },
+  { column: "eventMetadata", type: "stringObject", label: "덧붙인 정보" },
 ] as const;
 
 export type ExperimentFilterDraft = {

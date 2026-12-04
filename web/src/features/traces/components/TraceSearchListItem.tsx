@@ -64,7 +64,7 @@ export function TraceSearchListItem({
           <div className="text-muted-foreground/70 pl-1 text-xs">
             depth {node.depth} • +{traceRelativeTime}
             {parentRelativeTime !== null &&
-              ` • +${parentRelativeTime} from parent`}
+              ` • 위 단계에서 +${parentRelativeTime}`}
           </div>
         )}
       </div>

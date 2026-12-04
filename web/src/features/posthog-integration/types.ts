@@ -8,7 +8,7 @@ export const posthogIntegrationFormSchema = z.object({
     .string()
     .refine((v) => v === "" || v.startsWith("phc_"), {
       message:
-        "PostHog 'Project API Key' must start with 'phc_'. You can find it in the PostHog project settings.",
+        "PostHog 프로젝트 API 키는 'phc_'로 시작해야 합니다. PostHog의 프로젝트 설정에 있습니다.",
     })
     .optional(),
   enabled: z.boolean(),

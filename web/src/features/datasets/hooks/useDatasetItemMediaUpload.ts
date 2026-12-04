@@ -74,8 +74,8 @@ export function useDatasetItemMediaUpload({
     ): Promise<string | null> => {
       if (!SUPPORTED_CONTENT_TYPES.has(file.type)) {
         showErrorToast(
-          "Unsupported file type",
-          `${file.type || "Unknown type"} is not supported for media uploads.`,
+          "지원하지 않는 파일 종류입니다",
+          `${file.type || "알 수 없는 종류"} 파일은 미디어로 올릴 수 없습니다.`,
           {
             operation: "dataset_item_media.upload",
             errorOrigin: "frontend",
@@ -87,8 +87,8 @@ export function useDatasetItemMediaUpload({
 
       if (file.size > MAX_BROWSER_MEDIA_UPLOAD_SIZE_BYTES) {
         showErrorToast(
-          "File too large",
-          `Maximum file size is ${MAX_BROWSER_MEDIA_UPLOAD_SIZE_MB}MB`,
+          "파일이 너무 큽니다",
+          `파일은 ${MAX_BROWSER_MEDIA_UPLOAD_SIZE_MB}MB까지 올릴 수 있습니다`,
           {
             operation: "dataset_item_media.upload",
             errorOrigin: "frontend",
@@ -155,8 +155,8 @@ export function useDatasetItemMediaUpload({
         return `@@@langfuseMedia:type=${file.type}|id=${mediaId}|source=bytes@@@`;
       } catch (error) {
         showErrorToast(
-          "Media upload failed",
-          error instanceof Error ? error.message : "Please try again.",
+          "미디어를 올리지 못했습니다",
+          error instanceof Error ? error.message : "다시 시도하세요.",
           getMediaUploadFailureAnalytics(failurePhase, error),
         );
         return null;

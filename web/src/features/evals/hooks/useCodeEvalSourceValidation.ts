@@ -48,7 +48,7 @@ async function getCodeEvalValidationResult({
           message:
             error instanceof Error
               ? error.message
-              : `Failed to validate ${getLanguageLabel(sourceCodeLanguage)} source.`,
+              : `${getLanguageLabel(sourceCodeLanguage)} 코드를 검사하지 못했습니다.`,
         },
       ],
     };

@@ -41,7 +41,7 @@ export function AnnotationQueueItemMenuContent({
 
   return (
     <DropdownMenuContent className="max-h-[min(300px,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
-      <DropdownMenuLabel>Add to human annotation queue</DropdownMenuLabel>
+      <DropdownMenuLabel>사람 평가 목록에 추가</DropdownMenuLabel>
       {queues.length ? (
         queues.map((queue) => (
           <DropdownMenuCheckboxItem
@@ -64,7 +64,7 @@ export function AnnotationQueueItemMenuContent({
         ))
       ) : (
         <DropdownMenuItem onClick={preventMenuItemAction}>
-          No queues defined
+          목록이 없습니다
         </DropdownMenuItem>
       )}
       <DropdownMenuSeparator />
@@ -75,7 +75,7 @@ export function AnnotationQueueItemMenuContent({
             href={`/project/${projectId}/annotation-queues`}
             onClick={onManageClick}
           >
-            Manage queues
+            목록 관리
           </Link>
         </div>
       </DropdownMenuItem>

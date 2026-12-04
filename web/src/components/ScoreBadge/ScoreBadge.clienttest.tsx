@@ -37,7 +37,7 @@ describe("ScoreBadge metadata preview", () => {
       { wrapper: LayerProvider },
     );
     fireEvent.focus(
-      screen.getByRole("button", { name: "View metadata for quality: 1.00" }),
+      screen.getByRole("button", { name: "덧붙인 정보 보기 - quality: 1.00" }),
     );
 
     const card = await screen.findByRole("dialog");
@@ -55,7 +55,7 @@ describe("ScoreBadge metadata preview", () => {
       within(screen.getByRole("dialog")).getByText('"First score metadata"'),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "View metadata for quality: 2.00" }),
+      screen.getByRole("button", { name: "덧붙인 정보 보기 - quality: 2.00" }),
     ).toHaveAttribute("aria-expanded", "false");
 
     rerender(<ScoreBadge name="quality" scores={[secondScore]} />);

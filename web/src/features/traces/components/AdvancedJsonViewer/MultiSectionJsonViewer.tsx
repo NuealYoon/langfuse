@@ -232,7 +232,7 @@ export const MultiSectionJsonViewer = forwardRef<
   );
 
   if (!tree) {
-    return <div className={className}>Building tree...</div>;
+    return <div className={className}>트리를 만드는 중...</div>;
   }
 
   return (

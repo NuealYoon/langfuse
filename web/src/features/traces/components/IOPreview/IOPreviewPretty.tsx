@@ -131,7 +131,7 @@ function JsonInputOutputView({
         >
           {(state) => (
             <IOSection
-              title="Input"
+              title="입력"
               onCopy={state.copy}
               actions={
                 state.contentKind === "table" && state.hasExpandableRows
@@ -141,8 +141,8 @@ function JsonInputOutputView({
                           ? FoldVertical
                           : UnfoldVertical,
                         label: state.allRowsExpanded
-                          ? "Collapse all rows"
-                          : "Expand all rows",
+                          ? "줄 모두 접기"
+                          : "줄 모두 펼치기",
                         onClick: state.toggleAllRows,
                       },
                     ]
@@ -150,7 +150,7 @@ function JsonInputOutputView({
               }
               variant={state.contentKind === "table" ? "table" : "text"}
             >
-              <PrettyJsonViewContent state={state} title="Input" borderless />
+              <PrettyJsonViewContent state={state} title="입력" borderless />
             </IOSection>
           )}
         </JsonViewController>
@@ -167,7 +167,7 @@ function JsonInputOutputView({
         >
           {(state) => (
             <IOSection
-              title="Output"
+              title="출력"
               onCopy={state.copy}
               actions={
                 state.contentKind === "table" && state.hasExpandableRows
@@ -177,8 +177,8 @@ function JsonInputOutputView({
                           ? FoldVertical
                           : UnfoldVertical,
                         label: state.allRowsExpanded
-                          ? "Collapse all rows"
-                          : "Expand all rows",
+                          ? "줄 모두 접기"
+                          : "줄 모두 펼치기",
                         onClick: state.toggleAllRows,
                       },
                       ...(outputActions ?? []),
@@ -187,7 +187,7 @@ function JsonInputOutputView({
               }
               variant={state.contentKind === "table" ? "table" : "text"}
             >
-              <PrettyJsonViewContent state={state} title="Output" borderless />
+              <PrettyJsonViewContent state={state} title="출력" borderless />
             </IOSection>
           )}
         </JsonViewController>
@@ -218,7 +218,7 @@ function isChatIO(value: unknown): boolean {
   return hasDeclaredRole(value);
 }
 
-const SIDE_TITLES = { input: "Input", output: "Output" } as const;
+const SIDE_TITLES = { input: "입력", output: "출력" } as const;
 
 export interface IOPreviewPrettyProps extends ExpansionStateProps {
   skills?:
@@ -639,8 +639,8 @@ export function IOPreviewPretty({
                           ? FoldVertical
                           : UnfoldVertical,
                         label: state.allRowsExpanded
-                          ? "Collapse all rows"
-                          : "Expand all rows",
+                          ? "줄 모두 접기"
+                          : "줄 모두 펼치기",
                         onClick: state.toggleAllRows,
                       },
                     ]
@@ -670,7 +670,7 @@ export function IOPreviewPretty({
 
       {showData && allTools.length > 0 ? (
         <IOSection
-          title="Tools"
+          title="도구"
           variant="table"
           collapsed={
             storedToolsCollapsed ?? allTools.length > TOOLS_COLLAPSE_THRESHOLD
@@ -687,12 +687,12 @@ export function IOPreviewPretty({
                   items: [
                     {
                       value: "called",
-                      label: "Called",
+                      label: "부름",
                       count: calledTools.length,
                     },
                     {
                       value: "not-called",
-                      label: "Not called",
+                      label: "안 부름",
                       count: notCalledTools.length,
                     },
                   ],
@@ -723,12 +723,12 @@ export function IOPreviewPretty({
                   items: [
                     {
                       value: "requested",
-                      label: "Requested",
+                      label: "요청함",
                       count: requestedSkillGroups.length,
                     },
                     {
                       value: "not-requested",
-                      label: "Not requested",
+                      label: "요청 안 함",
                       count: notRequestedSkillGroups.length,
                     },
                   ],
@@ -738,8 +738,8 @@ export function IOPreviewPretty({
           info={
             skillLoadRequests.size > 0
               ? {
-                  label: "About skill load requests",
-                  text: `${skillLoadRequests.size} of ${skillGroups.size} available skills requested by this generation's output tool calls. A request does not confirm that the skill was loaded successfully.`,
+                  label: "Skill 불러오기 요청에 대해",
+                  text: `쓸 수 있는 Skill ${skillGroups.size}개 중 ${skillLoadRequests.size}개를 이 generation의 출력이 도구 호출로 요청했습니다. 요청했다고 해서 Skill을 잘 불러왔다는 뜻은 아닙니다.`,
                 }
               : undefined
           }
@@ -810,12 +810,12 @@ export function IOPreviewPretty({
                             {files.size > 0 ? (
                               <CollapsibleTrigger
                                 className="hover:bg-muted/20 flex shrink-0 items-center gap-1.5 rounded-sm px-1 py-0.5"
-                                aria-label={`Files ${skills.kind === "available" ? "requested" : "loaded"} for ${skill.skillName}`}
+                                aria-label={`${skill.skillName}에서 ${skills.kind === "available" ? "요청한" : "불러온"} 파일`}
                               >
                                 <Badge
                                   color="green"
                                   size="sm"
-                                  text={`${files.size} ${files.size === 1 ? "file" : "files"}`}
+                                  text={`파일 ${files.size}개`}
                                 />
                                 <DropdownIndicator
                                   direction={
@@ -964,8 +964,8 @@ export function IOPreviewPretty({
                                               ? FoldVertical
                                               : UnfoldVertical,
                                             label: state.allRowsExpanded
-                                              ? "Collapse all rows"
-                                              : "Expand all rows",
+                                              ? "줄 모두 접기"
+                                              : "줄 모두 펼치기",
                                             onClick: state.toggleAllRows,
                                           },
                                         ]
@@ -1112,8 +1112,8 @@ export function IOPreviewPretty({
                                                   ? FoldVertical
                                                   : UnfoldVertical,
                                                 label: state.allRowsExpanded
-                                                  ? "Collapse all rows"
-                                                  : "Expand all rows",
+                                                  ? "줄 모두 접기"
+                                                  : "줄 모두 펼치기",
                                                 onClick: state.toggleAllRows,
                                               },
                                             ]
@@ -1208,8 +1208,8 @@ export function IOPreviewPretty({
                                                 ? FoldVertical
                                                 : UnfoldVertical,
                                               label: state.allRowsExpanded
-                                                ? "Collapse all rows"
-                                                : "Expand all rows",
+                                                ? "줄 모두 접기"
+                                                : "줄 모두 펼치기",
                                               onClick: state.toggleAllRows,
                                             },
                                           ]
@@ -1327,7 +1327,7 @@ export function IOPreviewPretty({
                 >
                   {(state) => (
                     <IOSection
-                      title="Additional Input"
+                      title="추가 입력"
                       onCopy={state.copy}
                       actions={
                         state.contentKind === "table" && state.hasExpandableRows
@@ -1337,8 +1337,8 @@ export function IOPreviewPretty({
                                   ? FoldVertical
                                   : UnfoldVertical,
                                 label: state.allRowsExpanded
-                                  ? "Collapse all rows"
-                                  : "Expand all rows",
+                                  ? "줄 모두 접기"
+                                  : "줄 모두 펼치기",
                                 onClick: state.toggleAllRows,
                               },
                             ]
@@ -1348,7 +1348,7 @@ export function IOPreviewPretty({
                     >
                       <PrettyJsonViewContent
                         state={state}
-                        title="Additional Input"
+                        title="추가 입력"
                         borderless
                       />
                     </IOSection>
@@ -1356,7 +1356,7 @@ export function IOPreviewPretty({
                 </JsonViewController>
               )}
               {remainingMedia.length > 0 && (
-                <IOSection title="Media" variant="media">
+                <IOSection title="미디어" variant="media">
                   <div className="flex flex-wrap gap-2">
                     {remainingMedia.map((media) => (
                       <LangfuseMediaView

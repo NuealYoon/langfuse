@@ -49,9 +49,8 @@ export default function SessionsPage() {
         help: {
           description: (
             <>
-              A session is a collection of related traces, such as a
-              conversation or thread. To begin, add a sessionId to the trace.
-              See{" "}
+              Session은 대화처럼 서로 이어진 Trace를 모은 것입니다. 시작하려면
+              Trace에 sessionId를 넣으세요. 자세한 것은{" "}
               <a
                 href="https://langfuse.com/docs/observability/features/sessions"
                 target="_blank"
@@ -59,9 +58,9 @@ export default function SessionsPage() {
                 className="decoration-primary/30 hover:decoration-primary underline"
                 onClick={(e) => e.stopPropagation()}
               >
-                docs
-              </a>{" "}
-              to learn more.
+                문서
+              </a>
+              를 보세요.
             </>
           ),
           href: "https://langfuse.com/docs/observability/features/sessions",

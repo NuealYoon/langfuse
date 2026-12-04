@@ -51,7 +51,7 @@ export const FieldGroupCheckbox = (props: FieldGroupCheckboxProps) => {
           {props.label}
           {props.required && (
             <span className="text-muted-foreground ml-1 font-normal">
-              (required)
+              (필수)
             </span>
           )}
         </div>

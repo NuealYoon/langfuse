@@ -62,7 +62,7 @@ export function RoleSelect({
   const SelectedIcon = roleIcons[value];
   const keepDefaultNote = value === "NONE" && isProjectRole;
   const label = `${systemRoleAccessRights[value].name}${
-    keepDefaultNote ? " (keep default role)" : ""
+    keepDefaultNote ? " (기본 역할 유지)" : ""
   }`;
 
   return (
@@ -94,7 +94,7 @@ export function RoleSelect({
               isProjectRole={isProjectRole}
               disabledReason={
                 role === "OWNER" && !canManageOwnership
-                  ? "requires owner access"
+                  ? "소유자 권한이 필요합니다"
                   : undefined
               }
               onViewPermissions={openPermissions}

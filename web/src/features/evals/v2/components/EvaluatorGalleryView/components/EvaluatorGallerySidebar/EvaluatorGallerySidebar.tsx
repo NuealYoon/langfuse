@@ -31,7 +31,7 @@ export function EvaluatorGallerySidebar({
   return (
     <>
       <nav
-        aria-label="Browse categories"
+        aria-label="분류 둘러보기"
         className="hidden w-56 shrink-0 flex-col gap-0.5 overflow-y-auto border-r p-4 @2xl:flex"
       >
         <div className="pb-2">
@@ -70,13 +70,13 @@ export function EvaluatorGallerySidebar({
       </nav>
 
       <nav
-        aria-label="Browse categories"
+        aria-label="분류 둘러보기"
         className="flex flex-col gap-2 border-b p-3 @2xl:hidden"
       >
         <GallerySearch search={search} onSearchChange={onSearchChange} />
         <Select value={selectedSection} onValueChange={onSelectSection}>
-          <SelectTrigger aria-label="Browse categories" className="w-full">
-            <SelectValue placeholder="Browse categories">
+          <SelectTrigger aria-label="분류 둘러보기" className="w-full">
+            <SelectValue placeholder="분류 둘러보기">
               {selectedItem?.label}
             </SelectValue>
           </SelectTrigger>
@@ -117,7 +117,7 @@ function GallerySearch({ search, onSearchChange }: GallerySearchProps) {
       value={search}
       onChange={onSearchChange}
       onSubmit={onSearchChange}
-      placeholder="Search templates"
+      placeholder="틀 찾기"
     />
   );
 }

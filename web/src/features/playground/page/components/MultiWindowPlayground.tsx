@@ -216,12 +216,10 @@ function PlaygroundWindowContent({
                         className="h-7 gap-1.5 px-2.5 text-xs @xl:hidden"
                       >
                         <Plus size="base" color="default" />
-                        <span className="sr-only">New split window</span>
+                        <span className="sr-only">창 추가</span>
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent className="text-xs">
-                      New split window
-                    </TooltipContent>
+                    <TooltipContent className="text-xs">창 추가</TooltipContent>
                   </Tooltip>
                   <Button
                     variant="outline"
@@ -229,7 +227,7 @@ function PlaygroundWindowContent({
                     className="hidden h-7 gap-1.5 px-2.5 text-xs @xl:flex"
                   >
                     <Plus size="base" color="default" />
-                    <span>New split window</span>
+                    <span>창 추가</span>
                   </Button>
                 </>
               )}
@@ -242,12 +240,10 @@ function PlaygroundWindowContent({
                       className="hover:bg-destructive/10 hover:text-destructive h-6 w-6 p-0"
                     >
                       <X size="base" />
-                      <span className="sr-only">Remove window</span>
+                      <span className="sr-only">창 빼기</span>
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent className="text-xs">
-                    Remove window
-                  </TooltipContent>
+                  <TooltipContent className="text-xs">창 빼기</TooltipContent>
                 </Tooltip>
               )}
             </TooltipProvider>

@@ -107,15 +107,21 @@ export const LogViewToolbar = memo(function LogViewToolbar({
           sideOffset={8}
           content={
             <div className="w-72 p-3 text-sm">
-              <p className="font-bold">Optimized for performance</p>
+              <p className="font-bold">빠르게 보도록 맞췄습니다</p>
               <p className="text-muted-foreground mt-1.5">
-                This trace has {observationCount?.toLocaleString() ?? "many"}{" "}
-                observations. To keep things smooth:
+                이 Trace에는 Observation이{" "}
+                {observationCount === undefined
+                  ? "많이"
+                  : `${observationCount.toLocaleString()}개`}{" "}
+                있습니다. 매끄럽게 보도록 이렇게 합니다:
               </p>
               <ul className="text-muted-foreground mt-1.5 list-inside list-disc space-y-0.5">
-                <li>Content loads as you scroll</li>
-                <li>JSON view is disabled</li>
-                <li>Download/copy includes I/O for cached observations only</li>
+                <li>내리는 대로 내용을 불러옵니다</li>
+                <li>JSON 보기를 껐습니다</li>
+                <li>
+                  내려받기와 복사에는 이미 불러온 Observation의 입력 · 출력만
+                  들어갑니다
+                </li>
               </ul>
             </div>
           }
@@ -126,7 +132,7 @@ export const LogViewToolbar = memo(function LogViewToolbar({
               tabIndex={0}
               {...getTriggerProps()}
             >
-              Large Trace
+              큰 Trace
             </span>
           )}
         </HoverCard>
@@ -140,7 +146,7 @@ export const LogViewToolbar = memo(function LogViewToolbar({
           <CommandInput
             showBorder={false}
             variant="toolbar"
-            placeholder="Search observations..."
+            placeholder="Observation 찾기..."
             className="border-0 focus:ring-0"
             value={searchQuery}
             onValueChange={onSearchChange}
@@ -159,9 +165,9 @@ export const LogViewToolbar = memo(function LogViewToolbar({
             sideOffset={8}
             content={
               <div className="w-56 p-3 text-sm">
-                <p className="font-bold">Indentation unavailable</p>
+                <p className="font-bold">들여쓰기를 할 수 없습니다</p>
                 <p className="text-muted-foreground mt-1">
-                  Disabled for deeply nested trees to maintain readability.
+                  트리가 너무 깊어 읽기 쉽도록 껐습니다.
                 </p>
               </div>
             }
@@ -185,8 +191,8 @@ export const LogViewToolbar = memo(function LogViewToolbar({
                     indentDisabled
                       ? undefined
                       : indentEnabled
-                        ? "Hide indentation"
-                        : "Show indentation"
+                        ? "들여쓰기 숨기기"
+                        : "들여쓰기 보이기"
                   }
                 >
                   <IndentIncrease size="base" />
@@ -206,7 +212,7 @@ export const LogViewToolbar = memo(function LogViewToolbar({
               showMilliseconds && "bg-primary text-primary-foreground",
             )}
             onClick={onToggleMilliseconds}
-            title={showMilliseconds ? "Hide milliseconds" : "Show milliseconds"}
+            title={showMilliseconds ? "밀리초 숨기기" : "밀리초 보이기"}
           >
             <Timer size="base" />
           </Button>
@@ -237,10 +243,10 @@ export const LogViewToolbar = memo(function LogViewToolbar({
             </TooltipTrigger>
             <TooltipContent>
               {isVirtualized
-                ? "Disabled for large traces"
+                ? "큰 Trace에서는 쓸 수 없습니다"
                 : allRowsExpanded
-                  ? "Collapse all"
-                  : "Expand all"}
+                  ? "모두 접기"
+                  : "모두 펼치기"}
             </TooltipContent>
           </Tooltip>
         )}
@@ -253,18 +259,20 @@ export const LogViewToolbar = memo(function LogViewToolbar({
             sideOffset={8}
             content={
               <div className="w-64 p-3 text-sm">
-                <p className="font-bold">Cache-only mode</p>
+                <p className="font-bold">불러온 것만</p>
                 <p className="text-muted-foreground mt-1">
-                  For large traces, only expanded observations include full I/O
-                  data.
+                  큰 Trace에서는 펼친 Observation에만 입력 · 출력 전체가
+                  들어갑니다.
                 </p>
                 {loadedObservationCount !== undefined &&
                   observationCount !== undefined && (
                     <p className="text-muted-foreground mt-1.5">
+                      Observation{" "}
                       <span className="font-bold">
-                        {loadedObservationCount} of {observationCount}
+                        {" "}
+                        {observationCount}개 중 {loadedObservationCount}개{" "}
                       </span>{" "}
-                      observations loaded
+                      불러옴
                     </p>
                   )}
               </div>
@@ -295,10 +303,10 @@ export const LogViewToolbar = memo(function LogViewToolbar({
                 </TooltipTrigger>
                 <TooltipContent>
                   {isCopyOrDownloadLoading
-                    ? "Loading data..."
+                    ? "자료를 불러오는 중..."
                     : isCopyOrDownloadCacheOnly
-                      ? "Copy as JSON (cache only)"
-                      : "Copy as JSON"}
+                      ? "JSON으로 복사(불러온 것만)"
+                      : "JSON으로 복사"}
                 </TooltipContent>
               </Tooltip>
             )}

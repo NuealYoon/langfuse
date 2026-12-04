@@ -83,7 +83,7 @@ export function useCorrectionMutations({
     onError: (error, _, context) => {
       showToast({
         type: "ERROR",
-        title: "Failed to delete correction",
+        title: "고친 답을 지우지 못했습니다",
         analytics: classifyTrpcToastError(error, "correction.delete"),
       });
       // Rollback delete - restore to cache if we had a previous value

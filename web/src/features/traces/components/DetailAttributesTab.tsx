@@ -76,7 +76,7 @@ export function DetailAttributesTab({
           >
             {(state) => (
               <IOSection
-                title="Metadata"
+                title="덧붙인 정보"
                 onCopy={state.copy}
                 actions={
                   state.contentKind === "table" && state.hasExpandableRows
@@ -86,8 +86,8 @@ export function DetailAttributesTab({
                             ? FoldVertical
                             : UnfoldVertical,
                           label: state.allRowsExpanded
-                            ? "Collapse all rows"
-                            : "Expand all rows",
+                            ? "줄 모두 접기"
+                            : "줄 모두 펼치기",
                           onClick: state.toggleAllRows,
                         },
                       ]
@@ -97,7 +97,7 @@ export function DetailAttributesTab({
               >
                 <PrettyJsonViewContent
                   state={state}
-                  title="Metadata"
+                  title="덧붙인 정보"
                   borderless
                   rowActions={(row) =>
                     getAttributeRowActions({
@@ -122,7 +122,7 @@ export function DetailAttributesTab({
           >
             {(state) => (
               <IOSection
-                title="Model parameters"
+                title="모델 설정값"
                 onCopy={state.copy}
                 actions={
                   state.contentKind === "table" && state.hasExpandableRows
@@ -132,8 +132,8 @@ export function DetailAttributesTab({
                             ? FoldVertical
                             : UnfoldVertical,
                           label: state.allRowsExpanded
-                            ? "Collapse all rows"
-                            : "Expand all rows",
+                            ? "줄 모두 접기"
+                            : "줄 모두 펼치기",
                           onClick: state.toggleAllRows,
                         },
                       ]
@@ -143,7 +143,7 @@ export function DetailAttributesTab({
               >
                 <PrettyJsonViewContent
                   state={state}
-                  title="Model parameters"
+                  title="모델 설정값"
                   borderless
                 />
               </IOSection>
@@ -153,9 +153,9 @@ export function DetailAttributesTab({
         {hasMetadata ? (
           <div>
             {metadataTooLarge ? (
-              <IOSection title="Custom Metadata">
+              <IOSection title="직접 덧붙인 정보">
                 <LargeJsonFieldFallback
-                  title="Custom Metadata"
+                  title="직접 덧붙인 정보"
                   hideTitle
                   serialized={metadataProbe.serialized}
                   isString={metadataProbe.isString}
@@ -186,7 +186,7 @@ export function DetailAttributesTab({
               >
                 {(state) => (
                   <IOSection
-                    title="Custom Metadata"
+                    title="직접 덧붙인 정보"
                     onCopy={state.copy}
                     actions={
                       state.contentKind === "table" && state.hasExpandableRows
@@ -196,8 +196,8 @@ export function DetailAttributesTab({
                                 ? FoldVertical
                                 : UnfoldVertical,
                               label: state.allRowsExpanded
-                                ? "Collapse all rows"
-                                : "Expand all rows",
+                                ? "줄 모두 접기"
+                                : "줄 모두 펼치기",
                               onClick: state.toggleAllRows,
                             },
                           ]
@@ -207,7 +207,7 @@ export function DetailAttributesTab({
                   >
                     <PrettyJsonViewContent
                       state={state}
-                      title="Custom Metadata"
+                      title="직접 덧붙인 정보"
                       borderless
                       rowActions={(row) =>
                         getMetadataRowActions({
@@ -227,8 +227,8 @@ export function DetailAttributesTab({
         {!hasAttributes && !observation?.modelParameters && !hasMetadata ? (
           <p className="text-muted-foreground text-base">
             {observation
-              ? "No attributes, model parameters or metadata on this observation."
-              : "No metadata on this trace."}
+              ? "이 Observation에는 속성, 모델 설정값, 덧붙인 정보가 없습니다."
+              : "이 Trace에는 덧붙인 정보가 없습니다."}
           </p>
         ) : null}
       </div>

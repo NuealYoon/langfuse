@@ -25,20 +25,20 @@ export function InternalViewModeDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>View mode</DialogTitle>
+          <DialogTitle>보기 방식</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <DialogDescription className="m-0 leading-relaxed">
-            Internal view includes unreleased features for the Langfuse team.
-            Switch it off for the external view. Permissions and feature preview
-            settings stay unchanged.
+            내부 보기에는 Langfuse 팀을 위한 아직 나오지 않은 기능이 들어
+            있습니다. 끄면 외부 보기가 됩니다. 권한과 미리 써 보기 설정은 바뀌지
+            않습니다.
           </DialogDescription>
           <div className="flex items-center gap-4 py-2">
             <label
               htmlFor="internal-view-mode"
               className="flex cursor-pointer items-center gap-2 text-sm"
             >
-              Internal view
+              내부 보기
             </label>
             <Switch
               id="internal-view-mode"
@@ -52,7 +52,7 @@ export function InternalViewModeDialog({
         </DialogBody>
         <DialogFooter className="p-4">
           <DialogClose asChild>
-            <Button variant="ghost">Close</Button>
+            <Button variant="ghost">닫기</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

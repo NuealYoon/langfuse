@@ -27,16 +27,14 @@ export function ConfirmationStep(props: ConfirmationStepProps) {
         <CardContent className="space-y-3 p-4 text-sm">
           {!hideCount && (
             <div className="flex gap-2">
-              <span className="text-muted-foreground">Observations:</span>
+              <span className="text-muted-foreground">Observation:</span>
               <span className="font-bold">{displayCount}</span>
             </div>
           )}
 
           {evaluators.length > 0 && (
             <div className="flex gap-2">
-              <span className="text-muted-foreground shrink-0">
-                Evaluators:
-              </span>
+              <span className="text-muted-foreground shrink-0">평가자:</span>
               <div className="flex flex-wrap gap-1">
                 {evaluators.map((e) => (
                   <Badge key={e.id} color="filled" text={e.name} />
@@ -50,10 +48,10 @@ export function ConfirmationStep(props: ConfirmationStepProps) {
           {effectiveObservationCount == null ? (
             <div className="flex gap-2">
               <span className="text-muted-foreground shrink-0">
-                Est. LLM API Key Cost:
+                예상 LLM API 키 비용:
               </span>
               <span className="text-muted-foreground text-xs">
-                Cost estimate unavailable for experiment-scoped evaluations
+                평가 실행을 대상으로 한 평가는 비용을 어림할 수 없습니다
               </span>
             </div>
           ) : (
@@ -65,9 +63,7 @@ export function ConfirmationStep(props: ConfirmationStepProps) {
           )}
         </CardContent>
       </Card>
-      <p className="text-muted-foreground text-xs">
-        Evaluations will run in the background.
-      </p>
+      <p className="text-muted-foreground text-xs">평가는 뒤에서 돌아갑니다.</p>
     </div>
   );
 }

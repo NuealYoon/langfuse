@@ -17,11 +17,11 @@ export function SessionDeleteViewDialog({
   const disabled = !canEdit || view.id === "messages" || isPending;
   return (
     <Dialog
-      title={`Delete ${view.name}?`}
+      title={`${view.name}을(를) 지울까요?`}
       noCapture
       actions={[
         {
-          label: "Delete view",
+          label: "보기 지우기",
           variant: "destructive",
           loading: isPending,
           disabled,
@@ -33,9 +33,7 @@ export function SessionDeleteViewDialog({
       ]}
     >
       <Dialog.Body>
-        <p>
-          This permanently deletes the saved view for everyone in this project.
-        </p>
+        <p>이 프로젝트의 모든 사람에게서 저장한 보기를 완전히 지웁니다.</p>
         {error && (
           <p role="alert" className="text-destructive text-sm">
             {error}

@@ -98,7 +98,7 @@ export const SlackActionForm: React.FC<SlackActionFormProps> = ({
             name="slack.channelId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Channel</FormLabel>
+                <FormLabel>채널</FormLabel>
                 <FormControl>
                   <div className="max-w-md">
                     <ChannelSelector
@@ -107,20 +107,18 @@ export const SlackActionForm: React.FC<SlackActionFormProps> = ({
                       selectedChannel={selectedChannel}
                       onChannelSelect={handleChannelSelect}
                       disabled={disabled}
-                      placeholder="Select a channel"
+                      placeholder="채널 고르기"
                       showRefreshButton={true}
                     />
                   </div>
                 </FormControl>
                 <FormDescription>
-                  Select the Slack channel where notifications will be sent.
-                  Private channels appear only for the person who connected
-                  Slack, and only if both they and the app are members. Invite
-                  the app with{" "}
+                  알림을 보낼 Slack 채널을 고르세요. 비공개 채널은 Slack을
+                  연결한 사람에게만, 그 사람과 앱이 모두 채널에 들어 있을 때만
+                  보입니다. 앱을 초대하는 명령:{" "}
                   <code className="bg-muted rounded px-1 py-0.5">
                     /invite @Langfuse
                   </code>
-                  .
                 </FormDescription>
                 <FormMessage />
               </FormItem>
@@ -143,7 +141,7 @@ export const SlackActionForm: React.FC<SlackActionFormProps> = ({
                 hasAccess={hasAccess}
                 disabled={disabled}
                 size="sm"
-                buttonText="Test Channel"
+                buttonText="채널 시험"
                 onSuccess={(channelInfo) => {
                   form.setValue("slack.channelId", channelInfo.id);
                   form.setValue(
@@ -163,7 +161,7 @@ export const SlackActionForm: React.FC<SlackActionFormProps> = ({
                 }}
               />
               <p className="text-muted-foreground text-sm">
-                Test this channel to verify the bot can send messages.
+                봇이 이 채널에 메시지를 보낼 수 있는지 시험하세요.
               </p>
             </div>
           )}

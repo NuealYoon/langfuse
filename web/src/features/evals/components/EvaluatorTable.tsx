@@ -70,7 +70,7 @@ import { buildEvaluatorUpgradeUrl } from "@/src/features/v4-migration/evaluatorM
 function DeprecatedChip() {
   return (
     <span className="bg-light-yellow text-dark-yellow inline-flex w-fit shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap">
-      Deprecated
+      옛 방식
     </span>
   );
 }
@@ -191,7 +191,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
   const columns = [
     columnHelper.accessor("scoreName", {
       id: "scoreName",
-      header: "Generated Score Name",
+      header: "만드는 점수 이름",
       enableSorting: true,
       size: 320,
       cell: (row) => {
@@ -208,7 +208,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
                 {v4UpgradeUiEnabled ? (
                   <V4MigrationBadgeContent
                     onClick={() => openEvaluatorUpgrade(row.row.original.id)}
-                    title="Upgrade now"
+                    title="지금 바꾸기"
                     showChevron={false}
                     compact
                   />
@@ -223,14 +223,14 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
     }),
     createStatusTableColumn<EvaluatorDataRow, string>({
       accessorKey: "status",
-      header: "Status",
+      header: "상태",
       enableSorting: true,
       size: 80,
       getStatus: (status) => status?.toLowerCase(),
     }),
     createNumberTableColumn<EvaluatorDataRow>({
       accessorKey: "totalCost",
-      header: "Total Cost (7d)",
+      header: "총비용 (7일)",
       enableSorting: false,
       size: 120,
       formatter: (value) => usdFormatter(value, 2, 4),
@@ -242,7 +242,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
       },
     }),
     columnHelper.accessor("result", {
-      header: "Result",
+      header: "결과",
       id: "result",
       enableSorting: false,
       size: 150,
@@ -257,7 +257,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
       },
     }),
     columnHelper.accessor("logs", {
-      header: "Logs",
+      header: "로그",
       id: "logs",
       enableSorting: false,
       size: 150,
@@ -281,14 +281,14 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
               color="default"
               __rawClassName="mr-1"
             />
-            View
+            보기
           </Button>
         );
       },
     }),
     columnHelper.accessor("template", {
       id: "template",
-      header: "Referenced Evaluator",
+      header: "쓰는 평가자",
       enableSorting: false,
       size: 200,
       loadingCell: (
@@ -299,7 +299,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
       ),
       cell: ({ row }) => {
         const template = row.original.template;
-        if (!template) return "template not found";
+        if (!template) return "틀을 찾을 수 없습니다";
         return (
           <div className="flex items-center gap-2">
             <IdTableCell value={template.name} />
@@ -312,19 +312,19 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
     }),
     createDateTableColumn<EvaluatorDataRow>({
       accessorKey: "createdAt",
-      header: "Created At",
+      header: "만든 때",
       enableSorting: true,
       size: 150,
     }),
     createDateTableColumn<EvaluatorDataRow>({
       accessorKey: "updatedAt",
-      header: "Updated At",
+      header: "고친 때",
       enableSorting: true,
       size: 150,
     }),
     columnHelper.accessor("target", {
       id: "target",
-      header: "Runs on",
+      header: "평가 대상",
       size: 150,
       enableSorting: true,
       enableHiding: true,
@@ -338,7 +338,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
     }),
     columnHelper.accessor("filter", {
       id: "filter",
-      header: "Filter",
+      header: "필터",
       size: 200,
       enableSorting: false,
       enableHiding: true,
@@ -365,13 +365,13 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
     }),
     createIdTableColumn<EvaluatorDataRow>({
       accessorKey: "id",
-      header: "Id",
+      header: "ID",
       size: 100,
       enableSorting: false,
       enableHiding: true,
     }),
     columnHelper.accessor("actions", {
-      header: "Actions",
+      header: "할 일",
       id: "actions",
       enableSorting: false,
       size: 100,
@@ -383,13 +383,13 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
             <IconOnlyButton
               key={id}
               icon={<Pen size="base" />}
-              label="Edit"
-              aria-label="edit"
+              label="고치기"
+              aria-label="고치기"
               disabledReason={
                 !hasAccess
-                  ? "You don't have permission to edit this evaluator."
+                  ? "이 평가자를 고칠 권한이 없습니다."
                   : row.original.isLegacy && !allowLegacy
-                    ? "Deprecated evaluators are only available in read-only mode."
+                    ? "옛 방식의 평가자는 보기만 할 수 있습니다."
                     : undefined
               }
               onClick={(e) => {
@@ -398,7 +398,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
               }}
             />
             <DeleteEvalConfigButton
-              aria-label="delete"
+              aria-label="지우기"
               itemId={id}
               projectId={projectId}
               isTableAction
@@ -406,7 +406,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
               icon
               variant="ghost"
               size="icon-xs"
-              title="Delete"
+              title="지우기"
             />
           </div>
         );
@@ -522,7 +522,7 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
       >
         <DialogContent className="max-h-[90vh] max-w-(--breakpoint-xl) overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Edit configuration</DialogTitle>
+            <DialogTitle>설정 고치기</DialogTitle>
           </DialogHeader>
           {existingEvaluator.isLoading ? (
             <div className="flex items-center justify-center p-4">
@@ -550,9 +550,8 @@ export default function EvaluatorTable({ projectId }: { projectId: string }) {
                 utils.evals.allConfigs.invalidate();
                 showSuccessToast({
                   operation: "evaluator.update",
-                  title: "Evaluator updated successfully",
-                  description:
-                    "Changes will automatically be reflected future evaluator runs",
+                  title: "평가자를 고쳤습니다",
+                  description: "다음 평가부터 바뀐 내용을 씁니다",
                 });
               }}
             />

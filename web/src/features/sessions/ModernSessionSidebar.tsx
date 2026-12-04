@@ -118,8 +118,8 @@ function ObservationListRows({
     return (
       <p className="text-muted-foreground px-1 py-2 text-xs">
         {state.hasFilters
-          ? "No matching child observations"
-          : "No child observations"}
+          ? "맞는 하위 Observation이 없습니다"
+          : "하위 Observation이 없습니다"}
       </p>
     );
   }
@@ -127,7 +127,7 @@ function ObservationListRows({
   if (state.type === "trace-io-only") {
     return (
       <div className="border-border bg-border/40 text-foreground rounded-sm border px-2 py-1.5 text-xs">
-        Trace-level I/O only
+        Trace의 입력 · 출력만 있습니다
       </div>
     );
   }
@@ -135,7 +135,7 @@ function ObservationListRows({
   if (state.type === "error") {
     return (
       <p className="text-muted-foreground px-1 py-2 text-xs">
-        Failed to load observations
+        Observation을 불러오지 못했습니다
       </p>
     );
   }
@@ -177,7 +177,7 @@ function ObservationListRows({
                   variant="ghost"
                   size="icon"
                   className="text-muted-foreground hover:text-muted-foreground -my-1 -mr-0.5 h-8 w-8 shrink-0 hover:bg-transparent"
-                  aria-label={`Actions for ${observation.name}`}
+                  aria-label={`${observation.name} 작업`}
                 >
                   <MoreHorizontal size="base" color="default" />
                 </Button>
@@ -191,7 +191,7 @@ function ObservationListRows({
                     )
                   }
                 >
-                  Only show observations with the same name
+                  이름이 같은 Observation만 보기
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() =>
@@ -201,7 +201,7 @@ function ObservationListRows({
                     )
                   }
                 >
-                  Exclude observations with the same name
+                  이름이 같은 Observation 빼기
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -280,7 +280,7 @@ const TurnCard = React.memo(
           </button>
           <button
             type="button"
-            aria-label={isCollapsed ? "Expand turn" : "Collapse turn"}
+            aria-label={isCollapsed ? "차례 펼치기" : "차례 접기"}
             onClick={() => onToggleCollapse(trace.id)}
             className="text-muted-foreground -my-2 -mr-2.5 -ml-2 flex h-8 w-8 shrink-0 items-center justify-center"
           >
@@ -447,7 +447,7 @@ export function ModernSessionSidebar(
     if (props.observationLayout === "flat") {
       return (
         <SessionSidebar
-          label="Session observations"
+          label="Session의 Observation"
           isLoading
           search={{ search: "", disabled: true, onSearchChange: () => {} }}
         />
@@ -456,7 +456,7 @@ export function ModernSessionSidebar(
     return (
       <div
         role="complementary"
-        aria-label="Session observations"
+        aria-label="Session의 Observation"
         aria-busy="true"
         className="bg-background session-review-stack:border-r-0 session-review-stack:border-b relative flex h-full min-h-0 flex-col border-r"
       >
@@ -502,8 +502,8 @@ export function ModernSessionSidebar(
     filterControls?.selectedViewId,
   );
   const filterSummaryLabel = filterControls?.activeViewName
-    ? `View: ${filterControls.activeViewName}`
-    : `${filterControls?.activeFilterCount ?? 0} active filter${filterControls?.activeFilterCount === 1 ? "" : "s"}`;
+    ? `보기: ${filterControls.activeViewName}`
+    : `건 필터 ${filterControls?.activeFilterCount ?? 0}개`;
   const activeFilterQuery = filterStateToQueryText(
     filterControls?.activeFilters ?? [],
   );
@@ -517,15 +517,16 @@ export function ModernSessionSidebar(
       ? { search, onSearchChange: handleSearchChange }
       : undefined;
   const emptyListMessage = (() => {
-    if (props.isLoadingMoreObservations) return "Loading observations...";
-    if (props.observationLoadError) return "Failed to load observations";
-    if (props.observationLayout === "flat") return "No matching observations";
-    if (search) return "No matching turns";
-    return "No turns";
+    if (props.isLoadingMoreObservations) return "Observation을 불러오는 중...";
+    if (props.observationLoadError) return "Observation을 불러오지 못했습니다";
+    if (props.observationLayout === "flat")
+      return "맞는 Observation이 없습니다";
+    if (search) return "맞는 차례가 없습니다";
+    return "차례가 없습니다";
   })();
 
   return (
-    <SessionSidebar label="Session observations" search={sidebarSearch}>
+    <SessionSidebar label="Session의 Observation" search={sidebarSearch}>
       {props.observationLayout !== "flat" && (
         <div className="shrink-0 border-b">
           <div className="flex items-center gap-1 px-2 py-2.5">
@@ -538,8 +539,8 @@ export function ModernSessionSidebar(
               <Input
                 value={search}
                 onChange={(event) => handleSearchChange(event.target.value)}
-                aria-label="Search turns and observations"
-                placeholder="Search turns and observations"
+                aria-label="차례와 Observation 찾기"
+                placeholder="차례와 Observation 찾기"
                 className="h-7 rounded-sm bg-transparent pl-7 font-mono text-xs"
               />
             </div>
@@ -552,7 +553,7 @@ export function ModernSessionSidebar(
                     variant="outline"
                     size="icon"
                     className="relative h-7 w-7 shrink-0 rounded-sm"
-                    aria-label="Filter observations"
+                    aria-label="Observation 거르기"
                   >
                     <ListFilter size="base" color="default" />
                   </Button>
@@ -601,7 +602,7 @@ export function ModernSessionSidebar(
                       </div>
                     ) : (
                       <span className="text-muted-foreground text-xs">
-                        No filters
+                        필터 없음
                       </span>
                     )}
                   </TooltipContent>
@@ -615,13 +616,13 @@ export function ModernSessionSidebar(
                           variant="ghost"
                           size="icon-xs"
                           className="text-muted-foreground hover:text-foreground h-5 w-5"
-                          aria-label="Save filters as view"
+                          aria-label="필터를 보기로 저장"
                           onClick={filterControls.onOpenFilterDialog}
                         >
                           <Save size="sm" color="default" />
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Save as view</TooltipContent>
+                      <TooltipContent>보기로 저장</TooltipContent>
                     </Tooltip>
                   ) : null}
                   <Tooltip>
@@ -631,13 +632,13 @@ export function ModernSessionSidebar(
                         variant="ghost"
                         size="icon-xs"
                         className="text-muted-foreground hover:text-foreground h-5 w-5"
-                        aria-label="Edit filters"
+                        aria-label="필터 고치기"
                         onClick={filterControls.onOpenFilterDialog}
                       >
                         <Pencil size="sm" color="default" />
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit filters</TooltipContent>
+                    <TooltipContent>필터 고치기</TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -646,13 +647,13 @@ export function ModernSessionSidebar(
                         variant="ghost"
                         size="icon-xs"
                         className="text-muted-foreground hover:text-foreground h-5 w-5"
-                        aria-label="Clear filters"
+                        aria-label="필터 모두 지우기"
                         onClick={filterControls.onClearFilters}
                       >
                         <X size="sm" color="default" />
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Clear filters</TooltipContent>
+                    <TooltipContent>필터 모두 지우기</TooltipContent>
                   </Tooltip>
                 </div>
               </div>
@@ -665,8 +666,8 @@ export function ModernSessionSidebar(
         role="region"
         aria-label={
           props.observationLayout === "flat"
-            ? "Session observations"
-            : "Session turns"
+            ? "Session의 Observation"
+            : "Session의 차례"
         }
         className={
           props.observationLayout === "flat"
@@ -715,7 +716,7 @@ export function ModernSessionSidebar(
                   gap >= IDLE_GAP_THRESHOLD_SECONDS ? (
                     <div className="my-0.5 mb-2 flex items-center bg-[repeating-linear-gradient(315deg,hsl(var(--foreground)/0.07)_0_1px,transparent_1px_5px)] px-3 py-[5px]">
                       <span className="text-muted-foreground font-mono text-[11px] whitespace-nowrap">
-                        +{formatIdleGap(gap)} idle
+                        +{formatIdleGap(gap)} 쉼
                       </span>
                     </div>
                   ) : null}

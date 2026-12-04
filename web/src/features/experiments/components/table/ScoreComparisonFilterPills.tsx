@@ -47,14 +47,13 @@ export const ScoreComparisonFilterPills = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="text-muted-foreground shrink-0 cursor-default underline decoration-dotted">
-                  this page
+                  이 쪽
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-[280px]">
-                Comparing one experiment&apos;s score against another&apos;s is
-                not something the items query can express, so this narrows the
-                items loaded on the current page. Page through to check the rest
-                of the run.
+                한 평가 실행의 점수를 다른 평가 실행의 점수와 견주는 일은 항목을
+                찾는 조회로 할 수 없어, 지금 쪽에 불러온 항목에서만 골라냅니다.
+                나머지는 다음 쪽으로 넘겨 확인하세요.
               </TooltipContent>
             </Tooltip>
             <Button

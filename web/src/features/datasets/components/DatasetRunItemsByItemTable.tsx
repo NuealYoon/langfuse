@@ -82,18 +82,18 @@ export function DatasetRunItemsByItemTable(props: {
   const columns: LangfuseColumnDef<DatasetRunItemByItemRowData>[] = [
     createIdTableColumn<DatasetRunItemByItemRowData>({
       accessorKey: "datasetRunName",
-      header: "Run Name",
+      header: "평가 실행 이름",
       size: 150,
       isPinnedLeft: true,
     }),
     createDateTableColumn<DatasetRunItemByItemRowData>({
       accessorKey: "runAt",
-      header: "Run At",
+      header: "실행한 시간",
       size: 150,
     }),
     {
       accessorKey: "input",
-      header: "Trace Input",
+      header: "trace 입력",
       id: "input",
       size: 200,
       enableHiding: true,
@@ -117,7 +117,7 @@ export function DatasetRunItemsByItemTable(props: {
     },
     {
       accessorKey: "output",
-      header: "Trace Output",
+      header: "trace 출력",
       id: "output",
       size: 200,
       enableHiding: true,
@@ -141,7 +141,7 @@ export function DatasetRunItemsByItemTable(props: {
     },
     {
       accessorKey: "expectedOutput",
-      header: "Expected Output",
+      header: "기대 답",
       id: "expectedOutput",
       size: 200,
       enableHiding: true,
@@ -187,7 +187,7 @@ export function DatasetRunItemsByItemTable(props: {
     }),
     {
       accessorKey: "latency",
-      header: "Latency",
+      header: "걸린 시간",
       id: "latency",
       size: 70,
       enableHiding: true,
@@ -199,14 +199,14 @@ export function DatasetRunItemsByItemTable(props: {
     },
     createNumberTableColumn<DatasetRunItemByItemRowData>({
       accessorKey: "totalCost",
-      header: "Cost",
+      header: "비용",
       size: 60,
       enableHiding: true,
       formatter: (value) => usdFormatter(value),
     }),
     {
       accessorKey: "scores",
-      header: "Scores",
+      header: "점수",
       id: "scores",
       enableHiding: true,
       defaultHidden: true,

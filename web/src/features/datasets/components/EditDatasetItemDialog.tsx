@@ -38,7 +38,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
   expectedOutput: z.string().refine(
@@ -47,7 +47,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
   metadata: z.string().refine(
@@ -56,7 +56,7 @@ const formSchema = z.object({
     },
     {
       message:
-        "Invalid input. Please provide a JSON object or double-quoted string.",
+        "입력이 올바르지 않습니다. JSON 객체나 큰따옴표로 감싼 글을 적으세요.",
     },
   ),
 });
@@ -138,7 +138,7 @@ export const EditDatasetItemDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="xl">
         <DialogHeader>
-          <DialogTitle>Edit Dataset Item</DialogTitle>
+          <DialogTitle>데이터셋 문항 고치기</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form
@@ -148,7 +148,7 @@ export const EditDatasetItemDialog = ({
             <DialogBody>
               {formError ? (
                 <p className="text-destructive mb-4">
-                  <span className="font-bold">Error:</span> {formError}
+                  <span className="font-bold">오류:</span> {formError}
                 </p>
               ) : null}
               <DatasetItemFields
@@ -169,7 +169,7 @@ export const EditDatasetItemDialog = ({
                 onClick={() => onOpenChange(false)}
                 disabled={updateDatasetItemMutation.isPending}
               >
-                Cancel
+                취소
               </Button>
               <SaveChangesButton
                 control={form.control}
@@ -227,7 +227,7 @@ const SaveChangesButton = ({
         pendingUploads.length > 0
       }
     >
-      Save changes
+      바뀐 내용 저장
     </Button>
   );
 };

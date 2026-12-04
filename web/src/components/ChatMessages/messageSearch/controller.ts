@@ -110,14 +110,14 @@ function getMessageSearchText(message: ChatMessageWithId) {
 
 function getMessageSearchLabel(message: ChatMessageWithId, index: number) {
   if (message.type === ChatMessageType.Placeholder) {
-    return `Placeholder ${index + 1}`;
+    return `자리 표시 ${index + 1}`;
   }
 
   if ("role" in message) {
     return `${capitalize(message.role)} message ${index + 1}`;
   }
 
-  return `Message ${index + 1}`;
+  return `메시지 ${index + 1}`;
 }
 
 function getMatchKey(match: Omit<MessageSearchMatch, "key">) {

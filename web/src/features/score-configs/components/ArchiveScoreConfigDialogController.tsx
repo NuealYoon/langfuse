@@ -38,17 +38,17 @@ export const ArchiveScoreConfigDialogController = ({
   });
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to archive this score config." };
+    : { reason: "이 점수 설정을 보관할 권한이 없습니다." };
 
   return (
     <ConfirmationDialogController
-      title={selectedConfig?.isArchived ? "Restore config" : "Archive config"}
+      title={selectedConfig?.isArchived ? "설정 되살리기" : "설정 보관"}
       text={
         selectedConfig?.isArchived
-          ? `Your config is currently archived. Restore if you want to use "${selectedConfig.name}" in annotation again.`
-          : `Your config is currently active. Archive if you no longer want to use "${selectedConfig?.name ?? "this config"}" in annotation. Historic scores will still be shown and can be deleted. You can restore your config at any point.`
+          ? `지금 보관된 설정입니다. 사람 평가에서 「${selectedConfig.name}」을(를) 다시 쓰려면 되살리세요.`
+          : `지금 쓰는 설정입니다. 사람 평가에서 「${selectedConfig?.name ?? "이 설정"}」을(를) 더 쓰지 않으려면 보관하세요. 지난 점수는 계속 보이며 지울 수 있습니다. 설정은 언제든 되살릴 수 있습니다.`
       }
-      confirmLabel="Confirm"
+      confirmLabel="확인"
       variant={selectedConfig?.isArchived ? "default" : "destructive"}
       loading={mutation.isPending}
       onConfirm={async () => {

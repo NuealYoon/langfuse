@@ -14,7 +14,7 @@ export const evalLogFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "status",
-      label: "Status",
+      label: "상태",
     },
     {
       type: "string" as const,
@@ -24,7 +24,7 @@ export const evalLogFilterConfig: FilterConfig = {
     {
       type: "string" as const,
       column: "executionTraceId",
-      label: "Execution Trace ID",
+      label: "실행 Trace ID",
     },
   ],
 };

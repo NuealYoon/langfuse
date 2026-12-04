@@ -58,6 +58,6 @@ describe("ObservationFilterBuilder", () => {
     renderBuilder();
 
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
-    expect(screen.getByText("Where")).toBeInTheDocument();
+    expect(screen.getByText("조건")).toBeInTheDocument();
   });
 });

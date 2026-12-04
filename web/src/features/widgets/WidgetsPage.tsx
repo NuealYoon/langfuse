@@ -22,7 +22,7 @@ export default function WidgetsPage() {
       headerProps={{
         title: "위젯",
         help: {
-          description: "Manage and create widgets for your dashboard.",
+          description: "대시보드에 넣을 위젯을 만들고 관리합니다.",
           href: "https://langfuse.com/docs/metrics/features/custom-dashboards",
         },
         tabsProps: {
@@ -37,7 +37,7 @@ export default function WidgetsPage() {
             trackingEventName="dashboard:new_widget_form_open"
             variant="default"
           >
-            New widget
+            새 위젯
           </ActionButton>
         ),
       }}

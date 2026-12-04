@@ -151,12 +151,12 @@ function ConnectedTraceObservationAddToDropdownMenuControllerContent({
     const datasetItem: DropdownMenuItemDefinition = {
       type: "submenu",
       id: "dataset",
-      title: "Dataset",
+      title: "데이터셋",
       icon: Database,
-      search: { placeholder: "Search datasets…" },
+      search: { placeholder: "데이터셋 찾기…" },
       disabled: !hasDatasetAccess
         ? {
-            reason: "You don't have permission to add items to datasets.",
+            reason: "데이터셋에 항목을 추가할 권한이 없습니다.",
           }
         : undefined,
       items: datasets.isLoading
@@ -186,9 +186,9 @@ function ConnectedTraceObservationAddToDropdownMenuControllerContent({
                   {
                     id: "no-datasets",
                     type: "item" as const,
-                    title: "No datasets defined",
+                    title: "데이터셋이 없습니다",
                     disabled: {
-                      reason: "No datasets are defined.",
+                      reason: "데이터셋이 없습니다.",
                     },
                     onClick: () => undefined,
                   },
@@ -201,7 +201,7 @@ function ConnectedTraceObservationAddToDropdownMenuControllerContent({
             {
               type: "item" as const,
               id: "create-dataset",
-              title: "Create new dataset",
+              title: "데이터셋 새로 만들기",
               icon: PlusIcon,
               disabled: createDatasetDisabled,
               onClick: openDatasetDialog,
@@ -215,20 +215,20 @@ function ConnectedTraceObservationAddToDropdownMenuControllerContent({
       items.push({
         type: "submenu",
         id: "playground",
-        title: "Playground",
+        title: "시험해 보기",
         icon: Terminal,
         disabled: playgroundDisabled ? { reason: playgroundTitle } : undefined,
         items: [
           {
             type: "item",
             id: "fresh-playground",
-            title: "Fresh playground",
+            title: "새로 시험해 보기",
             onClick: () => handlePlaygroundAction("fresh"),
           },
           {
             type: "item",
             id: "existing-playground",
-            title: "Add to existing",
+            title: "있던 것에 추가",
             onClick: () => handlePlaygroundAction("existing"),
           },
           {
@@ -238,7 +238,7 @@ function ConnectedTraceObservationAddToDropdownMenuControllerContent({
           {
             type: "checkbox",
             id: "include-output",
-            title: "Include output",
+            title: "출력도 넣기",
             checked: includeOutput,
             onCheckedChange: setIncludeOutput,
           },

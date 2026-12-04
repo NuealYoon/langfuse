@@ -75,8 +75,7 @@ function createVariableHighlighter(
       const status = !hasValidName
         ? {
             status: "invalid" as const,
-            message:
-              "Variable must start with a letter and can only contain letters and underscores",
+            message: "변수는 영문자로 시작하고 영문자와 밑줄만 쓸 수 있습니다",
           }
         : (getStatus(match[1]) ??
           (mappingLabel
@@ -85,13 +84,16 @@ function createVariableHighlighter(
               ? { status: "invalid" as const }
               : undefined));
       const invalid = status?.status === "invalid";
-      const label = truncateEnd(mappingLabel || "map data", MAX_LABEL_LENGTH);
+      const label = truncateEnd(
+        mappingLabel || "데이터 연결",
+        MAX_LABEL_LENGTH,
+      );
       const title = (() => {
         if (invalid) {
-          return status.message ?? "Not connected to the sample data";
+          return status.message ?? "표본 데이터에 연결되지 않았습니다";
         }
         if (mappingLabel) {
-          return `Pulls from ${label}`;
+          return `가져오는 곳: ${label}`;
         }
         return undefined;
       })();
@@ -287,7 +289,7 @@ export function PromptVariableEditor({
                     onPreviewEnabledChange?.(checked)
                   }
                 />
-                Preview
+                미리 보기
               </label>
             ) : null}
             {toolbarActions}

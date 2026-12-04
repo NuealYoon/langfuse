@@ -58,9 +58,9 @@ const CLEARED_VIEW_STATE: TableViewPresetState = {
 // without doing anything.
 const LOW_QUALITY_COMING_SOON: PresetItem = {
   id: "__coming_soon_low_quality",
-  name: "Low quality",
+  name: "낮은 품질",
   description:
-    "Surface low eval scores & negative feedback — e.g. faithfulness < 0.7, CSAT ≤ 3",
+    "낮은 평가 점수와 나쁜 의견을 찾습니다. 예: faithfulness < 0.7, CSAT ≤ 3",
   disabled: true,
 };
 
@@ -352,7 +352,7 @@ export function CategoryPresetChips({
                           {preset.name}
                           {preset.disabled && (
                             <span className="text-muted-foreground rounded-sm border px-1 text-[10px] font-normal uppercase">
-                              Soon
+                              곧 나옴
                             </span>
                           )}
                         </span>

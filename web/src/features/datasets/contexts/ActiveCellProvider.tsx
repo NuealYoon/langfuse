@@ -40,7 +40,7 @@ function createActiveCellStore() {
         if (!sameTarget && hasCommentDraft) {
           showToast({
             type: "ERROR",
-            title: "Please save or discard your comment before proceeding",
+            title: "계속하려면 적던 의견을 저장하거나 버리세요",
             analytics: {
               operation: "dataset_annotation.navigate",
               errorOrigin: "frontend",

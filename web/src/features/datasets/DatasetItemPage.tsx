@@ -141,8 +141,8 @@ function DatasetItemContent({
                 }
               >
                 <Tabs.List variant="inset" size="sm">
-                  <Tabs.Trigger value="pretty" label="Formatted" />
-                  <Tabs.Trigger value="json" label="Raw" />
+                  <Tabs.Trigger value="pretty" label="보기 좋게" />
+                  <Tabs.Trigger value="json" label="원본" />
                 </Tabs.List>
               </Tabs>
             )}
@@ -150,16 +150,12 @@ function DatasetItemContent({
               variant="ghost"
               size="sm"
               onClick={() => setIsVersionPanelOpen(!isVersionPanelOpen)}
-              title={
-                isVersionPanelOpen
-                  ? "Hide version history"
-                  : "Show version history"
-              }
+              title={isVersionPanelOpen ? "버전 기록 숨기기" : "버전 기록 보기"}
             >
               {isVersionPanelOpen ? (
                 <>
                   <History size="base" color="default" __rawClassName="mr-2" />
-                  Hide Version History
+                  버전 기록 숨기기
                 </>
               ) : (
                 <>
@@ -168,7 +164,7 @@ function DatasetItemContent({
                     color="default"
                     __rawClassName="mr-2"
                   />
-                  Show Version History
+                  버전 기록 보기
                 </>
               )}
             </Button>
@@ -186,7 +182,7 @@ function DatasetItemContent({
                     onCheckedChange={setShowDiffMode}
                   />
                   <Label htmlFor="diff-mode" className="cursor-pointer text-sm">
-                    Show diff with latest version
+                    최신 버전과 다른 점 보기
                   </Label>
                 </div>
               </div>
@@ -197,7 +193,7 @@ function DatasetItemContent({
               selectedVersion &&
               !itemChangedAtVersion && (
                 <div className="text-muted-foreground mb-4 text-sm">
-                  Item unchanged in this version
+                  이 버전에서 바뀌지 않은 항목입니다
                 </div>
               )}
 

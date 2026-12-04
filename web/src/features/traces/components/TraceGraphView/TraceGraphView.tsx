@@ -68,7 +68,9 @@ export function TraceGraphView() {
   if (isLoading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
-        <span className="text-muted-foreground text-sm">Loading graph...</span>
+        <span className="text-muted-foreground text-sm">
+          그래프를 불러오는 중...
+        </span>
       </div>
     );
   }

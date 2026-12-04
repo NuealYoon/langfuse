@@ -55,13 +55,13 @@ export const ReviewPromptDialogController: React.FC<
         return (
           <Dialog
             size="xxl"
-            title="Review Prompt Changes"
-            closeLabel="Cancel"
+            title="바뀐 Prompt 확인"
+            closeLabel="취소"
             actions={[
               {
                 label: state.isActive
-                  ? "Save new version and promote to production"
-                  : "Save new version",
+                  ? "새 버전을 저장하고 production으로 올리기"
+                  : "새 버전 저장",
                 loading: isLoading,
                 onClick: onConfirm,
                 variant: state.isActive ? "destructive" : "default",
@@ -71,21 +71,21 @@ export const ReviewPromptDialogController: React.FC<
             <Dialog.Body>
               <p className="font-bold">{initialPrompt.name}</p>
               <div>
-                <h3 className="mb-2 text-base font-bold">Content</h3>
+                <h3 className="mb-2 text-base font-bold">내용</h3>
                 <DiffViewer
                   oldString={initialPromptContent}
                   newString={newPromptContent}
-                  oldLabel={`Previous content (v${initialPrompt.version})`}
-                  newLabel="New content (draft)"
+                  oldLabel={`이전 내용 (v${initialPrompt.version})`}
+                  newLabel="새 내용 (저장 전)"
                 />
               </div>
               <div>
-                <h3 className="mb-2 text-base font-bold">Config</h3>
+                <h3 className="mb-2 text-base font-bold">설정</h3>
                 <DiffViewer
                   oldString={JSON.stringify(initialPrompt.config, null, 2)}
                   newString={newConfig ?? "failed"}
-                  oldLabel={`Previous config (v${initialPrompt.version})`}
-                  newLabel="New config (draft)"
+                  oldLabel={`이전 설정 (v${initialPrompt.version})`}
+                  newLabel="새 설정 (저장 전)"
                 />
               </div>
             </Dialog.Body>

@@ -98,9 +98,9 @@ it("VersionUpdateBanner renders both controls and invokes their callbacks", () =
   const onDismiss = vi.fn();
   render(<VersionUpdateBanner onReload={onReload} onDismiss={onDismiss} />);
 
-  fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+  fireEvent.click(screen.getByRole("button", { name: "새로 고침" }));
   expect(onReload).toHaveBeenCalledTimes(1);
-  fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+  fireEvent.click(screen.getByRole("button", { name: "닫기" }));
   expect(onDismiss).toHaveBeenCalledTimes(1);
 });
 

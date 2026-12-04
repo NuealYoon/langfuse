@@ -7,9 +7,7 @@ export const PromptVariableListPreview = ({
 }) => {
   return (
     <div>
-      <p className="text-foreground-secondary mb-2 text-xs">
-        The following variables are available:
-      </p>
+      <p className="text-foreground-secondary mb-2 text-xs">쓸 수 있는 변수:</p>
       <div className="flex min-h-6 flex-wrap gap-2">
         {variables.map((variable) => (
           <BadgeShell key={variable} size="md">

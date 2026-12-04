@@ -138,8 +138,8 @@ export const EvalTemplateForm = (props: {
 };
 
 const selectedModelSchema = z.object({
-  provider: z.string().min(1, "Select a provider"),
-  model: z.string().min(1, "Select a model"),
+  provider: z.string().min(1, "제공자를 고르세요"),
+  model: z.string().min(1, "모델을 고르세요"),
   modelParams: ZodModelConfig,
 });
 
@@ -365,9 +365,8 @@ const InnerEvalTemplateForm = (props: {
       if (data.updatedConfigCount > 0) {
         showSuccessToast({
           operation: "evaluator.update",
-          title: "Updated evaluators",
-          description:
-            "Updated referenced evaluators to use new template version.",
+          title: "평가자를 고쳤습니다",
+          description: "이 틀을 쓰는 평가자가 새 버전을 쓰도록 바꿨습니다.",
         });
       }
     },
@@ -461,7 +460,7 @@ const InnerEvalTemplateForm = (props: {
       form.setError("name", {
         type: "validate",
         message:
-          "Template with this name already exists. Edit this template or delete it to create a new template with this name.",
+          "같은 이름의 틀이 이미 있습니다. 그 틀을 고치거나, 지운 뒤 이 이름으로 새로 만드세요.",
       });
       return;
     }
@@ -549,7 +548,7 @@ const InnerEvalTemplateForm = (props: {
     } else {
       if (!defaultModel) {
         setFormError(
-          "No default evaluation model set. Set up default evaluation model or use a custom model",
+          "기본 평가 모델이 없습니다. 기본 평가 모델을 정하거나 다른 모델을 고르세요",
         );
         return;
       }
@@ -572,22 +571,22 @@ const InnerEvalTemplateForm = (props: {
                 );
                 return (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>이름</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Select a name" />
+                      <Input {...field} placeholder="이름을 입력하세요" />
                     </FormControl>
                     {existingTemplate && (
                       <p className="text-destructive text-sm font-bold">
-                        Template with this name already exists.{" "}
+                        같은 이름의 틀이 이미 있습니다.{" "}
                         <Link
                           href={`/project/${props.projectId}/evals/templates/${existingTemplate.id}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline"
                         >
-                          Edit this template
-                        </Link>{" "}
-                        or delete it to create a new template with this name.
+                          그 틀을 고치거나
+                        </Link>
+                        , 지운 뒤 이 이름으로 새로 만드세요.
                       </p>
                     )}
                     <FormMessage />
@@ -625,19 +624,19 @@ const InnerEvalTemplateForm = (props: {
                   <Alert.Description>
                     <div className="flex flex-col gap-1">
                       <span className="text-foreground font-bold">
-                        Please verify your SDK version
+                        SDK 버전을 확인하세요
                       </span>
                       <span className="text-foreground text-sm">
-                        Code evaluators require JS SDK v4+ or Python SDK v3+.
-                        You can create this evaluator now, but it will only run
-                        once your project ingests data with a compatible SDK.{" "}
+                        코드 평가자는 JS SDK v4+ 또는 Python SDK v3+가
+                        필요합니다. 지금 만들 수 있지만, 맞는 SDK로 데이터가
+                        들어온 뒤부터 실행됩니다.{" "}
                         <a
                           href="https://langfuse.com/docs/observability/sdk/upgrade-path"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-dark-blue font-bold hover:opacity-80"
                         >
-                          Learn more
+                          더 알아보기
                         </a>
                         .
                       </span>
@@ -669,7 +668,7 @@ const InnerEvalTemplateForm = (props: {
           {/* Model Selection Section */}
           <Card>
             <CardContent>
-              <p className="my-2 font-bold">Model</p>
+              <p className="my-2 font-bold">모델</p>
               <FormField
                 control={form.control}
                 name="shouldUseDefaultModel"
@@ -683,24 +682,23 @@ const InnerEvalTemplateForm = (props: {
                       />
                     </FormControl>
                     <div className="space-y-0 leading-none">
-                      <FormLabel>Use default evaluation model</FormLabel>
+                      <FormLabel>기본 평가 모델 쓰기</FormLabel>
                       <FormDescription className="text-xs">
                         <ManageDefaultEvalModel
                           projectId={props.projectId}
                           variant="color-coded"
                           setUpMessage={
                             <>
-                              No default model set. LLM-as-a-judge evaluations
-                              require an LLM connection for scoring. This
-                              default is used by all templates that don&apos;t
-                              specify their own model.{" "}
+                              기본 모델이 없습니다. LLM-as-a-judge 평가로 점수를
+                              매기려면 LLM 연결이 필요합니다. 모델을 따로 정하지
+                              않은 틀은 모두 이 기본 모델을 씁니다.{" "}
                               <a
                                 href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge#how-llm-as-a-judge-works"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="underline"
                               >
-                                Learn more.
+                                더 알아보기
                               </a>
                             </>
                           }
@@ -717,16 +715,16 @@ const InnerEvalTemplateForm = (props: {
                   <div className="text-destructive mt-2 flex items-center space-x-1 text-sm">
                     <AlertCircle size="base" />
                     <p>
-                      This evaluator is configured to use{" "}
-                      {modelParams.provider.value}s models but no API key
-                      exists. Add a key or choose another provider.
+                      이 평가자는 {modelParams.provider.value} 모델을 쓰도록
+                      정해져 있지만 API 키가 없습니다. 키를 추가하거나 다른
+                      제공자를 고르세요.
                     </p>
                   </div>
                 ) : (
                   <ModelParameters
                     customHeader={
                       <p className="text-sm leading-none font-bold">
-                        Custom model configuration
+                        직접 정하는 모델 설정
                       </p>
                     }
                     {...{
@@ -737,7 +735,7 @@ const InnerEvalTemplateForm = (props: {
                       updateModelParamValue: updateModelParamValue,
                       setModelParamEnabled,
                       modelParamsDescription:
-                        "Select a model which supports function calling.",
+                        "도구 호출(function calling)을 지원하는 모델을 고르세요.",
                     }}
                     formDisabled={!props.isEditing}
                   />
@@ -754,11 +752,10 @@ const InnerEvalTemplateForm = (props: {
                   name="prompt"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Evaluation prompt</FormLabel>
+                      <FormLabel>평가 Prompt</FormLabel>
                       <FormDescription>
-                        Define your llm-as-a-judge evaluation template. You can
-                        use {"{{input}}"} and other variables to reference the
-                        content to evaluate.
+                        LLM-as-a-judge 평가 틀을 적습니다. {"{{input}}"} 같은
+                        변수로 평가할 내용을 가리킬 수 있습니다.
                       </FormDescription>
                       <FormControl>
                         <CodeMirrorEditor
@@ -786,11 +783,10 @@ const InnerEvalTemplateForm = (props: {
                 name="scoreDataType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Score type</FormLabel>
+                    <FormLabel>점수 종류</FormLabel>
                     <FormDescription>
-                      Choose whether the evaluator should return a numeric
-                      score, a boolean verdict, or one of a fixed set of
-                      categories.
+                      평가자가 숫자 점수, 참 · 거짓, 정해진 분류 중 무엇을
+                      돌려줄지 고르세요.
                     </FormDescription>
                     <Select
                       value={field.value}
@@ -834,18 +830,18 @@ const InnerEvalTemplateForm = (props: {
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a score type" />
+                          <SelectValue placeholder="점수 종류를 고르세요" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value={ScoreDataTypeEnum.NUMERIC}>
-                          Numeric
+                          숫자
                         </SelectItem>
                         <SelectItem value={ScoreDataTypeEnum.BOOLEAN}>
-                          Boolean
+                          참 · 거짓
                         </SelectItem>
                         <SelectItem value={ScoreDataTypeEnum.CATEGORICAL}>
-                          Categorical
+                          분류
                         </SelectItem>
                       </SelectContent>
                     </Select>
@@ -861,12 +857,12 @@ const InnerEvalTemplateForm = (props: {
                   render={() => (
                     <FormItem>
                       <div>
-                        <FormLabel>Categories</FormLabel>
+                        <FormLabel>분류 목록</FormLabel>
                         <FormDescription>
-                          Add the allowed category values the model may return.
-                          Categories must be exhaustive. If you need a catch-all
-                          outcome (e.g. &apos;No match&apos;), add it explicitly
-                          as one of the categories.
+                          모델이 돌려줄 수 있는 분류 값을 추가하세요. 모든
+                          경우를 담아야 합니다. 어디에도 맞지 않는 경우(예:
+                          &apos;해당 없음&apos;)가 필요하면 분류로 직접
+                          추가하세요.
                         </FormDescription>
                       </div>
                       <div className="space-y-3">
@@ -881,7 +877,7 @@ const InnerEvalTemplateForm = (props: {
                               render={({ field }) => (
                                 <FormItem>
                                   <FormLabel className="text-muted-foreground text-xs">
-                                    Category
+                                    분류
                                   </FormLabel>
                                   <FormControl>
                                     <Input {...field} />
@@ -916,7 +912,7 @@ const InnerEvalTemplateForm = (props: {
                           color="default"
                           __rawClassName="mr-1.5"
                         />
-                        Add category
+                        분류 추가
                       </Button>
                       <FormField
                         control={form.control}
@@ -939,11 +935,10 @@ const InnerEvalTemplateForm = (props: {
                               />
                             </FormControl>
                             <div className="space-y-0.5 leading-none">
-                              <FormLabel>Allow multiple matches</FormLabel>
+                              <FormLabel>여러 개 고르기 허용</FormLabel>
                               <FormDescription>
-                                Lets the model return more than one category.
-                                One score will be created for each selected
-                                match.
+                                모델이 분류를 여러 개 돌려줄 수 있습니다. 고른
+                                분류마다 점수가 하나씩 생깁니다.
                               </FormDescription>
                             </div>
                           </FormItem>
@@ -959,11 +954,10 @@ const InnerEvalTemplateForm = (props: {
                 name="reasoningDescription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Score reasoning prompt</FormLabel>
+                    <FormLabel>점수 이유 Prompt</FormLabel>
                     <FormDescription>
-                      Define how the LLM should explain its evaluation. The
-                      explanation will be prompted before the score is returned
-                      to allow for chain-of-thought reasoning.
+                      LLM이 평가 이유를 어떻게 설명할지 적습니다. 차례로
+                      생각하도록, 점수보다 설명을 먼저 요청합니다.
                     </FormDescription>
                     <FormControl>
                       <Input {...field} />
@@ -980,19 +974,19 @@ const InnerEvalTemplateForm = (props: {
                   <FormItem>
                     <FormLabel>
                       {isCategoricalOutput
-                        ? "Category selection prompt"
+                        ? "분류 고르기 Prompt"
                         : isBooleanOutput
-                          ? "Boolean verdict prompt"
-                          : "Score output prompt"}
+                          ? "참 · 거짓 판정 Prompt"
+                          : "점수 출력 Prompt"}
                     </FormLabel>
                     <FormDescription>
                       {isCategoricalOutput
                         ? shouldAllowMultipleMatches
-                          ? "Define how the LLM should choose one or more categories from the list below."
-                          : "Define how the LLM should choose exactly one category from the list below."
+                          ? "LLM이 아래 목록에서 분류를 하나 이상 고르는 방법을 적습니다."
+                          : "LLM이 아래 목록에서 분류를 하나만 고르는 방법을 적습니다."
                         : isBooleanOutput
-                          ? "Define how the LLM should return either true or false based on the evaluation criteria."
-                          : "Define how the LLM should return the evaluation score in natural language. Needs to yield a numeric value."}
+                          ? "LLM이 평가 기준에 따라 참 또는 거짓을 돌려주는 방법을 적습니다."
+                          : "LLM이 평가 점수를 돌려주는 방법을 말로 적습니다. 결과는 숫자여야 합니다."}
                     </FormDescription>
                     <FormControl>
                       <Input {...field} />
@@ -1017,7 +1011,7 @@ const InnerEvalTemplateForm = (props: {
           disabled={showCodeTemplateForm && !isCodeEvalSourceValid}
           className="w-full"
         >
-          Save
+          저장
         </Button>
       )}
       {formError ? (

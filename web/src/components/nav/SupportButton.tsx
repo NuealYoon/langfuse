@@ -25,7 +25,7 @@ export const SupportButton = () => {
       }}
     >
       <LifeBuoy size="base" />
-      Support
+      도움
     </SidebarMenuButton>
   );
 };

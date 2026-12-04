@@ -112,10 +112,10 @@ export function AppLayout(props: PropsWithChildren) {
     // every mount (thousands of events / hundreds of users of pure noise).
     return (
       <ErrorPage
-        title="Project Not Found"
-        message="The project you are trying to access does not exist or you do not have access to it."
+        title="프로젝트를 찾을 수 없습니다"
+        message="프로젝트가 없거나 볼 권한이 없습니다."
         additionalButton={{
-          label: "Go to Home",
+          label: "홈으로 가기",
           href: "/",
         }}
       />
@@ -144,7 +144,7 @@ export function AppLayout(props: PropsWithChildren) {
   // The authGuard hook ensures we don't reach here without a valid session
   if (!sessionData?.user) {
     // This should never happen due to guards above, but TypeScript needs this
-    return <LoadingLayout message="Loading" />;
+    return <LoadingLayout message="불러오는 중" />;
   }
 
   return (

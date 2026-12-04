@@ -58,9 +58,9 @@ export function AnnotationQueueSetupController({
   ) {
     return renderLayout(
       <div className="flex flex-col gap-2 p-3">
-        <p role="alert">Could not load queue setup.</p>
+        <p role="alert">목록 설정을 불러오지 못했습니다.</p>
         <Button
-          text="Retry"
+          text="다시 시도"
           variant="secondary"
           onClick={() => {
             queue.refetch();

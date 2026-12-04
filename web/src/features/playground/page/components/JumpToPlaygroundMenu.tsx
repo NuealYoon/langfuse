@@ -29,17 +29,17 @@ export function JumpToPlaygroundMenu({
     <>
       <DropdownMenuItem onSelect={() => onPlaygroundAction("fresh")}>
         <Terminal size="base" color="default" __rawClassName="mr-2" />
-        Fresh playground
+        새로 시험해 보기
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => onPlaygroundAction("existing")}>
         <Terminal size="base" color="default" __rawClassName="mr-2" />
-        Add to existing
+        열려 있는 시험해 보기에 추가
       </DropdownMenuItem>
       {props.source === "generation" && (
         <>
           <DropdownMenuSeparator />
           <div className="flex items-center justify-between px-2 py-1.5">
-            <span className="text-sm">Include output</span>
+            <span className="text-sm">출력도 넣기</span>
             <Switch
               checked={props.includeOutput}
               onCheckedChange={props.onIncludeOutputChange}

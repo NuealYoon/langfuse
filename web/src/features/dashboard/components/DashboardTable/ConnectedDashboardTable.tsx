@@ -35,13 +35,13 @@ export function ConnectedDashboardTable() {
       utils.dashboard.invalidate();
       showSuccessToast({
         operation: "dashboard.clone",
-        title: "Dashboard cloned",
-        description: "The dashboard has been cloned successfully",
+        title: "대시보드를 복제했습니다",
+        description: "대시보드를 복제해 저장했습니다",
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to clone dashboard",
+        "대시보드를 복제하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "dashboard.clone"),
       );
@@ -52,14 +52,14 @@ export function ConnectedDashboardTable() {
       capture("dashboard:delete_dashboard_button_click");
       showSuccessToast({
         operation: "dashboard.delete",
-        title: "Dashboard deleted",
-        description: "The dashboard has been deleted successfully",
+        title: "대시보드를 지웠습니다",
+        description: "대시보드를 완전히 지웠습니다",
       });
       utils.dashboard.invalidate();
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to delete dashboard",
+        "대시보드를 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "dashboard.delete"),
       );
@@ -154,9 +154,9 @@ export function ConnectedDashboardTable() {
         >
           {({ openDialog: openEditDialog }) => (
             <ConfirmationDialogController
-              title="Delete dashboard"
-              text="This action cannot be undone. It permanently deletes this dashboard."
-              confirmLabel="Delete dashboard"
+              title="대시보드 지우기"
+              text="되돌릴 수 없습니다. 이 대시보드를 완전히 지웁니다."
+              confirmLabel="대시보드 지우기"
               variant="destructive"
               loading={deleteDashboard.isPending}
               onConfirm={async () => {

@@ -63,10 +63,10 @@ export function TraceLayoutMobile({
   return (
     <Tabs value={activeTab} onValueChange={handleTabChange} layout="fill">
       <Tabs.List variant="underline">
-        <Tabs.Trigger value="tree" label="Tree" />
-        <Tabs.Trigger value="timeline" label="Timeline" />
-        {showGraph && <Tabs.Trigger value="graph" label="Graph" />}
-        <Tabs.Trigger value="info" label="Data" />
+        <Tabs.Trigger value="tree" label="트리" />
+        <Tabs.Trigger value="timeline" label="시간 흐름" />
+        {showGraph && <Tabs.Trigger value="graph" label="그래프" />}
+        <Tabs.Trigger value="info" label="자료" />
       </Tabs.List>
 
       {/* Above the tab bodies, not inside one: the truncation applies to every

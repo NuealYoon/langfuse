@@ -125,9 +125,9 @@ export default function DashboardDetailPage() {
         withPadding
         scrollable
         headerProps={{
-          title: "Dashboard",
+          title: "대시보드",
           breadcrumb: [
-            { name: "Dashboards", href: `/project/${projectId}/dashboards` },
+            { name: "대시보드", href: `/project/${projectId}/dashboards` },
           ],
         }}
       >
@@ -239,7 +239,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
       },
       onError: (error) => {
         showErrorToast(
-          "Error updating dashboard",
+          "대시보드를 고치지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "dashboard.update"),
         );
@@ -261,7 +261,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to update home dashboard",
+        "홈 대시보드를 바꾸지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "dashboard_home.update"),
       );
@@ -276,7 +276,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
       },
       onError: (error) => {
         showErrorToast(
-          "Error renaming dashboard",
+          "대시보드 이름을 바꾸지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "dashboard.update"),
         );
@@ -292,7 +292,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
       },
       onError: (error) => {
         showErrorToast(
-          "Error saving filters",
+          "필터를 저장하지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "dashboard_filters.update"),
         );
@@ -504,8 +504,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
         insertWidgetPlacement(result.widget.id, placementNextTo(anchor));
       } catch (e) {
         showErrorToast(
-          "Failed to duplicate widget",
-          e instanceof Error ? e.message : "Unknown error",
+          "위젯을 복제하지 못했습니다",
+          e instanceof Error ? e.message : "알 수 없는 오류",
           classifyTrpcToastError(e, "widget.clone"),
         );
       }
@@ -528,7 +528,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
           dashboard_id: dashboardId,
         });
         showErrorToast(
-          "Cannot paste widget",
+          "위젯을 붙여 넣을 수 없습니다",
           parsed.reason,
           {
             operation: "widget.paste",
@@ -561,8 +561,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
         );
         if (parsed.removedFilters) {
           showErrorToast(
-            "Widget filters were adjusted",
-            "Some pasted filters were removed because they are not available in this view.",
+            "위젯 필터를 고쳤습니다",
+            "이 보기에 없는 필터를 빼고 붙여 넣었습니다.",
             {
               operation: "widget.paste",
               errorOrigin: "frontend",
@@ -573,8 +573,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
         }
       } catch (e) {
         showErrorToast(
-          "Failed to paste widget",
-          e instanceof Error ? e.message : "Unknown error",
+          "위젯을 붙여 넣지 못했습니다",
+          e instanceof Error ? e.message : "알 수 없는 오류",
           classifyTrpcToastError(e, "widget.paste"),
         );
       }
@@ -596,8 +596,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
       const text = await readTextFromClipboard();
       if (text === null) {
         showErrorToast(
-          "Clipboard unavailable",
-          "Your browser did not allow reading the clipboard. Paste with Cmd/Ctrl+V on the dashboard instead.",
+          "클립보드를 쓸 수 없습니다",
+          "브라우저가 클립보드를 읽지 못하게 했습니다. 대시보드에서 Cmd/Ctrl+V로 붙여 넣으세요.",
           {
             operation: "widget.paste",
             errorOrigin: "frontend",
@@ -621,7 +621,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
             dashboard_id: dashboardId,
           });
           showErrorToast(
-            "Cannot paste card",
+            "카드를 붙여 넣을 수 없습니다",
             preset.reason,
             {
               operation: "dashboard_card.paste",
@@ -638,8 +638,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
           dashboard_id: dashboardId,
         });
         showErrorToast(
-          "No widget in clipboard",
-          "The clipboard does not contain a Langfuse widget JSON. Copy one via a widget's ⋯ menu first.",
+          "클립보드에 위젯이 없습니다",
+          "클립보드에 Langfuse 위젯 JSON이 없습니다. 먼저 위젯의 ⋯ 메뉴에서 복사하세요.",
           {
             operation: "widget.paste",
             errorOrigin: "frontend",
@@ -685,7 +685,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
             dashboard_id: dashboardId,
           });
           showErrorToast(
-            "Cannot paste card",
+            "카드를 붙여 넣을 수 없습니다",
             preset.reason,
             {
               operation: "dashboard_card.paste",
@@ -759,10 +759,10 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
             (s): s is PromiseRejectedResult => s.status === "rejected",
           )?.reason;
           showErrorToast(
-            "Failed to import dashboard",
+            "대시보드를 가져오지 못했습니다",
             firstError instanceof Error
               ? firstError.message
-              : "Could not create the dashboard's widgets.",
+              : "대시보드의 위젯을 만들지 못했습니다.",
             classifyTrpcToastError(firstError, "dashboard.import"),
           );
           return;
@@ -818,15 +818,13 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
 
         showSuccessToast({
           operation: "dashboard.import",
-          title: "Dashboard imported",
-          description: `Added ${newPlacements.length} widget${
-            newPlacements.length === 1 ? "" : "s"
-          } from "${imported.name}".`,
+          title: "대시보드를 가져왔습니다",
+          description: `"${imported.name}"에서 위젯 ${newPlacements.length}개를 추가했습니다.`,
         });
         if (imported.removedFilters) {
           showErrorToast(
-            "Widget filters were adjusted",
-            "Some imported filters were removed because they are not available in this view.",
+            "위젯 필터를 고쳤습니다",
+            "이 보기에 없는 필터를 빼고 가져왔습니다.",
             {
               operation: "dashboard.import",
               errorOrigin: "frontend",
@@ -837,8 +835,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
         }
         if (imported.skippedPresetCount > 0) {
           showErrorToast(
-            "Some cards were skipped",
-            `${imported.skippedPresetCount} preset card(s) in the file are not available in this Langfuse version.`,
+            "카드 일부를 건너뛰었습니다",
+            `파일에 든 카드 ${imported.skippedPresetCount}개는 이 Langfuse 버전에 없습니다.`,
             {
               operation: "dashboard.import",
               errorOrigin: "frontend",
@@ -849,8 +847,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
         }
       } catch (e) {
         showErrorToast(
-          "Failed to import dashboard",
-          e instanceof Error ? e.message : "Unknown error",
+          "대시보드를 가져오지 못했습니다",
+          e instanceof Error ? e.message : "알 수 없는 오류",
           classifyTrpcToastError(e, "dashboard.import"),
         );
       }
@@ -883,7 +881,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
           dashboard_id: dashboardId,
         });
         showErrorToast(
-          "Cannot import dashboard",
+          "대시보드를 가져올 수 없습니다",
           dashboardResult.reason,
           {
             operation: "dashboard.import",
@@ -909,7 +907,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
             dashboard_id: dashboardId,
           });
           showErrorToast(
-            "Cannot import card",
+            "카드를 가져올 수 없습니다",
             preset.reason,
             {
               operation: "dashboard_card.import",
@@ -926,8 +924,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
           dashboard_id: dashboardId,
         });
         showErrorToast(
-          "Unsupported file",
-          "Only Langfuse dashboard or widget JSON files can be dropped here.",
+          "지원하지 않는 파일입니다",
+          "Langfuse 대시보드나 위젯의 JSON 파일만 놓을 수 있습니다.",
           {
             operation: "dashboard.import",
             errorOrigin: "frontend",
@@ -1156,7 +1154,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
     },
     onError: (e) => {
       showErrorToast(
-        "Failed to clone dashboard",
+        "대시보드를 복제하지 못했습니다",
         e.message,
         classifyTrpcToastError(e, "dashboard.clone"),
       );
@@ -1226,7 +1224,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
           openCloneFirstDialog({
             projectId,
             dashboardId,
-            dashboardName: dashboard.data?.name ?? "Dashboard",
+            dashboardName: dashboard.data?.name ?? "대시보드",
             pendingDefinition,
             onCancel: () => {
               setGridResetKey((key) => key + 1);
@@ -1286,26 +1284,25 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                   scrollable
                   headerProps={{
                     title:
-                      (dashboard.data?.name || "Dashboard") +
+                      (dashboard.data?.name || "대시보드") +
                       (dashboard.data?.owner === "LANGFUSE"
-                        ? " (Langfuse Maintained)"
+                        ? " (Langfuse가 관리)"
                         : ""),
                     breadcrumb: [
                       {
-                        name: "Dashboards",
+                        name: "대시보드",
                         href: `/project/${projectId}/dashboards`,
                       },
                     ],
                     help: {
                       description:
-                        dashboard.data?.description ||
-                        "No description available",
+                        dashboard.data?.description || "설명이 없습니다",
                     },
                     actionButtonsLeft: (
                       <>
                         <MultiSelect
-                          title="Environment"
-                          label="Env"
+                          title="환경"
+                          label="환경"
                           values={selectedEnvironments}
                           onValueChange={setSelectedEnvironmentsDebounced}
                           options={environmentOptions}
@@ -1330,9 +1327,9 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                           setHomeDashboard.isPending) && (
                           <span
                             className="flex items-center"
-                            title="Saving..."
+                            title="저장하는 중..."
                             role="status"
-                            aria-label="Saving"
+                            aria-label="저장하는 중"
                           >
                             <Loader2
                               size="base"
@@ -1348,8 +1345,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                             variant="outline"
                           >
                             {updateDashboardFilters.isPending
-                              ? "Saving..."
-                              : "Save Filters"}
+                              ? "저장하는 중..."
+                              : "필터 저장"}
                           </Button>
                         )}
                         {hasRbacCUDAccess && (
@@ -1359,7 +1356,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                               color="default"
                               __rawClassName="mr-1"
                             />
-                            Add Widget
+                            위젯 추가
                           </Button>
                         )}
                         {hasCloneAccess && (
@@ -1373,7 +1370,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                               color="default"
                               __rawClassName="mr-1"
                             />
-                            Clone
+                            복제
                           </Button>
                         )}
                         {hasRbacCUDAccess && (
@@ -1382,7 +1379,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                aria-label="More actions"
+                                aria-label="다른 작업"
                               >
                                 <MoreVertical size="base" color="default" />
                               </Button>
@@ -1400,7 +1397,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                                     color="default"
                                     __rawClassName="mr-2"
                                   />
-                                  Paste widget
+                                  위젯 붙여 넣기
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuItem
@@ -1430,8 +1427,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                                   __rawClassName="mr-2"
                                 />
                                 {isCurrentHome
-                                  ? "Shown on Home"
-                                  : "Use as Home"}
+                                  ? "홈에 보이는 중"
+                                  : "홈으로 쓰기"}
                               </DropdownMenuItem>
                               {hasCUDAccess && (
                                 <DropdownMenuItem onSelect={openEditDialog}>
@@ -1440,7 +1437,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                                     color="default"
                                     __rawClassName="mr-2"
                                   />
-                                  Edit name & description
+                                  이름과 설명 고치기
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>
@@ -1473,9 +1470,9 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                     <Layer name="modal">
                       <div className="bg-background/80 pointer-events-none fixed inset-0 flex items-center justify-center backdrop-blur-xs">
                         <div className="border-primary bg-background rounded-lg border-2 border-dashed px-8 py-6 text-center shadow-lg">
-                          <p className="font-bold">Drop to import</p>
+                          <p className="font-bold">놓으면 가져옵니다</p>
                           <p className="text-muted-foreground text-sm">
-                            Langfuse dashboard or widget JSON
+                            Langfuse 대시보드나 위젯의 JSON
                           </p>
                         </div>
                       </div>
@@ -1499,7 +1496,7 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                     dashboard.isError && (
                       <div className="flex h-64 items-center justify-center">
                         <div className="text-destructive">
-                          Error: {dashboard.error.message}
+                          오류: {dashboard.error.message}
                         </div>
                       </div>
                     )}

@@ -253,7 +253,7 @@ describe("DataTableColumnVisibilityFilter", () => {
     render(<GroupedColumnVisibilityHarness />, { wrapper: LayerProvider });
 
     fireEvent.click(screen.getByRole("button", { name: /열/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Select All" }));
+    fireEvent.click(screen.getByRole("button", { name: "모두 고르기" }));
 
     expect(h.onColumnGroupToggle).toHaveBeenCalledTimes(1);
     expect(h.onColumnGroupToggle).toHaveBeenCalledWith({
@@ -271,7 +271,7 @@ describe("DataTableColumnVisibilityFilter", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /열/ }));
     fireEvent.click(screen.getByText("Trace Item Scores"));
-    fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
+    fireEvent.click(screen.getByRole("button", { name: "처음 설정으로" }));
 
     expect(screen.getByRole("checkbox", { name: "accuracy" })).toBeChecked();
     expect(
@@ -286,28 +286,20 @@ describe("DataTableColumnVisibilityFilter", () => {
   it("shows reset only for changed leaf visibility and hides it after restoring defaults", () => {
     render(<DefaultSettingsHarness />, { wrapper: LayerProvider });
     fireEvent.click(screen.getByRole("button", { name: /^열/ }));
-    expect(
-      screen.queryByRole("button", { name: "Restore Defaults" }),
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "처음 설정으로" })).toBeNull();
 
     fireEvent.click(screen.getByText("Name"));
-    expect(
-      screen.getByRole("button", { name: "Restore Defaults" }),
-    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "처음 설정으로" })).toBeVisible();
     fireEvent.click(screen.getByText("Name"));
-    expect(
-      screen.queryByRole("button", { name: "Restore Defaults" }),
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "처음 설정으로" })).toBeNull();
 
     fireEvent.click(screen.getByText("Trace Item Scores"));
     fireEvent.click(screen.getByRole("checkbox", { name: "helpfulness" }));
-    fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
+    fireEvent.click(screen.getByRole("button", { name: "처음 설정으로" }));
     expect(
       screen.getByRole("checkbox", { name: "helpfulness" }),
     ).not.toBeChecked();
-    expect(
-      screen.queryByRole("button", { name: "Restore Defaults" }),
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "처음 설정으로" })).toBeNull();
   });
 
   it("offers reset when only the column order differs", () => {
@@ -318,10 +310,8 @@ describe("DataTableColumnVisibilityFilter", () => {
       { wrapper: LayerProvider },
     );
     fireEvent.click(screen.getByRole("button", { name: /^열/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
-    expect(
-      screen.queryByRole("button", { name: "Restore Defaults" }),
-    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "처음 설정으로" }));
+    expect(screen.queryByRole("button", { name: "처음 설정으로" })).toBeNull();
   });
 
   // A visibility map under the order key — what a local storage key shared
@@ -348,9 +338,7 @@ describe("DataTableColumnVisibilityFilter", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Toggle output section" }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Restore Defaults" }));
-    expect(
-      screen.queryByRole("button", { name: "Restore Defaults" }),
-    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "처음 설정으로" }));
+    expect(screen.queryByRole("button", { name: "처음 설정으로" })).toBeNull();
   });
 });

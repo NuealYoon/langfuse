@@ -12,9 +12,9 @@ export const NotFoundCard = ({
       <Card className="flex h-full w-full items-center justify-start overflow-hidden rounded-sm px-2">
         <p
           className="text-muted-foreground truncate text-xs"
-          title={`The ${itemType} is either still being processed or has been deleted.`}
+          title={`아직 처리하는 중이거나 지워진 ${itemType}입니다.`}
         >
-          The {itemType} is either still being processed or has been deleted.
+          아직 처리하는 중이거나 지워진 {itemType}입니다.
         </p>
       </Card>
     );
@@ -22,9 +22,9 @@ export const NotFoundCard = ({
 
   return (
     <Card className="flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-sm p-3">
-      <h2 className="mb-1.5 text-sm font-bold">Not found</h2>
+      <h2 className="mb-1.5 text-sm font-bold">찾을 수 없습니다</h2>
       <p className="text-muted-foreground max-w-xs text-center text-xs">
-        The {itemType} is either still being processed or has been deleted.
+        아직 처리하는 중이거나 지워진 {itemType}입니다.
       </p>
     </Card>
   );

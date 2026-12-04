@@ -20,13 +20,13 @@ export function RuleNameStep({
   return (
     <Stepper
       number={3}
-      title="Name rule"
-      description="Choose a name that describes what this rule evaluates."
+      title="규칙 이름 정하기"
+      description="이 규칙이 무엇을 평가하는지 알 수 있는 이름을 정하세요."
       onOpenChange={onOpenChange}
     >
       <div className="max-w-xl space-y-2">
         <label htmlFor="evaluation-rule-name" className="text-sm font-bold">
-          Name
+          이름
         </label>
         <AIAssistedInput
           id="evaluation-rule-name"
@@ -34,8 +34,8 @@ export function RuleNameStep({
           maxLength={200}
           placeholder={
             nameAIAssistance.state === "generating"
-              ? "Generating a name…"
-              : "Rule name"
+              ? "이름을 만드는 중…"
+              : "규칙 이름"
           }
           onChange={(event) => setName(event.target.value)}
           aiAssistance={nameAIAssistance}

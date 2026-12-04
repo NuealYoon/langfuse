@@ -19,7 +19,7 @@ export function MaintainerTooltip({ maintainer }: { maintainer: string }) {
         <button
           {...getTriggerProps()}
           type="button"
-          aria-label={`Maintained by ${maintainer}`}
+          aria-label={`관리하는 곳: ${maintainer}`}
           className="inline-flex"
         >
           <MaintainerIcon maintainer={maintainer} />

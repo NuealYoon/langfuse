@@ -62,12 +62,12 @@ export function EventsChartView({
 
   const error = (() => {
     if (!validRange) {
-      return "Pick a wider time range to chart.";
+      return "차트를 그리려면 기간을 더 넓히세요.";
     }
     if (queryResult.isError) {
       return (
         queryResult.error?.message ??
-        "Couldn't build a chart for the current view."
+        "지금 화면으로는 차트를 만들지 못했습니다."
       );
     }
     return null;

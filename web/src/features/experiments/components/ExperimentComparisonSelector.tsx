@@ -323,7 +323,7 @@ export function ExperimentComparisonSelector({
   return (
     <div className="space-y-2">
       <MultiSelectCombobox<ComparisonRow>
-        labelLeft="Compare"
+        labelLeft="견주기"
         selectedItems={selectedRows}
         onItemsChange={handleItemsChange}
         searchQuery={searchQuery}
@@ -333,8 +333,8 @@ export function ExperimentComparisonSelector({
         onOpenChange={handleOpenChange}
         placeholder={
           isMaxReached
-            ? `Max ${MAX_SELECTED_EXPERIMENTS} experiments`
-            : "Search experiments..."
+            ? `평가 실행은 ${MAX_SELECTED_EXPERIMENTS}개까지입니다`
+            : "평가 실행 찾기..."
         }
         disabled={isLoading}
         showSearchIcon={false}
@@ -361,7 +361,7 @@ export function ExperimentComparisonSelector({
                   {isAutoSelectEnabled && <Check size="sm" />}
                 </div>
                 <span className="text-xs">
-                  Auto-select a comparison experiment by default
+                  견줄 평가 실행을 처음부터 자동으로 고르기
                 </span>
               </button>
             );
@@ -393,9 +393,9 @@ export function ExperimentComparisonSelector({
                 {!row.isBaselineDataset && (
                   <span
                     className="text-muted-foreground ml-auto shrink-0 text-xs italic"
-                    title="Runs on another dataset scored different items, so their values are not comparable."
+                    title="다른 데이터셋으로 한 평가 실행은 점수를 매긴 항목이 달라서 값을 견줄 수 없습니다."
                   >
-                    other dataset
+                    다른 데이터셋
                   </span>
                 )}
               </button>
@@ -479,9 +479,9 @@ export function ExperimentComparisonSelector({
           const chipTitle = [
             option.experimentName,
             option.startTime
-              ? `Started ${option.startTime.toLocaleString()}`
-              : "This experiment is no longer available",
-            isOtherDataset ? `Dataset: ${datasetLabelOf(option)}` : null,
+              ? `시작 시간: ${option.startTime.toLocaleString()}`
+              : "이 평가 실행은 더 이상 없습니다",
+            isOtherDataset ? `데이터셋: ${datasetLabelOf(option)}` : null,
           ]
             .filter(Boolean)
             .join("\n");
@@ -509,7 +509,7 @@ export function ExperimentComparisonSelector({
               {isOtherDataset && (
                 <span
                   className="text-muted-foreground max-w-24 truncate text-[10px]"
-                  title={`Dataset: ${datasetLabelOf(option)}`}
+                  title={`데이터셋: ${datasetLabelOf(option)}`}
                 >
                   {datasetLabelOf(option)}
                 </span>
@@ -521,7 +521,7 @@ export function ExperimentComparisonSelector({
                   onRemove();
                 }}
                 className="hover:bg-muted ml-0.5 rounded-full"
-                aria-label={`Remove ${option.experimentName}`}
+                aria-label={`${option.experimentName} 빼기`}
               >
                 <X size="sm" />
               </button>

@@ -71,7 +71,7 @@ export function DashboardTable({
         range: "decorative",
         id: "ownerTag",
         accessorFn: (row) =>
-          row.owner === "LANGFUSE" ? "Langfuse" : "Project",
+          row.owner === "LANGFUSE" ? "Langfuse" : "프로젝트",
         header: "주인",
         size: 80,
         getBadge: (owner) => ({
@@ -103,21 +103,21 @@ export function DashboardTable({
       {
         id: "edit",
         type: "item",
-        title: "Edit",
+        title: "고치기",
         icon: Edit,
         disabled: hasAccess
           ? undefined
-          : { reason: "You do not have permission to edit dashboards" },
+          : { reason: "대시보드를 고칠 권한이 없습니다" },
         onClick: () => onEdit(dashboard),
       },
       {
         id: "clone",
         type: "item",
-        title: "Clone",
+        title: "복제",
         icon: Copy,
         disabled: hasAccess
           ? undefined
-          : { reason: "You do not have permission to clone dashboards" },
+          : { reason: "대시보드를 복제할 권한이 없습니다" },
         onClick: () => onClone(dashboard),
       },
       ...(dashboard.owner === "PROJECT"
@@ -126,13 +126,13 @@ export function DashboardTable({
             {
               id: "delete",
               type: "item" as const,
-              title: "Delete",
+              title: "지우기",
               icon: Trash2,
               variant: "destructive" as const,
               disabled: hasAccess
                 ? undefined
                 : {
-                    reason: "You do not have permission to delete dashboards",
+                    reason: "대시보드를 지울 권한이 없습니다",
                   },
               onClick: () => onDelete(dashboard),
             },

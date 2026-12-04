@@ -135,9 +135,9 @@ export function ConnectedSessionMessagesView({
   if (tracesQuery.isError) {
     return (
       <div role="alert" className="p-3 text-sm">
-        Could not load session messages.{" "}
+        Session 메시지를 불러오지 못했습니다.{" "}
         <Button
-          text="Retry"
+          text="다시 시도"
           variant="text"
           onClick={() => tracesQuery.refetch()}
         />
@@ -148,13 +148,13 @@ export function ConnectedSessionMessagesView({
   if (!tracesQuery.data)
     return (
       <div role="status" className="text-muted-foreground p-3 text-sm">
-        Loading session messages…
+        Session 메시지를 불러오는 중…
       </div>
     );
   if (traces.length === 0)
     return (
       <div className="text-muted-foreground p-3 text-sm">
-        This session has no messages.
+        이 Session에는 메시지가 없습니다.
       </div>
     );
   return (
@@ -162,7 +162,7 @@ export function ConnectedSessionMessagesView({
       key={sessionId}
       fallback={
         <div className="text-muted-foreground p-3 text-sm">
-          Unprocessable content.
+          처리할 수 없는 내용입니다.
         </div>
       }
     >

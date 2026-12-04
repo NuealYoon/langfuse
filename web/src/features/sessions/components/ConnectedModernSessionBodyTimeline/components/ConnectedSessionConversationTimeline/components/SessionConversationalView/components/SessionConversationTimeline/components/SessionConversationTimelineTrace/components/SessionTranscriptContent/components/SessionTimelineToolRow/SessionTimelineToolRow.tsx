@@ -66,7 +66,7 @@ export function SessionTimelineToolRow({
               <span
                 {...getTriggerProps()}
                 tabIndex={0}
-                aria-label={`Tool status: ${level}`}
+                aria-label={`도구 상태: ${level}`}
                 className={cn(
                   "ml-1 flex shrink-0 items-center",
                   (
@@ -92,21 +92,21 @@ export function SessionTimelineToolRow({
         {hasPreviewValue(input) ? (
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-muted-foreground font-mono text-[10px] font-bold uppercase">
-              Input
+              입력
             </span>
             <div className="flex max-h-48 min-w-0 flex-col">
-              <Codeblock label="Tool input" value={input} allowFormatting />
+              <Codeblock label="도구 입력" value={input} allowFormatting />
             </div>
           </div>
         ) : null}
         {outputContent || hasPreviewValue(output) ? (
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-muted-foreground font-mono text-[10px] font-bold uppercase">
-              Output
+              출력
             </span>
             {outputContent ?? (
               <div className="flex max-h-96 min-w-0 flex-col">
-                <Codeblock label="Tool output" value={output} allowFormatting />
+                <Codeblock label="도구 출력" value={output} allowFormatting />
               </div>
             )}
           </div>
@@ -116,7 +116,7 @@ export function SessionTimelineToolRow({
         !outputContent ? (
           <div className="relative">
             <span className="text-muted-foreground text-xs">
-              No input or output
+              입력과 출력이 없습니다
             </span>
           </div>
         ) : null}

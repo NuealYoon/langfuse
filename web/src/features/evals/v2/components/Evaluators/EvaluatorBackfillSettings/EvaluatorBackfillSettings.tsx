@@ -32,28 +32,28 @@ const windowOptions: Array<{
 }> = [
   {
     value: "24-hours",
-    label: "Last 24 hours",
-    summaryLabel: "the last 24 hours",
+    label: "최근 24시간",
+    summaryLabel: "최근 24시간",
   },
   {
     value: "7-days",
-    label: "Last 7 days",
-    summaryLabel: "the last 7 days",
+    label: "최근 7일",
+    summaryLabel: "최근 7일",
   },
   {
     value: "30-days",
-    label: "Last 30 days",
-    summaryLabel: "the last 30 days",
+    label: "최근 30일",
+    summaryLabel: "최근 30일",
   },
   {
     value: "90-days",
-    label: "Last 90 days",
-    summaryLabel: "the last 90 days",
+    label: "최근 90일",
+    summaryLabel: "최근 90일",
   },
   {
     value: "custom",
-    label: "Custom range",
-    summaryLabel: "the selected range",
+    label: "기간 직접 정하기",
+    summaryLabel: "고른 기간",
   },
 ];
 
@@ -89,7 +89,7 @@ export function EvaluatorBackfillSettings({
   const cappedCount = Math.min(matchingObservations, maxItems);
   const samplingNote =
     sampling < 1 && cappedCount > 0
-      ? ` At ${Math.round(sampling * 100)}% sampling, about ${numberFormatter(Math.round(cappedCount * sampling), 0)} will be scored.`
+      ? ` 표본을 ${Math.round(sampling * 100)}% 뽑아 약 ${numberFormatter(Math.round(cappedCount * sampling), 0)}개를 평가합니다.`
       : "";
   const rangeDays = Math.max(
     1,
@@ -102,8 +102,8 @@ export function EvaluatorBackfillSettings({
   );
   const rangeDescription =
     selectedWindow === "custom"
-      ? `the selected range (${rangeDays} days)`
-      : (selectedWindowOption?.summaryLabel ?? "the selected range");
+      ? `고른 기간(${rangeDays}일)`
+      : (selectedWindowOption?.summaryLabel ?? "고른 기간");
 
   return (
     <section className="ml-6 max-w-full min-w-0">
@@ -122,17 +122,17 @@ export function EvaluatorBackfillSettings({
             canEnable ? "cursor-pointer" : "text-muted-foreground",
           )}
         >
-          Run evaluator on past observations matching these filters
+          이 필터에 맞는 지난 Observation에도 평가자 실행
         </label>
       </div>
 
       {enabled ? (
         <div className="mt-3 ml-9 max-w-full min-w-0 space-y-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
-            <span>Score the newest</span>
+            <span>최신순으로 최대</span>
             <Input
               id="evaluator-backfill-max-items"
-              aria-label="Max items"
+              aria-label="최대 개수"
               type="number"
               min={1}
               max={maxAllowedItems}
@@ -146,7 +146,7 @@ export function EvaluatorBackfillSettings({
                 );
               }}
             />
-            <span>matches from the</span>
+            <span>개를 평가 · 기간</span>
             <Select
               value={selectedWindow}
               onValueChange={(value) =>
@@ -154,7 +154,7 @@ export function EvaluatorBackfillSettings({
               }
             >
               <SelectTrigger
-                aria-label="Backfill time window"
+                aria-label="지난 Observation을 평가할 기간"
                 className="w-fit max-w-full whitespace-nowrap"
                 disableValueLineClamp
               >
@@ -178,8 +178,8 @@ export function EvaluatorBackfillSettings({
               }}
               min={format(subMonths(new Date(), 6), "yyyy-MM-dd")}
               max={format(new Date(), "yyyy-MM-dd")}
-              fromAriaLabel="Backfill start date"
-              toAriaLabel="Backfill end date"
+              fromAriaLabel="지난 Observation 평가 시작일"
+              toAriaLabel="지난 Observation 평가 종료일"
               onValueChange={(value) =>
                 onRangeChange({
                   from: new Date(`${value.from}T00:00:00`),
@@ -191,10 +191,10 @@ export function EvaluatorBackfillSettings({
 
           <p className="text-muted-foreground text-xs break-words">
             {isEstimating
-              ? "Counting matching observations..."
+              ? "조건에 맞는 Observation을 세는 중…"
               : matchingObservations > maxItems
-                ? `${numberFormatter(matchingObservations, 0)} observations in ${rangeDescription} — capping at ${numberFormatter(cappedCount, 0)}, newest first.${samplingNote}`
-                : `${numberFormatter(matchingObservations, 0)} observations in ${rangeDescription}, all within your limit.${samplingNote}`}
+                ? `${rangeDescription}의 Observation은 ${numberFormatter(matchingObservations, 0)}개입니다. 최신순으로 ${numberFormatter(cappedCount, 0)}개까지 평가합니다.${samplingNote}`
+                : `${rangeDescription}의 Observation은 ${numberFormatter(matchingObservations, 0)}개이며 모두 한도 안에 있습니다.${samplingNote}`}
           </p>
         </div>
       ) : null}

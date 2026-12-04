@@ -65,13 +65,13 @@ export const ActionButton = React.forwardRef<
 
   const disabledReason = useMemo(() => {
     if (!hasAccess) {
-      return "You do not have access to this resource, please ask your admin to grant you access.";
+      return "쓸 권한이 없습니다. 관리자에게 권한을 요청하세요.";
     }
     if (!hasEntitlement) {
-      return "This feature is not available in your current plan.";
+      return "지금 요금제에서는 쓸 수 없는 기능입니다.";
     }
     if (hasReachedLimit) {
-      return `You have reached the limit (${usageLimitCurrent}/${usageLimitMax}) for this resource at your current plan. Upgrade your plan to increase the limit.`;
+      return `지금 요금제의 한도에 이르렀습니다(${usageLimitCurrent}/${usageLimitMax}). 한도를 늘리려면 요금제를 올리세요.`;
     }
 
     return null;

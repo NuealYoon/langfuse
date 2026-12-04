@@ -21,7 +21,7 @@ export const SourcePromptHeading: React.FC<SourcePromptHeadingProps> = ({
         {sourcePrompt.name}
       </span>
       <Badge text={version} />
-      {isEdited && <span className="text-foreground shrink-0">· edited</span>}
+      {isEdited && <span className="text-foreground shrink-0">· 고침</span>}
     </div>
   );
 };

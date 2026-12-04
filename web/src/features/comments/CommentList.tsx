@@ -82,17 +82,17 @@ function CommentThread({
     return (
       <div className="flex justify-center p-6">
         <Spinner size="sm" />
-        <span className="sr-only">Loading comments</span>
+        <span className="sr-only">의견을 불러오는 중</span>
       </div>
     );
   if (comments.isError && comments.data === undefined)
     return (
       <div className="flex flex-col items-start gap-3 p-4">
         <p className="text-muted-foreground text-sm">
-          Comments could not be loaded.
+          의견을 불러오지 못했습니다.
         </p>
         <Button variant="outline" size="sm" onClick={() => comments.refetch()}>
-          Try again
+          다시 시도
         </Button>
       </div>
     );
@@ -110,9 +110,7 @@ function CommentThread({
       )}
     >
       {cardView ? (
-        <h3 className="shrink-0 border-b px-4 py-3 text-sm font-bold">
-          Comments
-        </h3>
+        <h3 className="shrink-0 border-b px-4 py-3 text-sm font-bold">의견</h3>
       ) : null}
       <CommentConversation
         projectId={projectId}

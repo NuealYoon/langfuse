@@ -60,7 +60,7 @@ export function ScoreConfigDescription({
             <CollapsibleTrigger asChild>
               <IconButton
                 icon={expanded ? ChevronDown : ChevronRight}
-                label={`${expanded ? "Hide" : "Show"} description for ${name}`}
+                label={`${name} 설명 ${expanded ? "숨기기" : "보이기"}`}
                 size="xs"
               />
             </CollapsibleTrigger>

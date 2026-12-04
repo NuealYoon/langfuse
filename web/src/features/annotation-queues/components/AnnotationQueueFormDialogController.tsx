@@ -22,7 +22,9 @@ export function AnnotationQueueFormDialogController(
   });
   const disabled = hasQueueAccess
     ? undefined
-    : { reason: `You don't have permission to ${mode} annotation queues.` };
+    : {
+        reason: `사람 평가 목록을 ${mode === "edit" ? "고칠" : "만들"} 권한이 없습니다.`,
+      };
   return (
     <DialogController
       renderDialog={({ closeDialog, isOpen }) =>
@@ -103,8 +105,8 @@ function AnnotationQueueDialogData({
         closeDialog();
       } catch (error) {
         showErrorToast(
-          "Operation failed",
-          "Failed to create or update queue or assign users. Please try again.",
+          "작업을 하지 못했습니다",
+          "목록을 만들거나 고치지 못했거나 담당자를 정하지 못했습니다. 다시 시도하세요.",
           classifyTrpcToastError(error, "annotation_queue.save"),
         );
       }
@@ -128,9 +130,7 @@ function AnnotationQueueDialogData({
   const queues = allQueueNamesAndIds.data;
   if ((mode === "create" && !configs) || !initialValues || !queues) {
     return (
-      <Dialog
-        title={mode === "edit" ? "Queue settings" : "New annotation queue"}
-      >
+      <Dialog title={mode === "edit" ? "목록 설정" : "새 사람 평가 목록"}>
         <Dialog.Body>
           <Skeleton className="h-64 w-full" />
         </Dialog.Body>
@@ -149,7 +149,7 @@ function AnnotationQueueDialogData({
       hasQueueAssignmentsReadAccess={hasQueueAssignmentsReadAccess}
       isSubmitting={isSubmitting}
       onSubmit={handleSubmit}
-      submitLabel={mode === "edit" ? "Save queue" : "Create queue"}
+      submitLabel={mode === "edit" ? "목록 저장" : "목록 만들기"}
     >
       {({ value, onChange }) => (
         <QueueScoreConfigFields

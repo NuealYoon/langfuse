@@ -35,7 +35,7 @@ export const CopyIdsPopover = ({
     return (
       <Button
         variant="ghost"
-        title="Copy ID"
+        title="ID 복사"
         className={cn("h-fit p-1", className)}
         onClick={() => handleCopy(idItems[0].id)}
       >
@@ -54,7 +54,7 @@ export const CopyIdsPopover = ({
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          title="Copy ID"
+          title="ID 복사"
           className={cn("h-fit px-1", className)}
         >
           <CopyIcon size="base" color="default" />

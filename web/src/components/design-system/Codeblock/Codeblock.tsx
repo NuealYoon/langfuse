@@ -112,7 +112,7 @@ for (const { value, grammar } of languageOptions) {
 export const Codeblock = memo(function Codeblock({
   language: languageConfig,
   value,
-  label = "Code",
+  label = "코드",
   allowFormatting = false,
   theme,
   borderless = false,
@@ -156,7 +156,7 @@ export const Codeblock = memo(function Codeblock({
       : text;
   const detectedLabel =
     languageOptions.find((option) => option.value === detectedLanguage)
-      ?.label ?? "Plain text";
+      ?.label ?? "일반 글";
   const bypassHighlighting =
     isLargePreview ||
     displayText.length > MAX_HIGHLIGHT_CHARACTERS ||
@@ -197,7 +197,7 @@ export const Codeblock = memo(function Codeblock({
         <div className="text-muted-foreground absolute top-1.5 right-1.5">
           <IconButton
             icon={isCopied ? Check : Copy}
-            label="Copy code"
+            label="코드 복사"
             size="xs"
             variant="ghost"
             onClick={handleCopy}
@@ -216,12 +216,12 @@ export const Codeblock = memo(function Codeblock({
           ) : null}
           {configuredLanguage === undefined ? (
             <SelectDropdown
-              aria-label={`${label} language`}
+              aria-label={`${label} 언어`}
               value={selectedLanguage}
               onValueChange={handleLanguageChange}
               options={[
-                { value: "auto", label: `Auto (${detectedLabel})` },
-                { value: "text", label: "Plain text" },
+                { value: "auto", label: `자동 (${detectedLabel})` },
+                { value: "text", label: "일반 글" },
                 ...languageOptions.map(({ value, label }) => ({
                   value,
                   label,
@@ -240,17 +240,17 @@ export const Codeblock = memo(function Codeblock({
             </SelectDropdown>
           ) : null}
           {isLargePreview || displayText.length > MAX_HIGHLIGHT_CHARACTERS ? (
-            <Tooltip label="Syntax highlighting is disabled for values over 10,000 characters.">
+            <Tooltip label="1만 글자가 넘는 값에는 글자 색 구분을 쓰지 않습니다.">
               {({ getTriggerProps }) => (
                 <span
                   {...getTriggerProps()}
-                  aria-label="Syntax highlighting is disabled for values over 10,000 characters."
+                  aria-label="1만 글자가 넘는 값에는 글자 색 구분을 쓰지 않습니다."
                   tabIndex={0}
                   className="focus-visible:ring-ring inline-flex rounded-sm focus-visible:ring-2 focus-visible:outline-hidden"
                 >
                   <IconButton
                     icon={Highlighter}
-                    label="Syntax highlighting disabled"
+                    label="글자 색 구분 꺼짐"
                     size="sm"
                     variant="toolbar"
                     disabled
@@ -260,11 +260,11 @@ export const Codeblock = memo(function Codeblock({
             </Tooltip>
           ) : null}
           {prettyPrintedText !== null ? (
-            <Tooltip label="Pretty-print JSON">
+            <Tooltip label="JSON 보기 좋게 정리">
               {({ getTriggerProps }) => (
                 <IconButton
                   {...getTriggerProps()}
-                  label="Pretty-print JSON"
+                  label="JSON 보기 좋게 정리"
                   icon={ListTree}
                   variant="toolbar"
                   size="sm"
@@ -274,11 +274,11 @@ export const Codeblock = memo(function Codeblock({
               )}
             </Tooltip>
           ) : null}
-          <Tooltip label={isCopied ? "Copied" : "Copy code"}>
+          <Tooltip label={isCopied ? "복사했습니다" : "코드 복사"}>
             {({ getTriggerProps }) => (
               <IconButton
                 {...getTriggerProps()}
-                label={isCopied ? "Copied" : "Copy code"}
+                label={isCopied ? "복사했습니다" : "코드 복사"}
                 icon={isCopied ? Check : Copy}
                 variant="toolbar"
                 size="sm"

@@ -24,7 +24,7 @@ export function toTestResultPanelState(params: {
       message:
         typeof error === "object" && error && "message" in error
           ? String(error.message)
-          : String(error ?? "Evaluator test failed"),
+          : String(error ?? "평가자를 시험하지 못했습니다"),
     };
   }
 
@@ -46,7 +46,7 @@ export function toTestResultPanelState(params: {
             ? item.value === 1
             : item.value;
         return {
-          name: String(item.name ?? `Score ${index + 1}`),
+          name: String(item.name ?? `점수 ${index + 1}`),
           value: String(value ?? ""),
           comment: item.comment == null ? null : String(item.comment),
         };

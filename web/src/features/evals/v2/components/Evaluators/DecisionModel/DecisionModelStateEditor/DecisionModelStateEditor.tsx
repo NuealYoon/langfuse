@@ -18,10 +18,10 @@ function validateStateKey(
   fields: DecisionModelStateField[],
 ): string | null {
   if (!DecisionModelStateKeySchema.safeParse(next).success) {
-    return "Use letters, digits, and underscores; start with a letter.";
+    return "영문자로 시작하고 영문자 · 숫자 · 밑줄만 쓰세요.";
   }
   if (fields.some((field) => field.key === next)) {
-    return "A field with this name already exists.";
+    return "같은 이름의 항목이 이미 있습니다.";
   }
   return null;
 }
@@ -78,7 +78,7 @@ export function DecisionModelStateEditor({
         sourceUnavailableMessage={sourceUnavailableMessage}
       />
 
-      <TextActionButton text="Add field" onClick={onAddField} />
+      <TextActionButton text="항목 추가" onClick={onAddField} />
 
       <DecisionModelStatePreview fields={fields} sourceObject={sourceObject} />
     </div>

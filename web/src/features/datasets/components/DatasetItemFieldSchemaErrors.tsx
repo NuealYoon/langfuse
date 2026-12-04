@@ -24,7 +24,7 @@ export const DatasetItemFieldSchemaErrors: React.FC<
         <AlertCircle size="base" color="destructive" __rawClassName="mt-0.5" />
         <div className="flex-1 space-y-2">
           <p className="text-destructive text-sm font-bold">
-            Schema validation failed
+            스키마 검사를 통과하지 못했습니다
           </p>
           {errors.map((error, idx) => (
             <div key={`${error.datasetId}-${idx}`} className="space-y-1">

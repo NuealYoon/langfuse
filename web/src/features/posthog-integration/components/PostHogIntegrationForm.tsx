@@ -53,10 +53,10 @@ function getApiKeyDescription(
   isHostnameChanged: boolean,
 ): string | undefined {
   if (isHostnameChanged) {
-    return "Enter the API key again when changing the hostname.";
+    return "주소를 바꿀 때는 API 키를 다시 적으세요.";
   }
   if (configurationState === "configured") {
-    return "Leave blank to keep the current API key.";
+    return "비워 두면 지금 API 키를 그대로 씁니다.";
   }
   return undefined;
 }
@@ -80,7 +80,7 @@ export function PostHogIntegrationForm({
           ctx.addIssue({
             code: "custom",
             path: ["posthogProjectApiKey"],
-            message: "PostHog Project API Key is required",
+            message: "PostHog 프로젝트 API 키를 적으세요",
           });
         }
         if (
@@ -94,8 +94,7 @@ export function PostHogIntegrationForm({
           ctx.addIssue({
             code: "custom",
             path: ["posthogProjectApiKey"],
-            message:
-              "PostHog Project API Key is required when changing the hostname",
+            message: "주소를 바꿀 때는 PostHog 프로젝트 API 키를 적어야 합니다",
           });
         }
         if (!isExportSourceSelectable(data.exportSource, exportSourceContext)) {
@@ -103,7 +102,7 @@ export function PostHogIntegrationForm({
             code: "custom",
             path: ["exportSource"],
             message:
-              "This export source is not available on this deployment. Select an available export source to save.",
+              "이 서버에서는 쓸 수 없는 내보낼 데이터입니다. 저장하려면 쓸 수 있는 것을 고르세요.",
           });
         }
       }),
@@ -137,9 +136,9 @@ export function PostHogIntegrationForm({
 
   return (
     <ConfirmationDialogController
-      title="Reset PostHog integration?"
-      text="This resets the PostHog integration for this project."
-      confirmLabel="Reset integration"
+      title="PostHog 연동을 초기화할까요?"
+      text="이 프로젝트의 PostHog 연동을 초기화합니다."
+      confirmLabel="연동 초기화"
       variant="destructive"
       disabled={configurationState === "new"}
       loading={actionState === "resetting"}
@@ -154,13 +153,13 @@ export function PostHogIntegrationForm({
             {
               id: "save",
               type: "submit",
-              text: "Save",
+              text: "저장",
               loading: actionState === "saving",
             },
             {
               id: "reset",
               type: "button",
-              text: "Reset",
+              text: "초기화",
               variant: "ghost",
               disabled: configurationState === "new",
               onClick: openDialog,
@@ -169,8 +168,8 @@ export function PostHogIntegrationForm({
         >
           <PostHogForm.Field
             name="posthogHostname"
-            label="Posthog Hostname"
-            description="US region: https://us.posthog.com; EU region: https://eu.posthog.com"
+            label="PostHog 주소"
+            description="미국 리전: https://us.posthog.com, 유럽 리전: https://eu.posthog.com"
           >
             {(field) => (
               <Input
@@ -188,7 +187,7 @@ export function PostHogIntegrationForm({
           </PostHogForm.Field>
           <PostHogForm.Field
             name="posthogProjectApiKey"
-            label="Posthog Project API Key"
+            label="PostHog 프로젝트 API 키"
             description={apiKeyDescription}
           >
             {(field) => (
@@ -230,7 +229,7 @@ export function PostHogIntegrationForm({
                       rel="noopener noreferrer"
                       className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-xs hover:underline"
                     >
-                      For further information see
+                      더 알아보기
                       <ExternalLink size="sm" />
                     </a>
                   </div>
@@ -240,8 +239,8 @@ export function PostHogIntegrationForm({
               {({ getTriggerProps }) => (
                 <PostHogForm.Field
                   name="exportSource"
-                  label="Export Source"
-                  description="Choose which data sources to export to PostHog. Scores are always included."
+                  label="내보낼 데이터"
+                  description="PostHog로 내보낼 데이터를 고르세요. 점수는 항상 함께 내보냅니다."
                   registerLabelTooltip={getTriggerProps}
                 >
                   {(field) => (
@@ -252,14 +251,14 @@ export function PostHogIntegrationForm({
                       aria-describedby={field.inputDescribedById}
                       aria-invalid={Boolean(field.error)}
                       error={Boolean(field.error)}
-                      placeholder="Select data to export"
+                      placeholder="내보낼 데이터 고르기"
                       options={exportSourceOptions.map((option) => {
                         if (option.unavailable) {
                           return {
                             value: option.value,
-                            label: `${option.label} (not available on this deployment)`,
+                            label: `${option.label}(이 서버에서 쓸 수 없음)`,
                             disabled: true as const,
-                            disabledReason: "Not available on this deployment.",
+                            disabledReason: "이 서버에서는 쓸 수 없습니다.",
                           };
                         }
 
@@ -274,7 +273,7 @@ export function PostHogIntegrationForm({
           {!exportSourceValidation.ok ? (
             <Alert variant="destructive">
               <Alert.Title>
-                Saved export source is no longer available
+                저장된 내보낼 데이터를 더는 쓸 수 없습니다
               </Alert.Title>
               <Alert.Description>
                 {getExportSourceUnavailableMessage(
@@ -283,11 +282,11 @@ export function PostHogIntegrationForm({
               </Alert.Description>
             </Alert>
           ) : null}
-          <PostHogForm.Field name="enabled" label="Enabled">
+          <PostHogForm.Field name="enabled" label="켜기">
             {(field) => (
               <SwitchInput
                 id={field.id}
-                description="Send data to PostHog while this integration is active."
+                description="켜 두면 PostHog로 데이터를 보냅니다."
                 name={field.name}
                 checked={field.value}
                 onBlur={field.onBlur}

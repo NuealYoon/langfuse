@@ -84,10 +84,10 @@ const PeekViewEvaluatorConfigDetail = ({
   const editModeDisabled = readOnly || !hasAccess || legacyEditingDisabled;
   const editModeDisabledReason = (() => {
     if (readOnly) {
-      return "This legacy evaluator is inactive and can only be viewed or deleted";
+      return "꺼진 이전 방식 평가자라 보거나 지울 수만 있습니다";
     }
     if (legacyEditingDisabled) {
-      return "Deprecated evaluators are only available in read-only mode";
+      return "더 쓰지 않는 평가자는 보기만 할 수 있습니다";
     }
     return undefined;
   })();
@@ -97,7 +97,7 @@ const PeekViewEvaluatorConfigDetail = ({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex flex-row items-center gap-2">
-            <span className="max-h-fit text-lg font-bold">Configuration</span>
+            <span className="max-h-fit text-lg font-bold">설정</span>
             <div className="flex items-center gap-2">
               <StatusBadge type={displayStatus.toLowerCase()} isLive />
               {!readOnly ? (
@@ -114,7 +114,7 @@ const PeekViewEvaluatorConfigDetail = ({
           <div className="flex items-center gap-2">
             {evaluatorRequiresMigration && (
               <span className="bg-light-yellow text-dark-yellow inline-flex w-fit shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap">
-                Deprecated
+                더 쓰지 않음
               </span>
             )}
             <span
@@ -123,7 +123,7 @@ const PeekViewEvaluatorConfigDetail = ({
                 isEditMode ? "" : "text-muted-foreground",
               )}
             >
-              Edit Mode
+              고치기
             </span>
             <Switch
               disabled={editModeDisabled}
@@ -132,7 +132,7 @@ const PeekViewEvaluatorConfigDetail = ({
               title={editModeDisabledReason}
             />
             <DeleteEvalConfigButton
-              aria-label="delete"
+              aria-label="지우기"
               itemId={evalConfig.id}
               projectId={projectId}
               deleteConfirmation={evalConfig.scoreName}
@@ -142,18 +142,18 @@ const PeekViewEvaluatorConfigDetail = ({
               icon
               variant="ghost"
               size="icon-xs"
-              title="Delete"
+              title="지우기"
             />
           </div>
         </div>
 
         {showLegacyReadOnlyNotice ? (
           <Alert variant="warning" icon={AlertTriangle}>
-            <Alert.Title>Legacy evaluator is read-only</Alert.Title>
+            <Alert.Title>이전 방식 평가자는 보기만 할 수 있습니다</Alert.Title>
             <Alert.Description>
-              This evaluator uses a legacy target that the current rule editor
-              cannot represent safely. You can review or delete it here, but it
-              cannot be edited or reactivated.
+              이 평가자의 평가 대상은 이전 방식이라 지금의 규칙 편집기로 다룰 수
+              없습니다. 여기서 보거나 지울 수는 있지만, 고치거나 다시 켤 수
+              없습니다.
             </Alert.Description>
           </Alert>
         ) : null}
@@ -169,7 +169,7 @@ const PeekViewEvaluatorConfigDetail = ({
       )}
 
       <CardDescription className="flex items-center text-sm">
-        <span className="mr-2 text-sm font-bold">Referenced Evaluator</span>
+        <span className="mr-2 text-sm font-bold">쓰는 평가자</span>
         {evalConfig.evalTemplate && (
           <span className="mr-1 flex min-h-6 items-center">
             <TextLink
@@ -214,18 +214,18 @@ const PeekViewEvaluatorConfigDetail = ({
                 utils.evals.invalidate();
                 showSuccessToast({
                   operation: "evaluator.update",
-                  title: "Running Evaluator updated",
-                  description: "The evaluator configuration has been updated.",
+                  title: "실행 중인 평가자를 고쳤습니다",
+                  description: "평가자 설정을 고쳤습니다.",
                 });
               }}
             />
           ) : null
         ) : (
           <Alert icon={AlertTriangle}>
-            <Alert.Title>Referenced evaluator unavailable</Alert.Title>
+            <Alert.Title>쓰는 평가자가 없습니다</Alert.Title>
             <Alert.Description>
-              This legacy rule no longer has an evaluator attached, so its
-              evaluator configuration cannot be displayed.
+              이 이전 방식 규칙에는 이제 연결된 평가자가 없어 평가자 설정을 보일
+              수 없습니다.
             </Alert.Description>
           </Alert>
         )}

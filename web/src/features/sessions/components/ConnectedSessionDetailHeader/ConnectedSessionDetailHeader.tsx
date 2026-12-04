@@ -55,7 +55,7 @@ export function ConnectedSessionDetailHeader({
                       {
                         id: "add-to",
                         type: "dropdown",
-                        label: "Add to",
+                        label: "추가하기",
                         icon: Plus,
                         items: [item],
                         count: totalCount,
@@ -64,7 +64,7 @@ export function ConnectedSessionDetailHeader({
                       {
                         id: "annotate",
                         type: "button",
-                        label: "Annotate",
+                        label: "사람 평가하기",
                         count: annotationCount,
                         icon: SquarePen,
                         disabled: annotationDisabled || isLoading,
@@ -73,7 +73,7 @@ export function ConnectedSessionDetailHeader({
                       {
                         id: "comment",
                         type: "button",
-                        label: commentCount > 0 ? "Comments" : "Comment",
+                        label: commentCount > 0 ? "의견" : "의견",
                         count: commentCount,
                         icon: MessageSquare,
                         disabled: commentDisabled || isLoading,

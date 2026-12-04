@@ -106,7 +106,7 @@ describe("CorrectedOutputField visibility", () => {
       expect.objectContaining({ initialEditing: false }),
     );
     expect(
-      screen.getByRole("button", { name: "Click to add corrected output" }),
+      screen.getByRole("button", { name: "눌러서 고친 출력 추가" }),
     ).toBeDisabled();
   });
 
@@ -114,11 +114,11 @@ describe("CorrectedOutputField visibility", () => {
     access.hasAccess = false;
     render(<CorrectedOutputField {...baseProps} existingCorrection={null} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Correct output" }));
+    fireEvent.click(screen.getByRole("button", { name: "출력 고치기" }));
 
     expect(editorHook.handleEdit).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "Click to add corrected output" }),
+      screen.getByRole("button", { name: "눌러서 고친 출력 추가" }),
     ).toBeDisabled();
   });
 
@@ -126,18 +126,18 @@ describe("CorrectedOutputField visibility", () => {
     access.scoreEditsDisabled = true;
     render(<CorrectedOutputField {...baseProps} existingCorrection={null} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Correct output" }));
+    fireEvent.click(screen.getByRole("button", { name: "출력 고치기" }));
 
     expect(editorHook.handleEdit).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "Click to add corrected output" }),
+      screen.getByRole("button", { name: "눌러서 고친 출력 추가" }),
     ).toBeDisabled();
   });
 
   it("opens the inline link straight into edit mode with access", () => {
     render(<CorrectedOutputField {...baseProps} existingCorrection={null} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Correct output" }));
+    fireEvent.click(screen.getByRole("button", { name: "출력 고치기" }));
 
     expect(editorHook.handleEdit).toHaveBeenCalledTimes(1);
   });
@@ -159,7 +159,7 @@ describe("CorrectedOutputField visibility", () => {
       "corrected response",
     );
     expect(
-      screen.queryByRole("button", { name: "Corrected output" }),
+      screen.queryByRole("button", { name: "고친 출력" }),
     ).not.toBeInTheDocument();
   });
 
@@ -176,9 +176,9 @@ describe("CorrectedOutputField visibility", () => {
       />,
     );
 
-    expect(screen.getByText("Corrected output")).toBeInTheDocument();
+    expect(screen.getByText("고친 출력")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Correct output" }),
+      screen.queryByRole("button", { name: "출력 고치기" }),
     ).not.toBeInTheDocument();
   });
 
@@ -186,7 +186,7 @@ describe("CorrectedOutputField visibility", () => {
     const { rerender } = render(
       <CorrectedOutputField {...baseProps} existingCorrection={null} />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Correct output" }));
+    fireEvent.click(screen.getByRole("button", { name: "출력 고치기" }));
     rerender(
       <CorrectedOutputField
         {...baseProps}
@@ -199,13 +199,13 @@ describe("CorrectedOutputField visibility", () => {
       />,
     );
 
-    fireEvent.click(screen.getByTitle("Delete corrected output"));
+    fireEvent.click(screen.getByTitle("고친 출력 지우기"));
     rerender(<CorrectedOutputField {...baseProps} existingCorrection={null} />);
 
     expect(
-      screen.getByRole("button", { name: "Correct output" }),
+      screen.getByRole("button", { name: "출력 고치기" }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Corrected output")).not.toBeInTheDocument();
+    expect(screen.queryByText("고친 출력")).not.toBeInTheDocument();
   });
 
   it("in header mode shows the section without its own link", () => {
@@ -218,9 +218,9 @@ describe("CorrectedOutputField visibility", () => {
       />,
     );
 
-    expect(screen.getByText("Corrected output")).toBeInTheDocument();
+    expect(screen.getByText("고친 출력")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Correct output" }),
+      screen.queryByRole("button", { name: "출력 고치기" }),
     ).not.toBeInTheDocument();
   });
 
@@ -228,7 +228,7 @@ describe("CorrectedOutputField visibility", () => {
     render(<CorrectedOutputField {...baseProps} existingCorrection={null} />);
 
     expect(
-      screen.getByRole("button", { name: "Correct output" }),
+      screen.getByRole("button", { name: "출력 고치기" }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("correction-editor")).not.toBeInTheDocument();
   });

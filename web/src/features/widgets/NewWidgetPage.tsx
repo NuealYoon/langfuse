@@ -56,8 +56,8 @@ function NewWidgetView({ projectId }: { projectId: string }) {
       });
       showSuccessToast({
         operation: "widget.create",
-        title: "Widget created successfully",
-        description: "Your widget has been created.",
+        title: "위젯을 만들었습니다",
+        description: "위젯을 만들어 저장했습니다.",
       });
 
       if (dashboardId) {
@@ -84,7 +84,7 @@ function NewWidgetView({ projectId }: { projectId: string }) {
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to save widget",
+        "위젯을 저장하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "widget.create"),
       );
@@ -93,7 +93,7 @@ function NewWidgetView({ projectId }: { projectId: string }) {
 
   const handleSaveWidget = (widgetData: WidgetSavePayload) => {
     if (!widgetData.name.trim()) {
-      showErrorToast("Error", "Widget name is required", {
+      showErrorToast("오류", "위젯 이름을 넣으세요", {
         operation: "widget.create",
         errorOrigin: "frontend",
         errorCategory: "user_input",
@@ -128,9 +128,9 @@ function NewWidgetView({ projectId }: { projectId: string }) {
       <Page
         withPadding
         headerProps={{
-          title: "New Widget",
+          title: "새 위젯",
           help: {
-            description: "Create a new widget",
+            description: "새 위젯을 만듭니다",
           },
         }}
       >
@@ -145,9 +145,9 @@ function NewWidgetView({ projectId }: { projectId: string }) {
     <Page
       withPadding
       headerProps={{
-        title: "New Widget",
+        title: "새 위젯",
         help: {
-          description: "Create a new widget",
+          description: "새 위젯을 만듭니다",
         },
       }}
     >

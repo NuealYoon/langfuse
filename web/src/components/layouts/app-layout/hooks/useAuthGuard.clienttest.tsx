@@ -57,7 +57,10 @@ describe("useAuthGuard", () => {
 
     const { result } = renderHook(() => useAuthGuard(unauthenticated(), false));
 
-    expect(result.current).toEqual({ action: "loading", message: "Loading" });
+    expect(result.current).toEqual({
+      action: "loading",
+      message: "불러오는 중",
+    });
   });
 
   test("stores the hydrated asPath once the router is ready", () => {
@@ -72,7 +75,7 @@ describe("useAuthGuard", () => {
     expect(result.current).toEqual({
       action: "redirect",
       url: `/auth/sign-in?targetPath=${encodeURIComponent("/project/p1/datasets/ds1/items")}`,
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     });
   });
 
@@ -88,7 +91,7 @@ describe("useAuthGuard", () => {
     expect(result.current).toEqual({
       action: "redirect",
       url: "/auth/sign-in",
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     });
   });
 
@@ -113,7 +116,7 @@ describe("useAuthGuard", () => {
     expect(result.current).toEqual({
       action: "redirect",
       url: `/auth/sign-in?targetPath=${encodeURIComponent("/project/p1/datasets/ds1/items")}`,
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     });
   });
 
@@ -130,7 +133,7 @@ describe("useAuthGuard", () => {
     expect(result.current).toEqual({
       action: "redirect",
       url: "/",
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     });
   });
 
@@ -147,7 +150,7 @@ describe("useAuthGuard", () => {
     expect(result.current).toEqual({
       action: "redirect",
       url: "/project/p1/datasets/ds1/items",
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     });
   });
 });

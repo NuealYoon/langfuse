@@ -48,19 +48,19 @@ export function prepareDatasetMapping(
   const fields = [
     {
       key: "input",
-      label: "Input",
+      label: "입력",
       sourceField: "input",
       schema: dataset?.inputSchema,
     },
     {
       key: "expectedOutput",
-      label: "Expected output",
+      label: "기대 답",
       sourceField: "output",
       schema: dataset?.expectedOutputSchema,
     },
     {
       key: "metadata",
-      label: "Metadata",
+      label: "덧붙인 정보",
       sourceField: "metadata",
       schema: null,
     },
@@ -79,7 +79,8 @@ export function prepareDatasetMapping(
     });
     errors.push(
       ...result.errors.map(
-        (error) => `Invalid JSONPath “${error.jsonPath}”: ${error.message}`,
+        (error) =>
+          `올바르지 않은 JSONPath 「${error.jsonPath}」: ${error.message}`,
       ),
     );
     if (observation) {
@@ -103,11 +104,11 @@ export function prepareDatasetMapping(
           if (!validation.isValid)
             errors.push(
               ...validation.errors.map(
-                (error) => `${error.path || "Value"}: ${error.message}`,
+                (error) => `${error.path || "값"}: ${error.message}`,
               ),
             );
         } catch {
-          errors.push("The dataset schema could not be validated.");
+          errors.push("데이터셋 스키마를 검사하지 못했습니다.");
         }
       }
     }

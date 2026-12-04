@@ -46,7 +46,7 @@ describe("useEvaluatorTestAvailability", () => {
       { initialProps: { hasValidModel: false } },
     );
 
-    expect(result.current).toBe("Select a model before running a test.");
+    expect(result.current).toBe("시험하기 전에 모델을 고르세요.");
 
     rerender({ hasValidModel: true });
     expect(result.current).toBeNull();

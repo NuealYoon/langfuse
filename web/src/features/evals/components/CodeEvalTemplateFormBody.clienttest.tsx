@@ -143,11 +143,11 @@ describe("CodeEvalTemplateFormBody", () => {
       { wrapper: TestTooltipProvider },
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Format/ }));
+    fireEvent.click(screen.getByRole("button", { name: /코드 정리/ }));
 
     await waitFor(() => {
       expect(mocks.showErrorToast).toHaveBeenCalledWith(
-        "Formatting failed",
+        "코드를 정리하지 못했습니다",
         "Invalid syntax",
         {
           operation: "evaluator_code.format",
@@ -182,15 +182,13 @@ describe("CodeEvalTemplateFormBody", () => {
       { wrapper: TestTooltipProvider },
     );
 
-    const formatButton = screen.getByRole("button", { name: /Format/ });
+    const formatButton = screen.getByRole("button", { name: /코드 정리/ });
     expect(formatButton).toBeDisabled();
     expect(mocks.formatPython).not.toHaveBeenCalled();
 
     fireEvent.focus(formatButton.parentElement!);
     expect(
-      await screen.findAllByText(
-        "Fix the code validation errors before formatting.",
-      ),
+      await screen.findAllByText("코드 검사에서 나온 오류를 먼저 고치세요."),
     ).not.toHaveLength(0);
   });
 });

@@ -33,18 +33,17 @@ export function NameStep({
   return (
     <Stepper
       number={step}
-      title="Name evaluator"
+      title="평가자 이름 정하기"
       open={open}
       onOpenChange={onOpenChange}
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="evaluator-name" className="flex items-center gap-1.5">
-            Name
+            이름
             {variant === "default" ? (
-              <InfoTooltip label="About evaluator names">
-                The evaluator name is also used as the score name for the scores
-                it produces.
+              <InfoTooltip label="평가자 이름 설명">
+                평가자 이름은 이 평가자가 매기는 점수의 이름으로도 쓰입니다.
               </InfoTooltip>
             ) : null}
           </Label>
@@ -54,8 +53,8 @@ export function NameStep({
             onChange={(event) => onNameChange(event.target.value)}
             placeholder={
               nameAIAssistance.state === "generating"
-                ? "Generating a name…"
-                : "Evaluator name"
+                ? "이름을 만드는 중…"
+                : "평가자 이름"
             }
             aiAssistance={nameAIAssistance}
           />
@@ -65,10 +64,8 @@ export function NameStep({
             htmlFor="evaluator-description"
             className="flex items-center gap-1"
           >
-            Description
-            <span className="text-muted-foreground font-normal">
-              (optional)
-            </span>
+            설명
+            <span className="text-muted-foreground font-normal">(선택)</span>
           </Label>
           <AIAssistedInput
             id="evaluator-description"
@@ -76,8 +73,8 @@ export function NameStep({
             onChange={(event) => onDescriptionChange(event.target.value)}
             placeholder={
               descriptionAIAssistance.state === "generating"
-                ? "Generating a description…"
-                : "Describe what this evaluator measures"
+                ? "설명을 만드는 중…"
+                : "이 평가자가 무엇을 재는지 적으세요"
             }
             fieldName="description"
             aiAssistance={descriptionAIAssistance}

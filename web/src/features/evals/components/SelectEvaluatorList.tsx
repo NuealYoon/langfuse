@@ -122,7 +122,7 @@ export function SelectEvaluatorList({ projectId }: SelectEvaluatorListProps) {
     <>
       <div className="mb-4 flex max-h-full min-h-0 flex-col gap-5">
         <div className="shrink-0 space-y-2">
-          <h2 className="text-base font-bold">Create from scratch</h2>
+          <h2 className="text-base font-bold">처음부터 만들기</h2>
           <div className="flex flex-wrap gap-3">
             {isCodeEvalEnabled ? (
               <Button
@@ -133,9 +133,9 @@ export function SelectEvaluatorList({ projectId }: SelectEvaluatorListProps) {
               >
                 <Code2 size="base" color="default" />
                 <span className="flex flex-col gap-1">
-                  <span className="font-bold">Code evaluator</span>
+                  <span className="font-bold">코드 평가자</span>
                   <span className="text-muted-foreground text-sm font-normal">
-                    Use code to create Langfuse scores.
+                    코드로 Langfuse 점수를 만듭니다.
                   </span>
                 </span>
               </Button>
@@ -150,9 +150,9 @@ export function SelectEvaluatorList({ projectId }: SelectEvaluatorListProps) {
             >
               <Bot size="base" color="default" />
               <span className="flex flex-col gap-1">
-                <span className="font-bold">LLM as a judge evaluator</span>
+                <span className="font-bold">LLM-as-a-judge 평가자</span>
                 <span className="text-muted-foreground text-sm font-normal">
-                  Use a prompt and model to score traces or observations.
+                  Prompt와 모델로 Trace나 Observation에 점수를 매깁니다.
                 </span>
               </span>
             </Button>
@@ -160,18 +160,18 @@ export function SelectEvaluatorList({ projectId }: SelectEvaluatorListProps) {
         </div>
 
         <div className="flex max-h-full min-h-0 flex-col gap-2">
-          <h2 className="shrink-0 text-base font-bold">Use existing</h2>
+          <h2 className="shrink-0 text-base font-bold">있는 것 쓰기</h2>
           <Card className="grid max-h-full min-h-0 grid-rows-[minmax(0,1fr)_auto] overflow-y-auto p-3">
             <div className="flex min-h-0 flex-col overflow-hidden">
               {templates.isLoading ? (
                 <Skeleton className="h-full w-full" />
               ) : templates.isError ? (
                 <div className="text-destructive py-8 text-center">
-                  Error: {templates.error.message}
+                  오류: {templates.error.message}
                 </div>
               ) : templates.data?.templates.length === 0 ? (
                 <div className="text-muted-foreground py-8 text-center">
-                  No evaluators found. Create a new evaluator to get started.
+                  평가자가 없습니다. 새 평가자를 만들어 시작하세요.
                 </div>
               ) : (
                 <div className="flex-1 overflow-hidden">
@@ -212,10 +212,10 @@ export function SelectEvaluatorList({ projectId }: SelectEvaluatorListProps) {
           }
         >
           <DialogHeader>
-            <DialogTitle>Create new evaluator</DialogTitle>
+            <DialogTitle>새 평가자 만들기</DialogTitle>
             {useLlmCreateWizard ? (
               <DialogDescription>
-                Set up an LLM connection first, then define the evaluator.
+                LLM 연결을 먼저 만들고 평가자를 정하세요.
               </DialogDescription>
             ) : null}
           </DialogHeader>
@@ -297,8 +297,8 @@ function CreateLlmEvaluatorWizard({
   renderEvalTemplateForm: (shouldUseDefaultModel: boolean) => ReactNode;
 }) {
   const steps: Array<{ id: CreateEvaluatorStep; label: string }> = [
-    { id: "connection", label: "Set up LLM connection" },
-    { id: "define", label: "Define evaluator" },
+    { id: "connection", label: "LLM 연결 만들기" },
+    { id: "define", label: "평가자 정하기" },
   ];
   const shouldUseDefaultModel = hasDefaultEvalModel;
 
@@ -355,13 +355,13 @@ function CreateLlmEvaluatorWizard({
         className={cn("space-y-4", activeStep !== "connection" && "hidden")}
       >
         <p className="text-muted-foreground text-sm">
-          LLM-as-a-judge evaluators need an LLM connection for scoring. Set a
-          project default connection now to continue defining the evaluator.
+          LLM-as-a-judge 평가자로 점수를 매기려면 LLM 연결이 필요합니다.
+          프로젝트의 기본 연결을 정하면 평가자를 계속 만들 수 있습니다.
         </p>
         <InlineDefaultEvalModelSetup
           projectId={projectId}
           onSuccess={onProviderConfigured}
-          submitLabel="Save and continue"
+          submitLabel="저장하고 계속"
         />
       </DialogBody>
       <div className={cn(activeStep !== "define" && "hidden")}>
@@ -415,8 +415,8 @@ function CreateEvaluatorTemplateForm({
         onSuccess(newTemplate);
         showSuccessToast({
           operation: "evaluator.create",
-          title: "Evaluator created successfully",
-          description: "You can now use this evaluator.",
+          title: "평가자를 만들었습니다",
+          description: "이제 이 평가자를 쓸 수 있습니다.",
         });
       }}
     />

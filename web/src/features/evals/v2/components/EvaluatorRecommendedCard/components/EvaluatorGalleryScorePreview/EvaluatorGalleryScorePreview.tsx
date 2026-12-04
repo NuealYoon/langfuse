@@ -67,7 +67,7 @@ export function EvaluatorGalleryScorePreview({
       {/* Shown while the parent card (group/card) is hovered. */}
       <div className="absolute inset-0 hidden items-center justify-center bg-black/40 text-white backdrop-blur-xs group-hover/card:flex">
         <span className="flex items-center gap-1 text-sm font-bold">
-          Use template
+          틀 쓰기
           {/* Same optical nudge as DropdownIndicator for icons beside text. */}
           <ChevronRight size="base" __rawClassName="translate-y-px" />
         </span>

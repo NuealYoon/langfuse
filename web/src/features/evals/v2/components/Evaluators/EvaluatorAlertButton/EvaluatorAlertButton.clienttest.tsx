@@ -45,7 +45,7 @@ describe("EvaluatorAlertButton", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Add evaluator alert" }),
+      screen.getByRole("button", { name: "평가자 알림 추가" }),
     ).toHaveTextContent("알림 더하기");
     expect(container.querySelector(".lucide-plus")).toBeInTheDocument();
     expect(
@@ -67,7 +67,7 @@ describe("EvaluatorAlertButton", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Loading evaluator alerts" }),
+      screen.getByRole("button", { name: "평가자 알림을 불러오는 중" }),
     ).toHaveTextContent("알림 더하기");
     expect(container.querySelector(".lucide-loader-circle")).toHaveClass(
       "animate-spin",
@@ -89,21 +89,17 @@ describe("EvaluatorAlertButton", () => {
       />,
     );
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Add evaluator alert" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "평가자 알림 추가" }));
 
-    const scoreAlert = screen
-      .getByText("Score threshold")
-      .closest("[cmdk-item]");
+    const scoreAlert = screen.getByText("점수 기준값").closest("[cmdk-item]");
     expect(scoreAlert).not.toBeNull();
     expect(
       scoreAlert?.querySelector(".lucide-arrow-up-right"),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Numeric score")).not.toBeInTheDocument();
-    expect(screen.queryByText("Boolean score")).not.toBeInTheDocument();
-    expect(screen.queryByText("Categorical score")).not.toBeInTheDocument();
-    expect(screen.queryByText("Cost threshold")).not.toBeInTheDocument();
+    expect(screen.queryByText("숫자 점수")).not.toBeInTheDocument();
+    expect(screen.queryByText("참 · 거짓 점수")).not.toBeInTheDocument();
+    expect(screen.queryByText("분류 점수")).not.toBeInTheDocument();
+    expect(screen.queryByText("비용 기준값")).not.toBeInTheDocument();
   });
 
   it("does not offer another cost alert for connected code evaluators", () => {
@@ -132,12 +128,12 @@ describe("EvaluatorAlertButton", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: "1 connected evaluator alert" }),
+      screen.getByRole("button", { name: "연결된 평가자 알림 1개" }),
     );
 
-    expect(screen.getByRole("button", { name: "Score" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "점수" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Cost" }),
+      screen.queryByRole("button", { name: "비용" }),
     ).not.toBeInTheDocument();
   });
 
@@ -168,7 +164,7 @@ describe("EvaluatorAlertButton", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: "1 connected evaluator alert" }),
+      screen.getByRole("button", { name: "연결된 평가자 알림 1개" }),
     );
 
     const connectedAlert = screen
@@ -178,8 +174,8 @@ describe("EvaluatorAlertButton", () => {
       connectedAlert?.querySelector(".lucide-arrow-up-right"),
     ).toBeInTheDocument();
 
-    const scoreAction = screen.getByRole("button", { name: "Score" });
-    const costAction = screen.getByRole("button", { name: "Cost" });
+    const scoreAction = screen.getByRole("button", { name: "점수" });
+    const costAction = screen.getByRole("button", { name: "비용" });
     expect(
       scoreAction.querySelector(".lucide-arrow-up-right"),
     ).not.toBeInTheDocument();
@@ -187,7 +183,7 @@ describe("EvaluatorAlertButton", () => {
       costAction.querySelector(".lucide-arrow-up-right"),
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("See all alerts"));
+    fireEvent.click(screen.getByText("알림 모두 보기"));
     expect(routerPush).toHaveBeenCalledWith(
       "/project/project-1/alerts?filter=evaluatorId%3BstringOptions%3B%3Bany+of%3Bevaluator-1",
     );

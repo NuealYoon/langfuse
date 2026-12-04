@@ -35,9 +35,9 @@ import { ConfirmationDialogController } from "@/src/components/design-system/Con
 import { classifyTrpcToastError } from "@/src/utils/trpcErrorClassification";
 
 const displayNameSchema = z.object({
-  name: StringNoHTML.min(1, "Name cannot be empty").max(
+  name: StringNoHTML.min(1, "이름을 적으세요").max(
     100,
-    "Name must be at most 100 characters",
+    "이름은 100자까지 적을 수 있습니다",
   ),
 });
 
@@ -59,8 +59,8 @@ function UpdateDisplayName() {
       form.reset();
       showSuccessToast({
         operation: "account.display_name_update",
-        title: "Display Name Updated",
-        description: "Your display name has been successfully updated.",
+        title: "표시 이름을 고쳤습니다",
+        description: "새 표시 이름을 저장했습니다.",
       });
     },
     onError: (error) => form.setError("name", { message: error.message }),
@@ -72,20 +72,17 @@ function UpdateDisplayName() {
 
   return (
     <div>
-      <Header title="Display Name" />
+      <Header title="표시 이름" />
       <Card className="p-3">
         {form.getValues().name !== "" ? (
           <p className="text-primary mb-4 text-sm">
-            Your display name will be updated from &quot;
-            {session?.user?.name ?? ""}
-            &quot; to &quot;
-            <b>{form.watch().name}</b>&quot;.
+            표시 이름을 &quot;{session?.user?.name ?? ""}&quot;에서 &quot;
+            <b>{form.watch().name}</b>&quot;(으)로 바꿉니다.
           </p>
         ) : (
           <p className="text-primary mb-4 text-sm">
-            Your display name is currently &quot;
-            <b>{session?.user?.name ?? ""}</b>
-            &quot;.
+            지금 표시 이름은 &quot;<b>{session?.user?.name ?? ""}</b>
+            &quot;입니다.
           </p>
         )}
         <Form {...form}>
@@ -113,7 +110,7 @@ function UpdateDisplayName() {
               disabled={form.getValues().name === ""}
               className="mt-4"
             >
-              Save
+              저장
             </Button>
           </form>
         </Form>
@@ -131,7 +128,7 @@ function DeleteAccountButton() {
 
   const formSchema = z.object({
     email: z.string().refine((val) => val === userEmail, {
-      message: `Please enter your email address: ${userEmail}`,
+      message: `이메일 주소를 적으세요: ${userEmail}`,
     }),
   });
 
@@ -151,16 +148,18 @@ function DeleteAccountButton() {
       await deleteAccount.mutateAsync();
       showSuccessToast({
         operation: "account.delete",
-        title: "Account Deleted",
-        description: "Your account has been successfully deleted.",
+        title: "계정을 지웠습니다",
+        description: "계정이 완전히 지워졌습니다.",
       });
       await new Promise((resolve) => setTimeout(resolve, 2000));
       await signOutCleanly();
     } catch (error) {
       reportNonTrpcError(error, "account");
       showErrorToast(
-        "Failed to Delete Account",
-        error instanceof Error ? error.message : "An unexpected error occurred",
+        "계정을 지우지 못했습니다",
+        error instanceof Error
+          ? error.message
+          : "예상하지 못한 오류가 났습니다",
         classifyTrpcToastError(error, "account.delete"),
       );
     }
@@ -169,19 +168,16 @@ function DeleteAccountButton() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="destructive-secondary">Delete Account</Button>
+        <Button variant="destructive-secondary">계정 지우기</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="text-lg font-bold">
-            Delete Account
-          </DialogTitle>
+          <DialogTitle className="text-lg font-bold">계정 지우기</DialogTitle>
           <DialogDescription>
             {!canDelete && blockingOrganizations.length > 0 ? (
               <div>
                 <p className="mb-2">
-                  You cannot delete your account because you are the last owner
-                  of the following organization(s):
+                  아래 조직의 마지막 소유자라서 계정을 지울 수 없습니다.
                 </p>
                 <ul className="list-inside list-disc space-y-1">
                   {blockingOrganizations.map((org) => (
@@ -196,12 +192,11 @@ function DeleteAccountButton() {
                   ))}
                 </ul>
                 <p className="mt-2">
-                  Please add another owner or delete these organizations before
-                  deleting your account.
+                  다른 소유자를 추가하거나 조직을 지운 다음 계정을 지우세요.
                 </p>
               </div>
             ) : (
-              `To confirm, type your email address "${userEmail}" in the input box`
+              `지우려면 입력 칸에 이메일 주소 "${userEmail}"을(를) 적으세요`
             )}
           </DialogDescription>
         </DialogHeader>
@@ -231,7 +226,7 @@ function DeleteAccountButton() {
                 disabled={!canDelete}
                 className="w-full"
               >
-                Delete Account
+                계정 지우기
               </Button>
             </DialogFooter>
           </form>
@@ -249,14 +244,16 @@ function SignOutAllSessionsButton() {
       await signOutAllSessions.mutateAsync();
       showSuccessToast({
         operation: "account.revoke_sessions",
-        title: "Signed Out of All Sessions",
-        description: "All sessions have been invalidated.",
+        title: "모든 기기에서 로그아웃했습니다",
+        description: "모든 로그인을 끊었습니다.",
       });
     } catch (error) {
       reportNonTrpcError(error, "account");
       showErrorToast(
-        "Failed to Sign Out of All Sessions",
-        error instanceof Error ? error.message : "An unexpected error occurred",
+        "모든 기기에서 로그아웃하지 못했습니다",
+        error instanceof Error
+          ? error.message
+          : "예상하지 못한 오류가 났습니다",
         classifyTrpcToastError(error, "account.revoke_sessions"),
       );
       throw error;
@@ -273,16 +270,16 @@ function SignOutAllSessionsButton() {
 
   return (
     <ConfirmationDialogController
-      title="Sign Out of All Sessions"
-      text="This will sign you out on this device and every other device where you are currently signed in. You will need to sign in again."
-      confirmLabel="Sign Out of All Sessions"
+      title="모든 기기에서 로그아웃"
+      text="이 기기와 로그인되어 있는 다른 모든 기기에서 로그아웃합니다. 다시 로그인해야 합니다."
+      confirmLabel="모든 기기에서 로그아웃"
       variant="destructive"
       loading={signOutAllSessions.isPending}
       onConfirm={onConfirm}
     >
       {({ openDialog }) => (
         <Button variant="destructive-secondary" onClick={openDialog}>
-          Sign Out of All Sessions
+          모든 기기에서 로그아웃
         </Button>
       )}
     </ConfirmationDialogController>
@@ -309,7 +306,7 @@ const getAccountSettingsPages = ({
   userEmail: string;
 }): AccountSettingsPage[] => [
   {
-    title: "General",
+    title: "일반",
     slug: "index",
     cmdKKeywords: [
       "account",
@@ -325,38 +322,38 @@ const getAccountSettingsPages = ({
     content: (
       <div className="flex flex-col gap-6">
         <div>
-          <Header title="Email" />
+          <Header title="이메일" />
           <Card className="p-3">
             <p className="text-primary text-sm">
-              Your email address: <b>{userEmail}</b>
+              이메일 주소: <b>{userEmail}</b>
             </p>
           </Card>
         </div>
         <UpdateDisplayName />
         <div>
-          <Header title="Password" />
+          <Header title="비밀번호" />
           <Card className="p-3">
             <p className="text-primary mb-4 text-sm">
-              To change your password, we will email a one-time code to your
-              address. Enter the code together with your new password.
+              비밀번호를 바꾸려면 이메일로 일회용 코드를 보내 드립니다. 코드와
+              새 비밀번호를 함께 적으세요.
             </p>
             <Button asChild variant="secondary">
-              <Link href="/auth/reset-password">Change Password</Link>
+              <Link href="/auth/reset-password">비밀번호 바꾸기</Link>
             </Button>
           </Card>
         </div>
         <SettingsDangerZone
           items={[
             {
-              title: "Sign out of all sessions",
+              title: "모든 기기에서 로그아웃",
               description:
-                "Invalidate every active session for your account, including this device. You will need to sign in again.",
+                "이 기기를 포함해 계정의 모든 로그인을 끊습니다. 다시 로그인해야 합니다.",
               button: <SignOutAllSessionsButton />,
             },
             {
-              title: "Delete your account",
+              title: "계정 지우기",
               description:
-                "You can delete your account if you are not the last owner of any organization. If you are the last owner, please add another owner or delete the organization and all projects first.",
+                "어떤 조직의 마지막 소유자가 아니면 계정을 지울 수 있습니다. 마지막 소유자라면 먼저 다른 소유자를 추가하거나 조직과 모든 프로젝트를 지우세요.",
               button: <DeleteAccountButton />,
             },
           ]}

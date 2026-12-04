@@ -9,8 +9,8 @@ export function ThemeToggle() {
   const capture = usePostHogClientCapture();
   return (
     <div className="flex items-center space-x-1">
-      <span className="mr-2">Theme</span>
-      <div title="Light mode">
+      <span className="mr-2">화면 색</span>
+      <div title="밝게">
         <Sun
           size="lg"
           __rawClassName={cn(
@@ -26,7 +26,7 @@ export function ThemeToggle() {
           }}
         />
       </div>
-      <div title="Dark mode">
+      <div title="어둡게">
         <Moon
           size="lg"
           __rawClassName={cn(
@@ -42,7 +42,7 @@ export function ThemeToggle() {
           }}
         />
       </div>
-      <div title="System mode">
+      <div title="시스템 설정대로">
         <Monitor
           size="lg"
           __rawClassName={cn(

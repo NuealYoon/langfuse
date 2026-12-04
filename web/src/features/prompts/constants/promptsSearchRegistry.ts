@@ -13,17 +13,17 @@ export const PROMPTS_FIELD_REGISTRY = fieldRegistryFromColumns(
     id: "prompts",
     allowFreeText: true,
     defaultSearchType: ["id"],
-    freeTextScopeLabel: "prompt names and tags",
+    freeTextScopeLabel: "Prompt 이름과 태그",
     searchScopes: {
       content: {
         searchType: ["content"],
-        label: "Prompt content",
-        description: "search only the prompt content",
+        label: "Prompt 내용",
+        description: "Prompt 내용에서만 찾기",
       },
       all: {
         searchType: ["id", "content"],
-        label: "Names, tags and content",
-        description: "search prompt names, tags and content",
+        label: "이름, 태그, 내용",
+        description: "Prompt 이름, 태그, 내용에서 찾기",
       },
     },
     recentSearches: true,

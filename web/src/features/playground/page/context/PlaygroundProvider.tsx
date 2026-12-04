@@ -366,7 +366,7 @@ export const PlaygroundProvider: React.FC<PlaygroundProviderProps> = ({
         );
 
         if (finalMessages.length === 0) {
-          throw new Error("Please add at least one message with content.");
+          throw new Error("내용이 있는 메시지를 하나 이상 추가하세요.");
         }
 
         const leftOverVariables = extractVariables(
@@ -376,17 +376,15 @@ export const PlaygroundProvider: React.FC<PlaygroundProviderProps> = ({
         );
 
         if (!modelParams.provider.value || !modelParams.model.value) {
-          throw new Error("Please select a model");
+          throw new Error("모델을 고르세요");
         }
 
         if (leftOverVariables.length > 0) {
-          throw Error("Error replacing variables. Please check your inputs.");
+          throw Error("변수를 바꿔 넣지 못했습니다. 적은 값을 확인하세요.");
         }
 
         if (tools.length > 0 && structuredOutputSchema) {
-          throw new Error(
-            "Cannot use both tools and structured output at the same time",
-          );
+          throw new Error("도구와 구조화된 출력을 함께 쓸 수 없습니다");
         }
 
         let response = "";
@@ -475,8 +473,8 @@ export const PlaygroundProvider: React.FC<PlaygroundProviderProps> = ({
         });
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "An error occurred";
-        showErrorToast("Error", errorMessage, {
+          err instanceof Error ? err.message : "오류가 났습니다";
+        showErrorToast("오류", errorMessage, {
           operation: "playground.execute",
           errorOrigin: err instanceof TypeError ? "network" : "backend",
           errorCategory: err instanceof TypeError ? "transient" : "internal",
@@ -780,7 +778,7 @@ async function getChatCompletionWithTools(
   tools: unknown[],
   streaming = false,
 ): Promise<ToolCallResponse & { reasoning?: string }> {
-  if (!projectId) throw Error("Project ID is not set");
+  if (!projectId) throw Error("프로젝트 ID가 없습니다");
 
   const body = JSON.stringify({
     projectId,
@@ -802,13 +800,13 @@ async function getChatCompletionWithTools(
   const responseData = await result.json();
 
   if (!result.ok) {
-    throw new Error(`Completion failed: ${responseData.message}`);
+    throw new Error(`답을 만들지 못했습니다: ${responseData.message}`);
   }
 
   const parsed = ToolCallResponseSchema.safeParse(responseData);
   if (!parsed.success)
     throw Error(
-      "Failed to parse tool call response client-side:\n" +
+      "도구 호출 답을 읽지 못했습니다:\n" +
         JSON.stringify(responseData, null, 2),
     );
 
@@ -825,7 +823,7 @@ async function getChatCompletionWithStructuredOutput(
   structuredOutputSchema: PlaygroundSchema | null,
   streaming = false,
 ): Promise<string> {
-  if (!projectId) throw Error("Project ID is not set");
+  if (!projectId) throw Error("프로젝트 ID가 없습니다");
 
   const body = JSON.stringify({
     projectId,
@@ -846,7 +844,7 @@ async function getChatCompletionWithStructuredOutput(
 
   if (!result.ok) {
     const responseData = await result.json();
-    throw new Error(`Completion failed: ${responseData.message}`);
+    throw new Error(`답을 만들지 못했습니다: ${responseData.message}`);
   }
 
   const responseData = await result.text();
@@ -895,12 +893,12 @@ async function* getChatCompletionStream(
   if (!result.ok) {
     const errorData = await result.json();
 
-    throw new Error(`Completion failed: ${errorData.message}`);
+    throw new Error(`답을 만들지 못했습니다: ${errorData.message}`);
   }
 
   const reader = result.body?.getReader();
   if (!reader) {
-    throw new Error("Failed to read response body");
+    throw new Error("답의 내용을 읽지 못했습니다");
   }
 
   const decoder = new TextDecoder("utf-8");
@@ -926,7 +924,7 @@ async function getChatCompletionNonStreaming(
   modelParams: UIModelParams,
 ): Promise<{ content: string; reasoning?: string }> {
   if (!projectId) {
-    throw new Error("Project ID is not set");
+    throw new Error("프로젝트 ID가 없습니다");
   }
 
   const hasToolResults = messages.some(
@@ -954,7 +952,7 @@ async function getChatCompletionNonStreaming(
 
   if (!result.ok) {
     const errorData = await result.json();
-    throw new Error(`Completion failed: ${errorData.message}`);
+    throw new Error(`답을 만들지 못했습니다: ${errorData.message}`);
   }
 
   const responseData = await result.json();
@@ -972,7 +970,7 @@ function getFinalMessages(
   const missingVariables = promptVariables.filter((v) => !v.value && v.isUsed);
   if (missingVariables.length > 0) {
     throw new Error(
-      `Please set a value for the following variables: ${missingVariables
+      `다음 변수에 값을 넣으세요: ${missingVariables
         .map((v) => v.name)
         .join(", ")}`,
     );
@@ -983,7 +981,7 @@ function getFinalMessages(
   );
   if (missingPlaceholders.length > 0) {
     throw new Error(
-      `Please set values for the following message placeholders: ${missingPlaceholders
+      `다음 메시지 자리 표시에 값을 넣으세요: ${missingPlaceholders
         .map((p) => p.name)
         .join(", ")}`,
     );

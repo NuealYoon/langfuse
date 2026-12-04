@@ -34,16 +34,20 @@ export const UploadDatasetCsv = ({
 
     const result = FileSchema.safeParse(file);
     if (!result.success) {
-      showErrorToast("Invalid file type", "Please select a valid CSV file", {
-        operation: "dataset_items.import",
-        errorOrigin: "frontend",
-        errorCategory: "user_input",
-      });
+      showErrorToast(
+        "파일 종류가 맞지 않습니다",
+        "올바른 CSV 파일을 고르세요",
+        {
+          operation: "dataset_items.import",
+          errorOrigin: "frontend",
+          errorCategory: "user_input",
+        },
+      );
       return;
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
-      showErrorToast("File too large", "Maximum file size is 10MB", {
+      showErrorToast("파일이 너무 큽니다", "파일은 10MB까지 올릴 수 있습니다", {
         operation: "dataset_items.import",
         errorOrigin: "frontend",
         errorCategory: "resource_limit",
@@ -59,19 +63,23 @@ export const UploadDatasetCsv = ({
       });
 
       if (!Boolean(preview.columns.length)) {
-        showErrorToast("Invalid CSV", "CSV must have at least 1 column", {
-          operation: "dataset_items.import",
-          errorOrigin: "frontend",
-          errorCategory: "user_input",
-        });
+        showErrorToast(
+          "CSV가 올바르지 않습니다",
+          "CSV에는 열이 하나 이상 있어야 합니다",
+          {
+            operation: "dataset_items.import",
+            errorOrigin: "frontend",
+            errorCategory: "user_input",
+          },
+        );
         return;
       }
 
       setPreview(preview);
     } catch (error) {
       showErrorToast(
-        "Failed to parse CSV",
-        error instanceof Error ? error.message : "Unknown error",
+        "CSV를 읽지 못했습니다",
+        error instanceof Error ? error.message : "알 수 없는 오류",
         {
           operation: "dataset_items.import",
           errorOrigin: "frontend",
@@ -85,10 +93,9 @@ export const UploadDatasetCsv = ({
     <DialogBody className="border-t">
       <Card className="h-full items-center justify-center border-none">
         <CardHeader className="text-center">
-          <CardTitle className="text-lg">Add items to dataset</CardTitle>
+          <CardTitle className="text-lg">데이터셋에 항목 추가</CardTitle>
           <CardDescription>
-            Add items to dataset by uploading a file, add items manually or via
-            our SDKs/API
+            파일을 올리거나, 직접 적거나, SDK/API로 데이터셋에 항목을 추가하세요
           </CardDescription>
         </CardHeader>
         <CardContent>

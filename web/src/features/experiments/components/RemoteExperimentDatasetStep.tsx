@@ -77,12 +77,12 @@ export const RemoteExperimentDatasetStep = ({
           onClick={onBack}
           className="inline-block self-start"
         >
-          ← Back
+          ← 뒤로
         </Button>
-        <DialogTitle>Select dataset</DialogTitle>
+        <DialogTitle>데이터셋 고르기</DialogTitle>
         <DialogDescription>
-          Remote dataset run triggers are attached to a dataset. Choose the
-          dataset before configuring the remote experiment.
+          원격 평가 실행의 시작 설정은 데이터셋에 붙습니다. 원격 평가를 설정하기
+          전에 데이터셋을 고르세요.
         </DialogDescription>
       </DialogHeader>
 
@@ -91,7 +91,7 @@ export const RemoteExperimentDatasetStep = ({
           <Skeleton className="h-24 w-full" />
         ) : datasets.data && datasets.data.length > 0 ? (
           <div className="space-y-2">
-            <div className="text-sm font-bold">Dataset</div>
+            <div className="text-sm font-bold">데이터셋</div>
             <Popover
               open={datasetPopoverOpen}
               onOpenChange={setDatasetPopoverOpen}
@@ -104,7 +104,7 @@ export const RemoteExperimentDatasetStep = ({
                   aria-expanded={datasetPopoverOpen}
                   className="w-full justify-between gap-2 px-2 font-normal"
                 >
-                  {selectedDataset?.name ?? "Select a dataset"}
+                  {selectedDataset?.name ?? "데이터셋을 고르세요"}
                   <DropdownIndicator />
                 </Button>
               </PopoverTrigger>
@@ -114,12 +114,12 @@ export const RemoteExperimentDatasetStep = ({
               >
                 <InputCommand>
                   <InputCommandInput
-                    placeholder="Search datasets..."
+                    placeholder="데이터셋 찾기..."
                     className="h-9"
                     variant="bottom"
                   />
                   <InputCommandList>
-                    <InputCommandEmpty>No dataset found.</InputCommandEmpty>
+                    <InputCommandEmpty>데이터셋이 없습니다.</InputCommandEmpty>
                     <InputCommandGroup>
                       {datasets.data.map((dataset) => (
                         <InputCommandItem
@@ -150,9 +150,9 @@ export const RemoteExperimentDatasetStep = ({
           </div>
         ) : (
           <div className="rounded-md border p-4 text-sm">
-            <div className="font-bold">No datasets found</div>
+            <div className="font-bold">데이터셋이 없습니다</div>
             <p className="text-muted-foreground mt-1">
-              Create a dataset before setting up a remote experiment trigger.
+              원격 평가의 시작 설정을 만들려면 먼저 데이터셋을 만드세요.
             </p>
           </div>
         )}
@@ -174,7 +174,7 @@ export const RemoteExperimentDatasetStep = ({
                 <Spinner size="sm" />
               </div>
             ) : null}
-            Continue
+            계속
           </Button>
         </div>
       </DialogFooter>

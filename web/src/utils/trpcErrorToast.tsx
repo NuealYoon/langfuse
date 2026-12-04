@@ -21,20 +21,20 @@ const httpStatusOverride: Record<number, keyof typeof errorTitleMap> = {
 };
 
 const errorTitleMap = {
-  BAD_REQUEST: "Bad Request",
-  UNAUTHORIZED: "Unauthorized",
-  FORBIDDEN: "Forbidden",
-  NOT_FOUND: "Not Found",
-  TIMEOUT: "Timeout",
-  CONFLICT: "Conflict",
-  PRECONDITION_FAILED: "Precondition Failed",
-  PAYLOAD_TOO_LARGE: "Payload Too Large",
-  METHOD_NOT_SUPPORTED: "Method Not Supported",
-  UNPROCESSABLE_CONTENT: "Unprocessable Content",
-  TOO_MANY_REQUESTS: "Too Many Requests",
-  CLIENT_CLOSED_REQUEST: "Client Closed Request",
-  INTERNAL_SERVER_ERROR: "Internal Server Error",
-  SERVICE_UNAVAILABLE: "Internal Server Error",
+  BAD_REQUEST: "잘못된 요청",
+  UNAUTHORIZED: "로그인이 필요합니다",
+  FORBIDDEN: "권한이 없습니다",
+  NOT_FOUND: "찾을 수 없습니다",
+  TIMEOUT: "시간이 초과되었습니다",
+  CONFLICT: "다른 변경과 부딪혔습니다",
+  PRECONDITION_FAILED: "필요한 조건이 맞지 않습니다",
+  PAYLOAD_TOO_LARGE: "보낸 자료가 너무 큽니다",
+  METHOD_NOT_SUPPORTED: "쓸 수 없는 요청 방식",
+  UNPROCESSABLE_CONTENT: "처리할 수 없는 내용",
+  TOO_MANY_REQUESTS: "요청이 너무 많습니다",
+  CLIENT_CLOSED_REQUEST: "요청이 중간에 끊겼습니다",
+  INTERNAL_SERVER_ERROR: "서버 오류",
+  SERVICE_UNAVAILABLE: "서버 오류",
 } as const;
 
 const getErrorTitleAndHttpCode = (error: TRPCClientError<any>) => {
@@ -47,7 +47,7 @@ const getErrorTitleAndHttpCode = (error: TRPCClientError<any>) => {
   ) {
     // Handle ClickHouse resource limit errors with specific messaging
     return {
-      errorTitle: "Request Timed Out",
+      errorTitle: "시간이 초과되었습니다",
       httpStatus,
     };
   }
@@ -62,7 +62,7 @@ const getErrorTitleAndHttpCode = (error: TRPCClientError<any>) => {
   const errorTitle =
     error.data?.code in errorTitleMap
       ? errorTitleMap[error.data?.code as keyof typeof errorTitleMap]
-      : "Unexpected Error";
+      : "예상하지 못한 오류";
 
   return { errorTitle, httpStatus };
 };
@@ -70,15 +70,15 @@ const getErrorTitleAndHttpCode = (error: TRPCClientError<any>) => {
 const getErrorDescription = (httpStatus: number) => {
   switch (httpStatus) {
     case 429:
-      return "Rate limit hit. Please try again later.";
+      return "요청 한도를 넘었습니다. 잠시 뒤 다시 시도하세요.";
     case 524:
-      return "Request took too long to process. Please try again later.";
+      return "처리 시간이 너무 길었습니다. 잠시 뒤 다시 시도하세요.";
     default:
       // Check if it's a 5xx server error
       if (httpStatus >= 500 && httpStatus < 600) {
-        return "Internal server error. We've received an alert about this issue and will be working on fixing it. Please reach out to support if this persists.";
+        return "서버 오류입니다. 문제를 전달받아 고치고 있습니다. 계속되면 지원팀에 알려 주세요.";
       }
-      return "Internal error";
+      return "내부 오류";
   }
 };
 
@@ -88,8 +88,8 @@ export const trpcErrorToast = (error: unknown, operation: ToastOperation) => {
     // (e.g., 431 with empty body, 502/503/504 with HTML error pages)
     if (isResponseParseError(error)) {
       showErrorToast(
-        "Unexpected Response",
-        "The request could not be completed. Please try again or contact support if this persists.",
+        "예상하지 못한 답",
+        "요청을 마치지 못했습니다. 다시 시도하고, 계속되면 지원팀에 알려 주세요.",
         classifyTrpcToastError(error, operation),
         "WARNING",
         undefined,
@@ -113,7 +113,7 @@ export const trpcErrorToast = (error: unknown, operation: ToastOperation) => {
       validationDescription ?? error.message ?? getErrorDescription(httpStatus);
 
     showErrorToast(
-      validationDescription ? "Invalid input" : errorTitle,
+      validationDescription ? "입력이 잘못되었습니다" : errorTitle,
       description,
       classifyTrpcToastError(error, operation),
       httpStatus >= 500 && httpStatus < 600 ? "ERROR" : "WARNING",
@@ -123,8 +123,8 @@ export const trpcErrorToast = (error: unknown, operation: ToastOperation) => {
     );
   } else {
     showErrorToast(
-      "Unexpected Error",
-      "An unexpected error occurred.",
+      "예상하지 못한 오류",
+      "예상하지 못한 오류가 생겼습니다.",
       classifyTrpcToastError(error, operation),
       "ERROR",
       undefined,

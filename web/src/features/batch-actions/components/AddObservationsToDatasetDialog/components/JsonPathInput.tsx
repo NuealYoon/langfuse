@@ -109,7 +109,9 @@ export function JsonPathInput({
           setResolveError(null);
           setNoMatchWarning(result === undefined);
         } catch (e) {
-          setResolveError(e instanceof Error ? e.message : "Invalid JSONPath");
+          setResolveError(
+            e instanceof Error ? e.message : "JSONPath가 올바르지 않습니다",
+          );
           setNoMatchWarning(false);
         }
       } else {
@@ -168,7 +170,7 @@ export function JsonPathInput({
       )}
       {showWarning && (
         <p className="text-xs text-amber-600 dark:text-amber-500">
-          No match found in source data
+          가져올 자료에 맞는 것이 없습니다
         </p>
       )}
     </div>

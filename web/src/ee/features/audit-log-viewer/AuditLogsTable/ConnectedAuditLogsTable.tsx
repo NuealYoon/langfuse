@@ -53,12 +53,12 @@ export function ConnectedAuditLogsTable(props: AuditLogsTableProps) {
     onSuccess: (_data, variables) => {
       showSuccessToast({
         operation: "audit_log.export",
-        title: "Export queued",
-        description: "You will receive an email when the export is ready.",
+        title: "내보내기를 시작했습니다",
+        description: "내보내기가 끝나면 이메일로 알려 드립니다.",
         duration: 10000,
         link: {
           href: `/project/${variables.projectId}/settings/exports`,
-          text: "View exports",
+          text: "내보내기 보기",
         },
       });
     },
@@ -69,21 +69,21 @@ export function ConnectedAuditLogsTable(props: AuditLogsTableProps) {
       ? [
           {
             id: "export",
-            label: "Export",
+            label: "내보내기",
             icon: <Download size="base" />,
             variant: "outline" as const,
             loading: createExport.isPending,
             dropdown: {
-              title: "Export",
+              title: "내보내기",
               description:
-                "Note: Filters are not applied to audit log exports. All audit logs for this project will be exported.",
+                "감사 기록을 내보낼 때는 필터가 적용되지 않습니다. 이 프로젝트의 모든 감사 기록을 내보냅니다.",
               disabled: createExport.isPending,
               items: (
                 Object.keys(exportOptions) as BatchExportFileFormat[]
               ).map((format) => ({
                 type: "item" as const,
                 id: `export-${format}`,
-                title: `as ${exportOptions[format].label}`,
+                title: `${exportOptions[format].label}(으)로`,
                 onClick: () =>
                   createExport.mutate({
                     projectId: props.projectId,

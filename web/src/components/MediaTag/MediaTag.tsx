@@ -190,7 +190,7 @@ function PeekBody({
     return (
       <div className="text-muted-foreground flex min-h-24 w-64 flex-col items-center justify-center gap-2 p-2">
         <ImageOff size="lg" />
-        <span className="text-xs">Failed to load media</span>
+        <span className="text-xs">미디어를 불러오지 못했습니다</span>
         {errorDetail ? (
           <code className="max-w-full text-left text-[10px] leading-4 break-all select-text">
             {errorDetail}
@@ -288,7 +288,7 @@ export const MediaTag = React.forwardRef<HTMLButtonElement, MediaTagProps>(
                   variant="outline"
                   size={openActionLabel ? "sm" : "icon-xs"}
                   className={openActionLabel ? "gap-1.5" : undefined}
-                  title="Open in new tab"
+                  title="새 탭에서 열기"
                 >
                   <a href={url} target="_blank" rel="noopener noreferrer">
                     {openActionLabel ? <span>{openActionLabel}</span> : null}
@@ -301,7 +301,7 @@ export const MediaTag = React.forwardRef<HTMLButtonElement, MediaTagProps>(
                   size={openActionLabel ? "sm" : "icon-xs"}
                   className={openActionLabel ? "gap-1.5" : undefined}
                   disabled
-                  title="Open in new tab"
+                  title="새 탭에서 열기"
                 >
                   {openActionLabel ? <span>{openActionLabel}</span> : null}
                   <ExternalLink size="sm" color="default" />
@@ -328,7 +328,7 @@ export const MediaTag = React.forwardRef<HTMLButtonElement, MediaTagProps>(
             type="button"
             // Containers detect chip hover via event delegation to suppress their own previews.
             data-media-tag=""
-            aria-label={`${chipLabel} media`}
+            aria-label={`${chipLabel} 미디어`}
             className={mediaTagVariants({ intent, size })}
             {...getTriggerProps({
               ref,

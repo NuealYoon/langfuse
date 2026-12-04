@@ -79,11 +79,11 @@ function CodeEvaluatorDefinitionView({
             disabled
           />
         ) : (
-          <Badge color="outline" text="Language unavailable" />
+          <Badge color="outline" text="언어를 알 수 없음" />
         )}
       </EvaluationTypeConfiguration>
       <section className="flex flex-col gap-2">
-        <Label>Code</Label>
+        <Label>코드</Label>
         {/* The execution row above already names the language. */}
         <CodeBlock
           language={
@@ -180,7 +180,7 @@ function LlmEvaluatorDefinitionView({
       </section>
       {variableMappings.state === "visible" ? (
         <section className="flex flex-col gap-2">
-          <Label>Prompt variables</Label>
+          <Label>Prompt 변수</Label>
           <VariableMapping
             mode="read-only"
             mappings={mappings.map((mapping) => ({
@@ -220,12 +220,12 @@ function DecisionModelDefinitionView({
           text={
             definition.selectedModel
               ? `${definition.selectedModel.provider}: ${definition.selectedModel.model}`
-              : "No model"
+              : "모델 없음"
           }
         />
       </EvaluationTypeConfiguration>
       <section className="flex min-w-0 flex-col gap-2">
-        <Label>Questions</Label>
+        <Label>질문</Label>
         {questions.success ? (
           questions.data.map((question, index) => (
             <DecisionModelQuestionSummary
@@ -239,7 +239,7 @@ function DecisionModelDefinitionView({
         )}
       </section>
       <section className="flex flex-col gap-2">
-        <Label>State</Label>
+        <Label>모델에 보내는 자료</Label>
         <VariableMapping
           mode="read-only"
           variableDisplay="stateKey"

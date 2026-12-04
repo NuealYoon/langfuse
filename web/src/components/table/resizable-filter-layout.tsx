@@ -195,12 +195,12 @@ function FilterPanels({
                 <>
                   <div className="flex shrink-0 items-center gap-2 border-b px-4 py-3">
                     <span className="text-foreground text-lg font-bold">
-                      Filters
+                      필터
                     </span>
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label="Close filters"
+                      aria-label="필터 닫기"
                       className="ml-auto h-8 w-8 shrink-0"
                       onClick={() => {
                         setOpen(false);

@@ -99,7 +99,7 @@ describe("PostHogStatusSection sync line", () => {
     expect(
       screen.getByText(
         new RegExp(
-          `Data synced until:\\s*${new Date(
+          `여기까지 보냈습니다:\\s*${new Date(
             "2024-06-01T12:00:00Z",
           ).toLocaleString()}`,
         ),
@@ -111,7 +111,7 @@ describe("PostHogStatusSection sync line", () => {
     renderSection({ lastSyncAt: null });
 
     expect(
-      screen.getByText(/Data synced until:\s*Never \(pending\)/),
+      screen.getByText(/여기까지 보냈습니다:\s*아직 없음\(대기 중\)/),
     ).toBeInTheDocument();
   });
 
@@ -130,7 +130,7 @@ describe("PostHogStatusSection sync line", () => {
     expect(
       screen.getByText(
         new RegExp(
-          `Data synced until:\\s*${new Date(
+          `여기까지 보냈습니다:\\s*${new Date(
             "2024-06-01T12:00:00Z",
           ).toLocaleString()}`,
         ),
@@ -141,6 +141,6 @@ describe("PostHogStatusSection sync line", () => {
   it("renders the Status header", () => {
     renderSection();
 
-    expect(screen.getByRole("heading", { name: "Status" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "상태" })).toBeInTheDocument();
   });
 });

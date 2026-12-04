@@ -109,8 +109,8 @@ function MappingPreviewSurface({
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Change mapping for {{${variable}}}`}
-      title={`Change mapping for {{${variable}}}`}
+      aria-label={`{{${variable}}} 연결 바꾸기`}
+      title={`{{${variable}}} 연결 바꾸기`}
       className="hover:bg-muted/50 focus-visible:ring-ring cursor-pointer rounded-b-md transition-colors focus-visible:ring-2 focus-visible:outline-hidden focus-visible:ring-inset"
       onClick={(event) => {
         if (
@@ -211,7 +211,7 @@ function TreeSelectorBody({
 
   const variableLabel =
     variableDisplay === "stateKey" ? variable : `{{${variable}}}`;
-  const treeGuidance = `Click rows to open them — hover one and press "Use" to bind ${variableLabel}.`;
+  const treeGuidance = `줄을 누르면 펼쳐집니다. 마우스를 올리고 「쓰기」를 누르면 ${variableLabel}에 연결됩니다.`;
 
   return (
     <>
@@ -219,8 +219,8 @@ function TreeSelectorBody({
         <p className="text-muted-foreground border-b p-3 text-sm">
           {sourceUnavailableMessage ??
             (hasMatchingObservations
-              ? "Loading sample data…"
-              : "No observations match the current rule — mapping can be configured, but JSON paths cannot be validated yet.")}
+              ? "표본 데이터를 불러오는 중…"
+              : "지금 규칙에 맞는 Observation이 없습니다. 연결은 정할 수 있지만 JSON 경로는 아직 확인할 수 없습니다.")}
         </p>
       ) : null}
       <div className="flex min-w-0 items-center justify-between gap-2 border-b px-3 py-1.5">
@@ -236,12 +236,12 @@ function TreeSelectorBody({
           disabled={!selectedColumnId}
           title={
             selectedColumnId
-              ? "Enter a raw JSONPath (filters, slices, …)"
-              : "Pick a field in the tree first, then refine it as a path."
+              ? "JSONPath를 직접 입력합니다(필터, 범위 등)"
+              : "목록에서 항목을 먼저 고른 뒤 경로를 다듬으세요."
           }
           onClick={() => setPathEditing(true)}
         >
-          Type a JSONPath instead
+          JSONPath 직접 입력
         </button>
       </div>
       <SampleDataTreeSelector
@@ -256,7 +256,7 @@ function TreeSelectorBody({
 }
 
 /**
- * One mapping card per variable: header = "{{variable}} maps to <crumbs>"
+ * One mapping card per variable: header = "{{variable}} 연결된 곳: <crumbs>"
  * with the pencil as the single edit affordance (plus trash), body = the
  * resolved value preview. The pencil or preview body flips the body into the
  * point-at-data tree, where one click binds and closes.
@@ -325,7 +325,7 @@ function VariableMappingRow({
   const warningMessage =
     extracted?.error ??
     (sourceObject && extracted && !extracted.value
-      ? "This mapping is empty in the selected sample."
+      ? "고른 표본에서 이 연결의 값이 비어 있습니다."
       : null);
 
   const body = editing ? (
@@ -384,16 +384,16 @@ function VariableMappingRow({
       {unmapped ? (
         <div className="text-dark-yellow flex w-full items-start gap-1.5 p-3 text-left text-sm">
           <TriangleAlert size="base" __rawClassName="mt-0.5" />
-          {`{{${variable}}} is not mapped yet — click to choose the data it pulls in.`}
+          {`{{${variable}}}이(가) 아직 연결되지 않았습니다. 눌러서 가져올 데이터를 고르세요.`}
         </div>
       ) : !sourceObject ? (
         <p className="text-muted-foreground p-3 text-sm">
           {sourceUnavailableMessage ??
-            "Pick a sample in the right pane to preview the value this mapping pulls in."}
+            "가져올 값을 미리 보려면 오른쪽에서 표본을 고르세요."}
         </p>
       ) : validationUnavailable ? (
         <p className="text-muted-foreground p-3 text-sm">
-          No sample value is available to preview this mapping yet.
+          이 연결을 미리 볼 표본 값이 아직 없습니다.
         </p>
       ) : extracted?.error ? (
         <div className="text-dark-yellow flex items-start gap-1.5 p-3 text-sm">
@@ -402,7 +402,7 @@ function VariableMappingRow({
         </div>
       ) : !extracted?.value ? (
         <p className="text-muted-foreground p-3 text-sm italic">
-          empty in the sample
+          표본에서 비어 있음
         </p>
       ) : (
         <MappedValuePreview value={extracted.value} />

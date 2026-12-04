@@ -23,11 +23,11 @@ export const CloneModelButton = ({
         <Button
           variant="outline"
           disabled={!hasAccess}
-          title="Clone model"
+          title="모델 복제"
           className="flex items-center"
           onClick={openDialog}
         >
-          <span>Clone</span>
+          <span>복제</span>
         </Button>
       )}
     </UpsertModelFormDialogController>

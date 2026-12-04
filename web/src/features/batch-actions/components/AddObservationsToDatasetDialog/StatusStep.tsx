@@ -81,32 +81,31 @@ export function StatusStep({
           )}
 
           <h2 className="mb-2 text-2xl font-bold">
-            {!isComplete && "Adding Observations to Dataset"}
-            {isSuccess && "Successfully Added!"}
-            {isComplete && !isSuccess && "Completed with Issues"}
+            {!isComplete && "데이터셋에 Observation을 넣는 중"}
+            {isSuccess && "모두 넣었습니다"}
+            {isComplete && !isSuccess && "끝났지만 문제가 있습니다"}
           </h2>
           <p className="text-muted-foreground text-sm">
             {!isComplete &&
-              `Adding ${totalCount} observations to ${dataset.name}`}
+              `${dataset.name}에 Observation ${totalCount}개를 넣고 있습니다`}
             {isSuccess &&
-              `${processedCount} observations have been added to ${dataset.name}`}
+              `${dataset.name}에 Observation ${processedCount}개를 넣었습니다`}
             {isComplete &&
               !isSuccess &&
-              `${processedCount} observations added, ${failedCount} failed`}
+              `Observation ${processedCount}개를 넣었고 ${failedCount}개는 넣지 못했습니다`}
           </p>
           {!isComplete && (
             <p className="text-muted-foreground mt-2 text-sm">
-              You can safely close this dialog. The action is running in the
-              background and you can track its progress in the{" "}
+              이 창은 닫아도 됩니다. 작업은 뒤에서 돌아가며, 진행은{" "}
               <Link
                 href={`/project/${projectId}/settings/batch-actions`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline hover:no-underline"
               >
-                batch actions table
+                묶음 작업 표
               </Link>
-              .
+              에서 볼 수 있습니다.
             </p>
           )}
         </div>
@@ -117,7 +116,7 @@ export function StatusStep({
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base">
-                  {isComplete ? "Results" : "Progress"}
+                  {isComplete ? "결과" : "진행"}
                 </CardTitle>
                 <StatusBadge
                   type={status.data?.status?.toLowerCase() ?? "pending"}
@@ -130,7 +129,7 @@ export function StatusStep({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-muted-foreground">
-                        {processedCount} of {totalCount} processed
+                        {totalCount}개 중 {processedCount}개 처리함
                       </span>
                       <span className="font-bold">{progressPercent}%</span>
                     </div>
@@ -139,11 +138,11 @@ export function StatusStep({
 
                   <div className="bg-muted/50 grid grid-cols-2 gap-4 rounded-lg p-3 text-sm">
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Processed</span>
+                      <span className="text-muted-foreground">처리함</span>
                       <span className="font-bold">{processedCount}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Failed</span>
+                      <span className="text-muted-foreground">실패</span>
                       <span
                         className={`font-bold ${failedCount > 0 ? "text-destructive" : ""}`}
                       >
@@ -157,13 +156,11 @@ export function StatusStep({
               {isComplete && failedCount > 0 && (
                 <div className="bg-muted/50 rounded-lg p-4 text-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">
-                      Successfully processed
-                    </span>
+                    <span className="text-muted-foreground">처리한 것</span>
                     <span className="font-bold">{processedCount}</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-muted-foreground">Failed</span>
+                    <span className="text-muted-foreground">실패</span>
                     <span className="text-destructive font-bold">
                       {failedCount}
                     </span>
@@ -174,7 +171,7 @@ export function StatusStep({
               {status.data?.log && (
                 <div className="border-destructive/50 bg-destructive/5 space-y-2 rounded-lg border p-3">
                   <p className="text-destructive text-xs font-bold">
-                    Error Summary:
+                    오류 요약:
                   </p>
                   <pre className="text-muted-foreground max-h-32 overflow-auto text-[10px]">
                     {status.data.log}
@@ -193,7 +190,7 @@ export function StatusStep({
               onClick={onClose}
               className={isComplete && hasPartialSuccess ? "flex-1" : "w-full"}
             >
-              Close
+              닫기
             </Button>
             {isComplete && hasPartialSuccess && (
               <Button
@@ -204,7 +201,7 @@ export function StatusStep({
                   )
                 }
               >
-                Go to Dataset
+                데이터셋으로 가기
               </Button>
             )}
           </div>

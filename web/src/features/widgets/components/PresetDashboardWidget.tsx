@@ -188,7 +188,7 @@ export function PresetDashboardWidget({
       onDeleteWidget(placement.id);
       return;
     }
-    if (confirm("Please confirm deletion")) {
+    if (confirm("정말 지울까요?")) {
       onDeleteWidget(placement.id);
     }
   };
@@ -207,11 +207,11 @@ export function PresetDashboardWidget({
       });
       showSuccessToast({
         operation: "dashboard_card.copy",
-        title: "Card copied",
-        description: "Paste it on any dashboard with Cmd/Ctrl+V.",
+        title: "카드를 복사했습니다",
+        description: "아무 대시보드에서 Cmd/Ctrl+V로 붙여 넣으세요.",
       });
     } catch {
-      showErrorToast("Copy failed", "Could not write to the clipboard.", {
+      showErrorToast("복사하지 못했습니다", "클립보드에 쓰지 못했습니다.", {
         operation: "dashboard_card.copy",
         errorOrigin: "frontend",
         errorCategory: "permission",
@@ -222,10 +222,10 @@ export function PresetDashboardWidget({
   if (!renderPreset) {
     return (
       <DataCard
-        title="Unknown preset"
+        title="모르는 카드"
         content={{
           type: "error",
-          message: `Unknown preset: ${placement.presetId}`,
+          message: `모르는 카드: ${placement.presetId}`,
         }}
       />
     );
@@ -237,7 +237,7 @@ export function PresetDashboardWidget({
       {
         type: "item",
         id: "copy",
-        title: "Copy card",
+        title: "카드 복사",
         icon: CopyIcon,
         onClick: handleCopyToClipboard,
       },
@@ -246,7 +246,7 @@ export function PresetDashboardWidget({
             {
               type: "item" as const,
               id: "clone",
-              title: "Clone",
+              title: "복제",
               icon: CopyPlusIcon,
               onClick: () => onDuplicatePreset(placement),
             },
@@ -258,7 +258,7 @@ export function PresetDashboardWidget({
             {
               type: "item" as const,
               id: "delete",
-              title: "Delete",
+              title: "지우기",
               icon: TrashIcon,
               variant: "destructive" as const,
               onClick: handleDelete,

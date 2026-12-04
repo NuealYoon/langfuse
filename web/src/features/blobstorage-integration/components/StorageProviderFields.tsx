@@ -28,10 +28,10 @@ import {
 import { type RevealableExternalId } from "@/src/ee/features/storage-role-auth/components/types";
 
 const ROLE_AUTH_SETUP_DESCRIPTION =
-  "Let the Langfuse cross-account role assume your role with this external ID, then grant the role write access to the export prefix. If the bucket uses SSE-KMS, also allow the role to use kms:GenerateDataKey and kms:Decrypt on the key.";
+  "Langfuse의 교차 계정 역할이 이 외부 ID로 내 역할을 맡을 수 있게 하고, 그 역할에 내보낼 경로의 쓰기 권한을 주세요. 버킷이 SSE-KMS를 쓰면 키에 대한 kms:GenerateDataKey와 kms:Decrypt 권한도 주세요.";
 
 const ROLE_AUTH_UPGRADE_MESSAGE =
-  "IAM role auth is not part of your plan. Upgrade to Enterprise to use it.";
+  "지금 요금제에는 IAM 역할 인증이 없습니다. 쓰려면 Enterprise로 올리세요.";
 
 // Provider selection plus the connection fields whose labels and visibility
 // depend on it: bucket/container, endpoint, region, path style, credentials,
@@ -79,7 +79,7 @@ export const StorageProviderFields = ({
         name="type"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Storage Provider</FormLabel>
+            <FormLabel>저장소 제공 업체</FormLabel>
             <FormControl>
               <SelectInput
                 value={field.value}
@@ -100,12 +100,12 @@ export const StorageProviderFields = ({
                   }
                   field.onChange(value);
                 }}
-                placeholder="Select provider"
+                placeholder="제공 업체 고르기"
                 options={[
                   { value: BlobStorageIntegrationType.S3, label: "Amazon S3" },
                   {
                     value: BlobStorageIntegrationType.S3_COMPATIBLE,
-                    label: "S3 Compatible Storage",
+                    label: "S3 호환 저장소",
                   },
                   {
                     value: BlobStorageIntegrationType.AZURE_BLOB_STORAGE,
@@ -119,7 +119,7 @@ export const StorageProviderFields = ({
               />
             </FormControl>
             <FormDescription>
-              Choose your cloud storage provider
+              클라우드 저장소 제공 업체를 고르세요
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -133,20 +133,20 @@ export const StorageProviderFields = ({
           <FormItem>
             <FormLabel>
               {integrationType === "AZURE_BLOB_STORAGE"
-                ? "Container Name"
-                : "Bucket Name"}
+                ? "컨테이너 이름"
+                : "버킷 이름"}
             </FormLabel>
             <FormControl>
               <Input {...field} />
             </FormControl>
             <FormDescription>
               {integrationType === "AZURE_BLOB_STORAGE"
-                ? "Azure container name (3-63 chars, lowercase letters, numbers, and hyphens only)"
+                ? "Azure 컨테이너 이름(3~63자, 영어 소문자 · 숫자 · 하이픈만)"
                 : isGcsDefaultCredentials
-                  ? "GCS bucket name. With default credentials it must be listed in LANGFUSE_BLOB_STORAGE_GCS_ALLOWED_BUCKETS"
+                  ? "GCS 버킷 이름입니다. 기본 인증 정보를 쓰려면 LANGFUSE_BLOB_STORAGE_GCS_ALLOWED_BUCKETS에 있어야 합니다"
                   : isGcs
-                    ? "GCS bucket name"
-                    : "The S3 bucket name"}
+                    ? "GCS 버킷 이름"
+                    : "S3 버킷 이름"}
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -160,14 +160,14 @@ export const StorageProviderFields = ({
           name="endpoint"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Endpoint URL</FormLabel>
+              <FormLabel>엔드포인트 URL</FormLabel>
               <FormControl>
                 <Input {...field} value={field.value || ""} />
               </FormControl>
               <FormDescription>
                 {integrationType === "AZURE_BLOB_STORAGE"
-                  ? "Azure Blob Storage endpoint URL (e.g., https://accountname.blob.core.windows.net)"
-                  : "S3 compatible endpoint URL (e.g., https://play.min.io)"}
+                  ? "Azure Blob Storage 엔드포인트 URL(예: https://accountname.blob.core.windows.net)"
+                  : "S3 호환 엔드포인트 URL(예: https://play.min.io)"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -182,14 +182,14 @@ export const StorageProviderFields = ({
           name="region"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Region</FormLabel>
+              <FormLabel>리전</FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
               <FormDescription>
                 {integrationType === "S3"
-                  ? "AWS region (e.g., us-east-1)"
-                  : "S3 compatible storage region (e.g. europe-west1, auto)"}
+                  ? "AWS 리전(예: us-east-1)"
+                  : "S3 호환 저장소의 리전(예: europe-west1, auto)"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -204,7 +204,7 @@ export const StorageProviderFields = ({
           name="forcePathStyle"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Force Path Style</FormLabel>
+              <FormLabel>경로 방식 강제</FormLabel>
               <FormControl>
                 <div className="mt-1 ml-4">
                   <Switch
@@ -214,7 +214,7 @@ export const StorageProviderFields = ({
                 </div>
               </FormControl>
               <FormDescription>
-                Enable for MinIO and some other S3 compatible providers
+                MinIO 같은 일부 S3 호환 저장소에서 켜세요
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -232,13 +232,10 @@ export const StorageProviderFields = ({
             <FormItem>
               <span className="flex">
                 <span className="flex-1">
-                  <FormLabel>
-                    Use Application Default Credentials (ADC)
-                  </FormLabel>
+                  <FormLabel>기본 인증 정보(ADC) 쓰기</FormLabel>
                   <FormDescription>
-                    Write as this deployment&apos;s own GCP identity instead of
-                    a service account key. The bucket must be listed in
-                    LANGFUSE_BLOB_STORAGE_GCS_ALLOWED_BUCKETS.
+                    서비스 계정 키 대신 이 서버의 GCP 계정으로 씁니다. 버킷이
+                    LANGFUSE_BLOB_STORAGE_GCS_ALLOWED_BUCKETS에 있어야 합니다.
                   </FormDescription>
                 </span>
                 <FormControl>
@@ -260,7 +257,7 @@ export const StorageProviderFields = ({
           name="secretAccessKey"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>GCP Service Account Key (JSON)</FormLabel>
+              <FormLabel>GCP 서비스 계정 키(JSON)</FormLabel>
               <FormControl>
                 <PasswordInput
                   placeholder='{"type": "service_account", ...}'
@@ -269,8 +266,9 @@ export const StorageProviderFields = ({
                 />
               </FormControl>
               <FormDescription>
-                Stored encrypted. Leave empty to keep the saved key, unless you
-                change the bucket. The key needs write access to the bucket.
+                암호화해서 저장합니다. 비워 두면 저장된 키를 그대로 쓰지만,
+                버킷을 바꿀 때는 다시 적어야 합니다. 키에 버킷 쓰기 권한이
+                있어야 합니다.
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -284,28 +282,28 @@ export const StorageProviderFields = ({
           name="authType"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Authentication</FormLabel>
+              <FormLabel>인증</FormLabel>
               <FormControl>
                 <SelectInput
                   value={field.value ?? StorageIntegrationAuthType.ACCESS_KEYS}
                   onValueChange={field.onChange}
-                  placeholder="Select authentication"
+                  placeholder="인증 방법 고르기"
                   options={[
                     {
                       value: StorageIntegrationAuthType.ACCESS_KEYS,
-                      label: "Access keys",
+                      label: "접근 키",
                     },
                     isRoleOptionLocked
                       ? {
                           value: StorageIntegrationAuthType.ROLE_ARN,
-                          label: "IAM role",
+                          label: "IAM 역할",
                           disabled: true,
                           disabledReason: ROLE_AUTH_UPGRADE_MESSAGE,
                           badges: [{ text: "Enterprise", color: "outline" }],
                         }
                       : {
                           value: StorageIntegrationAuthType.ROLE_ARN,
-                          label: "IAM role",
+                          label: "IAM 역할",
                         },
                   ]}
                 />
@@ -313,7 +311,7 @@ export const StorageProviderFields = ({
               <FormDescription>
                 {isRoleOptionLocked
                   ? ROLE_AUTH_UPGRADE_MESSAGE
-                  : "An IAM role in your AWS account avoids long-lived access keys"}
+                  : "내 AWS 계정의 IAM 역할을 쓰면 오래 쓰는 접근 키가 필요 없습니다"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -327,7 +325,7 @@ export const StorageProviderFields = ({
           name="roleArn"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Role ARN</FormLabel>
+              <FormLabel>역할 ARN</FormLabel>
               <FormControl>
                 <Input
                   placeholder="arn:aws:iam::123456789012:role/langfuse-export"
@@ -336,7 +334,7 @@ export const StorageProviderFields = ({
                 />
               </FormControl>
               <FormDescription>
-                The role Langfuse assumes to write exports to your bucket
+                Langfuse가 버킷에 쓸 때 맡는 역할입니다
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -368,13 +366,13 @@ export const StorageProviderFields = ({
             <FormItem>
               <FormLabel>
                 {integrationType === "AZURE_BLOB_STORAGE"
-                  ? "Storage Account Name"
+                  ? "저장소 계정 이름"
                   : integrationType === "S3"
-                    ? "AWS Access Key ID"
-                    : "Access Key ID"}
+                    ? "AWS 접근 키 ID"
+                    : "접근 키 ID"}
                 {/* Show optional indicator for S3 types on self-hosted instances with entitlement */}
                 {isSelfHosted && integrationType === "S3" && (
-                  <span className="text-muted-foreground"> (optional)</span>
+                  <span className="text-muted-foreground"> (선택)</span>
                 )}
               </FormLabel>
               <FormControl>
@@ -382,12 +380,12 @@ export const StorageProviderFields = ({
               </FormControl>
               <FormDescription>
                 {integrationType === "AZURE_BLOB_STORAGE"
-                  ? "Your Azure storage account name"
+                  ? "Azure 저장소 계정의 이름"
                   : integrationType === "S3"
                     ? isSelfHosted
-                      ? "Your AWS IAM user access key ID. Leave empty to use host credentials (IAM roles, instance profiles, etc.)"
-                      : "Your AWS IAM user access key ID"
-                    : "Access key for your S3-compatible storage"}
+                      ? "AWS IAM 사용자의 접근 키 ID입니다. 비워 두면 서버의 인증 정보(IAM 역할, 인스턴스 프로필 등)를 씁니다"
+                      : "AWS IAM 사용자의 접근 키 ID"
+                    : "S3 호환 저장소의 접근 키"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -403,13 +401,13 @@ export const StorageProviderFields = ({
             <FormItem>
               <FormLabel>
                 {integrationType === "AZURE_BLOB_STORAGE"
-                  ? "Storage Account Key"
+                  ? "저장소 계정 키"
                   : integrationType === "S3"
-                    ? "AWS Secret Access Key"
-                    : "Secret Access Key"}
+                    ? "AWS 비밀 접근 키"
+                    : "비밀 접근 키"}
                 {/* Show optional indicator for S3 types on self-hosted instances with entitlement */}
                 {isSelfHosted && integrationType === "S3" && (
-                  <span className="text-muted-foreground"> (optional)</span>
+                  <span className="text-muted-foreground"> (선택)</span>
                 )}
               </FormLabel>
               <FormControl>
@@ -421,12 +419,12 @@ export const StorageProviderFields = ({
               </FormControl>
               <FormDescription>
                 {integrationType === "AZURE_BLOB_STORAGE"
-                  ? "Your Azure storage account access key"
+                  ? "Azure 저장소 계정의 접근 키"
                   : integrationType === "S3"
                     ? isSelfHosted
-                      ? "Your AWS IAM user secret access key. Leave empty to use host credentials (IAM roles, instance profiles, etc.)"
-                      : "Your AWS IAM user secret access key"
-                    : "Secret key for your S3-compatible storage"}
+                      ? "AWS IAM 사용자의 비밀 접근 키입니다. 비워 두면 서버의 인증 정보(IAM 역할, 인스턴스 프로필 등)를 씁니다"
+                      : "AWS IAM 사용자의 비밀 접근 키"
+                    : "S3 호환 저장소의 비밀 키"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -439,16 +437,16 @@ export const StorageProviderFields = ({
         name="prefix"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Export Prefix</FormLabel>
+            <FormLabel>내보낼 경로 앞부분</FormLabel>
             <FormControl>
               <Input {...field} />
             </FormControl>
             <FormDescription>
               {integrationType === "AZURE_BLOB_STORAGE"
-                ? 'Optional prefix path for exported files in your Azure container (e.g., "langfuse-exports/")'
+                ? 'Azure 컨테이너 안에서 내보낸 파일을 둘 경로(선택, 예: "langfuse-exports/")'
                 : integrationType === "S3"
-                  ? 'Optional prefix path for exported files in your S3 bucket (e.g., "langfuse-exports/")'
-                  : 'Optional prefix path for exported files (e.g., "langfuse-exports/")'}
+                  ? 'S3 버킷 안에서 내보낸 파일을 둘 경로(선택, 예: "langfuse-exports/")'
+                  : '내보낸 파일을 둘 경로(선택, 예: "langfuse-exports/")'}
             </FormDescription>
             <FormMessage />
           </FormItem>

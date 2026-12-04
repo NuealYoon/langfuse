@@ -11,7 +11,7 @@ const SOURCE_CODE_LANGUAGE_LABELS = {
 /** Product wording for a code evaluator's language, with a neutral fallback. */
 export function sourceCodeLanguageLabel(
   language: EvalTemplateSourceCodeLanguage | null | undefined,
-  fallback = "Code",
+  fallback = "코드",
 ) {
   return language ? SOURCE_CODE_LANGUAGE_LABELS[language] : fallback;
 }

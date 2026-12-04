@@ -12,7 +12,7 @@ describe("describeRunComparison", () => {
         baselineText: "true",
         currentText: "false",
       }),
-    ).toBe("sonnet-research-4-steps true · this run false");
+    ).toBe("sonnet-research-4-steps true · 이 실행 false");
   });
 
   it("uses the metric's verb", () => {
@@ -23,12 +23,12 @@ describe("describeRunComparison", () => {
         currentText: "$0.11",
         verb: "cost",
       }),
-    ).toBe("run-a cost $0.10 · this run cost $0.11");
+    ).toBe("run-a 비용 $0.10 · 이 실행 비용 $0.11");
   });
 
   it("still reads without a name", () => {
     expect(
       describeRunComparison({ baselineText: "0.24", currentText: "0.63" }),
-    ).toBe("The baseline 0.24 · this run 0.63");
+    ).toBe("기준 0.24 · 이 실행 0.63");
   });
 });

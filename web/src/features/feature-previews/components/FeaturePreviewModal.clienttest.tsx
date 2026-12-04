@@ -62,12 +62,12 @@ describe("FeaturePreviewModal", () => {
     fireEvent.click(screen.getByRole("button", { name: /Langfuse Topics/ }));
 
     const toggle = screen.getByRole("switch", {
-      name: "Toggle Langfuse Topics",
+      name: "Langfuse Topics 켜고 끄기",
     });
     expect(toggle).toBeChecked();
     expect(toggle).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Langfuse Topics Enabled" }),
+      screen.getByRole("button", { name: "Langfuse Topics 켜짐" }),
     ).toBeInTheDocument();
     fireEvent.click(toggle);
     expect(mocks.mutate).not.toHaveBeenCalled();
@@ -78,7 +78,7 @@ describe("FeaturePreviewModal", () => {
       screen.queryByRole("button", { name: /Langfuse Topics/ }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("switch", { name: "Toggle Langfuse Topics" }),
+      screen.queryByRole("switch", { name: "Langfuse Topics 켜고 끄기" }),
     ).not.toBeInTheDocument();
   });
 
@@ -100,12 +100,12 @@ describe("FeaturePreviewModal", () => {
     render(<ControlledFeaturePreviewModal open onOpenChange={vi.fn()} />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Redesigned Session View Unavailable",
+        name: "새 Session 화면 쓸 수 없음",
       }),
     );
     for (const name of [
-      "Toggle Redesigned Session View",
-      "Toggle Session Timeline",
+      "새 Session 화면 켜고 끄기",
+      "Session 시간 순서 켜고 끄기",
     ]) {
       const toggle = screen.getByRole("switch", { name });
       expect(toggle).not.toBeChecked();
@@ -131,9 +131,9 @@ describe("FeaturePreviewModal", () => {
     );
 
     const timelineToggle = screen.getByRole("switch", {
-      name: "Toggle Session Timeline",
+      name: "Session 시간 순서 켜고 끄기",
     });
-    expect(screen.getByRole("link", { name: "Give feedback" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "의견 보내기" })).toHaveAttribute(
       "href",
       "https://github.com/orgs/langfuse/discussions/18687",
     );
@@ -141,7 +141,7 @@ describe("FeaturePreviewModal", () => {
 
     expect(onTimelineToggle).toHaveBeenCalledWith(true);
     expect(
-      screen.queryByRole("button", { name: /Session Timeline/ }),
+      screen.queryByRole("button", { name: /Session 시간 순서/ }),
     ).not.toBeInTheDocument();
   });
 });

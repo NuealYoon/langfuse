@@ -159,10 +159,10 @@ export default function RemapEvaluatorPage() {
       withPadding
       scrollable
       headerProps={{
-        title: "Upgrade Evaluator",
+        title: "평가자 새 방식으로 바꾸기",
         breadcrumb: [
           {
-            name: "Running Evaluators",
+            name: "실행 중인 평가자",
             href: `/project/${projectId}/evals`,
           },
         ],
@@ -184,13 +184,13 @@ export default function RemapEvaluatorPage() {
                     ? [
                         {
                           type: "button" as const,
-                          label: "Use Halo to help with upgrade",
+                          label: "Halo의 도움으로 바꾸기",
                           icon: BotMessageSquare,
                           onClick: handleUseAssistant,
                         },
                       ]
                     : []),
-                  { type: "link", label: "Docs", href: V4_DOCS_URL },
+                  { type: "link", label: "문서", href: V4_DOCS_URL },
                 ]}
                 onDismiss={onDismiss}
               >
@@ -198,18 +198,17 @@ export default function RemapEvaluatorPage() {
                   <Zap size="base" __rawClassName="mt-0.5" />
                   <span>
                     <span className="font-bold">
-                      This evaluator needs an upgrade for Langfuse v4.
+                      이 평가자는 Langfuse v4에 맞게 바꿔야 합니다.
                     </span>{" "}
-                    Evaluators are moving to observation-level. Upgrade this
-                    configuration to keep its scores aligned with the v4 data
-                    model.{" "}
+                    평가자가 Observation을 평가하는 방식으로 바뀝니다. 점수가 v4
+                    데이터 구조와 맞도록 이 설정을 바꾸세요.{" "}
                     <a
                       href={EVAL_MIGRATION_DOCS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline"
                     >
-                      Learn more about evaluator upgrades
+                      평가자 바꾸기 더 알아보기
                     </a>
                     .
                   </span>
@@ -220,17 +219,16 @@ export default function RemapEvaluatorPage() {
         ) : null}
         <div className="min-w-0">
           <p className="text-muted-foreground text-sm">
-            Review your legacy evaluator on the left and configure the new eval
-            settings on the right.{" "}
+            왼쪽에서 옛 평가자를 확인하고 오른쪽에서 새 평가자를 설정하세요.{" "}
             <a
               href="https://langfuse.com/faq/all/llm-as-a-judge-migration"
               target="_blank"
               rel="noopener noreferrer"
               className="text-dark-blue font-bold hover:opacity-80"
             >
-              Follow our step-by-step guide
-            </a>{" "}
-            to upgrade successfully.
+              차례대로 따라 하는 안내
+            </a>
+            를 참고하세요.
           </p>
         </div>
 
@@ -243,7 +241,7 @@ export default function RemapEvaluatorPage() {
           ) : !oldConfig || !evalTemplate ? (
             <Alert variant="destructive">
               <Alert.Description>
-                Failed to load eval configuration or template.
+                평가 설정이나 틀을 불러오지 못했습니다.
               </Alert.Description>
             </Alert>
           ) : (
@@ -252,13 +250,13 @@ export default function RemapEvaluatorPage() {
               <div className="min-w-0 space-y-4 p-3">
                 <div className="flex items-center gap-2 pb-2">
                   <h3 className="text-lg font-bold">
-                    Legacy Configuration{" "}
+                    옛 설정{" "}
                     {isTraceTarget(oldConfig.targetObject)
-                      ? "(runs on traces)"
+                      ? "(Trace에 실행)"
                       : ""}
                   </h3>
                   <span className="text-muted-foreground text-xs">
-                    Read-only
+                    읽기 전용
                   </span>
                 </div>
                 <InnerEvaluatorForm
@@ -283,9 +281,9 @@ export default function RemapEvaluatorPage() {
               {/* RIGHT: Editable new config form */}
               <div className="min-w-0 space-y-4 p-3">
                 <h3 className="pb-2 text-lg font-bold">
-                  New Configuration{" "}
+                  새 설정{" "}
                   {isTraceTarget(oldConfig.targetObject)
-                    ? "(runs on observations)"
+                    ? "(Observation에 실행)"
                     : ""}
                 </h3>
                 <InnerEvaluatorForm
@@ -314,8 +312,8 @@ export default function RemapEvaluatorPage() {
                           className="mt-3 rounded-l-md rounded-r-none"
                         >
                           {legacyAction === "mark-inactive"
-                            ? "Save & mark legacy inactive"
-                            : "Save & delete legacy"}
+                            ? "저장하고 옛 평가자 끄기"
+                            : "저장하고 옛 평가자 지우기"}
                         </Button>
                         <DropdownMenu
                           disabled={isLoading}
@@ -324,7 +322,7 @@ export default function RemapEvaluatorPage() {
                             {
                               type: "item",
                               id: "mark-inactive",
-                              title: "Save & mark legacy inactive",
+                              title: "저장하고 옛 평가자 끄기",
                               icon:
                                 legacyAction === "mark-inactive"
                                   ? Check
@@ -334,7 +332,7 @@ export default function RemapEvaluatorPage() {
                             {
                               type: "item",
                               id: "delete",
-                              title: "Save & delete legacy",
+                              title: "저장하고 옛 평가자 지우기",
                               icon:
                                 legacyAction === "delete" ? Check : undefined,
                               onClick: () => setLegacyAction("delete"),

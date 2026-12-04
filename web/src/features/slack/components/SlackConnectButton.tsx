@@ -36,7 +36,7 @@ export const SlackConnectButton: React.FC<SlackConnectButtonProps> = ({
   disabled = false,
   variant = "default",
   size = "default",
-  buttonText = "Connect Slack",
+  buttonText = "Slack 연결",
   onSuccess,
   onError,
   showText = true,
@@ -56,7 +56,7 @@ export const SlackConnectButton: React.FC<SlackConnectButtonProps> = ({
       className="flex items-center gap-2"
     >
       <SiSlack size="base" />
-      {showText && <span>{isConnecting ? "Connecting..." : buttonText}</span>}
+      {showText && <span>{isConnecting ? "연결하는 중…" : buttonText}</span>}
     </Button>
   );
 };

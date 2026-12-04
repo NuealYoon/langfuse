@@ -113,9 +113,7 @@ export const ScoreChartViewPanel = React.memo(function ScoreChartViewPanel({
               aggregation={config.aggregation}
               metricLabel={metric.label}
               metricUnit={metric.unit}
-              emptyMessage={
-                emptyMessage ?? "No scores match the current filters."
-              }
+              emptyMessage={emptyMessage ?? "지금 필터에 맞는 점수가 없습니다."}
             />
           )}
         </div>
@@ -124,24 +122,24 @@ export const ScoreChartViewPanel = React.memo(function ScoreChartViewPanel({
       {open ? (
         <div className="flex w-full flex-col gap-3 overflow-y-auto border-t p-3 md:w-72 md:shrink-0 md:border-t-0 md:border-l">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold">Visualize</span>
+            <span className="text-sm font-bold">그래프로 보기</span>
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Collapse panel"
+              aria-label="칸 접기"
               onClick={() => setOpen(false)}
             >
               <ChevronRight size="sm" color="default" />
             </Button>
           </div>
-          <PanelField label="Chart type">
+          <PanelField label="그래프 종류">
             <ChartTypePicker
               value={config.chartType}
               onChange={onChartType}
               layout="full"
             />
           </PanelField>
-          <PanelField label="View">
+          <PanelField label="보기">
             <DatasetSelect value={config.dataset} onChange={onDataset} />
           </PanelField>
           {/* One "Metric" section holding both selects — matches the real
@@ -149,7 +147,7 @@ export const ScoreChartViewPanel = React.memo(function ScoreChartViewPanel({
               aggregation select directly under the measure select with no
               separate "Aggregation" label, and hides it entirely once the
               measure ("Count") has no other aggregation to offer. */}
-          <PanelField label="Metric">
+          <PanelField label="지표">
             <div className="flex flex-col gap-1.5">
               <MetricSelect
                 dataset={config.dataset}
@@ -166,7 +164,7 @@ export const ScoreChartViewPanel = React.memo(function ScoreChartViewPanel({
               ) : null}
             </div>
           </PanelField>
-          <PanelField label="Breakdown">
+          <PanelField label="나누는 기준">
             <BreakdownSelect
               dataset={config.dataset}
               isTimeSeries={isTimeSeriesChartType(config.chartType)}
@@ -180,7 +178,7 @@ export const ScoreChartViewPanel = React.memo(function ScoreChartViewPanel({
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label="Expand panel"
+            aria-label="칸 펼치기"
             onClick={() => setOpen(true)}
           >
             <ChevronLeft size="sm" color="default" />

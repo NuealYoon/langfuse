@@ -75,13 +75,15 @@ export const LogViewExpandedContent = memo(function LogViewExpandedContent({
       {isLoading && (
         <div className="flex items-center justify-center py-4">
           <Spinner size="sm" variant="muted" />
-          <span className="text-muted-foreground ml-2 text-xs">Loading...</span>
+          <span className="text-muted-foreground ml-2 text-xs">
+            불러오는 중...
+          </span>
         </div>
       )}
 
       {isError && (
         <div className="bg-destructive/10 text-destructive flex h-full w-full items-center px-6 py-2 text-xs">
-          Failed to load data
+          자료를 불러오지 못했습니다
         </div>
       )}
 
@@ -101,7 +103,7 @@ export const LogViewExpandedContent = memo(function LogViewExpandedContent({
 
       {!jsonData && !isLoading && !isError && (
         <div className="text-muted-foreground py-2 pl-6 text-xs">
-          No input/output/metadata
+          입력 · 출력 · 덧붙인 정보가 없습니다
         </div>
       )}
     </div>

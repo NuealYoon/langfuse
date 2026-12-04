@@ -55,7 +55,7 @@ export function CollapsibleBadgeRow({
         type="button"
         variant="ghost"
         size="icon-xs"
-        aria-label={expanded ? "Show fewer details" : "Show more details"}
+        aria-label={expanded ? "줄여 보기" : "더 자세히 보기"}
         aria-expanded={expanded}
         className="mt-0.5 shrink-0"
         onClick={() => setExpanded((prev) => !prev)}

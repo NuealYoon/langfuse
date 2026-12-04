@@ -30,7 +30,7 @@ export function UpdateDatasetDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to edit this dataset." };
+    : { reason: "이 데이터셋을 고칠 권한이 없습니다." };
 
   const openDialog = () => {
     if (!hasAccess) return;

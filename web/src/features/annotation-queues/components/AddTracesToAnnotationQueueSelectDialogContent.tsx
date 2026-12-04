@@ -79,7 +79,7 @@ export function AddTracesToAnnotationQueueSelectDialogContent({
   return (
     <>
       <DialogHeader variant="action">
-        <DialogTitle>Add to Annotation Queue</DialogTitle>
+        <DialogTitle>사람 평가 목록에 추가</DialogTitle>
       </DialogHeader>
       <Form {...form}>
         <form className="space-y-6" onSubmit={form.handleSubmit(handleSubmit)}>
@@ -98,7 +98,7 @@ export function AddTracesToAnnotationQueueSelectDialogContent({
                 }
                 onClick={onCreateNewQueue}
               >
-                Create new queue
+                새 목록 만들기
               </Button>
             </div>
             <FormField
@@ -112,7 +112,7 @@ export function AddTracesToAnnotationQueueSelectDialogContent({
                       value={field.value}
                       disabled={isQueueOptionsLoading}
                       placeholder={
-                        isQueueOptionsLoading ? "Loading..." : "Select..."
+                        isQueueOptionsLoading ? "불러오는 중..." : "고르기..."
                       }
                       options={queueOptions.map((option) => ({
                         value: option.id,
@@ -130,7 +130,7 @@ export function AddTracesToAnnotationQueueSelectDialogContent({
               <div className="flex items-center gap-1">
                 <Spinner size="xxs" />
                 <p className="text-muted-foreground text-sm">
-                  Batch action is in progress, please wait.
+                  묶음 작업을 하는 중입니다. 잠시 기다려 주세요.
                 </p>
               </div>
             ) : null}
@@ -144,7 +144,7 @@ export function AddTracesToAnnotationQueueSelectDialogContent({
                 !form.watch("targetId")
               }
             >
-              Confirm
+              확인
             </ActionButton>
           </DialogFooter>
         </form>

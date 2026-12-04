@@ -28,14 +28,13 @@ export type EvaluatorSavedMode = "test-filters" | "different-scope";
 const modeOptions = [
   {
     value: "test-filters",
-    title: "Reuse the configured filters",
-    description:
-      "Reuses a matching rule or creates a new rule from these filters.",
+    title: "정한 필터 다시 쓰기",
+    description: "이 필터와 맞는 규칙을 쓰거나 새 규칙을 만듭니다.",
   },
   {
     value: "different-scope",
-    title: "Run on a different scope",
-    description: "Attach to a rule you already have, or create a new one.",
+    title: "다른 범위에 실행",
+    description: "있는 규칙에 붙이거나 새 규칙을 만듭니다.",
   },
 ] as const;
 
@@ -84,16 +83,16 @@ export function EvaluatorSavedDialog({
         onCloseAutoFocus={onCloseAnimationEnd}
       >
         <DialogHeader className="[&>div]:items-start [&>div>button]:-mt-1">
-          <DialogTitle>Evaluator saved</DialogTitle>
+          <DialogTitle>평가자를 저장했습니다</DialogTitle>
           <DialogDescription>
-            Choose which observations this evaluator should score.
+            이 평가자로 평가할 Observation을 고르세요.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="gap-0 p-0">
           <div className="grid h-[30rem] grid-cols-[minmax(0,1fr)_15rem] overflow-hidden">
             <div className="min-w-0 overflow-y-auto px-6 py-5">
               <h3 className="mb-2 text-sm font-bold">
-                Set up rule to run on incoming observations
+                들어오는 Observation에 실행할 규칙 정하기
               </h3>
               <RadioGroup
                 value={mode}
@@ -182,18 +181,18 @@ export function EvaluatorSavedDialog({
                 disabled={isSubmitting}
                 onClick={onSecondaryAction}
               >
-                Skip execution
+                실행하지 않기
               </Button>
             </TooltipTrigger>
             <TooltipContent className="max-w-72">
-              It remains available for batch evaluations and prompt experiments.
-              Set up incoming observations later.
+              묶음 평가와 Prompt 평가 실행에는 그대로 쓸 수 있습니다. 들어오는
+              Observation은 나중에 정하세요.
             </TooltipContent>
           </Tooltip>
           <Button
             disabled={!canSubmit}
             loading={isSubmitting}
-            loadingText="Starting evaluator..."
+            loadingText="평가자를 시작하는 중…"
             onClick={onPrimaryAction}
           >
             {primaryActionLabel}

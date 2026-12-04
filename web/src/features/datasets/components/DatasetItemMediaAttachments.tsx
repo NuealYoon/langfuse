@@ -199,7 +199,7 @@ function DatasetItemMediaUploadButton({
         size="icon-xs"
         className="text-muted-foreground"
         disabled={disabled || isUploading}
-        title="Attach media"
+        title="미디어 붙이기"
         onClick={() => inputRef.current?.click()}
       >
         {isUploading ? (
@@ -226,7 +226,7 @@ function CopyFieldValueButton({ value }: { value: string }) {
       variant="ghost"
       size="icon-xs"
       className="text-muted-foreground"
-      title="Copy to clipboard"
+      title="클립보드에 복사"
       onClick={async () => {
         await copyTextToClipboard(value);
         setCopied(true);
@@ -310,7 +310,7 @@ function DatasetItemAttachments({
     return null;
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-bold">Attachments</span>
+      <span className="text-sm font-bold">붙인 파일</span>
       <div className="ph-no-capture flex flex-wrap gap-2">
         {referenceStrings.map((referenceString) => (
           <LangfuseMediaView

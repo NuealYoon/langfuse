@@ -58,7 +58,7 @@ export function DiffLabel({
   if (diff.isDifferent) {
     /* Name the move when both sides are a single value: a categorical
        score going pass → fail is a diff, just not a number. */
-    const move = diff.from && diff.to ? `${diff.from} → ${diff.to}` : "Varies";
+    const move = diff.from && diff.to ? `${diff.from} → ${diff.to}` : "다름";
     // A named move can be longer than the cell it sits in; the badge
     // truncates it and keeps the full move on hover.
     if (plain) return <Metric value={move} title={title ?? move} />;

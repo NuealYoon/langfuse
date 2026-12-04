@@ -37,7 +37,7 @@ const PeekViewExperimentItemDetail = ({
         <ObservabilityEntityDetailHeader {...header} metrics={[]} />
         <div className="flex flex-1 items-center justify-center p-4">
           <span className="text-muted-foreground text-sm">
-            No run for this item in the selected experiment
+            고른 평가 실행에는 이 항목을 실행한 기록이 없습니다
           </span>
         </div>
       </div>
@@ -72,7 +72,7 @@ export const TablePeekViewExperimentItemDetail = (
   return (
     <TablePeekView
       {...props}
-      title={peekId ? `Experiment Item: ${peekId}` : undefined}
+      title={peekId ? `평가 실행 항목: ${peekId}` : undefined}
       footer={
         canSwitch ? <ExperimentPeekFooter projectId={projectId} /> : undefined
       }

@@ -10,16 +10,14 @@ export const ToolCallCard: React.FC<{ toolCall: LLMToolCall }> = ({
       <div className="flex flex-row gap-4">
         <div className="flex w-[15%] flex-col overflow-hidden">
           <div className="text-xs text-gray-500 dark:text-gray-400">
-            Tool called
+            부른 도구
           </div>
           <div className="mt-1 overflow-hidden text-xs font-bold text-ellipsis whitespace-nowrap">
             {toolCall.name}
           </div>
         </div>
         <div className="w-[50%] flex-1 overflow-hidden">
-          <div className="text-xs text-gray-500 dark:text-gray-400">
-            Arguments
-          </div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">인자</div>
           <div className="p-1">
             <PrettyJsonView
               json={toolCall.args}

@@ -131,7 +131,7 @@ function DatasetItemsView({
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label="Dataset actions"
+                  aria-label="데이터셋 작업"
                   {...getTriggerProps()}
                 >
                   <MoreVertical size="base" color="default" />
@@ -142,7 +142,7 @@ function DatasetItemsView({
               variant="outline"
               size="icon"
               onClick={() => setIsVersionPanelOpen(!isVersionPanelOpen)}
-              title="Version History"
+              title="버전 기록"
             >
               <History size="base" color="default" />
             </Button>
@@ -170,7 +170,7 @@ function DatasetItemsView({
               open: isVersionPanelOpen,
               onOpenChange: handlePanelOpenChange,
             }}
-            mobileTitle="Version History"
+            mobileTitle="버전 기록"
           >
             <SidePanelContent className="h-full">
               <DatasetVersionHistoryPanel

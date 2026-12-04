@@ -22,7 +22,7 @@ type SettingsPageEntry = ComponentProps<
   typeof PagedSettingsContainer
 >["pages"][number];
 
-const ACCOUNT_SECTION = "Account Settings";
+const ACCOUNT_SECTION = "계정 설정";
 const ORGANIZATION_SECTION = "Organization";
 
 export function SettingsPage({ scope }: SettingsPageProps) {
@@ -43,7 +43,7 @@ export function SettingsPage({ scope }: SettingsPageProps) {
 
   if (scope === "organization" && !organization) {
     return (
-      <ContainerPage headerProps={{ title: "Settings" }}>
+      <ContainerPage headerProps={{ title: "설정" }}>
         <div className="flex h-3/4 min-h-36 w-full items-center justify-center rounded-md">
           <Skeleton className="h-full w-full" />
         </div>
@@ -52,7 +52,7 @@ export function SettingsPage({ scope }: SettingsPageProps) {
   }
 
   return (
-    <ContainerPage headerProps={{ title: "Settings" }}>
+    <ContainerPage headerProps={{ title: "설정" }}>
       <PagedSettingsContainer
         activeSlug={activeSlug}
         pages={pages}
@@ -71,7 +71,7 @@ function OrganizationSectionHeader() {
   return (
     <div className="flex flex-col gap-1">
       <span className="text-foreground flex h-8 items-center px-2 text-xs font-bold">
-        Org Settings
+        조직 설정
       </span>
       {organization ? null : (
         <OrganizationDropdownMenu
@@ -87,7 +87,7 @@ function OrganizationSectionHeader() {
               className="border-border bg-background text-foreground hover:bg-muted flex h-8 w-full items-center justify-between gap-1 rounded-md border px-2 text-sm whitespace-nowrap"
               {...getTriggerProps()}
             >
-              <span>Select organization</span>
+              <span>조직 고르기</span>
               <DropdownIndicator size="sm" nudge />
             </button>
           )}

@@ -17,7 +17,7 @@ export const BookACallButton = () => {
         }}
       >
         <CalendarDays size="base" />
-        Book a call
+        상담 예약
       </Link>
     </SidebarMenuButton>
   );

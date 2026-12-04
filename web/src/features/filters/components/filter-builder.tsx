@@ -59,6 +59,10 @@ import {
   getSessionPositionInTraceFilterMode,
 } from "@langfuse/shared";
 import { cn } from "@/src/utils/tailwind";
+import {
+  columnDisplayName,
+  operatorDisplayName,
+} from "@/src/features/filters/lib/filterDisplayLabels";
 import { CompactConnectorRow } from "@/src/features/filters/components/CompactConnectorRow";
 import { CompactPickerButton } from "@/src/features/filters/components/CompactPickerButton";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
@@ -340,7 +344,7 @@ export function PopoverFilterBuilder({
                 <X size="base" color="default" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Clear all filters</TooltipContent>
+            <TooltipContent>필터 모두 지우기</TooltipContent>
           </Tooltip>
         ) : (
           <Tooltip>
@@ -355,7 +359,7 @@ export function PopoverFilterBuilder({
                 <X size="sm" color="default" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Clear all filters</TooltipContent>
+            <TooltipContent>필터 모두 지우기</TooltipContent>
           </Tooltip>
         )
       ) : null}
@@ -377,10 +381,10 @@ export function InlineFilterState({
         filter.type === "numberObject" ||
         filter.type === "booleanObject"
       ) {
-        return `${filter.column}.${filter.key}`;
+        return `${columnDisplayName(filter.column)}.${filter.key}`;
       }
 
-      return filter.column;
+      return columnDisplayName(filter.column);
     })();
 
     const value = (() => {
@@ -392,7 +396,7 @@ export function InlineFilterState({
       }
       if (filter.type === "stringOptions" || filter.type === "arrayOptions") {
         if (filter.value.length > 2) {
-          return `${filter.value.length} selected`;
+          return `${filter.value.length}개 고름`;
         }
 
         return filter.value.join(", ");
@@ -401,7 +405,7 @@ export function InlineFilterState({
         return filter.value;
       }
       if (filter.type === "boolean" || filter.type === "booleanObject") {
-        return `${filter.value}`;
+        return filter.value ? "참" : "거짓";
       }
       if (filter.type === "null") {
         return "";
@@ -420,7 +424,9 @@ export function InlineFilterState({
       >
         <FilterToken deactivated={false} title={undefined}>
           <span className="text-qlang-field">{column}</span>{" "}
-          <span className="text-muted-foreground">{filter.operator}</span>
+          <span className="text-muted-foreground">
+            {operatorDisplayName(filter.operator)}
+          </span>
           {value !== "" ? (
             <>
               {" "}
@@ -649,7 +655,7 @@ function FilterBuilderForm({
 
         if (filters) {
           if (filters.length === 0) {
-            setAiError("Failed to generate filters, try again");
+            setAiError("필터를 만들지 못했습니다. 다시 시도하세요");
             return;
           }
 
@@ -659,12 +665,12 @@ function FilterBuilderForm({
           setShowAiFilter(false);
         } else {
           console.error("filterBuilder.aiGenerate: invalid response format");
-          setAiError("Invalid response format from API");
+          setAiError("API가 보낸 답의 형식이 맞지 않습니다");
         }
       } catch (error) {
         reportNonTrpcError(error, "ai-filters");
         setAiError(
-          error instanceof Error ? error.message : "Failed to generate filters",
+          error instanceof Error ? error.message : "필터를 만들지 못했습니다",
         );
       }
     }
@@ -692,7 +698,7 @@ function FilterBuilderForm({
       column?.type === "string" &&
       columnsWithCustomSelect.includes(column.id) &&
       column.options !== undefined;
-    const columnLabel = column ? column.name : "Column";
+    const columnLabel = column ? columnDisplayName(column.name) : "칸";
     const columnsForPicker = getColumnOptionsForFilterRow(
       columns,
       filter.column,
@@ -715,12 +721,9 @@ function FilterBuilderForm({
         </PopoverTrigger>
         <PopoverContent align="start" className="ph-no-capture max-w-fit p-0">
           <InputCommand>
-            <InputCommandInput
-              placeholder="Search for column"
-              variant="bottom"
-            />
+            <InputCommandInput placeholder="칸 찾기" variant="bottom" />
             <InputCommandList>
-              <InputCommandEmpty>No options found.</InputCommandEmpty>
+              <InputCommandEmpty>고를 것이 없습니다.</InputCommandEmpty>
               <InputCommandGroup>
                 {columnsForPicker.map((option) => {
                   const hasAlert = !!option.alert;
@@ -731,6 +734,7 @@ function FilterBuilderForm({
                     <InputCommandItem
                       key={option.id}
                       value={option.id}
+                      keywords={[option.name, columnDisplayName(option.name)]}
                       onSelect={(value) => {
                         const col = columns.find((c) => c.id === value);
                         const defaultOperator = col?.type
@@ -766,7 +770,9 @@ function FilterBuilderForm({
                           option.id === column?.id ? "visible" : "invisible",
                         )}
                       />
-                      <span className="flex-1">{option.name}</span>
+                      <span className="flex-1">
+                        {columnDisplayName(option.name)}
+                      </span>
                       {hasAlert && (
                         <Tooltip>
                           <TooltipTrigger asChild>
@@ -803,7 +809,7 @@ function FilterBuilderForm({
         stringObjectSuggest ? (
           // Case 0: opt-in stringObject - single key select with free text
           <SingleSelect
-            title="Key"
+            title="키"
             className="min-w-[100px]"
             options={
               column?.type === "stringObject" && column.keyOptions
@@ -842,7 +848,7 @@ function FilterBuilderForm({
           // Case 2: object without keyOptions - text input
           <Input
             value={filter.key ?? ""}
-            placeholder="key"
+            placeholder="키"
             disabled={disabled}
             onChange={(e) =>
               handleFilterChange({ ...filter, key: e.target.value }, i)
@@ -893,10 +899,10 @@ function FilterBuilderForm({
             <SelectValue placeholder="" />
           </SelectTrigger>
           <SelectContent className="ph-no-capture">
-            <SelectItem value="first">1st</SelectItem>
-            <SelectItem value="last">last</SelectItem>
-            <SelectItem value="nthFromStart">nth from start</SelectItem>
-            <SelectItem value="nthFromEnd">nth from end</SelectItem>
+            <SelectItem value="first">첫 번째</SelectItem>
+            <SelectItem value="last">마지막</SelectItem>
+            <SelectItem value="nthFromStart">앞에서 n번째</SelectItem>
+            <SelectItem value="nthFromEnd">뒤에서 n번째</SelectItem>
           </SelectContent>
         </Select>
       ) : null;
@@ -937,7 +943,7 @@ function FilterBuilderForm({
           {filter.type !== undefined
             ? operatorsFor(filter.type).map((option) => (
                 <SelectItem key={option} value={option}>
-                  {option}
+                  {operatorDisplayName(option)}
                 </SelectItem>
               ))
             : null}
@@ -954,7 +960,7 @@ function FilterBuilderForm({
         filter.operator === "is not set") ? null : stringObjectSuggest &&
       filter.type === "stringObject" ? (
       <SingleSelect
-        title="Value"
+        title="값"
         className="min-w-[100px]"
         options={(filter.key ? stringObjectValueOptions[filter.key] : []) ?? []}
         value={filter.value ?? undefined}
@@ -964,7 +970,7 @@ function FilterBuilderForm({
       />
     ) : stringSuggest && filter.type === "string" ? (
       <SingleSelect
-        title="Value"
+        title="값"
         className="min-w-[100px]"
         options={column?.type === "string" ? (column.options ?? []) : []}
         value={filter.value ?? undefined}
@@ -977,7 +983,7 @@ function FilterBuilderForm({
       <Input
         disabled={disabled}
         value={filter.value ?? ""}
-        placeholder="string"
+        placeholder="글"
         onChange={(e) =>
           handleFilterChange({ ...filter, value: e.target.value }, i)
         }
@@ -989,7 +995,7 @@ function FilterBuilderForm({
         type="number"
         step={(column?.type === "number" && column.step) || 0.01}
         min={column?.type === "number" ? column.min : undefined}
-        placeholder="number"
+        placeholder="숫자"
         lang="en-US"
         onChange={(e) =>
           handleFilterChange(
@@ -1021,7 +1027,7 @@ function FilterBuilderForm({
       />
     ) : filter.type === "stringOptions" || filter.type === "arrayOptions" ? (
       <MultiSelect
-        title="Value"
+        title="값"
         chipsOnly={compact}
         className="min-w-[100px]"
         options={column?.type === filter.type ? column.options : []}
@@ -1040,7 +1046,7 @@ function FilterBuilderForm({
     ) : filter.type === "categoryOptions" &&
       column?.type === "categoryOptions" ? (
       <MultiSelect
-        title="Value"
+        title="값"
         chipsOnly={compact}
         className="min-w-[100px]"
         options={
@@ -1076,7 +1082,7 @@ function FilterBuilderForm({
         <SelectContent className="ph-no-capture">
           {["true", "false"].map((option) => (
             <SelectItem key={option} value={option}>
-              {option}
+              {option === "true" ? "참" : "거짓"}
             </SelectItem>
           ))}
         </SelectContent>
@@ -1120,7 +1126,7 @@ function FilterBuilderForm({
       </Button>
     );
 
-    const connector = i === 0 ? "Where" : "And";
+    const connector = i === 0 ? "조건" : "그리고";
 
     return compact ? (
       <div key={i} className="-mr-2 flex flex-col">
@@ -1179,7 +1185,7 @@ function FilterBuilderForm({
             size="default"
             title={
               !aiFilter.aiFeaturesEnabled
-                ? "AI features are disabled for your organization. Click to enable them in organization settings."
+                ? "이 조직은 AI 기능이 꺼져 있습니다. 누르면 조직 설정에서 켤 수 있습니다."
                 : undefined
             }
             className="text-muted-foreground w-full justify-start"
@@ -1187,7 +1193,7 @@ function FilterBuilderForm({
             <WandSparkles size="base" color="default" __rawClassName="mr-2" />
             {!aiFilter.aiFeaturesEnabled ? (
               <>
-                AI Filters: Enable in Organization Settings (Admin Only)
+                AI 필터: 조직 설정에서 켜기(관리자만)
                 <ExternalLink
                   size="base"
                   color="default"
@@ -1195,9 +1201,9 @@ function FilterBuilderForm({
                 />
               </>
             ) : showAiFilter ? (
-              "Cancel"
+              "취소"
             ) : (
-              "Create Filter with AI"
+              "AI로 필터 만들기"
             )}
           </Button>
           {showAiFilter && (
@@ -1208,7 +1214,7 @@ function FilterBuilderForm({
                   setAiPrompt(e.target.value);
                   if (aiError) setAiError(null); // Clear error when user starts typing
                 }}
-                placeholder="Describe the filters you want to apply..."
+                placeholder="걸고 싶은 필터를 글로 적으세요..."
                 className="min-h-[80px] min-w-112 resize-none"
                 disabled={aiFilter.isPending}
                 onKeyDown={(e) => {
@@ -1225,7 +1231,7 @@ function FilterBuilderForm({
                   size="sm"
                   disabled={aiFilter.isPending || !aiPrompt.trim()}
                 >
-                  {aiFilter.isPending ? "Loading..." : "Generate filters"}
+                  {aiFilter.isPending ? "불러오는 중..." : "필터 만들기"}
                 </Button>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -1233,8 +1239,7 @@ function FilterBuilderForm({
                   </TooltipTrigger>
                   <TooltipContent>
                     <p className="text-xs">
-                      We convert natural language into deterministic filters
-                      which you can adjust afterwards
+                      적은 글을 필터로 바꿉니다. 만든 뒤에 고칠 수 있습니다
                     </p>
                   </TooltipContent>
                 </Tooltip>
@@ -1263,7 +1268,7 @@ function FilterBuilderForm({
             subtleAddButton ? (
               <div className="mt-2">
                 <TextActionButton
-                  text="Add filter"
+                  text="필터 추가"
                   width="fill"
                   onClick={() => addNewFilter()}
                 />
@@ -1276,8 +1281,8 @@ function FilterBuilderForm({
                 variant="outline"
                 size="sm"
               >
-                <Plus size="base" color="default" __rawClassName="mr-2" />
-                Add filter
+                <Plus size="base" color="default" __rawClassName="mr-2" /> 필터
+                추가{" "}
               </Button>
             )
           ) : null}

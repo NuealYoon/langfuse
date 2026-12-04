@@ -60,13 +60,15 @@ const EXCLUDED_COLUMN_IDS: ReadonlySet<string> = new Set([
 const EXPERIMENT_FIELD_OVERLAY = {
   name: {
     aliases: ["experimentname", "experiment_name", "experiment"],
-    label: "Experiment name",
+    label: "평가 실행 이름",
     description: "Experiment name",
+    detail: "평가 실행 이름",
   },
   experimentDatasetName: {
     aliases: ["dataset", "datasetname", "dataset_name"],
-    label: "Dataset",
+    label: "데이터셋",
     description: "Dataset the experiment ran against",
+    detail: "평가 실행에 쓴 데이터셋",
   },
 };
 

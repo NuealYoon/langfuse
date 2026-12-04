@@ -29,7 +29,7 @@ export function DeleteOrganizationDialog({
   const formId = useId();
   const formSchema = z.object({
     name: z.string().includes(confirmMessage, {
-      message: `Please confirm with "${confirmMessage}"`,
+      message: `"${confirmMessage}"을(를) 적으세요`,
     }),
   });
   const form = useForm({
@@ -46,10 +46,10 @@ export function DeleteOrganizationDialog({
 
   return (
     <Dialog
-      title="Delete Organization"
+      title="조직 지우기"
       actions={[
         {
-          label: "Delete Organization",
+          label: "조직 지우기",
           type: "submit",
           form: formId,
           variant: "destructive",
@@ -61,16 +61,16 @@ export function DeleteOrganizationDialog({
       {hasProjects ? (
         <Dialog.Body>
           <p>
-            You can only delete an organization if it has no projects associated
-            with it. Please delete or transfer all projects first. Deleting
-            projects may take a few minutes.
+            프로젝트가 하나도 없어야 조직을 지울 수 있습니다. 먼저 모든
+            프로젝트를 지우거나 옮기세요. 프로젝트를 지우는 데 몇 분 걸릴 수
+            있습니다.
           </p>
         </Dialog.Body>
       ) : (
         <Form {...form}>
           <form id={formId} onSubmit={form.handleSubmit(onSubmit)}>
             <Dialog.Body>
-              <p>{`To confirm, type "${confirmMessage}" in the input box`}</p>
+              <p>{`지우려면 입력 칸에 "${confirmMessage}"을(를) 적으세요`}</p>
               <FormField
                 control={form.control}
                 name="name"

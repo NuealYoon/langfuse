@@ -13,8 +13,8 @@ import { z } from "zod";
 // Define the form schema for Slack actions
 const SlackActionFormSchema = z.object({
   slack: z.object({
-    channelId: z.string().min(1, "Channel is required"),
-    channelName: z.string().min(1, "Channel name is required"),
+    channelId: z.string().min(1, "채널을 고르세요"),
+    channelName: z.string().min(1, "채널 이름을 적으세요"),
     messageTemplate: z.string().optional(),
   }),
 });
@@ -52,11 +52,11 @@ export class SlackActionHandler implements BaseActionHandler<SlackActionFormData
     const errors: string[] = [];
 
     if (!formData.slack?.channelId) {
-      errors.push("Slack channel is required");
+      errors.push("Slack 채널을 고르세요");
     }
 
     if (!formData.slack?.channelName) {
-      errors.push("Channel name is required");
+      errors.push("채널 이름을 적으세요");
     }
 
     return {

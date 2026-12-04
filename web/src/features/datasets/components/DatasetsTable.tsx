@@ -134,9 +134,9 @@ function DatasetsMultiSelectActionMenu({
     onSuccess: () => {
       showSuccessToast({
         operation: "dataset.bulk_delete",
-        title: "Datasets deleted",
+        title: "데이터셋을 지웠습니다",
         description:
-          "Selected datasets will be deleted. Associated run items and media links are cleaned up asynchronously.",
+          "고른 데이터셋을 지웁니다. 딸린 평가 실행 항목과 미디어 링크는 뒤에서 차례로 정리됩니다.",
       });
     },
     onSettled: () => {
@@ -150,9 +150,9 @@ function DatasetsMultiSelectActionMenu({
     {
       id: ActionId.DatasetDelete,
       type: BatchActionType.Delete,
-      label: "Delete",
+      label: "지우기",
       description:
-        "This action cannot be undone. Selected folders delete all datasets contained in them.",
+        "되돌릴 수 없습니다. 폴더를 고르면 그 안의 데이터셋을 모두 지웁니다.",
       accessCheck: {
         scope: "datasets:CUD",
       },
@@ -473,7 +473,7 @@ export function DatasetsTable(props: { projectId: string }) {
               {({ disabled, openDialog }) => (
                 <IconOnlyButton
                   icon={<Pen size="base" />}
-                  label="Edit"
+                  label="고치기"
                   aria-label="edit"
                   disabledReason={disabled?.reason}
                   variant="ghost"
@@ -494,7 +494,7 @@ export function DatasetsTable(props: { projectId: string }) {
               {({ disabled, openDialog }) => (
                 <IconOnlyButton
                   icon={<Trash size="base" />}
-                  label="Delete"
+                  label="지우기"
                   aria-label="delete"
                   disabledReason={disabled?.reason}
                   variant="ghost"

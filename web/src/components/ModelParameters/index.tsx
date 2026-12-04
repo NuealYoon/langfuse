@@ -104,7 +104,7 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
           customHeader
         ) : (
           <div className="flex items-center justify-between">
-            <p className="font-bold">Model</p>
+            <p className="font-bold">모델</p>
           </div>
         )}
         <CreateLLMApiKeyDialog
@@ -137,9 +137,9 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
         sideOffset={5}
       >
         <div className="mb-3">
-          <h4 className="mb-1 text-sm font-bold">Model Advanced Settings</h4>
+          <h4 className="mb-1 text-sm font-bold">모델 고급 설정</h4>
           <p className="text-muted-foreground text-xs">
-            Configure advanced parameters for your model.
+            모델의 고급 값을 정합니다.
           </p>
         </div>
         <ModelParameterSettings
@@ -218,15 +218,14 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
 
         {modelParams.model.value?.startsWith("o1-") ? (
           <p className="text-dark-yellow mt-1 text-xs">
-            For {modelParams.model.value}, the system message and the
-            temperature, max_tokens and top_p setting are not supported while it
-            is in beta.{" "}
+            {modelParams.model.value} 모델은 베타 기간에 시스템 메시지와
+            temperature, max_tokens, top_p 설정을 쓸 수 없습니다.{" "}
             <a
               href="https://platform.openai.com/docs/guides/reasoning/beta-limitations"
               target="_blank"
               rel="noreferrer noopener"
             >
-              More info ↗
+              더 알아보기 ↗
             </a>
           </p>
         ) : null}
@@ -241,7 +240,7 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
     >
       {!isEmbedded ? (
         <div className="flex items-center justify-between">
-          {customHeader ? customHeader : <p className="font-bold">Model</p>}
+          {customHeader ? customHeader : <p className="font-bold">모델</p>}
           {SettingsButton}
         </div>
       ) : customHeader ? (
@@ -256,7 +255,7 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
       <div className="space-y-4">
         <div className="space-y-3">
           <ModelParamsSelect
-            title="Provider"
+            title="제공자"
             modelParamsKey="provider"
             disabled={formDisabled}
             value={modelParams.provider.value}
@@ -265,7 +264,7 @@ export const ModelParameters: React.FC<ModelParamsContext> = ({
             layout="vertical"
           />
           <ModelParamsSelect
-            title="Model name"
+            title="모델 이름"
             modelParamsKey="model"
             disabled={formDisabled}
             value={modelParams.model.value}
@@ -304,11 +303,11 @@ export const ModelParameterSettings = ({
       min={0}
       max={modelParams.maxTemperature.value}
       step={0.01}
-      tooltip="The sampling temperature. Higher values will make the output more random, while lower values will make it more focused and deterministic."
+      tooltip="답을 고를 때의 무작위 정도입니다. 값이 크면 답이 더 다양해지고, 작으면 더 한결같아집니다."
       updateModelParam={updateModelParamValue}
     />
     <ModelParamsSlider
-      title="Output token limit"
+      title="출력 Token 한도"
       modelParamsKey="max_tokens"
       formDisabled={formDisabled}
       enabled={modelParams.max_tokens.enabled}
@@ -317,7 +316,7 @@ export const ModelParameterSettings = ({
       min={1}
       max={65535}
       step={1}
-      tooltip="The maximum number of tokens that can be generated in the chat completion."
+      tooltip="답 하나에서 만들 수 있는 Token의 최대 수입니다."
       updateModelParam={updateModelParamValue}
     />
     <ModelParamsSlider
@@ -330,13 +329,13 @@ export const ModelParameterSettings = ({
       min={0}
       max={1}
       step={0.01}
-      tooltip="An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. We generally recommend altering this or temperature but not both."
+      tooltip="Temperature 대신 쓰는 방법입니다. 확률이 높은 Token부터 더해 이 값에 이를 때까지의 Token만 씁니다. 0.1이면 확률 상위 10%에 드는 Token만 씁니다. Temperature와 이 값 중 하나만 바꾸는 것이 좋습니다."
       updateModelParam={updateModelParamValue}
     />
     {modelParams.adapter.value === LLMAdapter.VertexAI &&
       modelParams.maxReasoningTokens && (
         <ModelParamsSlider
-          title="Max. Reasoning Tokens"
+          title="최대 추론 Token"
           modelParamsKey="maxReasoningTokens"
           formDisabled={formDisabled}
           enabled={modelParams.maxReasoningTokens.enabled}
@@ -345,7 +344,7 @@ export const ModelParameterSettings = ({
           min={-1}
           max={24576}
           step={1}
-          tooltip="Maximum tokens for model thinking/reasoning. Set to -1 for default (auto) thinking, 0 to disable. Only supported on Gemini 2.5+ models."
+          tooltip="모델이 추론에 쓰는 최대 Token 수입니다. -1은 기본값(자동), 0은 끔입니다. Gemini 2.5 이상 모델에서만 쓸 수 있습니다."
           updateModelParam={updateModelParamValue}
         />
       )}
@@ -536,7 +535,7 @@ const ModelParamsSlider = ({
           />
           {setModelParamEnabled ? (
             <Switch
-              title={`Control sending the ${title} parameter`}
+              title={`${title} 값을 보낼지 정하기`}
               disabled={formDisabled}
               checked={enabled}
               onCheckedChange={(checked) => {
@@ -590,22 +589,22 @@ const ProviderOptionsInput = ({
               (!enabled || formDisabled) && "text-muted-foreground",
             )}
           >
-            Additional options
+            추가 설정
           </span>
           <Tooltip>
             <TooltipTrigger>
               <InfoIcon size="sm" color="muted" />
             </TooltipTrigger>
             <TooltipContent className="max-w-[200px] p-2">
-              Additional options to pass to the invocation. Please check your
-              provider&apos;s API reference for supported values.
+              모델을 부를 때 함께 보내는 설정입니다. 쓸 수 있는 값은 제공자의
+              API 문서에서 확인하세요.
             </TooltipContent>
           </Tooltip>
         </div>
         <div className="flex flex-row space-x-3">
           {setModelParamEnabled ? (
             <Switch
-              title="Control sending the additional options parameter"
+              title="추가 설정을 보낼지 정하기"
               disabled={formDisabled}
               checked={enabled}
               onCheckedChange={(checked) => {
@@ -628,7 +627,7 @@ const ProviderOptionsInput = ({
                 updateModelParam("providerOptions", parsed);
                 setError(null);
               } catch {
-                setError("Invalid JSON Object");
+                setError("JSON 객체 형식이 아닙니다");
               }
             }}
             editable={enabled && !formDisabled}

@@ -26,12 +26,12 @@ describe("StringMapEditor", () => {
   it("edits exact string keys and values", () => {
     render(<TestEditor />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Attribute" }));
+    fireEvent.click(screen.getByRole("button", { name: "속성 추가" }));
 
-    fireEvent.change(screen.getByPlaceholderText("e.g. service_tier"), {
+    fireEvent.change(screen.getByPlaceholderText("예: service_tier"), {
       target: { value: "service_tier" },
     });
-    fireEvent.change(screen.getByPlaceholderText("e.g. priority"), {
+    fireEvent.change(screen.getByPlaceholderText("예: priority"), {
       target: { value: "priority" },
     });
 

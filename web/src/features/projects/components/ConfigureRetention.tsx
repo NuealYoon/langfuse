@@ -61,34 +61,33 @@ export default function ConfigureRetention() {
 
   return (
     <div>
-      <Header title="Data Retention" />
+      <Header title="데이터 보관 기간" />
       <Card className="mb-4 p-3">
         <p className="text-primary mb-4 text-sm">
-          Data retention automatically deletes events older than the specified
-          number of days. The value must be 0 or at least 3 days. Set to 0 to
-          retain data indefinitely. The deletion happens asynchronously, i.e.
-          event may be available for a while after they expired.
+          정한 날짜 수보다 오래된 이벤트를 자동으로 지웁니다. 0이거나 3일
+          이상이어야 하며, 0이면 계속 보관합니다. 지우는 일은 뒤에서 따로 돌기
+          때문에 기간이 지나도 잠시 남아 있을 수 있습니다.
         </p>
         {Boolean(form.getValues().retention) &&
         form.getValues().retention !== project?.retentionDays ? (
           <p className="text-primary mb-4 text-sm">
-            Your Project&#39;s retention will be set from &quot;
-            {project?.retentionDays ?? "Indefinite"}
-            &quot; to &quot;
+            보관 기간을 &quot;
+            {project?.retentionDays
+              ? `${project.retentionDays}일`
+              : "계속 보관"}
+            &quot;에서 &quot;
             {Number(form.watch("retention")) === 0
-              ? "Indefinite"
-              : Number(form.watch("retention"))}
-            &quot; days.
+              ? "계속 보관"
+              : `${Number(form.watch("retention"))}일`}
+            &quot;(으)로 바꿉니다.
           </p>
         ) : !Boolean(project?.retentionDays) ? (
           <p className="text-primary mb-4 text-sm">
-            Your Project retains data indefinitely.
+            이 프로젝트는 데이터를 계속 보관합니다.
           </p>
         ) : (
           <p className="text-primary mb-4 text-sm">
-            Your Project&#39;s current retention is &quot;
-            {project?.retentionDays ?? ""}
-            &quot; days.
+            지금 보관 기간은 {project?.retentionDays ?? ""}일입니다.
           </p>
         )}
         <Form {...form}>
@@ -114,7 +113,7 @@ export default function ConfigureRetention() {
                         disabled={!hasAccess || !hasEntitlement}
                       />
                       {!hasAccess && (
-                        <span title="No access">
+                        <span title="권한이 없습니다">
                           <LockIcon
                             size="base"
                             __rawClassName="text-muted absolute top-1/2 right-3 -translate-y-1/2 transform"
@@ -136,7 +135,7 @@ export default function ConfigureRetention() {
                 disabled={form.getValues().retention === null}
                 type="submit"
               >
-                Save
+                저장
               </ActionButton>
             </div>
           </form>

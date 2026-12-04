@@ -51,7 +51,7 @@ export default function ObservationsPage() {
         ),
         help: {
           description:
-            "An observation captures a single function call in an application. See docs to learn more.",
+            "Observation은 앱에서 함수를 한 번 부른 기록입니다. 자세한 것은 문서를 보세요.",
           href: "https://langfuse.com/docs/observability/data-model",
         },
         tabsProps:

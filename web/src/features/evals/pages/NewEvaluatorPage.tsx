@@ -162,7 +162,7 @@ export default function NewEvaluatorPage() {
   const isProviderStepComplete = step === "run" && selectedTemplateIsLlm;
 
   if (!hasAccess) {
-    return <div>You do not have access to this page.</div>;
+    return <div>이 화면을 볼 권한이 없습니다.</div>;
   }
 
   return (
@@ -170,10 +170,10 @@ export default function NewEvaluatorPage() {
       withPadding
       scrollable
       headerProps={{
-        title: "Set up evaluator",
+        title: "평가자 설정",
         breadcrumb: [
           {
-            name: "Running Evaluators",
+            name: "실행 중인 평가자",
             href: `/project/${projectId}/evals/legacy`,
           },
         ],
@@ -194,7 +194,7 @@ export default function NewEvaluatorPage() {
                   : "text-foreground font-bold",
               )}
             >
-              1. Select Evaluator
+              1. 평가자 고르기
               {step !== "select" && (
                 <Check size="sm" __rawClassName="ml-1 inline-block" />
               )}
@@ -209,7 +209,7 @@ export default function NewEvaluatorPage() {
                   : "text-muted-foreground",
               )}
             >
-              2. Set up LLM connection
+              2. LLM 연결 만들기
               {isProviderStepComplete && (
                 <Check size="sm" __rawClassName="ml-1 inline-block" />
               )}
@@ -225,7 +225,7 @@ export default function NewEvaluatorPage() {
               )}
             >
               <div className="flex flex-row">
-                3. Run Evaluator
+                3. 평가자 실행
                 {currentTemplate && (
                   <div className="flex flex-row gap-2">
                     <span>
@@ -267,12 +267,11 @@ export default function NewEvaluatorPage() {
           <div className="flex flex-col gap-4">
             {hasNewerTemplate && latestTemplate && currentTemplate ? (
               <Alert variant="info" icon={Info}>
-                <Alert.Title>Selected Evaluator has been updated</Alert.Title>
+                <Alert.Title>고른 평가자가 바뀌었습니다</Alert.Title>
                 <Alert.Description>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <span>
-                      Click to use the latest version of your evaluator{" "}
-                      {latestTemplate.name}.
+                      눌러서 평가자 {latestTemplate.name}의 최신 버전을 쓰세요.
                     </span>
                     <Button
                       type="button"
@@ -281,7 +280,7 @@ export default function NewEvaluatorPage() {
                       className="w-fit"
                       onClick={handleUseUpdatedEvaluator}
                     >
-                      Use updated evaluator
+                      바뀐 평가자 쓰기
                     </Button>
                   </div>
                 </Alert.Description>

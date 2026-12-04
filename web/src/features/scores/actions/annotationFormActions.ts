@@ -273,7 +273,7 @@ export function createAnnotationFormActions({
           const currentIndex = indexOf(key);
           if (currentIndex < 0) return;
           replaceField(currentIndex, field);
-          reportFailure(field, "Failed to clear score");
+          reportFailure(field, "점수를 비우지 못했습니다");
         },
       );
     }
@@ -358,7 +358,7 @@ export function createAnnotationFormActions({
         }
         reportFailure(
           field,
-          id ? "Failed to update score" : "Failed to create score",
+          id ? "점수를 고치지 못했습니다" : "점수를 만들지 못했습니다",
         );
       },
     );
@@ -438,7 +438,7 @@ export function createAnnotationFormActions({
         form.setError(`scoreData.${index}.comment`, {
           type: "server",
           message:
-            failureDetails.get(key)?.message ?? "Failed to update comment",
+            failureDetails.get(key)?.message ?? "의견을 고치지 못했습니다",
         });
       },
     );
@@ -497,7 +497,7 @@ export function createAnnotationFormActions({
       failed.push(
         failureDetails.get(key) ?? {
           name: field.name,
-          message: "Could not save this score",
+          message: "이 점수를 저장하지 못했습니다",
         },
       );
     }

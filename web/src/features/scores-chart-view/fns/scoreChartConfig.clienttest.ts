@@ -89,7 +89,7 @@ describe("describeScoreChartConfig", () => {
         breakdown: "name",
         chartType: "LINE_TIME_SERIES",
       }),
-    ).toBe("Count of scores by name over time");
+    ).toBe("점수 개수 · name · 시간에 따라");
   });
 
   it("includes the aggregation for the value metric", () => {
@@ -101,7 +101,7 @@ describe("describeScoreChartConfig", () => {
         breakdown: "name",
         chartType: "HORIZONTAL_BAR",
       }),
-    ).toBe("Average value by name");
+    ).toBe("평균 값 · name");
   });
 
   it("omits the breakdown for a big number (it shows a single total)", () => {
@@ -112,7 +112,7 @@ describe("describeScoreChartConfig", () => {
         breakdown: "name",
         chartType: "NUMBER",
       }),
-    ).toBe("Count of scores");
+    ).toBe("점수 개수");
   });
 });
 
@@ -178,7 +178,7 @@ describe("scoreRowsToDataPoints", () => {
       breakdown: "none",
       chartType: "LINE_TIME_SERIES",
     });
-    expect(point.dimension).toBe("Count");
+    expect(point.dimension).toBe("개수");
     expect(point.metric).toBe(8);
   });
 

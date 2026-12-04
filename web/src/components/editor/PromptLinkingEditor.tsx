@@ -76,7 +76,7 @@ export function PromptLinkingEditor({
           onClick={() => setIsDialogOpen(true)}
         >
           <Plus size="base" color="default" __rawClassName="mr-2" />
-          <span className="text-xs">Add prompt reference</span>
+          <span className="text-xs">Prompt 참조 추가</span>
         </Button>
       </div>
 

@@ -17,6 +17,7 @@
 // AUTOCOMPLETE picker independently — `id`/`name` are textSearch (so `id:abc`
 // is a substring search) yet keep their observed-value picker.
 
+import { columnDisplayName } from "@/src/features/filters/lib/filterDisplayLabels";
 import {
   eventsPredicateSource,
   eventsTableCols,
@@ -51,6 +52,7 @@ export type FieldDef = {
    *  observation") — English negates these irregularly (is not / has no). */
   negatedLabel?: string;
   description: string;
+  detail?: string;
   /** Display unit for numeric suggestion labels (filter-config units). */
   unit?: string;
   /** Column can be unset in the dataset — `has:`/`-has:` (null checks) apply. */
@@ -159,7 +161,7 @@ export type FieldRegistry = {
   defaultTextField: string | null;
   /**
    * What a bare word matches, phrased for the hint and the scope list
-   * ("ids, names, input & output"). Written per view because the registry
+   * ("ID, 이름, 입력, 출력"). Written per view because the registry
    * cannot see it: `searchQuery` lowers to a column list the BACKEND picks,
    * and the users query narrows that list to `user_id` while keeping the same
    * field catalog. Null drops the clause rather than guessing — vague beats
@@ -276,8 +278,13 @@ export function fieldRegistryFromColumns(
         kind,
         syncMode: fieldOverlay?.syncMode ?? syncMode,
         exactMatchUsesOptions: column.type === "stringOptions",
-        label: fieldOverlay?.label ?? column.name,
+        label: fieldOverlay?.label ?? columnDisplayName(column.name),
         description: fieldOverlay?.description ?? column.name,
+        detail:
+          fieldOverlay?.detail ??
+          (fieldOverlay?.description === undefined
+            ? columnDisplayName(column.name)
+            : undefined),
         nullable: column.nullable,
         directFilter: column.type !== "null",
         suggestObservedValues: fieldOverlay?.suggestObservedValues,
@@ -414,58 +421,58 @@ export function withFieldOptions(
 // `eventsPredicateSource`, in suggestion order. The source supplies `kind`.
 // prettier-ignore
 const EVENTS_FIELD_ROWS: Record<string, Omit<FieldDef, "id" | "kind">> = {
-  id: { aliases: ["spanid", "span_id", "observationid", "observation_id"], syncMode: "textSearch", suggestObservedValues: true, label: "Observation ID", description: "Observation/span identifier" },
-  traceId: { aliases: ["traceid", "trace_id"], syncMode: "textSearch", label: "Trace ID", description: "Trace identifier" },
-  name: { aliases: [], syncMode: "textSearch", suggestObservedValues: true, exactMatchUsesOptions: true, label: "Name", description: "Observation name", nullable: true },
-  traceName: { aliases: ["tracename", "trace_name"], syncMode: "exactOption", label: "Trace name", description: "Trace name", nullable: true },
-  type: { aliases: [], syncMode: "exactOption", label: "Type", description: "Observation type" },
-  environment: { aliases: ["env"], syncMode: "exactOption", label: "Environment", description: "Environment", nullable: true },
-  ingestionApiKey: { aliases: ["ingestionapikey", "ingestion_api_key", "apikey", "api_key", "publickey", "public_key"], syncMode: "exactOption", label: "Ingestion API key", description: "Public ingestion API key" },
-  ingestionSdkName: { aliases: ["ingestionsdkname", "ingestion_sdk_name", "sdkname", "sdk_name"], syncMode: "exactOption", label: "Ingestion SDK name", description: "Ingestion SDK name" },
-  ingestionSdkVersion: { aliases: ["ingestionsdkversion", "ingestion_sdk_version", "sdkversion", "sdk_version"], syncMode: "exactOption", label: "Ingestion SDK version", description: "Ingestion SDK version" },
-  ingestionSource: { aliases: ["ingestionsource", "ingestion_source", "source"], syncMode: "exactOption", label: "Ingestion source", description: "Ingestion source (API or OTel path)" },
-  userId: { aliases: ["userid", "user_id", "user"], syncMode: "exactOption", label: "User ID", description: "Trace user id", nullable: true },
-  sessionId: { aliases: ["sessionid", "session_id", "session"], syncMode: "exactOption", label: "Session ID", description: "Trace session id", nullable: true },
-  level: { aliases: [], syncMode: "exactOption", label: "Status", description: "Observation status" },
-  statusMessage: { aliases: ["statusmessage", "status_message", "status"], syncMode: "textSearch", label: "Status message", description: "Status message", nullable: true },
-  modelId: { aliases: ["modelid", "model_id"], syncMode: "exactOption", label: "Model ID", description: "Internal model id", nullable: true },
-  providedModelName: { aliases: ["providedmodelname", "provided_model_name", "model"], syncMode: "exactOption", label: "Model name", description: "Provided model name", nullable: true },
-  promptName: { aliases: ["promptname", "prompt_name", "prompt"], syncMode: "exactOption", label: "Prompt name", description: "Prompt name", nullable: true },
-  promptVersion: { aliases: ["promptversion", "prompt_version"], syncMode: "textSearch", label: "Prompt version", description: "Prompt version", nullable: true },
-  startTime: { aliases: ["starttime", "start_time"], syncMode: "textSearch", label: "Start time", description: "Observation start time" },
-  endTime: { aliases: ["endtime", "end_time"], syncMode: "textSearch", label: "End time", description: "Observation end time", nullable: true },
-  latency: { aliases: [], syncMode: "textSearch", label: "Latency", description: "Observation latency in seconds", unit: "s", nullable: true },
-  timeToFirstToken: { aliases: ["timetofirsttoken", "time_to_first_token", "ttft"], syncMode: "textSearch", label: "Time to first token", description: "Time to first token in seconds", unit: "s", nullable: true },
-  tokensPerSecond: { aliases: ["tokenspersecond", "tokens_per_second", "tps"], syncMode: "textSearch", label: "Tokens per second", description: "Output tokens per second", unit: "tok/s", nullable: true },
-  inputTokens: { aliases: ["inputtokens", "input_tokens"], syncMode: "textSearch", label: "Input token count", description: "Input token count", nullable: true },
-  cachedInputTokens: { aliases: ["cachedinputtokens", "cached_input_tokens", "cachedtokens", "cached_tokens"], syncMode: "textSearch", label: "Cached input token count", description: "Cache-read input token count", nullable: true },
-  outputTokens: { aliases: ["outputtokens", "output_tokens"], syncMode: "textSearch", label: "Output token count", description: "Output token count", nullable: true },
-  totalTokens: { aliases: ["totaltokens", "total_tokens", "tokens"], syncMode: "textSearch", label: "Total token count", description: "Total token count", nullable: true },
-  inputCost: { aliases: ["inputcost", "input_cost"], syncMode: "textSearch", label: "Input cost", description: "Input cost in USD", unit: "$", nullable: true },
-  cachedInputCost: { aliases: ["cachedinputcost", "cached_input_cost", "cachedcost", "cached_cost"], syncMode: "textSearch", label: "Cached input cost", description: "Cache-read input cost in USD", unit: "$", nullable: true },
-  outputCost: { aliases: ["outputcost", "output_cost"], syncMode: "textSearch", label: "Output cost", description: "Output cost in USD", unit: "$", nullable: true },
-  totalCost: { aliases: ["totalcost", "total_cost", "cost"], syncMode: "textSearch", label: "Total cost", description: "Total cost in USD", unit: "$", nullable: true },
-  version: { aliases: [], syncMode: "exactOption", label: "Version", description: "Version tag", nullable: true },
-  release: { aliases: [], syncMode: "exactOption", label: "Release", description: "Release tag", nullable: true },
-  traceTags: { aliases: ["tracetags", "trace_tags", "tags", "tag"], syncMode: "arrayOption", label: "Trace tags", description: "Trace tags" },
-  isRootObservation: { aliases: ["isrootobservation", "is_root_observation", "root"], syncMode: "textSearch", label: "Is root observation", negatedLabel: "Is not root observation", description: "Whether the observation is a trace root" },
-  hasParentObservation: { aliases: ["hasparentobservation", "has_parent_observation"], syncMode: "textSearch", label: "Has a parent observation", negatedLabel: "Has no parent observation", description: "Whether the observation has a parent (inverse of root)" },
-  hasInput: { aliases: ["hasinput", "has_input"], syncMode: "textSearch", label: "Has input", negatedLabel: "Has no input", description: "Whether the observation has input" },
-  hasOutput: { aliases: ["hasoutput", "has_output"], syncMode: "textSearch", label: "Has output", negatedLabel: "Has no output", description: "Whether the observation has output" },
-  toolNames: { aliases: ["toolnames", "tool_names"], syncMode: "arrayOption", label: "Available tools", description: "Available tool names", nullable: true },
-  calledToolNames: { aliases: ["calledtoolnames", "called_tool_names", "calledtools", "called_tools"], syncMode: "arrayOption", label: "Called tools", description: "Called tool names", nullable: true },
-  skillNamesAvailable: { aliases: ["availableSkills", "available_skills"], syncMode: "arrayOption", label: "Available skills", description: "Available skill names" },
-  skillsNamesLoaded: { aliases: ["loadedSkills", "loaded_skills"], syncMode: "arrayOption", label: "Loaded skills", description: "Loaded skill names" },
-  toolDefinitions: { aliases: ["tooldefinitions", "tool_definitions"], syncMode: "textSearch", label: "Available tool count", description: "Available tool count", nullable: true },
-  toolCalls: { aliases: ["toolcalls", "tool_calls"], syncMode: "textSearch", label: "Tool call count", description: "Tool call count", nullable: true },
-  commentCount: { aliases: ["commentcount", "comment_count"], syncMode: "textSearch", label: "Comment count", description: "Comment count" },
-  commentContent: { aliases: ["commentcontent", "comment_content", "comment"], syncMode: "textSearch", label: "Comment text", description: "Comment text", nullable: true },
-  experimentDatasetId: { aliases: ["experimentdatasetid", "experiment_dataset_id", "dataset"], syncMode: "exactOption", label: "Experiment dataset ID", description: "Experiment dataset identifier", nullable: true },
-  experimentId: { aliases: ["experimentid", "experiment_id"], syncMode: "exactOption", label: "Experiment ID", description: "Experiment identifier", nullable: true },
-  isExperimentItemRootSpan: { aliases: ["isexperimentitemrootspan", "is_experiment_item_root_span", "experimentroot"], syncMode: "textSearch", label: "Is experiment item root span", negatedLabel: "Is not experiment item root span", description: "Whether the observation is the root span for an experiment item" },
-  experimentName: { aliases: ["experimentname", "experiment_name", "experiment"], syncMode: "exactOption", label: "Experiment name", description: "Experiment name", nullable: true },
-  input: { aliases: [], syncMode: "textSearch", label: "Input", description: "Observation input", nullable: true },
-  output: { aliases: [], syncMode: "textSearch", label: "Output", description: "Observation output", nullable: true },
+  id: { aliases: ["spanid", "span_id", "observationid", "observation_id"], syncMode: "textSearch", suggestObservedValues: true, label: "Observation ID", description: "Observation/span identifier", detail: "Observation · span의 ID" },
+  traceId: { aliases: ["traceid", "trace_id"], syncMode: "textSearch", label: "Trace ID", description: "Trace identifier", detail: "Trace의 ID" },
+  name: { aliases: [], syncMode: "textSearch", suggestObservedValues: true, exactMatchUsesOptions: true, label: "이름", description: "Observation name", detail: "Observation 이름", nullable: true },
+  traceName: { aliases: ["tracename", "trace_name"], syncMode: "exactOption", label: "Trace 이름", description: "Trace name", detail: "Trace 이름", nullable: true },
+  type: { aliases: [], syncMode: "exactOption", label: "종류", description: "Observation type", detail: "Observation 종류" },
+  environment: { aliases: ["env"], syncMode: "exactOption", label: "환경", description: "Environment", detail: "환경", nullable: true },
+  ingestionApiKey: { aliases: ["ingestionapikey", "ingestion_api_key", "apikey", "api_key", "publickey", "public_key"], syncMode: "exactOption", label: "받은 API 키", description: "Public ingestion API key", detail: "자료를 보낸 공개 API 키" },
+  ingestionSdkName: { aliases: ["ingestionsdkname", "ingestion_sdk_name", "sdkname", "sdk_name"], syncMode: "exactOption", label: "받은 SDK 이름", description: "Ingestion SDK name", detail: "자료를 보낸 SDK의 이름" },
+  ingestionSdkVersion: { aliases: ["ingestionsdkversion", "ingestion_sdk_version", "sdkversion", "sdk_version"], syncMode: "exactOption", label: "받은 SDK 버전", description: "Ingestion SDK version", detail: "자료를 보낸 SDK의 버전" },
+  ingestionSource: { aliases: ["ingestionsource", "ingestion_source", "source"], syncMode: "exactOption", label: "받은 곳", description: "Ingestion source (API or OTel path)", detail: "자료를 받은 곳(API 또는 OTel 경로)" },
+  userId: { aliases: ["userid", "user_id", "user"], syncMode: "exactOption", label: "사용자 ID", description: "Trace user id", detail: "Trace의 사용자 ID", nullable: true },
+  sessionId: { aliases: ["sessionid", "session_id", "session"], syncMode: "exactOption", label: "Session ID", description: "Trace session id", detail: "Trace의 Session ID", nullable: true },
+  level: { aliases: [], syncMode: "exactOption", label: "상태", description: "Observation status", detail: "Observation 상태" },
+  statusMessage: { aliases: ["statusmessage", "status_message", "status"], syncMode: "textSearch", label: "상태 글", description: "Status message", detail: "상태 글", nullable: true },
+  modelId: { aliases: ["modelid", "model_id"], syncMode: "exactOption", label: "모델 ID", description: "Internal model id", detail: "안에서 쓰는 모델 ID", nullable: true },
+  providedModelName: { aliases: ["providedmodelname", "provided_model_name", "model"], syncMode: "exactOption", label: "모델 이름", description: "Provided model name", detail: "보낸 모델 이름", nullable: true },
+  promptName: { aliases: ["promptname", "prompt_name", "prompt"], syncMode: "exactOption", label: "Prompt 이름", description: "Prompt name", detail: "Prompt 이름", nullable: true },
+  promptVersion: { aliases: ["promptversion", "prompt_version"], syncMode: "textSearch", label: "Prompt 버전", description: "Prompt version", detail: "Prompt 버전", nullable: true },
+  startTime: { aliases: ["starttime", "start_time"], syncMode: "textSearch", label: "시작 시간", description: "Observation start time", detail: "Observation 시작 시간" },
+  endTime: { aliases: ["endtime", "end_time"], syncMode: "textSearch", label: "끝난 시간", description: "Observation end time", detail: "Observation이 끝난 시간", nullable: true },
+  latency: { aliases: [], syncMode: "textSearch", label: "걸린 시간", description: "Observation latency in seconds", detail: "Observation이 걸린 시간(초)", unit: "s", nullable: true },
+  timeToFirstToken: { aliases: ["timetofirsttoken", "time_to_first_token", "ttft"], syncMode: "textSearch", label: "첫 Token까지 시간", description: "Time to first token in seconds", detail: "첫 Token까지 걸린 시간(초)", unit: "s", nullable: true },
+  tokensPerSecond: { aliases: ["tokenspersecond", "tokens_per_second", "tps"], syncMode: "textSearch", label: "초당 Token", description: "Output tokens per second", detail: "초당 출력 Token", unit: "tok/s", nullable: true },
+  inputTokens: { aliases: ["inputtokens", "input_tokens"], syncMode: "textSearch", label: "입력 Token 수", description: "Input token count", detail: "입력 Token 수", nullable: true },
+  cachedInputTokens: { aliases: ["cachedinputtokens", "cached_input_tokens", "cachedtokens", "cached_tokens"], syncMode: "textSearch", label: "캐시 입력 Token 수", description: "Cache-read input token count", detail: "캐시에서 읽은 입력 Token 수", nullable: true },
+  outputTokens: { aliases: ["outputtokens", "output_tokens"], syncMode: "textSearch", label: "출력 Token 수", description: "Output token count", detail: "출력 Token 수", nullable: true },
+  totalTokens: { aliases: ["totaltokens", "total_tokens", "tokens"], syncMode: "textSearch", label: "전체 Token 수", description: "Total token count", detail: "전체 Token 수", nullable: true },
+  inputCost: { aliases: ["inputcost", "input_cost"], syncMode: "textSearch", label: "입력 비용", description: "Input cost in USD", detail: "입력 비용(USD)", unit: "$", nullable: true },
+  cachedInputCost: { aliases: ["cachedinputcost", "cached_input_cost", "cachedcost", "cached_cost"], syncMode: "textSearch", label: "캐시 입력 비용", description: "Cache-read input cost in USD", detail: "캐시에서 읽은 입력 비용(USD)", unit: "$", nullable: true },
+  outputCost: { aliases: ["outputcost", "output_cost"], syncMode: "textSearch", label: "출력 비용", description: "Output cost in USD", detail: "출력 비용(USD)", unit: "$", nullable: true },
+  totalCost: { aliases: ["totalcost", "total_cost", "cost"], syncMode: "textSearch", label: "전체 비용", description: "Total cost in USD", detail: "전체 비용(USD)", unit: "$", nullable: true },
+  version: { aliases: [], syncMode: "exactOption", label: "버전", description: "Version tag", detail: "버전 태그", nullable: true },
+  release: { aliases: [], syncMode: "exactOption", label: "릴리스", description: "Release tag", detail: "릴리스 태그", nullable: true },
+  traceTags: { aliases: ["tracetags", "trace_tags", "tags", "tag"], syncMode: "arrayOption", label: "Trace 태그", description: "Trace tags", detail: "Trace 태그" },
+  isRootObservation: { aliases: ["isrootobservation", "is_root_observation", "root"], syncMode: "textSearch", label: "맨 위 Observation임", negatedLabel: "맨 위 Observation이 아님", description: "Whether the observation is a trace root", detail: "Trace의 맨 위 Observation인지" },
+  hasParentObservation: { aliases: ["hasparentobservation", "has_parent_observation"], syncMode: "textSearch", label: "위 Observation이 있음", negatedLabel: "위 Observation이 없음", description: "Whether the observation has a parent (inverse of root)", detail: "위 Observation이 있는지(맨 위의 반대)" },
+  hasInput: { aliases: ["hasinput", "has_input"], syncMode: "textSearch", label: "입력이 있음", negatedLabel: "입력이 없음", description: "Whether the observation has input", detail: "Observation에 입력이 있는지" },
+  hasOutput: { aliases: ["hasoutput", "has_output"], syncMode: "textSearch", label: "출력이 있음", negatedLabel: "출력이 없음", description: "Whether the observation has output", detail: "Observation에 출력이 있는지" },
+  toolNames: { aliases: ["toolnames", "tool_names"], syncMode: "arrayOption", label: "쓸 수 있는 도구", description: "Available tool names", detail: "쓸 수 있는 도구 이름", nullable: true },
+  calledToolNames: { aliases: ["calledtoolnames", "called_tool_names", "calledtools", "called_tools"], syncMode: "arrayOption", label: "부른 도구", description: "Called tool names", detail: "부른 도구 이름", nullable: true },
+  skillNamesAvailable: { aliases: ["availableSkills", "available_skills"], syncMode: "arrayOption", label: "쓸 수 있는 스킬", description: "Available skill names", detail: "쓸 수 있는 스킬 이름" },
+  skillsNamesLoaded: { aliases: ["loadedSkills", "loaded_skills"], syncMode: "arrayOption", label: "불러온 스킬", description: "Loaded skill names", detail: "불러온 스킬 이름" },
+  toolDefinitions: { aliases: ["tooldefinitions", "tool_definitions"], syncMode: "textSearch", label: "쓸 수 있는 도구 수", description: "Available tool count", detail: "쓸 수 있는 도구 수", nullable: true },
+  toolCalls: { aliases: ["toolcalls", "tool_calls"], syncMode: "textSearch", label: "도구 호출 수", description: "Tool call count", detail: "도구 호출 수", nullable: true },
+  commentCount: { aliases: ["commentcount", "comment_count"], syncMode: "textSearch", label: "의견 수", description: "Comment count", detail: "의견 수" },
+  commentContent: { aliases: ["commentcontent", "comment_content", "comment"], syncMode: "textSearch", label: "의견 내용", description: "Comment text", detail: "의견 내용", nullable: true },
+  experimentDatasetId: { aliases: ["experimentdatasetid", "experiment_dataset_id", "dataset"], syncMode: "exactOption", label: "평가 실행의 데이터셋 ID", description: "Experiment dataset identifier", detail: "평가 실행의 데이터셋 ID", nullable: true },
+  experimentId: { aliases: ["experimentid", "experiment_id"], syncMode: "exactOption", label: "평가 실행 ID", description: "Experiment identifier", detail: "평가 실행 ID", nullable: true },
+  isExperimentItemRootSpan: { aliases: ["isexperimentitemrootspan", "is_experiment_item_root_span", "experimentroot"], syncMode: "textSearch", label: "평가 실행 항목의 맨 위 span임", negatedLabel: "평가 실행 항목의 맨 위 span이 아님", description: "Whether the observation is the root span for an experiment item", detail: "평가 실행 항목의 맨 위 span인지" },
+  experimentName: { aliases: ["experimentname", "experiment_name", "experiment"], syncMode: "exactOption", label: "평가 실행 이름", description: "Experiment name", detail: "평가 실행 이름", nullable: true },
+  input: { aliases: [], syncMode: "textSearch", label: "입력", description: "Observation input", detail: "Observation 입력", nullable: true },
+  output: { aliases: [], syncMode: "textSearch", label: "출력", description: "Observation output", detail: "Observation 출력", nullable: true },
 };
 
 /**
@@ -677,17 +684,17 @@ export const EVENTS_FIELD_REGISTRY = createFieldRegistry({
   searchScopes: {
     content: {
       searchType: ["content"],
-      label: "Content",
-      description: "search only input and output",
+      label: "내용",
+      description: "입력과 출력에서만 찾기",
     },
     all: {
       searchType: ["id", "content"],
-      label: "All fields",
-      description: "search IDs, names, input and output",
+      label: "모든 필드",
+      description: "ID, 이름, 입력, 출력에서 찾기",
     },
   },
   defaultTextField: null,
-  freeTextScopeLabel: "ids, names, input & output",
+  freeTextScopeLabel: "ID, 이름, 입력, 출력",
   searchExamples: [
     "level:ERROR",
     "-env:dev",
@@ -856,10 +863,10 @@ const COMPARISONS: ReadonlySet<CompareOp> = new Set([">", "<", ">=", "<="]);
 const STRING_OPS: ReadonlySet<CompareOp> = new Set(["exact", "~", "^", "$"]);
 
 const OP_LABEL: Record<string, string> = {
-  "~": "contains (*term*)",
-  "^": "starts-with (term*)",
-  $: "ends-with (*term)",
-  exact: "exact match (=)",
+  "~": "포함 (*term*)",
+  "^": "이 글자로 시작 (term*)",
+  $: "이 글자로 끝남 (*term)",
+  exact: "정확히 같음 (=)",
 };
 
 function label(op: CompareOp): string {
@@ -882,80 +889,80 @@ export function operatorIssue(
     ref.field.operators &&
     !ref.field.operators.includes(op)
   )
-    return `"${ref.field.id}" does not support ${label(op)}`;
+    return `"${ref.field.id}"은(는) 「${label(op)}」을(를) 지원하지 않습니다`;
   if (valueOp === "and") {
     const isArray =
       ref.type === "field" && ref.field.syncMode === "arrayOption";
     if (!isArray) {
       const name = refName(ref);
-      return `AND grouping (all of) only applies to array fields like traceTags — "${name}" is not an array`;
+      return `AND 묶음(모두 있음)은 traceTags 같은 목록 필드에만 쓸 수 있습니다 — "${name}"은(는) 목록이 아닙니다`;
     }
     if (op !== "=")
-      return `AND grouping only works with plain values, not ${label(op)}`;
+      return `AND 묶음은 그냥 값에만 쓸 수 있습니다. 「${label(op)}」에는 쓰지 마세요`;
   }
 
   switch (ref.type) {
     case "searchScope":
       return op === "="
         ? null
-        : `${ref.id}: searches one phrase — ${label(op)} is not supported`;
+        : `${ref.id}: 뒤의 말 하나를 찾습니다 — 「${label(op)}」은(는) 지원하지 않습니다`;
     case "pseudo":
       if (op !== "=") {
-        return `${ref.id}: lists ${ref.id === "has" ? "fields that have a value" : "search scopes"} — it does not support ${label(op)}`;
+        return `${ref.id}: 뒤에는 ${ref.id === "has" ? "값이 있는 필드" : "찾기 범위"}를 적습니다 — 「${label(op)}」은(는) 지원하지 않습니다`;
       }
       return null;
     case "metadata":
       // Comparisons lower to numberObject filters, which only views with
       // `numericMetadata` accept; everywhere else metadata matches text.
       if (COMPARISONS.has(op) && ref.numeric !== true) {
-        return `metadata filters match text — ${op} comparisons are not supported`;
+        return `덧붙인 정보 필터는 글을 찾습니다 — ${op} 비교는 지원하지 않습니다`;
       }
       return null;
     case "keyedOptions":
       if (op !== "=" && op !== "exact") {
-        return `${refName(ref)} matches listed values (${refName(ref)}:a or ${refName(ref)}:(a OR b)) — ${label(op)} is not supported`;
+        return `${refName(ref)}은(는) 적은 값과 맞춥니다 (${refName(ref)}:a 또는 ${refName(ref)}:(a OR b)) — 「${label(op)}」은(는) 지원하지 않습니다`;
       }
       return null;
     case "scores":
       if (STRING_OPS.has(op) && op !== "exact") {
-        return `score filters compare numbers (${refName(ref)}:>0.8) or match categories (${refName(ref)}:positive) — ${label(op)} is not supported`;
+        return `점수 필터는 숫자를 비교하거나 (${refName(ref)}:>0.8) 분류와 맞춥니다 (${refName(ref)}:positive) — 「${label(op)}」은(는) 지원하지 않습니다`;
       }
       return null;
     case "field": {
       const f = ref.field;
       if (f.directFilter === false) {
-        return `"${f.id}" only supports presence checks (has:${f.id} or -has:${f.id})`;
+        return `"${f.id}"은(는) 값이 있는지만 확인할 수 있습니다 (has:${f.id} 또는 -has:${f.id})`;
       }
       if (f.filterColumn && (op === "~" || op === "^" || op === "$")) {
-        return `"${f.id}" maps labeled options to exact stored values and does not support ${label(op)}`;
+        return `"${f.id}"은(는) 정해진 선택지만 쓰므로 「${label(op)}」을(를) 지원하지 않습니다`;
       }
       if (f.kind === "number") {
         if (op === "~" || op === "^" || op === "$") {
-          return `"${f.id}" is a number field and does not support ${label(op)}`;
+          return `"${f.id}"은(는) 숫자 필드라서 「${label(op)}」을(를) 지원하지 않습니다`;
         }
         return null;
       }
       if (f.kind === "datetime") {
         if (op === "=" || op === "exact") {
-          return `"${f.id}" is a datetime field — use a comparison (e.g. ${f.id}:>2026-06-01)`;
+          return `"${f.id}"은(는) 날짜 필드입니다 — 비교를 쓰세요 (예: ${f.id}:>2026-06-01)`;
         }
         if (!COMPARISONS.has(op)) {
-          return `"${f.id}" is a datetime field and does not support ${label(op)}`;
+          return `"${f.id}"은(는) 날짜 필드라서 「${label(op)}」을(를) 지원하지 않습니다`;
         }
         return null;
       }
       if (f.kind === "boolean") {
         if (op !== "=" && op !== "exact") {
-          return `"${f.id}" is a boolean field and does not support ${label(op)}`;
+          return `"${f.id}"은(는) 참 · 거짓 필드라서 「${label(op)}」을(를) 지원하지 않습니다`;
         }
         return null;
       }
       // text
       if (COMPARISONS.has(op)) {
-        return `"${f.id}" is a text field and does not support ${op}`;
+        return `"${f.id}"은(는) 글 필드라서 ${op}을(를) 지원하지 않습니다`;
       }
       if (f.syncMode === "arrayOption" && STRING_OPS.has(op)) {
-        return `"${f.id}" is an array field — use values (${f.id}:a), any-of groups (${f.id}:(a OR b)), or all-of groups (${f.id}:(a AND b))`;
+        return `"${f.id}"은(는) 목록 필드입니다 — 값(${f.id}:a), 하나라도 있음(${f.id}:(a OR b)), 모두 있음(${f.id}:(a AND b)) 가운데 하나를 쓰세요`;
       }
       return null;
     }
@@ -978,33 +985,33 @@ export function negationIssue(
     ref.field.negatedOperators &&
     !ref.field.negatedOperators.includes(op)
   )
-    return `"${ref.field.id}" does not support negated ${label(op)}`;
+    return `"${ref.field.id}"은(는) 「${label(op)}」의 부정을 지원하지 않습니다`;
   if (
     ref.type === "searchScope" ||
     (ref.type === "pseudo" && ref.id === "in")
   ) {
-    return `Search scopes cannot be negated — search text is global`;
+    return `찾기 범위는 부정할 수 없습니다 — 찾을 말은 전체에 걸립니다`;
   }
   if (valueOp === "and") {
     // NOT(all of) would mean "missing at least one" — no such array operator.
-    return `negated all-of groups on "${refName(ref)}" are not representable — negate single values instead`;
+    return `"${refName(ref)}"의 「모두 있음」 묶음을 부정한 조건은 나타낼 수 없습니다 — 값을 하나씩 부정하세요`;
   }
   if (ref.type === "pseudo") {
     return null; // -has: is valid (missing value); in: was rejected above.
   }
   if (op === "^" || op === "$") {
-    return `negation of ${label(op)} is not representable in the Langfuse filter contract`;
+    return `「${label(op)}」을(를) 부정한 조건은 나타낼 수 없습니다`;
   }
   if (ref.type === "metadata" && COMPARISONS.has(op)) {
     // An inverted comparison would drop rows whose value is missing or not a
     // number, which the negation keeps.
-    return `negated comparisons on metadata are not representable — use the opposite comparison (e.g. ${refName(ref)}:<=n)`;
+    return `덧붙인 정보의 비교를 부정한 조건은 나타낼 수 없습니다 — 반대 비교를 쓰세요 (예: ${refName(ref)}:<=n)`;
   }
   if (op === "exact" || op === "=") {
     if (ref.type === "metadata") {
       // stringObject has no "does not equal" — only does-not-contain.
       return op === "exact"
-        ? `negated exact match on metadata is not representable — use -${refName(ref)}:*value* (does not contain)`
+        ? `덧붙인 정보가 값과 다르다는 조건은 나타낼 수 없습니다 — -${refName(ref)}:*value* (포함하지 않음)를 쓰세요`
         : null; // '=' on metadata negates via categoryOptions? No — handled below.
     }
     if (ref.type === "scores") {
@@ -1014,7 +1021,7 @@ export function negationIssue(
     if (ref.type === "field") {
       const f = ref.field;
       if (f.kind === "number") {
-        return `negated equality on "${f.id}" is not representable — use comparisons (${f.id}:<n or ${f.id}:>n)`;
+        return `"${f.id}" 값과 다르다는 조건은 나타낼 수 없습니다 — 비교를 쓰세요 (${f.id}:<n 또는 ${f.id}:>n)`;
       }
       if (f.kind === "boolean") return null; // inverts the value
       // Negated exact on a textSearch field (`-name:=abc`) IS representable: it

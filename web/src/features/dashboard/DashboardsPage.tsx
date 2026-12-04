@@ -22,7 +22,7 @@ export default function DashboardsPage() {
       headerProps={{
         title: "대시보드",
         help: {
-          description: "Manage and create dashboards for your project.",
+          description: "프로젝트의 대시보드를 만들고 관리합니다.",
           href: "https://langfuse.com/docs/metrics/features/custom-dashboards",
         },
         tabsProps: {

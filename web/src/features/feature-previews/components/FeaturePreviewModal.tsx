@@ -59,35 +59,35 @@ const PREVIEW_REGISTRY: PreviewRegistryItem[] = [
   {
     flag: "langfuseTopics",
     description:
-      "Discover common topics across traces, with summaries and an interactive topic map.",
+      "여러 Trace에 자주 나오는 주제를 요약과 주제 지도로 살펴봅니다.",
     details:
-      "Choose traces and facets, run the topic pipeline, and explore the resulting clusters and trace summaries.",
+      "Trace와 살펴볼 면을 고르고 주제 분석을 돌린 다음, 나온 묶음과 Trace 요약을 살펴봅니다.",
     feedbackUrl: "https://github.com/orgs/langfuse/discussions",
   },
   {
     flag: "sessionViewV2",
     description:
-      "Navigate every trace in a session from one continuous conversation feed, with tools and structured data available on demand.",
+      "Session의 모든 Trace를 하나로 이어진 대화에서 살펴봅니다. 도구와 구조화된 데이터는 필요할 때 펼쳐 봅니다.",
     details:
-      "Redesigned Session View replaces separate trace cards with a compact minimap and a virtualized feed. Jump between traces, keep the active trace in view, or temporarily show inline tool calls and system prompts.",
+      "새 Session 화면은 따로 떨어진 Trace 카드 대신 작은 지도와 이어진 대화를 보여 줍니다. Trace 사이를 옮겨 다니고, 보던 Trace를 계속 화면에 두고, 도구 호출과 시스템 프롬프트를 잠깐 펼쳐 볼 수 있습니다.",
     feedbackUrl: "https://github.com/orgs/langfuse/discussions/18687",
     illustration: {
       light: modernSessionLightIllustration,
       dark: modernSessionDarkIllustration,
-      alt: "Redesigned Session View with a continuous session conversation feed.",
+      alt: "대화가 하나로 이어진 새 Session 화면",
     },
   },
   {
     flag: "unifiedTraceSessionView",
-    description: "Explore traces and their full session in one unified view.",
+    description: "Trace와 그 Session 전체를 한 화면에서 살펴봅니다.",
     details:
-      "Switch between Trace and Session scope without leaving the trace UI. Requires the events-backed read path and a trace belonging to a session.",
+      "Trace 화면을 떠나지 않고 Trace와 Session 범위를 오갑니다. 이벤트 기반 읽기가 켜져 있고 Trace가 Session에 속해 있어야 합니다.",
   },
 ];
 
-const FEATURE_PREVIEW_MODAL_TITLE = "Feature preview";
+const FEATURE_PREVIEW_MODAL_TITLE = "미리 써 보기";
 const FEATURE_PREVIEW_MODAL_SUBTITLE =
-  "Try upcoming and experimental product experiences before they become generally available.";
+  "앞으로 나올 기능과 시험 중인 기능을 먼저 써 봅니다.";
 
 export type FeaturePreviewModalProps = {
   open: boolean;
@@ -193,7 +193,7 @@ export function FeaturePreviewModal({
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Give feedback
+                          의견 보내기
                         </a>
                       </Button>
                     )}
@@ -206,7 +206,7 @@ export function FeaturePreviewModal({
                         selectedState.isToggling === true
                       }
                       onCheckedChange={selectedState.onToggle}
-                      aria-label={`Toggle ${featurePreviewLabels[selected.flag]}`}
+                      aria-label={`${featurePreviewLabels[selected.flag]} 켜고 끄기`}
                     />
                   </div>
                 </div>
@@ -219,8 +219,8 @@ export function FeaturePreviewModal({
                         {featurePreviewLabels.sessionViewV2Timeline}
                       </h3>
                       <p className="text-muted-foreground mt-1 max-w-2xl text-sm">
-                        Use the redesigned timeline to navigate session events
-                        in chronological order.
+                        새 시간 순서 보기로 Session의 이벤트를 일어난 순서대로
+                        살펴봅니다.
                       </p>
                       {state.sessionViewV2Timeline.warningReason ? (
                         <p className="mt-2 text-xs text-yellow-800 dark:text-yellow-200">
@@ -235,7 +235,7 @@ export function FeaturePreviewModal({
                         state.sessionViewV2Timeline.isToggling === true
                       }
                       onCheckedChange={state.sessionViewV2Timeline.onToggle}
-                      aria-label={`Toggle ${featurePreviewLabels.sessionViewV2Timeline}`}
+                      aria-label={`${featurePreviewLabels.sessionViewV2Timeline} 켜고 끄기`}
                     />
                   </div>
                 ) : null}
@@ -257,9 +257,9 @@ export function FeaturePreviewModal({
 }
 
 function getPreviewStatusLabel(state: PreviewState | undefined) {
-  if (state?.enabled) return "Enabled";
-  if (state?.disabled) return "Unavailable";
-  return "Available";
+  if (state?.enabled) return "켜짐";
+  if (state?.disabled) return "쓸 수 없음";
+  return "쓸 수 있음";
 }
 
 function PreviewMockupPanel({

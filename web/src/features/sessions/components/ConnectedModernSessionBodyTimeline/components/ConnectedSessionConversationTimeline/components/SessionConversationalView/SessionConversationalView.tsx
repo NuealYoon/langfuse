@@ -170,12 +170,12 @@ export function SessionConversationalView(
             }
             const label =
               row.type === "tool"
-                ? (row.call?.toolName ?? row.result?.toolName ?? "Tool")
+                ? (row.call?.toolName ?? row.result?.toolName ?? "도구")
                 : row.message.parts
                     .map((part) => {
                       if (part.type === "text") return part.text;
                       if (part.type === "data" || part.type === "custom")
-                        return "JSON message";
+                        return "JSON 메시지";
                       return part.type;
                     })
                     .join(" ") ||

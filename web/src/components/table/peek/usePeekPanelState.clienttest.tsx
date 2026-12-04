@@ -50,7 +50,7 @@ describe("usePeekPanelState", () => {
     );
     expect(result.current.resizeHandleProps.role).toBe("separator");
     expect(result.current.resizeHandleProps["aria-label"]).toBe(
-      "Resize peek view",
+      "미리 보기 너비 바꾸기",
     );
   });
 

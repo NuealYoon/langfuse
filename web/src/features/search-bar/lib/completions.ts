@@ -133,19 +133,19 @@ export type CompletionPlan = {
   autoHighlight?: boolean;
 };
 
-const SECTION_SUGGESTIONS = "Suggestions";
-export const SECTION_FIELDS = "Fields";
-export const SECTION_MATCHING_FILTERS = "Matching filters";
-export const SECTION_VALUES = "Observed values";
-const SECTION_OPERATORS = "Operators";
-const SECTION_PATTERNS = "Patterns";
-const SECTION_PRESENCE = "Presence";
-export const SECTION_RECENT = "Recent searches";
-export const SECTION_MATCH_OPS = "Match operators";
-export const SECTION_COMPARE_OPS = "Comparisons";
-const SECTION_KEYS = "Observed keys";
-const SECTION_SCORE_NAMES = "Score names";
-const SECTION_SEARCH_IN = "Full-text search";
+const SECTION_SUGGESTIONS = "추천";
+export const SECTION_FIELDS = "필드";
+export const SECTION_MATCHING_FILTERS = "맞는 필터";
+export const SECTION_VALUES = "나온 값";
+const SECTION_OPERATORS = "연산자";
+const SECTION_PATTERNS = "적는 방법";
+const SECTION_PRESENCE = "값이 있는지";
+export const SECTION_RECENT = "최근 찾은 것";
+export const SECTION_MATCH_OPS = "맞추는 방법";
+export const SECTION_COMPARE_OPS = "비교";
+const SECTION_KEYS = "나온 키";
+const SECTION_SCORE_NAMES = "점수 이름";
+const SECTION_SEARCH_IN = "글로 찾기";
 
 const MAX_RECENTS_SHOWN = 5;
 const MAX_PRESETS_SHOWN = 10;
@@ -164,42 +164,42 @@ const PATTERN_OPTIONS: CompletionOption[] = [
     id: "pat:contains",
     kind: "pattern",
     label: "field:*value*",
-    detail: "contains",
+    detail: "포함",
     insert: "name:*chat*",
   },
   {
     id: "pat:anyof",
     kind: "pattern",
     label: "field:(a OR b)",
-    detail: "any of",
+    detail: "여럿 가운데 하나",
     insert: "level:(ERROR OR WARNING)",
   },
   {
     id: "pat:negation",
     kind: "pattern",
     label: "-field:value",
-    detail: "negation (none of)",
+    detail: "빼기 (하나도 아님)",
     insert: "-environment:",
   },
   {
     id: "pat:comparison",
     kind: "pattern",
     label: "latency:>2",
-    detail: "numeric comparison (seconds)",
+    detail: "숫자 비교 (초)",
     insert: "latency:>2",
   },
   {
     id: "pat:has",
     kind: "pattern",
     label: "has:field",
-    detail: "field has a value (-has: for missing)",
+    detail: "필드에 값이 있음 (없는 것은 -has:)",
     insert: "has:",
   },
   {
     id: "pat:allof",
     kind: "pattern",
     label: "tags:(a AND b)",
-    detail: "array all-of",
+    detail: "목록에 모두 있음",
     insert: "tags:(",
   },
 ];
@@ -226,7 +226,7 @@ function fieldOptions(
       id: `field:${f.id}`,
       kind: "field",
       label: f.id,
-      detail: f.description,
+      detail: f.detail ?? f.description,
       fieldId: f.id,
     }));
   if (includeVirtual && registry.allowFreeText) {
@@ -245,7 +245,7 @@ function fieldOptions(
       id: "field:metadata.",
       kind: "field",
       label: "metadata.",
-      detail: "metadata key path, e.g. metadata.region:eu",
+      detail: "덧붙인 정보의 키, 예: metadata.region:eu",
       fieldId: "metadata.",
     });
   }
@@ -255,7 +255,7 @@ function fieldOptions(
         id: `field:${namespace}.`,
         kind: "field",
         label: `${namespace}.`,
-        detail: `${namespace} by key, e.g. ${namespace}.<key>:<value>`,
+        detail: `${namespace}의 키, 예: ${namespace}.<key>:<value>`,
         fieldId: `${namespace}.`,
       });
     }
@@ -264,7 +264,7 @@ function fieldOptions(
         id: `field:${namespace}.`,
         kind: "field",
         label: `${namespace}.`,
-        detail: `${namespace} key path`,
+        detail: `${namespace}의 키`,
         fieldId: `${namespace}.`,
       });
     }
@@ -280,7 +280,7 @@ function fieldOptions(
         kind: "field",
         label: "scores.",
         detail:
-          "score by name, e.g. scores.accuracy:>0.8 or scores.feedback:positive",
+          "이름으로 고르는 점수, 예: scores.accuracy:>0.8 또는 scores.feedback:positive",
         fieldId: "scores.",
       },
     );
@@ -295,8 +295,8 @@ function fieldOptions(
       kind: "field",
       label: "has",
       detail: example
-        ? `field has a value, e.g. has:${example} (-has: for missing)`
-        : "field has a value (-has: for missing)",
+        ? `필드에 값이 있음, 예: has:${example} (없는 것은 -has:)`
+        : "필드에 값이 있음 (없는 것은 -has:)",
       fieldId: "has",
     });
   }
@@ -419,7 +419,7 @@ function matchingFilterOptions(
           id: `match:${insert}`,
           kind: "pattern",
           label: insert,
-          detail: f.description,
+          detail: f.detail ?? f.description,
           insert,
           replaceSpan: span,
         },
@@ -543,7 +543,7 @@ function presenceOptions(
         id: `presence:-has:${candidate.id}`,
         kind: "pattern",
         label: `-has:${candidate.id}`,
-        detail: `${candidate.label} is missing`,
+        detail: `${candidate.label} 값이 없음`,
         insert: `has:${candidate.id} `,
       },
     ];
@@ -553,14 +553,14 @@ function presenceOptions(
       id: `presence:has:${candidate.id}`,
       kind: "pattern",
       label: `has:${candidate.id}`,
-      detail: `${candidate.label} has a value`,
+      detail: `${candidate.label} 값이 있음`,
       insert: `has:${candidate.id} `,
     },
     {
       id: `presence:-has:${candidate.id}`,
       kind: "pattern",
       label: `-has:${candidate.id}`,
-      detail: `${candidate.label} is missing`,
+      detail: `${candidate.label} 값이 없음`,
       insert: `-has:${candidate.id} `,
     },
   ];
@@ -616,10 +616,10 @@ const NUMERIC_EXAMPLE: Record<string, string> = {
 };
 
 const COMPARISON_LABELS: Array<{ symbol: string; name: string }> = [
-  { symbol: ">", name: "greater than" },
-  { symbol: ">=", name: "at least" },
-  { symbol: "<", name: "less than" },
-  { symbol: "<=", name: "at most" },
+  { symbol: ">", name: "보다 큼" },
+  { symbol: ">=", name: "이상" },
+  { symbol: "<", name: "보다 작음" },
+  { symbol: "<=", name: "이하" },
 ];
 
 function numberOperatorOptions(
@@ -636,7 +636,7 @@ function numberOperatorOptions(
     id: `vop:${symbol}`,
     kind: "operator",
     label: symbol,
-    detail: `${name} — e.g. ${fieldId}:${symbol}${example}${unitNote}`,
+    detail: `${name} — 예: ${fieldId}:${symbol}${example}${unitNote}`,
     insert: symbol,
   }));
 }
@@ -646,7 +646,7 @@ function datetimeOperatorOptions(fieldId: string): CompletionOption[] {
     id: `vop:${symbol}`,
     kind: "operator",
     label: symbol,
-    detail: `${name} — e.g. ${fieldId}:${symbol}2026-06-01`,
+    detail: `${name} — 예: ${fieldId}:${symbol}2026-06-01`,
     insert: symbol,
   }));
 }
@@ -674,14 +674,14 @@ function matchOperatorOptions(
     id: "vop:contains",
     kind: "pattern",
     label: `*${v}*`,
-    detail: "contains (same as the bare value)",
+    detail: "포함 (값만 적은 것과 같음)",
     insert: `*${v}*`,
   };
   const exact: CompletionOption = {
     id: "vop:exact",
     kind: "pattern",
     label: `=${v}`,
-    detail: negated ? "exact (does not equal)" : "exact match",
+    detail: negated ? "정확히 (같지 않음)" : "정확히 같음",
     insert: `=${v}`,
   };
   // Under negation, starts/ends-with have no inverse operator (the validator
@@ -695,14 +695,14 @@ function matchOperatorOptions(
       id: "vop:starts",
       kind: "pattern",
       label: `${v}*`,
-      detail: "starts with",
+      detail: "이 글자로 시작",
       insert: `${v}*`,
     },
     {
       id: "vop:ends",
       kind: "pattern",
       label: `*${v}`,
-      detail: "ends with",
+      detail: "이 글자로 끝남",
       insert: `*${v}`,
     },
     exact,
@@ -811,19 +811,16 @@ function keyPathOptions(
       : SCORE_COLUMNS.observation.boolean;
   const seen = new Map<string, string>();
   for (const o of observedValues(observed, numericColumn))
-    seen.set(o.value, "numeric score");
+    seen.set(o.value, "숫자 점수");
   for (const o of observedValues(observed, categoricalColumn)) {
-    seen.set(
-      o.value,
-      seen.has(o.value) ? "numeric + categorical score" : "categorical score",
-    );
+    seen.set(o.value, seen.has(o.value) ? "숫자 + 분류 점수" : "분류 점수");
   }
   for (const o of observedValues(observed, booleanColumn)) {
     seen.set(
       o.value,
       seen.has(o.value)
-        ? `${seen.get(o.value)} + boolean score`
-        : "boolean score",
+        ? `${seen.get(o.value)} + 참 · 거짓 점수`
+        : "참 · 거짓 점수",
     );
   }
   // Level provenance for the ScoreTag on each option (LFE-10596): the
@@ -917,14 +914,14 @@ function valueStageSections(input: ValueStageInput): {
           {
             id: "presence:set",
             kind: "pattern",
-            label: "is set",
+            label: "값이 있음",
             insert: `has:${canonicalKey(ref)}`,
             replaceSpan: tokenSpan,
           },
           {
             id: "presence:missing",
             kind: "pattern",
-            label: "is not set",
+            label: "값이 없음",
             insert: `-has:${canonicalKey(ref)}`,
             replaceSpan: tokenSpan,
           },
@@ -955,7 +952,7 @@ function valueStageSections(input: ValueStageInput): {
         id: `value:${f.id}`,
         kind: "value" as const,
         label: f.id,
-        detail: f.description,
+        detail: f.detail ?? f.description,
         value: f.id,
       }));
       const metadataRoots = Object.entries(registry.metadataNamespaces ?? {});
@@ -967,7 +964,7 @@ function valueStageSections(input: ValueStageInput): {
             id: `value:${path}`,
             kind: "value",
             label: path,
-            detail: "Metadata key presence",
+            detail: "덧붙인 정보의 키가 있는지",
             value: path,
           });
         }
@@ -1392,19 +1389,19 @@ function scopeSwitchOptions(
     {
       scope: "input",
       insert: `input:${v}`,
-      detail: "search only the input payload",
+      detail: "입력에서만 찾기",
     },
     {
       scope: "output",
       insert: `output:${v}`,
-      detail: "search only the output payload",
+      detail: "출력에서만 찾기",
     },
     {
       scope: "default",
       insert: v,
       detail: registry.freeTextScopeLabel
-        ? `default: ${registry.freeTextScopeLabel}`
-        : "default full-text search",
+        ? `기본: ${registry.freeTextScopeLabel}`
+        : "기본 글로 찾기",
     },
   ];
   const defs = allDefs.filter(
@@ -1690,7 +1687,7 @@ function planTargetedInputCompletions(
       kind: "pattern",
       label: target.displayLabel ?? target.label,
       textClassName: target.textClassName,
-      detail: target.id === targetId ? "Current experiment scope" : undefined,
+      detail: target.id === targetId ? "지금 평가 실행 범위" : undefined,
       insert: `${serializeTarget(targetReference(target))}${fieldText}`,
       requiresInput: indexOfOutsideQuotes(fieldText, ":") === -1,
       replaceSpan: span,
@@ -1704,8 +1701,8 @@ function planTargetedInputCompletions(
       loading: false,
     }),
     sections: plan?.autoHighlight
-      ? [...plan.sections, { title: "Experiment", options }]
-      : [{ title: "Experiment", options }, ...(plan?.sections ?? [])],
+      ? [...plan.sections, { title: "평가 실행", options }]
+      : [{ title: "평가 실행", options }, ...(plan?.sections ?? [])],
     autoHighlight: plan?.autoHighlight ?? false,
   };
 }
@@ -1892,7 +1889,7 @@ function planUnscopedInputCompletions(
                 id: "scope:defaultTextField",
                 kind: "pattern" as const,
                 label: insert,
-                detail: `${ref.field.label.toLowerCase()} contains "${run.text}"`,
+                detail: `${ref.field.label}에 "${run.text}" 포함`,
                 insert,
                 replaceSpan: { from: run.from, to: run.to },
               },

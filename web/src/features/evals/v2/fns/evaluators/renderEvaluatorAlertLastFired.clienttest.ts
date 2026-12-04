@@ -15,10 +15,10 @@ describe("renderEvaluatorAlertLastFired", () => {
   it("renders the relative time of the latest alert emission", () => {
     expect(
       renderEvaluatorAlertLastFired(new Date("2026-06-01T12:00:00.000Z")),
-    ).toBe("Last fired 2 days ago");
+    ).toBe("마지막 알림: 2일 전");
   });
 
   it("renders alerts that have not fired", () => {
-    expect(renderEvaluatorAlertLastFired(null)).toBe("Never fired");
+    expect(renderEvaluatorAlertLastFired(null)).toBe("알린 적 없음");
   });
 });

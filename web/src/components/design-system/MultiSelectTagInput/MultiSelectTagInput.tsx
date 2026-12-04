@@ -254,8 +254,8 @@ export function MultiSelectTagInput<V extends string>({
               {hiddenOptionCount > 0 && (
                 <span
                   data-overflow-count={hiddenOptionCount}
-                  aria-label={`${hiddenOptionCount} more selected`}
-                  title={`${hiddenOptionCount} more selected`}
+                  aria-label={`${hiddenOptionCount}개 더 고름`}
+                  title={`${hiddenOptionCount}개 더 고름`}
                   className="flex shrink-0"
                   style={{ transform: `translateX(-${trailingHiddenWidth}px)` }}
                 >
@@ -275,7 +275,7 @@ export function MultiSelectTagInput<V extends string>({
                     )
                   }
                   data-clear-selection
-                  aria-label="Clear selection"
+                  aria-label="고른 것 지우기"
                   className="text-muted-foreground hover:text-foreground ml-auto flex shrink-0 items-center rounded-sm px-1 disabled:cursor-not-allowed"
                   onClick={(event) => {
                     event.stopPropagation();

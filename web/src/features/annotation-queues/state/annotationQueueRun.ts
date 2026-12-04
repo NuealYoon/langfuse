@@ -16,7 +16,7 @@ export class AnnotationScoreSaveError extends Error {
 function completeFailureMessage(error: AnnotationScoreSaveError): string {
   const detail = error.message.trim();
   const sentence = /[.!?]$/.test(detail) ? detail : `${detail}.`;
-  return `Could not complete this item. ${sentence} Try again.`;
+  return `이 항목을 끝내지 못했습니다. ${sentence} 다시 시도하세요.`;
 }
 
 type QueueItem = NonNullable<RouterOutput["annotationQueueItems"]["byId"]>;
@@ -114,14 +114,14 @@ export function createAnnotationQueueRun({
     } catch (error) {
       const { history, progressIndex, completedItemIds } = store.getState();
       const completed = completedItemIds.has(history[progressIndex]?.id);
-      let message = "Could not open the queue item. Try again.";
+      let message = "목록 항목을 열지 못했습니다. 다시 시도하세요.";
       if (name === "complete" && completed)
         message =
-          "Item completed, but the queue could not refresh. Try again to continue.";
+          "항목을 끝냈지만 목록을 새로 불러오지 못했습니다. 계속하려면 다시 시도하세요.";
       else if (name === "complete" && error instanceof AnnotationScoreSaveError)
         message = completeFailureMessage(error);
       else if (name === "complete")
-        message = "Could not complete this item. Try again.";
+        message = "이 항목을 끝내지 못했습니다. 다시 시도하세요.";
       store.setState({
         error: {
           action: name,

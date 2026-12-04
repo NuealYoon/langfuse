@@ -35,7 +35,7 @@ export function DeleteOrganizationDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to delete this organization." };
+    : { reason: "이 조직을 지울 권한이 없습니다." };
 
   const onSubmit = async (closeDialog: () => void) => {
     if (!organization || hasProjects) return;
@@ -47,8 +47,8 @@ export function DeleteOrganizationDialogController({
       closeDialog();
       showSuccessToast({
         operation: "organization.delete",
-        title: "Organization Deleted",
-        description: "The organization has been successfully deleted.",
+        title: "조직을 지웠습니다",
+        description: "조직이 완전히 지워졌습니다.",
       });
       // Refresh the session first so the landing page no longer lists the deleted organization.
       await session.update();

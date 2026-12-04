@@ -147,60 +147,49 @@ const VIEW_DIMENSION_TO_TABLE_COL_V4: Record<ViewName, TableColumnMap> = {
  * covered here falls back to `defaultReason`.
  */
 const SCORE_DROPPED_REASONS = {
-  name: "Score name has no equivalent column on the traces table.",
-  source: "Score source has no equivalent column on the traces table.",
-  dataType: "Score data type has no equivalent column on the traces table.",
-  metadata: "Score metadata does not map to trace metadata.",
-  environment:
-    "Score environment does not map to the trace environment column.",
-  observationName:
-    "Observation name has no equivalent column on the traces table.",
+  name: "Trace 표에는 점수 이름에 맞는 칸이 없습니다.",
+  source: "Trace 표에는 점수 출처에 맞는 칸이 없습니다.",
+  dataType: "Trace 표에는 점수 자료 종류에 맞는 칸이 없습니다.",
+  metadata: "점수의 덧붙인 정보는 Trace의 덧붙인 정보와 다릅니다.",
+  environment: "점수의 환경은 Trace의 환경 칸과 다릅니다.",
+  observationName: "Trace 표에는 Observation 이름에 맞는 칸이 없습니다.",
 } as const;
 
 const DROPPED_REASONS: Partial<
   Record<ViewName, Readonly<Record<string, string>>>
 > = {
   traces: {
-    timestampMonth:
-      "Timestamp grouping has no filter column on the traces table.",
+    timestampMonth: "Trace 표에는 시간 묶음에 맞는 필터가 없습니다.",
   },
   observations: {
-    sessionId: "The observations table has no session filter column.",
-    traceRelease:
-      "Trace release is not a filterable column on the observations table.",
-    traceVersion:
-      "Trace version is not a filterable column on the observations table.",
-    release:
-      "Observation release is not a filterable column on the observations table.",
-    startTimeMonth:
-      "Timestamp grouping has no filter column on the observations table.",
-    experimentName:
-      "Experiment filters are not available on the observations table.",
-    experimentId:
-      "Experiment filters are not available on the observations table.",
-    experimentDatasetId:
-      "Experiment filters are not available on the observations table.",
+    sessionId: "Observation 표에는 Session 필터가 없습니다.",
+    traceRelease: "Observation 표에는 Trace 릴리스 필터를 걸 수 없습니다.",
+    traceVersion: "Observation 표에는 Trace 버전 필터를 걸 수 없습니다.",
+    release: "Observation 표에는 Observation 릴리스 필터를 걸 수 없습니다.",
+    startTimeMonth: "Observation 표에는 시간 묶음에 맞는 필터가 없습니다.",
+    experimentName: "Observation 표에는 평가 실행 필터를 걸 수 없습니다.",
+    experimentId: "Observation 표에는 평가 실행 필터를 걸 수 없습니다.",
+    experimentDatasetId: "Observation 표에는 평가 실행 필터를 걸 수 없습니다.",
     isRootObservation:
-      "Semantic root status is only available on the v4 observations table.",
-    promptVersion:
-      "Prompt version uses a numeric events-table field and is not safely forwarded.",
+      "맨 위 Observation인지는 v4의 Observation 표에서만 걸 수 있습니다.",
+    promptVersion: "Prompt 버전은 숫자 칸이라 그대로 옮길 수 없습니다.",
   },
   "scores-numeric": {
     ...SCORE_DROPPED_REASONS,
-    value: "Score value has no equivalent column on the traces table.",
+    value: "Trace 표에는 점수 값에 맞는 칸이 없습니다.",
   },
   "scores-boolean": {
     ...SCORE_DROPPED_REASONS,
-    booleanValue: "Score value has no equivalent column on the traces table.",
+    booleanValue: "Trace 표에는 점수 값에 맞는 칸이 없습니다.",
   },
   "scores-categorical": {
     ...SCORE_DROPPED_REASONS,
-    stringValue: "Score value has no equivalent column on the traces table.",
+    stringValue: "Trace 표에는 점수 값에 맞는 칸이 없습니다.",
   },
 };
 
 const V4_SCORE_DROPPED_REASONS = {
-  traceRelease: "Trace release is not available on the v4 events table.",
+  traceRelease: "v4의 표에는 Trace 릴리스가 없습니다.",
 } as const;
 
 const V4_DROPPED_REASONS: Partial<
@@ -216,14 +205,13 @@ function reasonFor(
   column: string,
   tableVersion: TableVersion,
 ): string {
+  const legacyName =
+    tableTargetForView(view) === "traces" ? "Trace" : "Observation";
+  const targetName = tableVersion === "v4" ? "v4의" : legacyName;
   return (
     (tableVersion === "v4" ? V4_DROPPED_REASONS[view]?.[column] : undefined) ??
     DROPPED_REASONS[view]?.[column] ??
-    `The "${column}" filter is not available on ${
-      tableVersion === "v4"
-        ? "the v4 events"
-        : `the ${tableTargetForView(view)}`
-    } table.`
+    `"${column}" 필터는 ${targetName} 표에 걸 수 없습니다.`
   );
 }
 

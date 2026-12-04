@@ -15,12 +15,10 @@ export function EvaluatorSavedRuleFilterPreview({
     <div className="space-y-2">
       {unsupportedReasons.size > 0 ? (
         <Alert variant="warning" size="sm" icon={AlertTriangle}>
-          <Alert.Title>Some filters won&apos;t be included</Alert.Title>
+          <Alert.Title>일부 필터는 들어가지 않습니다</Alert.Title>
           <Alert.Description>
-            {unsupportedReasons.size} of {filter.length} sample{" "}
-            {filter.length === 1 ? "filter" : "filters"}{" "}
-            {unsupportedReasons.size === 1 ? "is" : "are"} only used for testing
-            and won&apos;t be included in this rule.
+            표본 필터 {filter.length}개 중 {unsupportedReasons.size}개는
+            시험에만 쓰여 이 규칙에 들어가지 않습니다.
           </Alert.Description>
         </Alert>
       ) : null}

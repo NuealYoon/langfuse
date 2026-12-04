@@ -39,8 +39,8 @@ type ExpandToggleProps = {
 export function ExpandToggle({
   expanded,
   onExpandedChange,
-  label = "Show more",
-  expandedLabel = "Show less",
+  label = "더 보기",
+  expandedLabel = "줄이기",
   variant = "plain",
   iconPosition = "left",
   size = "xs",

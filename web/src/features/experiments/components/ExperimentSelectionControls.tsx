@@ -137,7 +137,7 @@ export function ExperimentSelectionControls({
               )}
             />
           )}
-          Baseline
+          기준
         </div>
         <div className="w-full max-w-64 min-w-0 flex-1">
           <ExperimentBaselineControls

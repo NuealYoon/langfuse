@@ -153,8 +153,8 @@ export const TemplateSelector = ({
 
   const triggerLabel =
     activeEvaluators.length > 0
-      ? `${activeEvaluators.length} active evaluators`
-      : "Select evaluators";
+      ? `켜진 평가자 ${activeEvaluators.length}개`
+      : "평가자 고르기";
 
   return (
     <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
@@ -180,7 +180,7 @@ export const TemplateSelector = ({
       <PopoverContent className="w-[300px] p-0" align="start">
         <InputCommand>
           <InputCommandInput
-            placeholder="Search evaluators..."
+            placeholder="평가자 찾기…"
             className="h-9"
             value={search}
             onValueChange={setSearch}
@@ -193,13 +193,13 @@ export const TemplateSelector = ({
           >
             <InputCommandList className="max-h-full overflow-visible overflow-x-hidden">
               {!hasResults && (
-                <InputCommandEmpty>No evaluator found.</InputCommandEmpty>
+                <InputCommandEmpty>평가자가 없습니다.</InputCommandEmpty>
               )}
 
               {filteredTemplates.custom.length > 0 && (
                 <>
                   <InputCommandGroup
-                    heading="Custom evaluators"
+                    heading="직접 만든 평가자"
                     className="max-h-full"
                   >
                     {filteredTemplates.custom.map(([familyKey, template]) => {
@@ -238,7 +238,7 @@ export const TemplateSelector = ({
                                 />
                               </TooltipTrigger>
                               <TooltipContent className="max-h-[50dvh] overflow-y-auto text-xs break-normal whitespace-normal">
-                                <p>Requires project-level evaluation model</p>
+                                <p>프로젝트의 평가 모델이 필요합니다</p>
                                 <Link
                                   href={`/project/${projectId}/evals/default-model`}
                                   className="mt-2 flex items-center gap-1 text-blue-600 hover:underline"
@@ -246,17 +246,17 @@ export const TemplateSelector = ({
                                   rel="noopener noreferrer"
                                 >
                                   <ExternalLinkIcon size="base" />
-                                  Configure default model
+                                  기본 모델 정하기
                                 </Link>
                               </TooltipContent>
                             </Tooltip>
                           )}
                           {isInactive && (
                             <div
-                              title="The evaluator has been used in the past but is currently paused. It will not run against outputs created in this dataset run. You can reactivate it if you wish"
+                              title="전에 썼지만 지금은 멈춘 평가자입니다. 이 평가 실행에서 나온 출력에는 실행되지 않습니다. 원하면 다시 켤 수 있습니다"
                               className="text-muted-foreground ml-2 text-xs"
                             >
-                              Paused
+                              멈춤
                             </div>
                           )}
                           {isActive && (
@@ -273,8 +273,8 @@ export const TemplateSelector = ({
                               className="ml-auto"
                               title={
                                 isInvalid
-                                  ? "Configure default model first"
-                                  : "Configure evaluator"
+                                  ? "기본 모델을 먼저 정하세요"
+                                  : "평가자 설정"
                               }
                               disabled={isInvalid || disabled}
                             >
@@ -293,7 +293,7 @@ export const TemplateSelector = ({
 
               {filteredTemplates.langfuse.length > 0 && (
                 <InputCommandGroup
-                  heading="Langfuse managed evaluators"
+                  heading="Langfuse가 관리하는 평가자"
                   className="max-h-full min-h-0"
                 >
                   {filteredTemplates.langfuse.map(([familyKey, template]) => {
@@ -334,7 +334,7 @@ export const TemplateSelector = ({
                               />
                             </TooltipTrigger>
                             <TooltipContent className="max-h-[50dvh] overflow-y-auto text-xs break-normal whitespace-normal">
-                              <p>Requires project-level evaluation model</p>
+                              <p>프로젝트의 평가 모델이 필요합니다</p>
                               <Link
                                 href={`/project/${projectId}/evals/default-model`}
                                 className="mt-2 flex items-center gap-1 text-blue-600 hover:underline"
@@ -342,17 +342,17 @@ export const TemplateSelector = ({
                                 rel="noopener noreferrer"
                               >
                                 <ExternalLinkIcon size="base" />
-                                Configure default model
+                                기본 모델 정하기
                               </Link>
                             </TooltipContent>
                           </Tooltip>
                         )}
                         {isInactive && (
                           <div
-                            title="The evaluator has been used in the past but is currently paused. It will not run against outputs created in this dataset run. You can reactivate it if you wish"
+                            title="전에 썼지만 지금은 멈춘 평가자입니다. 이 평가 실행에서 나온 출력에는 실행되지 않습니다. 원하면 다시 켤 수 있습니다"
                             className="text-muted-foreground ml-2 text-xs"
                           >
-                            Paused
+                            멈춤
                           </div>
                         )}
                         {isActive && (
@@ -369,8 +369,8 @@ export const TemplateSelector = ({
                             }
                             title={
                               isInvalid
-                                ? "Configure default model first"
-                                : "Configure evaluator"
+                                ? "기본 모델을 먼저 정하세요"
+                                : "평가자 설정"
                             }
                             disabled={isInvalid || disabled}
                           >
@@ -394,7 +394,7 @@ export const TemplateSelector = ({
                     );
                   }}
                 >
-                  Create custom evaluator
+                  평가자 직접 만들기
                   <ExternalLink size="base" __rawClassName="ml-auto" />
                 </InputCommandItem>
                 {!hasDefaultModel && (
@@ -407,7 +407,7 @@ export const TemplateSelector = ({
                       );
                     }}
                   >
-                    Configure default model
+                    기본 모델 정하기
                     <ExternalLink size="base" __rawClassName="ml-auto" />
                   </InputCommandItem>
                 )}

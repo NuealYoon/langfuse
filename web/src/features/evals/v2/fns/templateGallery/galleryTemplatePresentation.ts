@@ -29,8 +29,8 @@ function customPresentation(
 ): GalleryTemplatePresentation {
   const codeFallback =
     template.type === EvalTemplateTypeEnum.CODE
-      ? `${sourceCodeLanguageLabel(template.sourceCodeLanguage)} evaluator${
-          template.version > 1 ? ` · version ${template.version}` : ""
+      ? `${sourceCodeLanguageLabel(template.sourceCodeLanguage)} 평가자${
+          template.version > 1 ? ` · 버전 ${template.version}` : ""
         }`
       : undefined;
   const author =
@@ -44,7 +44,7 @@ function customPresentation(
       ? template.description
       : codeFallback,
     type: template.type,
-    attribution: author ? `${author} · ${updated}` : `Updated ${updated}`,
+    attribution: author ? `${author} · ${updated}` : `고친 때: ${updated}`,
   };
 }
 

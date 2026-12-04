@@ -22,11 +22,9 @@ function DescriptionLabel({
   return (
     <Label className="flex items-center gap-1.5">
       {children}
-      <span className="text-muted-foreground font-regular">(optional)</span>
+      <span className="text-muted-foreground font-regular">(선택)</span>
       {!disabled ? (
-        <InfoTooltip label={`About ${children.toLowerCase()}`}>
-          {tooltip}
-        </InfoTooltip>
+        <InfoTooltip label={`${children} 안내`}>{tooltip}</InfoTooltip>
       ) : null}
     </Label>
   );
@@ -65,17 +63,17 @@ export function ScoreOutputDescriptionFields({
             !advancedOpen && "-rotate-90",
           )}
         />
-        Advanced
+        고급
       </button>
 
       {advancedOpen ? (
         <div className="col-start-2 mt-4 flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <DescriptionLabel
-              tooltip="Gives the judge context on what the score field should capture."
+              tooltip="점수에 무엇을 담을지 평가 모델에 알려 줍니다."
               disabled={disabled}
             >
-              Score description
+              점수 설명
             </DescriptionLabel>
             <Textarea
               className="min-h-16"
@@ -88,10 +86,10 @@ export function ScoreOutputDescriptionFields({
 
           <div className="flex flex-col gap-2">
             <DescriptionLabel
-              tooltip="Tells the judge what its written reasoning should cover."
+              tooltip="이유에 무엇을 적을지 평가 모델에 알려 줍니다."
               disabled={disabled}
             >
-              Reasoning description
+              이유 설명
             </DescriptionLabel>
             <Textarea
               className="min-h-16"

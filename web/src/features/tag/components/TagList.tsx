@@ -27,12 +27,12 @@ const TagList = ({
       <EditableTag key={tag} tag={tag} disabled={isLoading} />
     ))
   ) : (
-    <Tooltip label="Add tag" hoverableContent={false}>
+    <Tooltip label="태그 추가" hoverableContent={false}>
       {({ getTriggerProps }) => (
         <IconButton
           {...getTriggerProps()}
           icon={TagIcon}
-          label="Add tag"
+          label="태그 추가"
           size="sm"
         />
       )}

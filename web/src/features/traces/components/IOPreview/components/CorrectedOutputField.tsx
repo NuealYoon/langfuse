@@ -56,7 +56,7 @@ export function useCorrectOutputAction({
   const canEdit = useCanEditCorrection(projectId);
   return {
     icon: Pencil,
-    label: "Correct output",
+    label: "출력 고치기",
     disabled: !canEdit,
     onClick: () => {
       capture("trace_detail:io_section_collapse_toggle", {
@@ -224,7 +224,7 @@ export function CorrectedOutputField({
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs hover:underline"
         >
           <Pencil size="sm" aria-hidden />
-          Correct output
+          출력 고치기
         </button>
       </div>
     );
@@ -242,14 +242,14 @@ export function CorrectedOutputField({
     ? [
         {
           icon: FileDiff,
-          label: "View diff between original and corrected output",
+          label: "원래 출력과 고친 출력 비교",
           onClick: () => setIsDiffDialogOpen(true),
         },
         ...(!isEditing
           ? [
               {
                 icon: Pencil,
-                label: "Edit corrected output",
+                label: "고친 출력 다시 고치기",
                 onClick: handleEdit,
                 disabled: !canEdit,
               },
@@ -257,7 +257,7 @@ export function CorrectedOutputField({
           : []),
         {
           icon: Trash,
-          label: "Delete corrected output",
+          label: "고친 출력 지우기",
           onClick: handleDeleteWithExitEdit,
           disabled: !hasAccess,
         },
@@ -272,8 +272,8 @@ export function CorrectedOutputField({
   };
 
   const info: IOSectionInfo = {
-    label: "About corrected outputs",
-    text: "Corrected outputs allow you to save the expected output for a trace or observation.",
+    label: "고친 출력에 대해",
+    text: "고친 출력에는 Trace나 Observation에서 기대한 출력을 저장합니다.",
     docsHref: "https://langfuse.com/docs/observability/features/corrections",
   };
 
@@ -319,7 +319,7 @@ export function CorrectedOutputField({
       ) : (
         <div className="pt-2">
           <IOSection
-            title="Corrected output"
+            title="고친 출력"
             info={info}
             status={status}
             actions={actions.length > 0 ? actions : undefined}
@@ -351,12 +351,12 @@ function getStatus({
     return {
       kind: "error",
       text: strictJsonMode
-        ? "Invalid JSON - fix to save"
-        : "Cannot save empty content",
+        ? "JSON이 올바르지 않습니다. 고쳐야 저장할 수 있습니다"
+        : "빈 내용은 저장할 수 없습니다",
     };
   }
-  if (saveStatus === "saving") return { kind: "saving", text: "Saving" };
-  if (saveStatus === "saved") return { kind: "saved", text: "Saved" };
+  if (saveStatus === "saving") return { kind: "saving", text: "저장하는 중" };
+  if (saveStatus === "saved") return { kind: "saved", text: "저장함" };
   return undefined;
 }
 
@@ -390,7 +390,7 @@ function CorrectionBody({
         disabled={!hasAccess}
         className="text-muted-foreground hover:text-foreground w-full cursor-pointer text-left text-sm disabled:cursor-not-allowed"
       >
-        Click to add corrected output
+        눌러서 고친 출력 추가
       </button>
     );
   }
@@ -401,7 +401,7 @@ function CorrectionBody({
         onChange={onChange}
         mode={strictJsonMode ? "json" : "text"}
         minHeight={200}
-        placeholder="Enter corrected output..."
+        placeholder="고친 출력을 적으세요..."
         editorRef={editorRef}
         onEditorMount={onEditorMount}
         appearance="flat"

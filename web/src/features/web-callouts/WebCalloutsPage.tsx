@@ -17,10 +17,8 @@ export default function WebCalloutsPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Web Callouts",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "외부 호출",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
       }}
     >

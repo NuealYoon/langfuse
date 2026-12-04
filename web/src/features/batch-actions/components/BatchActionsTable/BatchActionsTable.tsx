@@ -40,7 +40,7 @@ export function BatchActionsTable({
     () => [
       createTextTableColumn<BatchActionRow>({
         accessorKey: "actionType",
-        header: "Action Type",
+        header: "작업 종류",
         size: 200,
         mapValue: (value) =>
           value
@@ -50,7 +50,7 @@ export function BatchActionsTable({
       }),
       createTextTableColumn<BatchActionRow>({
         accessorKey: "tableName",
-        header: "Table",
+        header: "표",
         size: 120,
         mapValue: (value) =>
           value ? value.charAt(0).toUpperCase() + value.slice(1) : undefined,
@@ -67,13 +67,13 @@ export function BatchActionsTable({
 
           return status.toLowerCase();
         },
-        header: "Status",
+        header: "상태",
         size: 110,
       }),
       {
         accessorKey: "progress",
         id: "progress",
-        header: "Progress",
+        header: "진행",
         size: 150,
         cell: ({ row }) => {
           const totalCount = row.original.totalCount;
@@ -91,9 +91,9 @@ export function BatchActionsTable({
               {failedCount > 0 && (
                 <span
                   className="text-destructive truncate text-xs"
-                  title={`${failedCount} failed`}
+                  title={`실패 ${failedCount}개`}
                 >
-                  {failedCount} failed
+                  실패 {failedCount}개
                 </span>
               )}
             </div>
@@ -102,25 +102,25 @@ export function BatchActionsTable({
       },
       createDateTableColumn<BatchActionRow>({
         accessorKey: "createdAt",
-        header: "Created",
+        header: "만든 때",
         size: 150,
       }),
       createDateTableColumn<BatchActionRow>({
         accessorKey: "finishedAt",
-        header: "Finished",
+        header: "끝난 시간",
         size: 150,
       }),
       createUserTableColumn<BatchActionRow>({
         accessorKey: "user",
-        header: "Created By",
+        header: "만든 사람",
         size: 150,
         variant: "avatar",
-        emptyValue: "Unknown",
+        emptyValue: "알 수 없음",
       }),
       {
         accessorKey: "log",
         id: "log",
-        header: "Log",
+        header: "기록",
         size: 300,
         cell: ({ row }) => {
           const log = row.getValue("log") as string | null;

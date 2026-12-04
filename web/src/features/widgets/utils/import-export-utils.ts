@@ -59,7 +59,7 @@ const widgetImportSchema = widgetImportBaseSchema.superRefine((widget, ctx) => {
     ctx.addIssue({
       code: "custom",
       path: ["chartConfig", "type"],
-      message: "chartConfig.type must match chartType",
+      message: "chartConfig.type은 chartType과 같아야 합니다",
     });
   }
   if (
@@ -69,7 +69,7 @@ const widgetImportSchema = widgetImportBaseSchema.superRefine((widget, ctx) => {
     ctx.addIssue({
       code: "custom",
       path: ["version"],
-      message: `Unsupported widget format version ${widget.version}`,
+      message: `지원하지 않는 위젯 형식 버전입니다: ${widget.version}`,
     });
   }
 });
@@ -557,7 +557,7 @@ export function parsePastedWidget(
   ) {
     return {
       status: "invalid",
-      reason: `This widget uses format version ${declaredVersion}; this Langfuse version supports up to ${WIDGET_FILE_FORMAT_VERSION}.`,
+      reason: `이 위젯의 형식 버전은 ${declaredVersion}입니다. 이 Langfuse는 ${WIDGET_FILE_FORMAT_VERSION}까지 지원합니다.`,
     };
   }
 
@@ -570,7 +570,7 @@ export function parsePastedWidget(
   } catch {
     return {
       status: "invalid",
-      reason: "The widget configuration is malformed or not supported.",
+      reason: "위젯 설정의 형식이 맞지 않거나 지원하지 않는 것입니다.",
     };
   }
 }

@@ -12,7 +12,7 @@ export function getSessionToolStatus({
   if (isError) {
     return {
       level: "ERROR" as const,
-      statusMessage: statusMessage || "Tool failed",
+      statusMessage: statusMessage || "도구가 실패했습니다",
     };
   }
   return { level, statusMessage };

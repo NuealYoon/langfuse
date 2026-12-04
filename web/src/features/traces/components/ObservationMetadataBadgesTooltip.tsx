@@ -33,11 +33,11 @@ export function CostBadge(props: CostBadgeProps) {
     return (
       <UsageCostWarningBadge
         projectId={props.projectId}
-        label="no cost"
+        label="비용 없음"
         description={
           props.hasUsage
-            ? "No model price matched this generation. Add a model definition, or submit costs directly."
-            : "No token usage or cost was submitted for this generation. Send token usage and a model name, or submit costs directly."
+            ? "이 generation에 맞는 모델 요금이 없습니다. 모델 정의를 추가하거나 비용을 직접 보내세요."
+            : "이 generation에는 Token 사용량도 비용도 오지 않았습니다. Token 사용량과 모델 이름을 보내거나 비용을 직접 보내세요."
         }
       />
     );
@@ -47,7 +47,7 @@ export function CostBadge(props: CostBadgeProps) {
     return (
       <Metric
         value={formatMetricCost(totalCost)}
-        title={`exact $${totalCost.toFixed(6)}`}
+        title={`정확한 값 $${totalCost.toFixed(6)}`}
       />
     );
   }

@@ -37,7 +37,7 @@ describe("MultiSelect", () => {
 
     const trigger = screen.getByRole("button");
     fireEvent.click(trigger);
-    fireEvent.change(screen.getByPlaceholderText("Enter custom value"), {
+    fireEvent.change(screen.getByPlaceholderText("값 직접 넣기"), {
       target: { value: "edited-value" },
     });
 
@@ -54,6 +54,6 @@ describe("MultiSelect", () => {
       />,
     );
 
-    expect(screen.getByText("6 selected")).toBeInTheDocument();
+    expect(screen.getByText("6개 고름")).toBeInTheDocument();
   });
 });

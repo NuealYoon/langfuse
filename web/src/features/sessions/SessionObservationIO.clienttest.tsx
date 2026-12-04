@@ -103,7 +103,7 @@ describe("SessionObservationIO", () => {
     renderComponent(baseObservation);
 
     expect(screen.getByTestId("io-preview")).toBeInTheDocument();
-    expect(screen.queryByText(/too large/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/너무 커서/)).not.toBeInTheDocument();
   });
 
   it("renders a bounded preview instead of IOPreview when the server truncated I/O", () => {
@@ -116,10 +116,10 @@ describe("SessionObservationIO", () => {
 
     expect(screen.queryByTestId("io-preview")).not.toBeInTheDocument();
     expect(
-      screen.getByText(/too large to display in the session view/i),
+      screen.getByText(/너무 커서 Session 보기에 보일 수 없습니다/),
     ).toBeInTheDocument();
     // True size is surfaced so users know what they are dealing with.
-    expect(screen.getByText(/2\.5M characters/i)).toBeInTheDocument();
+    expect(screen.getByText(/2\.5M자/)).toBeInTheDocument();
   });
 
   it("decodes Unicode escapes in the truncated I/O preview", () => {
@@ -141,7 +141,7 @@ describe("SessionObservationIO", () => {
     } as SessionTraceObservation);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /open in trace view/i }),
+      screen.getByRole("button", { name: /Trace 화면에서 열기/ }),
     );
 
     expect(onOpenInTraceView).toHaveBeenCalledWith("obs-1");
@@ -162,7 +162,9 @@ describe("SessionObservationIO", () => {
       outputTruncated: true,
     } as SessionTraceObservation);
 
-    fireEvent.click(screen.getByRole("button", { name: /download i\/o/i }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /입력 · 출력 내려받기/ }),
+    );
 
     await waitFor(() => expect(downloadJsonFile).toHaveBeenCalledTimes(1));
     expect(fullIOQuery).toHaveBeenCalledWith({
@@ -192,7 +194,7 @@ describe("SessionObservationIO", () => {
       metadataTruncated: false,
     } as SessionTraceObservation);
 
-    expect(screen.getByText("Metadata")).toBeInTheDocument();
+    expect(screen.getByText("덧붙인 정보")).toBeInTheDocument();
     expect(screen.getByText(/"key":"value"/)).toBeInTheDocument();
   });
 
@@ -229,12 +231,10 @@ describe("SessionObservationIO", () => {
 
     expect(screen.getByTestId("io-preview")).toBeInTheDocument();
     expect(
-      screen.getByText(/metadata values are too large/i),
+      screen.getByText(/덧붙인 정보 일부가 너무 커서/),
     ).toBeInTheDocument();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: /open in trace view/i }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: /^Trace 화면$/ }));
     expect(onOpenInTraceView).toHaveBeenCalledWith("obs-1");
   });
 });

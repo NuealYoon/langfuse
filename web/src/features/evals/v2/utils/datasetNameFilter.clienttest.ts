@@ -191,7 +191,8 @@ describe("dataset name search filters", () => {
       expect(result.diagnostics).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
-            message: '"Missing dataset" is not a valid dataset name',
+            message:
+              '"Missing dataset"은(는) 「데이터셋 이름」에 쓸 수 없는 값입니다',
           }),
         ]),
       );

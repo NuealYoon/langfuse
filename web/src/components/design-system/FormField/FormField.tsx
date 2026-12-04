@@ -153,7 +153,7 @@ function FormFieldLayout({
           <button
             type="button"
             {...registerLabelTooltip()}
-            aria-label={`About ${label}`}
+            aria-label={`${label} 설명`}
           >
             <Info aria-hidden size="base" color="muted" />
           </button>

@@ -115,10 +115,10 @@ function DatasetExperimentsView({
 
     showSuccessToast({
       operation: "experiment.trigger",
-      title: "Experiment triggered successfully",
-      description: "Waiting for experiment to complete...",
+      title: "평가 실행을 시작했습니다",
+      description: "평가 실행이 끝나기를 기다리는 중...",
       link: {
-        text: "View experiment",
+        text: "평가 실행 보기",
         href: isExperimentsBetaActive
           ? singleRunToExperimentsUrl(projectId, data.runId)
           : `/project/${projectId}/datasets/${data.datasetId}/compare?runs=${data.runId}`,
@@ -216,7 +216,7 @@ function DatasetExperimentsView({
                   onClick={() => capture("dataset_run:new_form_open")}
                 >
                   <FlaskConical size="base" color="default" />
-                  <span className="ml-2 hidden md:block">Run experiment</span>
+                  <span className="ml-2 hidden md:block">평가 실행하기</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
@@ -279,7 +279,7 @@ function DatasetExperimentsView({
                   onClick={() => capture("dataset_run:new_form_open")}
                 >
                   <FlaskConical size="base" color="default" />
-                  <span className="ml-2 hidden md:block">Run experiment</span>
+                  <span className="ml-2 hidden md:block">평가 실행하기</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
@@ -343,7 +343,7 @@ function DatasetExperimentsView({
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label="Dataset actions"
+                  aria-label="데이터셋 작업"
                   {...getTriggerProps()}
                 >
                   <MoreVertical size="base" color="default" />
@@ -373,8 +373,9 @@ function DatasetExperimentsView({
           <DialogContent className="max-h-[90vh] max-w-(--breakpoint-md) overflow-y-auto">
             <DialogHeader>
               <DialogTitle>
-                {selectedEvaluatorData.evaluator.id ? "Edit" : "Configure"}{" "}
-                Evaluator
+                {selectedEvaluatorData.evaluator.id
+                  ? "평가자 고치기"
+                  : "평가자 설정"}
               </DialogTitle>
             </DialogHeader>
             <EvaluatorForm

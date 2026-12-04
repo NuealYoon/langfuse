@@ -17,6 +17,16 @@ import {
 } from "@/src/features/score-analytics/lib/color-scales";
 import { Spinner } from "@/src/components/design-system/Spinner/Spinner";
 
+const INTERVAL_UNIT_LABELS = {
+  second: "초",
+  minute: "분",
+  hour: "시간",
+  day: "일",
+  week: "주",
+  month: "개월",
+  year: "년",
+};
+
 type TimelineTab = "score1" | "score2" | "all" | "matched";
 
 /**
@@ -180,7 +190,7 @@ export function TimelineChartCard() {
 
     // Interval description
     parts.push(
-      `${dataType === "NUMERIC" ? "Average" : "Count"} by ${interval.count} ${interval.unit}${interval.count > 1 ? "s" : ""}`,
+      `${interval.count}${INTERVAL_UNIT_LABELS[interval.unit]}마다의 ${dataType === "NUMERIC" ? "평균" : "개수"}`,
     );
 
     // Overall average for numeric
@@ -189,14 +199,14 @@ export function TimelineChartCard() {
       overallAverage !== null &&
       overallAverage > 0
     ) {
-      parts.push(`Overall avg: ${overallAverage.toFixed(3)}`);
+      parts.push(`전체 평균: ${overallAverage.toFixed(3)}`);
     }
 
     // Matched count for two-score mode
     if (mode === "two" && statistics.comparison) {
       if (activeTab === "matched") {
         parts.push(
-          `${statistics.comparison.matchedCount.toLocaleString()} matched`,
+          `짝이 맞는 것 ${statistics.comparison.matchedCount.toLocaleString()}개`,
         );
       }
     }
@@ -209,8 +219,8 @@ export function TimelineChartCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Trend Over Time</CardTitle>
-          <CardDescription>Loading chart...</CardDescription>
+          <CardTitle>시간별 흐름</CardTitle>
+          <CardDescription>차트를 불러오는 중...</CardDescription>
         </CardHeader>
         <CardContent className="flex h-[340px] grow items-center justify-center">
           <Spinner size="xl" variant="muted" />
@@ -224,11 +234,11 @@ export function TimelineChartCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Trend Over Time</CardTitle>
-          <CardDescription>No data available</CardDescription>
+          <CardTitle>시간별 흐름</CardTitle>
+          <CardDescription>자료가 없습니다</CardDescription>
         </CardHeader>
         <CardContent className="text-muted-foreground flex h-[340px] items-center justify-center text-sm">
-          Select a score to view trends
+          점수를 고르면 흐름을 볼 수 있습니다
         </CardContent>
       </Card>
     );
@@ -254,7 +264,7 @@ export function TimelineChartCard() {
       }
       return score2.name;
     }
-    return "Score 2";
+    return "점수 2";
   })();
 
   return (
@@ -264,7 +274,7 @@ export function TimelineChartCard() {
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <CardTitle className="flex items-center gap-2">
-                Trend Over Time
+                시간별 흐름
                 {data.samplingMetadata.isSampled && (
                   <SamplingDetailsHoverCard
                     samplingMetadata={data.samplingMetadata}
@@ -283,8 +293,8 @@ export function TimelineChartCard() {
               <Tabs.List variant="inset" size="md">
                 <Tabs.Trigger value="score1" label={score1FullLabel} />
                 <Tabs.Trigger value="score2" label={score2FullLabel} />
-                <Tabs.Trigger value="all" label="all" />
-                <Tabs.Trigger value="matched" label="matched" />
+                <Tabs.Trigger value="all" label="모두" />
+                <Tabs.Trigger value="matched" label="짝이 맞는 것" />
               </Tabs.List>
             </Tabs>
           )}
@@ -313,7 +323,7 @@ export function TimelineChartCard() {
           />
         ) : (
           <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
-            No time series data available for the selected time range
+            고른 기간에 시간별 자료가 없습니다
           </div>
         )}
       </CardContent>

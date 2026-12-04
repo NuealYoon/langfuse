@@ -42,7 +42,7 @@ export const TracingSetup = ({
   return (
     <div className="space-y-8">
       <div>
-        <SubHeader title="1. Get API keys" />
+        <SubHeader title="1. API 키 받기" />
         {apiKeys ? (
           <ApiKeyDetailContent
             scope="project"
@@ -55,8 +55,8 @@ export const TracingSetup = ({
         ) : (
           <div className="flex flex-col gap-4">
             <p className="text-muted-foreground text-sm">
-              You need to create an API key to start tracing your application.
-              You can create more keys later in the project settings.
+              앱을 기록하려면 API 키가 필요합니다. 나중에 프로젝트 설정에서 더
+              만들 수 있습니다.
             </p>
             <div className="flex gap-2">
               <Button
@@ -64,13 +64,13 @@ export const TracingSetup = ({
                 loading={mutCreateApiKey.isPending}
                 className="self-start"
               >
-                Create new API key
+                API 키 새로 만들기
               </Button>
               <ActionButton
                 href={`/project/${projectId}/settings/api-keys`}
                 variant="secondary"
               >
-                Manage API keys
+                API 키 관리
               </ActionButton>
             </div>
           </div>
@@ -79,17 +79,16 @@ export const TracingSetup = ({
 
       <div>
         <SubHeader
-          title="2. Add tracing to your application"
+          title="2. 앱에 기록 붙이기"
           status={hasTracingConfigured ? "active" : "pending"}
         />
         <p className="text-muted-foreground mb-4 text-sm">
-          Langfuse relies on OpenTelemetry to instrument your application and
-          export LLM application/agent traces to Langfuse. You can use one of
-          our SDKs or 50+ framework integrations. Please follow the quickstart
-          in the documentation to add Langfuse to your application.
+          Langfuse는 OpenTelemetry로 앱과 에이전트의 Trace를 모읍니다. Langfuse
+          SDK나 50가지가 넘는 프레임워크 연동을 쓸 수 있습니다. 앱에 붙이려면
+          문서의 빠른 시작을 따라 하세요.
         </p>
         <ActionButton href="https://langfuse.com/docs/observability/get-started">
-          Quickstart guide
+          빠른 시작 안내
         </ActionButton>
       </div>
     </div>
@@ -131,10 +130,10 @@ export default function TracesSetupPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Tracing Setup",
+        title: "Tracing 설정",
         help: {
           description:
-            "Setup tracing to track and analyze your LLM calls. You can create API keys and integrate Langfuse with your application.",
+            "LLM 호출을 기록하고 분석하도록 설정합니다. API 키를 만들고 앱에 Langfuse를 붙일 수 있습니다.",
           href: "https://langfuse.com/docs/observability/overview",
         },
       }}

@@ -118,7 +118,7 @@ const SidePanel = ({
       isMobile,
       isControlled,
       variant,
-      label: mobileTitle?.toLowerCase() ?? "details",
+      label: mobileTitle ?? "상세",
     }),
     [showPanel, setShowPanel, isMobile, isControlled, variant, mobileTitle],
   );
@@ -140,8 +140,8 @@ const SidePanel = ({
                 className="h-8 w-8"
                 title={
                   variant === "sidebar"
-                    ? `Show ${mobileTitle?.toLowerCase() ?? "details"}`
-                    : "Show details"
+                    ? `${mobileTitle ?? "상세"} 보기`
+                    : "상세 보기"
                 }
               >
                 {variant === "sidebar" ? (
@@ -204,7 +204,7 @@ const SidePanelHeader = ({ children }: { children: ReactNode }) => {
   const { showPanel, setShowPanel, isControlled, variant, label } = context;
 
   if (variant === "sidebar" && !isControlled) {
-    const toggleLabel = `${showPanel ? "Hide" : "Show"} ${label}`;
+    const toggleLabel = `${label} ${showPanel ? "숨기기" : "보기"}`;
     return (
       <div
         className={cn(
@@ -246,7 +246,7 @@ const SidePanelHeader = ({ children }: { children: ReactNode }) => {
         variant="ghost"
         size="icon"
         onClick={() => setShowPanel(true)}
-        title="Show details"
+        title="상세 보기"
       >
         <ChevronLeft size="base" color="default" />
       </Button>
@@ -261,7 +261,7 @@ const SidePanelHeader = ({ children }: { children: ReactNode }) => {
           variant="outline"
           size="icon"
           onClick={() => setShowPanel(false)}
-          title="Hide details"
+          title="상세 숨기기"
         >
           <ChevronRight size="base" color="default" />
         </Button>

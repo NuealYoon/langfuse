@@ -89,14 +89,14 @@ function DatasetCompareChartsLegacy() {
   return (
     <Page
       headerProps={{
-        title: `Compare experiments: ${dataset.data?.name ?? datasetId}`,
+        title: `평가 실행 견주기: ${dataset.data?.name ?? datasetId}`,
         tabsProps: {
           tabs: getDatasetRunCompareTabs(projectId, datasetId),
           activeTab: DATASET_RUN_COMPARE_TABS.CHARTS,
         },
         breadcrumb: [
           {
-            name: "Datasets",
+            name: "데이터셋",
             href: `/project/${projectId}/datasets`,
           },
           {
@@ -104,12 +104,12 @@ function DatasetCompareChartsLegacy() {
             href: `/project/${projectId}/datasets/${datasetId}`,
           },
           {
-            name: "Experiments",
+            name: "평가 실행",
             href: `/project/${projectId}/datasets/${datasetId}/experiments`,
           },
         ],
         help: {
-          description: "Compare your experiments side by side",
+          description: "평가 실행을 나란히 견줍니다",
         },
         actionButtonsRight: (
           <>
@@ -125,7 +125,7 @@ function DatasetCompareChartsLegacy() {
                   onClick={() => capture("dataset_run:new_form_open")}
                 >
                   <FlaskConical size="base" color="default" />
-                  <span className="ml-2 hidden md:block">New experiment</span>
+                  <span className="ml-2 hidden md:block">새 평가 실행</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] overflow-y-auto">
@@ -143,9 +143,9 @@ function DatasetCompareChartsLegacy() {
             </Dialog>
             <MultiSelectKeyValues
               key="select-runs"
-              title="Experiments"
+              title="평가 실행"
               showSelectedValueStrings={false}
-              placeholder="Select runs to compare"
+              placeholder="견줄 평가 실행을 고르세요"
               className="w-fit"
               variant="outline"
               hideClearButton
@@ -275,8 +275,8 @@ function DatasetCompareChartsLegacy() {
               !isLoading && (
                 <span className="text-muted-foreground -mt-2 text-sm">
                   {Boolean(chartDataMap?.size)
-                    ? "All charts hidden. Enable them in the Charts dropdown."
-                    : "Select more than one run to generate charts."}
+                    ? "그래프를 모두 숨겼습니다. 그래프 목록에서 켜세요."
+                    : "그래프를 보려면 평가 실행을 둘 이상 고르세요."}
                 </span>
               )}
           </div>
@@ -292,14 +292,14 @@ function DatasetCompareChartsLegacy() {
           <SidePanelContent className="overflow-y-auto p-1">
             <div className="w-full space-y-4">
               <div>
-                <SubHeaderLabel title="Description" />
+                <SubHeaderLabel title="설명" />
                 <span className="text-muted-foreground text-sm">
-                  {dataset.data?.description ?? "No description"}
+                  {dataset.data?.description ?? "설명이 없습니다"}
                 </span>
               </div>
               {dataset.data?.metadata && (
                 <div>
-                  <SubHeaderLabel title="Metadata" />
+                  <SubHeaderLabel title="덧붙인 정보" />
                   <MarkdownJsonView content={dataset.data?.metadata} />
                 </div>
               )}

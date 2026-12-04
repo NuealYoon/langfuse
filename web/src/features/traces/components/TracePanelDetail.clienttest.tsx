@@ -144,7 +144,7 @@ describe("TracePanelDetail", () => {
 
     render(<TracePanelDetail />);
 
-    expect(screen.getByText("Observation not found")).toBeInTheDocument();
+    expect(screen.getByText("Observation이 없습니다")).toBeInTheDocument();
     expect(screen.queryByTestId("trace-detail")).not.toBeInTheDocument();
   });
 
@@ -270,6 +270,6 @@ describe("TracePanelDetail", () => {
     });
     mockUseTraceDetailData.mockReturnValue({ isError: true });
     render(<TracePanelDetail />);
-    expect(screen.getByText("Could not load trace")).toBeInTheDocument();
+    expect(screen.getByText("Trace를 불러오지 못했습니다")).toBeInTheDocument();
   });
 });

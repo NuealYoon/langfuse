@@ -31,20 +31,20 @@ export const DatasetSchemaValidationError: React.FC<
   return (
     <div className="mt-4">
       <Alert variant="destructive">
-        <Alert.Title>Schema Validation Failed</Alert.Title>
+        <Alert.Title>스키마 검사를 통과하지 못했습니다</Alert.Title>
         <Alert.Description>
           <div className="mt-2 flex flex-col gap-3">
             <p className="text-sm">
               {hasMoreThan10
-                ? `More than 10 items failed validation. Showing first 10 errors.`
-                : `${errorCount} item${errorCount === 1 ? "" : "s"} failed validation.`}
+                ? `항목 10개 넘게 검사를 통과하지 못했습니다. 처음 오류 10개를 보여 줍니다.`
+                : `항목 ${errorCount}개가 검사를 통과하지 못했습니다.`}
             </p>
 
             <ExpandToggle
               variant="icon"
               expanded={isExpanded}
-              label="Show error details"
-              expandedLabel="Hide error details"
+              label="오류 자세히 보기"
+              expandedLabel="오류 자세히 숨기기"
               onExpandedChange={setIsExpanded}
             />
 
@@ -66,12 +66,12 @@ export const DatasetSchemaValidationError: React.FC<
                           rel="noopener noreferrer"
                           className="flex items-center gap-1 text-sm font-bold hover:underline"
                         >
-                          Item: {error.datasetItemId}
+                          항목: {error.datasetItemId}
                           <ExternalLink size="sm" />
                         </Link>
                       </div>
                       <span className="bg-destructive/20 rounded px-2 py-0.5 text-xs font-bold">
-                        {error.field === "input" ? "Input" : "Expected Output"}
+                        {error.field === "input" ? "입력" : "기대 답"}
                       </span>
                     </div>
 
@@ -79,7 +79,7 @@ export const DatasetSchemaValidationError: React.FC<
                       {error.errors.map((err, errIdx) => (
                         <li key={errIdx} className="text-destructive">
                           <span className="text-muted-foreground font-mono text-xs">
-                            Path {err.path}
+                            경로 {err.path}
                           </span>
                           : {err.message}
                         </li>
@@ -90,8 +90,7 @@ export const DatasetSchemaValidationError: React.FC<
 
                 {hasMoreThan10 && (
                   <p className="text-muted-foreground pt-2 text-xs">
-                    Fix these errors to see if there are additional validation
-                    issues.
+                    이 오류를 고친 뒤 다른 검사 문제가 있는지 확인하세요.
                   </p>
                 )}
               </div>

@@ -35,7 +35,7 @@ import { showErrorToast } from "@/src/features/notifications/showErrorToast";
 
 const formSchema = z.object({
   name: LLMSchemaNameSchema,
-  description: z.string().min(1, "Description is required"),
+  description: z.string().min(1, "설명을 적으세요"),
   schema: JSONSchemaFormSchema,
 });
 
@@ -141,8 +141,8 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
       form.setValue("schema", prettified);
     } catch {
       showErrorToast(
-        "Failed to prettify JSON",
-        "Please verify your input is valid JSON",
+        "JSON을 보기 좋게 맞추지 못했습니다",
+        "올바른 JSON인지 확인하세요",
         {
           operation: "playground_schema.prettify",
           errorOrigin: "frontend",
@@ -161,10 +161,10 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
       >
         <DialogHeader>
           <DialogTitle>
-            {existingLlmSchema ? "Edit LLM Schema" : "Create LLM Schema"}
+            {existingLlmSchema ? "LLM 스키마 고치기" : "LLM 스키마 새로 만들기"}
           </DialogTitle>
           <DialogDescription>
-            Define a JSON Schema for structured outputs
+            구조화된 출력에 쓸 JSON Schema를 정합니다
           </DialogDescription>
         </DialogHeader>
 
@@ -185,9 +185,9 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>이름</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., get_weather" {...field} />
+                        <Input placeholder="예: get_weather" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -199,10 +199,10 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Description</FormLabel>
+                      <FormLabel>설명</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Describe the schema"
+                          placeholder="스키마를 설명하세요"
                           className="max-h-[120px] focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                           {...field}
                           onKeyDown={(e) => {
@@ -222,15 +222,14 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                     <FormItem>
                       <FormLabel>JSON Schema</FormLabel>
                       <FormDescription>
-                        Define the structure of your schema using JSON Schema
-                        format.{" "}
+                        스키마의 구조를 JSON Schema 형식으로 정하세요.{" "}
                         <a
                           href="https://json-schema.org/learn/miscellaneous-examples"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center"
                         >
-                          See JSON Schema examples here
+                          JSON Schema 예시 보기
                           <ArrowUpRight size="sm" />
                         </a>
                       </FormDescription>
@@ -250,12 +249,12 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                             onClick={prettifyJson}
                             className="absolute top-3 right-3 text-xs"
                           >
-                            Prettify
+                            보기 좋게 맞추기
                           </Button>
                         </div>
                       </FormControl>
                       <p className="text-muted-foreground text-xs">
-                        Parameters must be a valid JSON Schema object
+                        올바른 JSON Schema 객체여야 합니다
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -267,8 +266,8 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
             <DialogFooter className="bg-modal sticky bottom-0 mt-4 flex flex-col gap-2 border-t pt-4">
               <div className="flex w-full flex-col gap-2">
                 <p className="text-muted-foreground text-xs">
-                  Note: Changes to schemas are reflected to all members of this
-                  project.
+                  참고: 스키마를 바꾸면 이 프로젝트의 모든 구성원에게
+                  적용됩니다.
                 </p>
                 <div className="flex items-center justify-between gap-2">
                   {existingLlmSchema && (
@@ -278,7 +277,7 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                       onClick={handleDelete}
                       className="mr-auto"
                     >
-                      Delete
+                      지우기
                     </Button>
                   )}
                   <Button
@@ -286,9 +285,9 @@ export const CreateOrEditLLMSchemaDialog: React.FC<
                     variant="outline"
                     onClick={() => onOpenChange(false)}
                   >
-                    Cancel
+                    취소
                   </Button>
-                  <Button type="submit">Save</Button>
+                  <Button type="submit">저장</Button>
                 </div>
               </div>
             </DialogFooter>

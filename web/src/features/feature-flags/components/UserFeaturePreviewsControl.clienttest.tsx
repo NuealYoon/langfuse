@@ -152,13 +152,13 @@ describe("UserFeaturePreviewsControl", () => {
       management: { allowed: true },
     });
     const timelineSwitch = screen.getByRole("checkbox", {
-      name: "Toggle Session Timeline for user",
+      name: "이 사용자의 Session 시간 순서 켜고 끄기",
     });
     expect(timelineSwitch).toBeDisabled();
     expect(timelineSwitch).toHaveAccessibleDescription();
     expect(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View for user",
+        name: "이 사용자의 새 Session 화면 켜고 끄기",
       }),
     ).toBeEnabled();
   });
@@ -199,12 +199,12 @@ describe("UserFeaturePreviewsControl", () => {
 
     expect(
       screen.queryByRole("checkbox", {
-        name: "Toggle External Media Storage for user",
+        name: "이 사용자의 External Media Storage 켜고 끄기",
       }),
     ).not.toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View for user",
+        name: "이 사용자의 새 Session 화면 켜고 끄기",
       }),
     );
 
@@ -244,14 +244,14 @@ describe("UserFeaturePreviewsControl", () => {
     });
 
     const sessions = screen.getByRole("checkbox", {
-      name: "Toggle Redesigned Session View for user",
+      name: "이 사용자의 새 Session 화면 켜고 끄기",
     });
     fireEvent.click(sessions);
 
     expect(sessions).toBeDisabled();
     expect(
       screen.getByRole("checkbox", {
-        name: "Toggle Session Timeline for user",
+        name: "이 사용자의 Session 시간 순서 켜고 끄기",
       }),
     ).toBeEnabled();
     expect(settle).toBeDefined();
@@ -276,7 +276,7 @@ describe("UserFeaturePreviewsControl", () => {
 
     fireEvent.click(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View for user",
+        name: "이 사용자의 새 Session 화면 켜고 끄기",
       }),
     );
 
@@ -284,7 +284,7 @@ describe("UserFeaturePreviewsControl", () => {
     await waitFor(() => expect(mocks.showErrorToast).toHaveBeenCalledOnce());
     expect(mocks.capture).not.toHaveBeenCalled();
     const sessionSwitch = screen.getByRole("checkbox", {
-      name: "Toggle Redesigned Session View for user",
+      name: "이 사용자의 새 Session 화면 켜고 끄기",
     });
     expect(sessionSwitch).toBeEnabled();
     fireEvent.click(sessionSwitch);

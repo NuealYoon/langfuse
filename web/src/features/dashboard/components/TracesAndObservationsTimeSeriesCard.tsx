@@ -159,23 +159,23 @@ export const TracesAndObservationsTimeSeriesCard = ({
           data: transformedObservations,
           totalMetric: totalObservations,
           metricDescription: `기록한 Observation 수`,
-          chartMetricLabel: "Observations",
+          chartMetricLabel: "Observation",
         },
       ] as const)
     : ([
         {
-          tabTitle: "Traces",
+          tabTitle: "Trace",
           data: transformedTraces,
           totalMetric: total,
           metricDescription: `기록한 Trace 수`,
-          chartMetricLabel: "Traces",
+          chartMetricLabel: "Trace",
         },
         {
           tabTitle: "수준별 Observation",
           data: transformedObservations,
           totalMetric: totalObservations,
           metricDescription: `기록한 Observation 수`,
-          chartMetricLabel: "Observations",
+          chartMetricLabel: "Observation",
         },
       ] as const);
 

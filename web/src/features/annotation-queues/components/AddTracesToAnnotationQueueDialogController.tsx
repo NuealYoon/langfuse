@@ -48,7 +48,7 @@ export function AddTracesToAnnotationQueueDialogController({
   const disabled = hasQueueAccess
     ? undefined
     : {
-        reason: `You don't have permission to add ${objectLabel} to annotation queues.`,
+        reason: `사람 평가 목록에 ${objectLabel === "observations" ? "observation" : "trace"}을(를) 추가할 권한이 없습니다.`,
       };
   const openDialog = () => {
     if (!hasQueueAccess) return;
@@ -98,13 +98,14 @@ export function AddTracesToAnnotationQueueDialogController({
     if (!hasQueueAccess) {
       return {
         status: "disabled",
-        reason: "You don't have permission to create annotation queues.",
+        reason: "사람 평가 목록을 만들 권한이 없습니다.",
       } as const;
     }
     if (atQueueLimit) {
       return {
         status: "disabled",
-        reason: "Maximum number of annotation queues reached for your plan.",
+        reason:
+          "지금 요금제에서 만들 수 있는 사람 평가 목록 수를 다 채웠습니다.",
       } as const;
     }
     return { status: "enabled" } as const;

@@ -34,8 +34,8 @@ export function AIAssistedInput({
   const isAvailable = aiAssistance.state !== "unavailable";
   const isGenerating = aiAssistance.state === "generating";
   const generateLabel = value
-    ? `Regenerate ${fieldName} with AI`
-    : `Generate ${fieldName} with AI`;
+    ? `AI로 다시 만들기: ${fieldName}`
+    : `AI로 만들기: ${fieldName}`;
 
   return (
     <div className="relative">
@@ -56,7 +56,7 @@ export function AIAssistedInput({
           className="pointer-events-none absolute inset-y-0 right-9 left-0 flex items-center overflow-hidden px-2 text-sm whitespace-nowrap"
         >
           <span className={textShimmerStyles.textShimmer}>
-            Generating {fieldName}…
+            만드는 중: {fieldName}…
           </span>
         </span>
       ) : null}
@@ -68,7 +68,7 @@ export function AIAssistedInput({
               variant="ghost"
               size="icon-xs"
               className="text-muted-foreground hover:text-foreground absolute top-1 right-1"
-              aria-label={isGenerating ? "Generating name" : generateLabel}
+              aria-label={isGenerating ? "이름을 만드는 중" : generateLabel}
               disabled={isGenerating || disabled}
               onClick={
                 aiAssistance.state === "idle"
@@ -88,7 +88,7 @@ export function AIAssistedInput({
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            {isGenerating ? `Generating ${fieldName}…` : generateLabel}
+            {isGenerating ? `만드는 중: ${fieldName}…` : generateLabel}
           </TooltipContent>
         </Tooltip>
       ) : null}

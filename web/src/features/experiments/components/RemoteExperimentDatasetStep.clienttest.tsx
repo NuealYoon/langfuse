@@ -66,7 +66,7 @@ describe("RemoteExperimentDatasetStep", () => {
 
     renderStep({ onContinue });
 
-    expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /계속/ })).toBeDisabled();
 
     fireEvent.click(screen.getByRole("combobox"));
     fireEvent.click(await screen.findByText("Remote experiment dataset"));
@@ -75,7 +75,7 @@ describe("RemoteExperimentDatasetStep", () => {
       "Remote experiment dataset",
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+    fireEvent.click(screen.getByRole("button", { name: /계속/ }));
 
     expect(onContinue).toHaveBeenCalledWith({
       id: "dataset-2",
@@ -92,7 +92,7 @@ describe("RemoteExperimentDatasetStep", () => {
 
     renderStep();
 
-    expect(screen.getByText("No datasets found")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    expect(screen.getByText("데이터셋이 없습니다")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /계속/ })).toBeDisabled();
   });
 });

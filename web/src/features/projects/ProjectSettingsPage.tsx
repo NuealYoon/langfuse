@@ -112,7 +112,7 @@ const getProjectSettingsPages = ({
   showV4Migration: boolean;
 }): ProjectSettingsPageEntry[] => [
   {
-    title: "General",
+    title: "일반",
     slug: "index",
     cmdKKeywords: ["name", "id", "delete", "transfer", "ownership"],
     content: (
@@ -121,10 +121,10 @@ const getProjectSettingsPages = ({
         <RenameProject />
         {showRetentionSettings && <ConfigureRetention />}
         <div>
-          <Header title="Debug Information" />
+          <Header title="디버그 정보" />
           <Card className="mb-4 p-3">
             <JSONView
-              title="Metadata"
+              title="덧붙인 정보"
               json={{
                 project: {
                   name: project.name,
@@ -147,9 +147,9 @@ const getProjectSettingsPages = ({
         <SettingsDangerZone
           items={[
             {
-              title: "Transfer ownership",
+              title: "다른 조직으로 옮기기",
               description:
-                "Transfer this project to another organization where you have the ability to create projects.",
+                "내가 프로젝트를 만들 수 있는 다른 조직으로 이 프로젝트를 옮깁니다.",
               button: (
                 <TransferProjectDialogController
                   project={project}
@@ -161,16 +161,16 @@ const getProjectSettingsPages = ({
                       disabled={disabled !== undefined}
                       onClick={openDialog}
                     >
-                      Transfer Project
+                      프로젝트 옮기기
                     </Button>
                   )}
                 </TransferProjectDialogController>
               ),
             },
             {
-              title: "Delete this project",
+              title: "이 프로젝트 지우기",
               description:
-                "Once you delete a project, there is no going back. Deletion time scales with project size and can take multiple days for very large projects.",
+                "프로젝트를 지우면 되돌릴 수 없습니다. 프로젝트가 클수록 오래 걸리고, 아주 크면 며칠이 걸릴 수 있습니다.",
               button: (
                 <DeleteProjectDialogController>
                   {({ hasAccess, openDialog }) => (
@@ -179,7 +179,7 @@ const getProjectSettingsPages = ({
                       disabled={!hasAccess}
                       onClick={openDialog}
                     >
-                      Delete Project
+                      프로젝트 지우기
                     </Button>
                   )}
                 </DeleteProjectDialogController>
@@ -191,7 +191,7 @@ const getProjectSettingsPages = ({
     ),
   },
   {
-    title: "API Keys",
+    title: "API 키",
     slug: "api-keys",
     cmdKKeywords: ["auth", "public key", "secret key"],
     content: (
@@ -216,7 +216,7 @@ const getProjectSettingsPages = ({
     content: <DeveloperToolsSettings projectId={project.id} />,
   },
   {
-    title: "LLM Connections",
+    title: "LLM 연결",
     slug: "llm-connections",
     cmdKKeywords: [
       "llm",
@@ -242,27 +242,27 @@ const getProjectSettingsPages = ({
     show: showLLMConnectionsSettings,
   },
   {
-    title: "Model Definitions",
+    title: "모델 정의",
     slug: "models",
     cmdKKeywords: ["cost", "token"],
     content: <ModelsSettings projectId={project.id} />,
   },
   {
-    title: "Protected Labels",
+    title: "보호된 이름표",
     slug: "protected-prompt-labels",
     cmdKKeywords: ["prompt", "skill", "label", "protect", "lock"],
     content: <ProtectedLabelsSettings projectId={project.id} />,
     show: showProtectedLabelsSettings,
   },
   {
-    title: "Scores Configs",
+    title: "점수 설정",
     slug: "scores",
     cmdKKeywords: ["config"],
     content: <ScoreConfigSettings projectId={project.id} />,
     show: showScoreConfigSettings,
   },
   {
-    title: "Members",
+    title: "구성원",
     slug: "members",
     cmdKKeywords: ["invite", "user"],
     content: (
@@ -273,31 +273,31 @@ const getProjectSettingsPages = ({
     ),
   },
   {
-    title: "Integrations",
+    title: "연동",
     slug: "integrations",
     cmdKKeywords: ["posthog", "mixpanel", "analytics", "callback", "webhook"],
     content: <Integrations projectId={project.id} />,
   },
   {
-    title: "Exports",
+    title: "내보내기",
     slug: "exports",
     cmdKKeywords: ["csv", "download", "json", "batch"],
     content: <BatchExportsSettingsPage projectId={project.id} />,
   },
   {
-    title: "Batch Actions",
+    title: "묶음 작업",
     slug: "batch-actions",
     cmdKKeywords: ["bulk", "batch", "action", "dataset", "delete"],
     content: <BatchActionsSettingsPage projectId={project.id} />,
   },
   {
-    title: "Audit Logs",
+    title: "감사 기록",
     slug: "audit-logs",
     cmdKKeywords: ["trail"],
     content: <AuditLogsSettingsPage projectId={project.id} />,
   },
   {
-    title: "Notifications",
+    title: "알림",
     slug: "notifications",
     cmdKKeywords: ["inbox", "email", "mention", "alert", "slack", "webhook"],
     content: (
@@ -310,18 +310,18 @@ const getProjectSettingsPages = ({
     ),
   },
   {
-    title: "Billing",
+    title: "결제",
     slug: "billing",
     href: `/organization/${organization.id}/settings/billing`,
     show: showBillingSettings,
   },
   {
-    title: "Organization Settings",
+    title: "조직 설정",
     slug: "organization",
     href: `/organization/${organization.id}/settings`,
   },
   {
-    title: "V4 migration",
+    title: "V4 이전",
     slug: "v4-migration",
     href: "/v4-migration",
     show: showV4Migration,
@@ -337,7 +337,7 @@ export default function ProjectSettingsPage() {
     return (
       <ContainerPage
         headerProps={{
-          title: "Project Settings",
+          title: "프로젝트 설정",
         }}
       >
         <div className="flex h-3/4 min-h-36 w-full items-center justify-center rounded-md">
@@ -350,7 +350,7 @@ export default function ProjectSettingsPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Project Settings",
+        title: "프로젝트 설정",
       }}
     >
       <PagedSettingsContainer
@@ -396,7 +396,7 @@ function ProjectMembersSettings({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Header title="Project Members" />
+        <Header title="프로젝트 구성원" />
         <ConnectedMembersSettingsTable orgId={orgId} project={project} />
       </div>
       {hasProjectViewAccess && (
@@ -405,7 +405,7 @@ function ProjectMembersSettings({
             membershipInvites.data?.totalCount === 0 ? "hidden" : undefined
           }
         >
-          <Header title="Membership Invites" />
+          <Header title="구성원 초대" />
           <ConnectedMembershipInvitesSettingsTable
             orgId={orgId}
             projectId={project.id}
@@ -439,7 +439,7 @@ const Integrations = (props: { projectId: string }) => {
 
   return (
     <div>
-      <Header title="Integrations" />
+      <Header title="연동" />
       <div className="space-y-6">
         <Card className="p-3">
           <IntegrationCardHeader
@@ -450,8 +450,8 @@ const Integrations = (props: { projectId: string }) => {
             <PostHogLogo className="text-foreground w-40" />
           </IntegrationCardHeader>
           <p className="text-primary mb-4 text-sm">
-            We have teamed up with PostHog (OSS product analytics) to make
-            Langfuse Events/Metrics available in your Posthog Dashboards.
+            Langfuse의 이벤트와 지표를 PostHog(오픈소스 제품 분석 도구)
+            대시보드에서 봅니다.
           </p>
           <div className="flex items-center gap-2">
             <ActionButton
@@ -459,14 +459,14 @@ const Integrations = (props: { projectId: string }) => {
               hasAccess={hasAccess}
               href={`/project/${props.projectId}/settings/integrations/posthog`}
             >
-              Configure
+              설정하기
             </ActionButton>
             <Button asChild variant="ghost">
               <Link
                 href="https://langfuse.com/integrations/analytics/posthog"
                 target="_blank"
               >
-                Integration Docs ↗
+                연동 문서 ↗
               </Link>
             </Button>
           </div>
@@ -481,8 +481,8 @@ const Integrations = (props: { projectId: string }) => {
             <MixpanelLogo className="text-foreground w-20" />
           </IntegrationCardHeader>
           <p className="text-primary mb-4 text-sm">
-            Integrate with Mixpanel to sync your Langfuse traces, generations,
-            and scores for advanced product analytics and insights.
+            Langfuse의 Trace, generation, 점수를 Mixpanel로 보내 더 자세히
+            분석합니다.
           </p>
           <div className="flex items-center gap-2">
             <ActionButton
@@ -490,14 +490,14 @@ const Integrations = (props: { projectId: string }) => {
               hasAccess={hasAccess}
               href={`/project/${props.projectId}/settings/integrations/mixpanel`}
             >
-              Configure
+              설정하기
             </ActionButton>
             <Button asChild variant="ghost">
               <Link
                 href="https://langfuse.com/integrations/analytics/mixpanel"
                 target="_blank"
               >
-                Integration Docs ↗
+                연동 문서 ↗
               </Link>
             </Button>
           </div>
@@ -509,13 +509,11 @@ const Integrations = (props: { projectId: string }) => {
             isLoading={blobStorage.query.isLoading}
             hasAccess={hasAccess}
           >
-            <span className="font-bold">Blob Storage</span>
+            <span className="font-bold">Blob 저장소</span>
           </IntegrationCardHeader>
           <p className="text-primary mb-4 text-sm">
-            Configure scheduled exports of your trace data to S3 compatible
-            storages, Azure Blob Storage, or Google Cloud Storage. Set up a
-            scheduled export to your own storage for data analysis or backup
-            purposes.
+            Trace 데이터를 S3 호환 저장소, Azure Blob Storage, Google Cloud
+            Storage로 정해진 때마다 내보냅니다. 데이터 분석이나 백업에 씁니다.
           </p>
           <div className="flex items-center gap-2">
             <ActionButton
@@ -524,14 +522,14 @@ const Integrations = (props: { projectId: string }) => {
               hasEntitlement={blobStorage.hasEntitlement}
               href={`/project/${props.projectId}/settings/integrations/blobstorage`}
             >
-              Configure
+              설정하기
             </ActionButton>
             <Button asChild variant="ghost">
               <Link
                 href="https://langfuse.com/docs/query-traces#blob-storage"
                 target="_blank"
               >
-                Integration Docs ↗
+                연동 문서 ↗
               </Link>
             </Button>
           </div>
@@ -561,8 +559,8 @@ const Integrations = (props: { projectId: string }) => {
             <span className="font-bold">Slack</span>
           </IntegrationCardHeader>
           <p className="text-primary mb-4 text-sm">
-            Connect a Slack workspace and create channel automations to receive
-            Langfuse alerts natively in Slack.
+            Slack 워크스페이스를 연결하고 채널 자동 실행을 만들어 Langfuse
+            알림을 Slack에서 받습니다.
           </p>
           <div className="flex items-center gap-2">
             <ActionButton
@@ -570,7 +568,7 @@ const Integrations = (props: { projectId: string }) => {
               hasAccess={hasAccess}
               href={`/project/${props.projectId}/settings/integrations/slack`}
             >
-              Configure
+              설정하기
             </ActionButton>
           </div>
         </Card>
@@ -582,18 +580,18 @@ const Integrations = (props: { projectId: string }) => {
             hasAccess={hasAccess}
           >
             <Webhook size="lg" color="foreground" />
-            <span className="font-bold">Web Callouts</span>
+            <span className="font-bold">외부 호출</span>
           </IntegrationCardHeader>
           <p className="text-primary mb-4 text-sm">
-            Send backend callouts from trace, observation, and session detail
-            views to your own application.
+            Trace, Observation, Session 자세히 보기 화면에서 내 프로그램으로
+            서버 요청을 보냅니다.
           </p>
           <ActionButton
             variant="secondary"
             hasAccess={hasAccess}
             href={`/project/${props.projectId}/settings/integrations/web-callouts`}
           >
-            Configure
+            설정하기
           </ActionButton>
         </Card>
       </div>

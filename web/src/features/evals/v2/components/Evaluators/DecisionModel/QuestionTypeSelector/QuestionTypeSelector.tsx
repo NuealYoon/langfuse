@@ -24,31 +24,31 @@ export const QUESTION_TYPE_COPY: Record<
   }
 > = {
   [DecisionModelQuestionType.CHOICE]: {
-    label: "Choice",
+    label: "고르기",
     icon: ListChecks,
-    summary: "Pick one of a fixed set of labels.",
-    writes: "a categorical score",
-    example: "Which team should handle this ticket?",
+    summary: "정해 둔 이름표 중 하나를 고릅니다.",
+    writes: "분류 점수",
+    example: "이 문의는 어느 팀이 맡아야 하나요?",
     whenToUse:
-      "The answer is one of a few options with no order between them. Add an “other” option if the list may not cover every input.",
+      "답이 순서가 없는 몇 가지 선택지 중 하나일 때 씁니다. 목록에 없는 입력이 있을 수 있으면 「기타」 선택지를 추가하세요.",
   },
   [DecisionModelQuestionType.SCORE]: {
-    label: "Score",
+    label: "점수",
     icon: Gauge,
-    summary: "Rate along ordered levels you describe.",
-    writes: "a numeric score (the expected level)",
-    example: "How frustrated is the customer?",
+    summary: "적어 둔 단계에 따라 매깁니다.",
+    writes: "숫자 점수 (단계의 평균값)",
+    example: "고객이 얼마나 답답해하나요?",
     whenToUse:
-      "The answer sits on a spectrum you can describe in steps. Describe situations, not degrees: “broken but a workaround exists” beats “moderately severe”.",
+      "답을 단계로 나눠 적을 수 있을 때 씁니다. 정도보다 상황을 적으세요. 「조금 심각함」보다 「고장 났지만 다른 방법이 있음」이 낫습니다.",
   },
   [DecisionModelQuestionType.NOUL]: {
-    label: "Yes / no",
+    label: "예 / 아니요",
     icon: ToggleLeft,
-    summary: "Get the probability a statement is true.",
-    writes: "a numeric score (probability 0–1)",
-    example: "Does the message request a refund?",
+    summary: "문장이 참일 확률을 구합니다.",
+    writes: "숫자 점수 (확률 0–1)",
+    example: "이 메시지가 환불을 요청하나요?",
     whenToUse:
-      "A clean yes/no where the probability itself is the signal. Define the condition precisely; 0.5 means undecided, not “medium”.",
+      "「예/아니요」로 갈리고 확률 자체가 쓸모 있을 때 씁니다. 조건을 정확히 적으세요. 0.5는 「중간」이 아니라 「판단하지 못함」입니다.",
   },
 };
 
@@ -77,14 +77,14 @@ export function QuestionTypeSelector({
     <div className="@container flex flex-col gap-1.5">
       <div
         role="radiogroup"
-        aria-label="Question type"
+        aria-label="질문 종류"
         className="grid gap-2 @lg:grid-cols-3"
       >
         {ORDER.map((type) => {
           const copy = QUESTION_TYPE_COPY[type];
           const selected = type === value;
           const helpId = `${helpIdPrefix}-${type}`;
-          const explanation = `Writes ${copy.writes}. ${copy.whenToUse}`;
+          const explanation = `남기는 점수: ${copy.writes}. ${copy.whenToUse}`;
           return (
             <div
               key={type}
@@ -125,7 +125,7 @@ export function QuestionTypeSelector({
                     <IconButton
                       {...getTriggerProps()}
                       icon={Info}
-                      label={`About ${copy.label}`}
+                      label={`${copy.label} 설명`}
                       size="sm"
                       variant="ghost"
                       disabled={disabled}

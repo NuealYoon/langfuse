@@ -34,7 +34,7 @@ describe("EvaluatorFilterCell", () => {
   it("renders the filter pill and exposes the full value on hover", () => {
     render(<EvaluatorFilterCell filterState={LONG_NAME_FILTER} />);
 
-    expect(screen.getByText("Name")).toBeInTheDocument();
+    expect(screen.getByText("이름")).toBeInTheDocument();
     expect(
       screen.getByTitle("Name any of Chat about billing and account recovery"),
     ).toBeInTheDocument();

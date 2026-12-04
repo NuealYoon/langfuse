@@ -100,7 +100,7 @@ function UserDetailView({
               variant="secondary"
               icon={<LayoutDashboard size="base" color="default" />}
             >
-              Dashboard
+              대시보드
             </ActionButton>
             <DetailPageNav
               currentId={encodeURIComponent(userId)}
@@ -118,28 +118,28 @@ function UserDetailView({
           <div className="flex flex-wrap gap-2 px-4 py-4">
             <Badge
               color="outline"
-              text={`Observations: ${compactNumberFormatter(user.data.totalObservations)}`}
+              text={`Observation: ${compactNumberFormatter(user.data.totalObservations)}`}
             />
             <Badge
               color="outline"
-              text={`Traces: ${compactNumberFormatter(user.data.totalTraces)}`}
+              text={`Trace: ${compactNumberFormatter(user.data.totalTraces)}`}
             />
             <Badge
               color="outline"
-              text={`Total Tokens: ${compactNumberFormatter(user.data.totalTokens)}`}
+              text={`전체 Token: ${compactNumberFormatter(user.data.totalTokens)}`}
             />
             <Badge
               color="outline"
-              text={`Total Cost: ${usdFormatter(user.data.sumCalculatedTotalCost)}`}
+              text={`전체 비용: ${usdFormatter(user.data.sumCalculatedTotalCost)}`}
             />
             <Badge
               color="outline"
-              text={`Active: ${
+              text={`활동: ${
                 user.data.firstTrace
                   ? `${user.data.firstTrace.toLocaleString()} - ${user.data.lastTrace?.toLocaleString()}`
                   : isV4
-                    ? "No activity yet"
-                    : "No traces yet"
+                    ? "아직 활동이 없습니다"
+                    : "아직 Trace가 없습니다"
               }`}
             />
           </div>
@@ -150,7 +150,7 @@ function UserDetailView({
         <div>
           <div className="sm:hidden">
             <label htmlFor="tabs" className="sr-only">
-              Select a tab
+              탭 고르기
             </label>
             <select
               id="tabs"
@@ -166,7 +166,7 @@ function UserDetailView({
           </div>
           <div className="hidden sm:block">
             <div className="border-border border-b">
-              <nav className="-mb-px flex" aria-label="Tabs">
+              <nav className="-mb-px flex" aria-label="탭">
                 {tabs.map((tab) => (
                   <button
                     key={tab}

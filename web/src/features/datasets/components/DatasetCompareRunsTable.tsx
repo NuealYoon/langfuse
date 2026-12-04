@@ -139,7 +139,7 @@ function DatasetCompareRunsTableInternal(props: {
   const columns: LangfuseColumnDef<DatasetCompareRunRowData>[] = [
     createLinkTableColumn<DatasetCompareRunRowData>({
       accessorKey: "id",
-      header: "Item id",
+      header: "항목 ID",
       size: 90,
       enableHiding: true,
       defaultHidden: true,
@@ -156,20 +156,20 @@ function DatasetCompareRunsTableInternal(props: {
     }),
     createIOTableColumn<DatasetCompareRunRowData>({
       accessorKey: "input",
-      header: "Input",
+      header: "입력",
       size: 200,
       enableHiding: true,
     }),
     createIOTableColumn<DatasetCompareRunRowData>({
       accessorKey: "expectedOutput",
-      header: "Expected Output",
+      header: "기대 답",
       size: 200,
       enableHiding: true,
       variant: "output",
     }),
     createIOTableColumn<DatasetCompareRunRowData>({
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       size: 200,
       enableHiding: true,
       defaultHidden: true,
@@ -210,13 +210,13 @@ function DatasetCompareRunsTableInternal(props: {
           content: (
             <div className="px-3 py-2">
               <p className="text-muted-foreground px-2 pb-1 text-xs">
-                Within each experiment
+                평가 실행마다 보일 것
               </p>
               {(
                 [
-                  ["output", "Output"],
-                  ["scores", "Scores"],
-                  ["resourceMetrics", "Latency and cost"],
+                  ["output", "출력"],
+                  ["scores", "점수"],
+                  ["resourceMetrics", "걸린 시간과 비용"],
                 ] as const
               ).map(([field, label]) => (
                 <label
@@ -283,9 +283,9 @@ function DatasetCompareRunsTableInternal(props: {
         noResultsMessage={
           hasActiveRunFilters ? (
             <div className="text-muted-foreground flex flex-col items-center gap-1 text-sm">
-              <span>No dataset run items match the current filters.</span>
+              <span>지금 필터에 맞는 항목이 없습니다.</span>
               <span className="text-xs">
-                Adjust or clear filters to compare items again.
+                항목을 다시 견주려면 필터를 바꾸거나 지우세요.
               </span>
             </div>
           ) : undefined

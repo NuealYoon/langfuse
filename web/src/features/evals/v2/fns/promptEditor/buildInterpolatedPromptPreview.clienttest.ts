@@ -48,7 +48,7 @@ describe("buildInterpolatedPromptPreview", () => {
     ).toEqual({
       status: "unavailable",
       message:
-        "Select a sample observation in the test panel to preview the interpolated prompt.",
+        "변수를 채운 Prompt를 미리 보려면 시험 칸에서 표본 Observation을 고르세요.",
     });
   });
 });

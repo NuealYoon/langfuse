@@ -38,7 +38,7 @@ enum CopySettings {
 }
 
 const formSchema = z.object({
-  name: z.string().min(1, "Name is required"),
+  name: z.string().min(1, "이름을 적으세요"),
   isCopySingleVersion: z.enum(CopySettings),
 });
 
@@ -116,7 +116,7 @@ const DuplicatePromptForm: React.FC<{
             name="name"
             render={({ field }) => (
               <FormItem className="flex flex-col gap-2">
-                <FormLabel>Name</FormLabel>
+                <FormLabel>이름</FormLabel>
                 <FormControl>
                   <Input {...field} type="text" />
                 </FormControl>
@@ -129,7 +129,7 @@ const DuplicatePromptForm: React.FC<{
             name="isCopySingleVersion"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Settings</FormLabel>
+                <FormLabel>설정</FormLabel>
                 <FormControl>
                   <RadioGroup
                     value={field.value}
@@ -141,7 +141,7 @@ const DuplicatePromptForm: React.FC<{
                         <RadioGroup.Item value={CopySettings.SINGLE_VERSION} />
                       </FormControl>
                       <FormLabel className="font-normal">
-                        Copy only version {promptVersion}
+                        버전 {promptVersion}만 복사
                       </FormLabel>
                     </FormItem>
                     <FormItem className="flex items-center space-y-0 space-x-3">
@@ -149,7 +149,7 @@ const DuplicatePromptForm: React.FC<{
                         <RadioGroup.Item value={CopySettings.ALL_VERSIONS} />
                       </FormControl>
                       <FormLabel className="font-normal">
-                        Copy all prompt versions and labels
+                        모든 Prompt 버전과 이름표 복사
                       </FormLabel>
                     </FormItem>
                   </RadioGroup>
@@ -165,7 +165,7 @@ const DuplicatePromptForm: React.FC<{
             loading={duplicatePrompt.isPending}
             className="mt-auto w-full"
           >
-            Submit
+            확인
           </Button>
         </DialogFooter>
       </form>
@@ -206,7 +206,7 @@ export const DuplicatePromptButton: React.FC<{
           hasAccess={hasAccess}
           trackingEventName="prompt_detail:duplicate_button_click"
           variant="ghost"
-          title="Duplicate prompt"
+          title="Prompt 복제"
           usageLimit={
             typeof promptLimit === "number"
               ? {
@@ -216,12 +216,12 @@ export const DuplicatePromptButton: React.FC<{
               : undefined
           }
         >
-          <span className="hidden md:ml-1 md:inline">Duplicate</span>
+          <span className="hidden md:ml-1 md:inline">복제</span>
         </ActionButton>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] min-h-0">
         <DialogHeader>
-          <DialogTitle>Duplicate prompt</DialogTitle>
+          <DialogTitle>Prompt 복제</DialogTitle>
         </DialogHeader>
         <DuplicatePromptForm
           projectId={projectId}

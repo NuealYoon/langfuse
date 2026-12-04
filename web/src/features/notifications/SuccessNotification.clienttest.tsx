@@ -62,7 +62,7 @@ describe("SuccessNotification", () => {
     );
 
     await waitFor(() => expect(mocks.capture).toHaveBeenCalledTimes(1));
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "닫기" }));
 
     expect(mocks.capture).toHaveBeenLastCalledWith("toast:dismiss", {
       toastType: "SUCCESS",

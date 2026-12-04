@@ -15,9 +15,9 @@ const TRIGGER_CLASS = "h-7 w-auto gap-1 text-xs";
 // the scores filter groups in `@/src/features/experiments/config/
 // experiment-items-filter-config`) — not fresh labels invented here.
 const DATASET_OPTIONS: { key: ScoreChartDataset; label: string }[] = [
-  { key: "numeric", label: "Scores (numeric)" },
-  { key: "boolean", label: "Scores (boolean)" },
-  { key: "categorical", label: "Scores (categorical)" },
+  { key: "numeric", label: "점수(숫자)" },
+  { key: "boolean", label: "점수(참 · 거짓)" },
+  { key: "categorical", label: "점수(분류)" },
 ];
 
 /**
@@ -39,7 +39,7 @@ export const DatasetSelect = React.memo(function DatasetSelect({
       value={value}
       onValueChange={(v) => onChange(v as ScoreChartDataset)}
     >
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="View">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="보기">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

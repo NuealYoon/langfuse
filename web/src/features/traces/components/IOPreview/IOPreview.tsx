@@ -335,7 +335,7 @@ export function IOPreview({
                     : [...prev, EMPTY_IO_ALERT_ID],
                 );
               }}
-              title="Dismiss"
+              title="닫기"
             >
               <X size="base" color="default" />
             </Button>
@@ -344,11 +344,11 @@ export function IOPreview({
                 <BookOpen size="base" color="muted" />
               </div>
               <h3 className="text-base font-bold">
-                Looks like this trace didn&apos;t receive an input or output.
+                이 Trace에는 입력이나 출력이 없는 것 같습니다.
               </h3>
             </div>
             <p className="text-muted-foreground max-w-sm text-base">
-              Add it in your code to make debugging a lot easier.
+              코드에서 넣으면 문제를 훨씬 쉽게 찾을 수 있습니다.
             </p>
             <ActionButton
               variant="outline"
@@ -357,7 +357,7 @@ export function IOPreview({
               trackingEventName="notification:click_link"
               trackingProps={{ notification_id: EMPTY_IO_ALERT_ID }}
             >
-              View Documentation
+              문서 보기
             </ActionButton>
           </div>
         </div>

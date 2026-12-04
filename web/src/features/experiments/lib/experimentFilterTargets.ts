@@ -17,7 +17,7 @@ export function groupExperimentFilters(
       return {
         groups: [],
         error:
-          "A filter targets an unavailable experiment. Select a baseline, restore the experiment, or edit the filter target.",
+          "필터가 쓸 수 없는 평가 실행을 가리킵니다. 기준을 고르거나, 평가 실행을 되살리거나, 필터 대상을 고치세요.",
       };
     }
     const { target: _target, ...condition } = filter;

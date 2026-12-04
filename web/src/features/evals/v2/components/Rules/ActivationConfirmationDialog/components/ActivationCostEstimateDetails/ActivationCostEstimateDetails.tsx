@@ -35,12 +35,12 @@ export function ActivationCostEstimateDetails({
   }));
   const description = (() => {
     if (hasNoMatchingObservations) {
-      return "No observations matched this rule in the last 7 days, so there is nothing to estimate yet. It will evaluate matching observations as they arrive.";
+      return "최근 7일 동안 이 규칙에 맞는 Observation이 없어 아직 비용을 계산할 수 없습니다. 맞는 Observation이 들어오면 평가합니다.";
     }
     if (hasOnlyUnavailableEstimates) {
-      return "Activating this rule may incur costs. Are you sure you want to continue?";
+      return "이 규칙을 켜면 비용이 들 수 있습니다. 계속할까요?";
     }
-    return `${compactNumberFormatter(matchingObservations, 1)} observations matched this rule in the last 7 days.`;
+    return `최근 7일 동안 Observation ${compactNumberFormatter(matchingObservations, 1)}개가 이 규칙에 맞았습니다.`;
   })();
 
   return (
@@ -48,14 +48,11 @@ export function ActivationCostEstimateDetails({
       {descriptionAsTooltip ? (
         <div>
           <div className="flex items-center gap-1.5">
-            <p className="text-sm font-bold">Cost estimation</p>
-            <InfoTooltip label="About cost estimation">
-              {description}
-            </InfoTooltip>
+            <p className="text-sm font-bold">예상 비용</p>
+            <InfoTooltip label="예상 비용 설명">{description}</InfoTooltip>
           </div>
           <p className="text-muted-foreground text-sm">
-            Review the expected cost before running this evaluator
-            automatically.
+            이 평가자를 자동으로 실행하기 전에 예상 비용을 확인하세요.
           </p>
         </div>
       ) : (
@@ -66,10 +63,10 @@ export function ActivationCostEstimateDetails({
         <>
           <div className="space-y-2">
             <div className="flex items-center gap-1.5">
-              <p className="text-sm font-bold">Sampling rate</p>
-              <InfoTooltip label="About sampling rate">
-                The percentage of matching observations that will be evaluated.
-                Lower sampling rates reduce evaluation volume and cost.
+              <p className="text-sm font-bold">표본 비율</p>
+              <InfoTooltip label="표본 비율 설명">
+                조건에 맞는 Observation 중 평가할 비율입니다. 낮출수록 평가
+                횟수와 비용이 줄어듭니다.
               </InfoTooltip>
             </div>
             <Slider
@@ -85,13 +82,13 @@ export function ActivationCostEstimateDetails({
               }
             />
             <p className="text-muted-foreground text-xs">
-              {estimates.length === 1 ? "This evaluator" : "Each evaluator"}{" "}
-              would run on{" "}
+              {estimates.length === 1 ? "이 평가자는" : "각 평가자는"} 조건에
+              맞는 Observation {compactNumberFormatter(matchingObservations, 1)}
+              개 중{" "}
               <span className="text-foreground font-bold tabular-nums">
                 {compactNumberFormatter(sampledObservations, 1)}
-              </span>{" "}
-              of the {compactNumberFormatter(matchingObservations, 1)} matching
-              observations.
+              </span>
+              개에 실행됩니다.
             </p>
           </div>
 
@@ -101,9 +98,8 @@ export function ActivationCostEstimateDetails({
 
       {unavailableEstimateCount > 0 && !hasOnlyUnavailableEstimates ? (
         <p className="text-muted-foreground text-sm">
-          No cost estimate is available for {unavailableEstimateCount} other LLM
-          evaluator
-          {unavailableEstimateCount === 1 ? "" : "s"}.
+          다른 LLM 평가자 {unavailableEstimateCount}개는 예상 비용을 알 수
+          없습니다.
         </p>
       ) : null}
     </div>

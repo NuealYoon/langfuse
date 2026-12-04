@@ -293,10 +293,10 @@ export default function AutomationsPage() {
 
   const renderAutomationNotFoundError = (message: string) => (
     <ErrorPage
-      title="Webhook not found"
+      title="Webhook을 찾을 수 없습니다"
       message={message}
       additionalButton={{
-        label: "Back to Webhooks",
+        label: "Webhook 목록으로 돌아가기",
         onClick: () => {
           setUrlParams({
             view: "list",
@@ -312,7 +312,7 @@ export default function AutomationsPage() {
     // Handle 404 errors for edit view
     if (view === "edit" && editingAutomationError?.data?.code === "NOT_FOUND") {
       return renderAutomationNotFoundError(
-        "The webhook you're trying to edit doesn't exist or has been deleted.",
+        "고치려는 Webhook이 없거나 지워졌습니다.",
       );
     }
 
@@ -323,7 +323,7 @@ export default function AutomationsPage() {
       automationDetailError?.data?.code === "NOT_FOUND"
     ) {
       return renderAutomationNotFoundError(
-        "The webhook you're looking for doesn't exist or has been deleted.",
+        "찾는 Webhook이 없거나 지워졌습니다.",
       );
     }
 
@@ -374,10 +374,10 @@ export default function AutomationsPage() {
       <div className="h-full p-6">
         <div className="text-muted-foreground flex h-full items-center justify-center">
           <div className="text-center">
-            <h3 className="text-lg font-bold">Select an automation</h3>
+            <h3 className="text-lg font-bold">자동 실행을 고르세요</h3>
             <p className="mt-2 text-sm">
-              Choose an automation from the sidebar to view its details and
-              execution history.
+              왼쪽 목록에서 자동 실행을 고르면 자세한 내용과 실행 기록을 볼 수
+              있습니다.
             </p>
           </div>
         </div>
@@ -388,7 +388,7 @@ export default function AutomationsPage() {
   return (
     <Page
       headerProps={{
-        title: "Automations",
+        title: "자동 실행",
         breadcrumb: [
           {
             name: "Prompts",
@@ -398,7 +398,7 @@ export default function AutomationsPage() {
         actionButtonsRight: (
           <Button onClick={handleCreateAutomation}>
             <Plus size="base" color="default" __rawClassName="mr-2" />
-            Create Automation
+            자동 실행 새로 만들기
           </Button>
         ),
       }}
@@ -426,10 +426,10 @@ export default function AutomationsPage() {
       >
         <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle>Webhook Secret Created</DialogTitle>
+            <DialogTitle>Webhook 비밀 키를 만들었습니다</DialogTitle>
             <DialogDescription>
-              Your automation has been created successfully. Please copy the
-              webhook secret below - it will only be shown once.
+              자동 실행을 만들었습니다. 아래 Webhook 비밀 키를 복사해 두세요. 한
+              번만 보입니다.
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -439,7 +439,7 @@ export default function AutomationsPage() {
           </DialogBody>
           <DialogFooter>
             <Button onClick={dismissSecretDialog}>
-              {"I've saved the secret"}
+              {"비밀 키를 저장했습니다"}
             </Button>
           </DialogFooter>
         </DialogContent>

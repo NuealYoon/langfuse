@@ -31,7 +31,10 @@ export function preparePromptEditorState({
       if (!fieldState.selectedColumnId) {
         return [
           variable,
-          { status: "invalid" as const, message: "Not mapped to sample data" },
+          {
+            status: "invalid" as const,
+            message: "표본 데이터에 연결되지 않았습니다",
+          },
         ];
       }
       if (!sampleObject) {
@@ -55,7 +58,7 @@ export function preparePromptEditorState({
             variable,
             {
               status: "invalid" as const,
-              message: "The mapping is empty in the selected sample",
+              message: "고른 표본에서 이 연결의 값이 비어 있습니다",
             },
           ];
     }),

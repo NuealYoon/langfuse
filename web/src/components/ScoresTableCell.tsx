@@ -95,14 +95,14 @@ export const ScoresTableCell = ({
                   score does not say it is the score's comment. */}
                 <div className="bg-popover sticky top-0 z-10 flex h-8 items-center justify-between px-1">
                   <span className="text-muted-foreground pl-1.5 text-[10px] font-bold uppercase">
-                    Score comment
+                    점수 의견
                   </span>
                   <Button
                     onClick={handleCopy}
                     variant="ghost"
                     size="icon-xs"
                     className="hover:bg-accent rounded p-1"
-                    aria-label={copied ? "Copied" : "Copy to clipboard"}
+                    aria-label={copied ? "복사했습니다" : "복사"}
                   >
                     {copied ? (
                       <Check size="sm" color="default" />
@@ -120,7 +120,7 @@ export const ScoresTableCell = ({
             {({ getTriggerProps }) => (
               <button
                 type="button"
-                aria-label="View score comment"
+                aria-label="점수 의견 보기"
                 className="inline-flex shrink-0 cursor-pointer items-center"
                 {...getTriggerProps()}
               >
@@ -232,7 +232,7 @@ function AggregateScoreMetadataPeek({
       {({ getTriggerProps }) => (
         <button
           type="button"
-          aria-label="View score metadata"
+          aria-label="점수에 덧붙인 정보 보기"
           className="inline-flex shrink-0 cursor-pointer items-center"
           {...getTriggerProps()}
         >

@@ -73,8 +73,8 @@ function SortableRow({
             ? "absolute top-2 right-2 h-6 opacity-100 group-focus-within/sortable:opacity-100 group-hover/sortable:opacity-100 [@media(hover:hover)]:opacity-0"
             : plainHandleHeight,
         )}
-        aria-label={`Reorder ${label}`}
-        title="Drag to reorder. With a keyboard: Space to pick up or drop, arrow keys to move, Escape to cancel."
+        aria-label={`${label} 순서 바꾸기`}
+        title="끌어서 순서를 바꿉니다. 키보드: Space로 집거나 놓고, 화살표로 옮기고, Escape로 취소합니다."
         {...attributes}
         {...listeners}
       >

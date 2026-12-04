@@ -22,7 +22,7 @@ describe("RuleNameStep", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Step 3: Name rule" }),
+      screen.getByRole("button", { name: "3단계: 규칙 이름 정하기" }),
     ).toHaveAttribute("aria-expanded", "true");
   });
 });

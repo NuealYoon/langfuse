@@ -36,12 +36,12 @@ export const NewDatasetItemButton = (props: {
           trackingEventName="dataset_item:new_form_open"
           icon={<PlusIcon size="base" aria-hidden="true" />}
         >
-          New item
+          새 항목
         </ActionButton>
       </DialogTrigger>
       <DialogContent size="lg">
         <DialogHeader>
-          <DialogTitle>Create new dataset item</DialogTitle>
+          <DialogTitle>새 데이터셋 문항 만들기</DialogTitle>
         </DialogHeader>
         <NewDatasetItemForm
           projectId={props.projectId}

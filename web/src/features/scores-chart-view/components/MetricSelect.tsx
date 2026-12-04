@@ -31,7 +31,7 @@ export const MetricSelect = React.memo(function MetricSelect({
   const options = getScoreMetricsForDataset(dataset);
   return (
     <Select value={value} onValueChange={(v) => onChange(v as ScoreMetricKey)}>
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Metric">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="지표">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

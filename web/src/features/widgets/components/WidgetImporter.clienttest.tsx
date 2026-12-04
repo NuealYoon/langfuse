@@ -77,7 +77,7 @@ describe("runImport", () => {
 
     expect(onImport).not.toHaveBeenCalled();
     expect(showErrorToast).toHaveBeenCalledWith(
-      "Malformed input",
+      "입력 형식이 맞지 않습니다",
       expect.any(String),
       {
         operation: "widget.import",
@@ -110,7 +110,7 @@ describe("runImport", () => {
 
     expect(onImport).toHaveBeenCalledTimes(1);
     expect(showErrorToast).toHaveBeenCalledWith(
-      "Widget filters were adjusted",
+      "위젯 필터를 고쳤습니다",
       expect.any(String),
       {
         operation: "widget.import",

@@ -38,11 +38,11 @@ export default function EventsPage() {
   return (
     <Page
       headerProps={{
-        title: "Tracing - Events Table (New)",
+        title: "Tracing - 이벤트 표(새것)",
         divider: false,
         help: {
           description:
-            "An observation captures a single function call in an application. This view uses the new ClickHouse events table.",
+            "Observation은 앱에서 함수를 한 번 부른 기록입니다. 이 화면은 새 ClickHouse 이벤트 표를 씁니다.",
           href: "https://langfuse.com/docs/observability/data-model",
         },
         tabsProps: {

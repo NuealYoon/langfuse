@@ -127,7 +127,7 @@ function LoadedSpanContent({
         node.traceId != null && correction.traceId === node.traceId,
     );
 
-  const nodeDisplayName = node.name || `Unnamed ${node.type.toLowerCase()}`;
+  const nodeDisplayName = node.name || `이름 없는 ${node.type.toLowerCase()}`;
 
   return (
     <button
@@ -174,8 +174,8 @@ function LoadedSpanContent({
               <span
                 title={
                   node.type === "TRACE"
-                    ? "Total trace duration"
-                    : "Own span duration"
+                    ? "Trace 전체에 걸린 시간"
+                    : "이 span에 걸린 시간"
                 }
                 className={cn(
                   "text-xs",
@@ -191,10 +191,10 @@ function LoadedSpanContent({
             {/* Tokens, only without a cost */}
             {shouldRenderCostTokens && tokenTotal ? (
               <span
-                title="Total tokens"
+                title="전체 Token"
                 className="text-muted-foreground text-xs"
               >
-                {numberFormatter(tokenTotal, 0)} tokens
+                Token {numberFormatter(tokenTotal, 0)}개
               </span>
             ) : null}
 

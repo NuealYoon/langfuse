@@ -26,17 +26,17 @@ const SCORE_COLUMNS = new Set([
 ]);
 
 function unsupportedFilterReason(filter: FilterState[number]) {
-  const suffix = "This filter will only be used to select a test observation.";
+  const suffix = "이 필터는 시험할 Observation을 고를 때만 씁니다.";
   if (MEASURE_COLUMNS.has(filter.column)) {
-    return `Evaluation rules can't filter by latency, cost, or tokens at the moment. ${suffix}`;
+    return `평가 규칙에서는 아직 걸린 시간 · 비용 · Token으로 거를 수 없습니다. ${suffix}`;
   }
   if (SCORE_COLUMNS.has(filter.column)) {
-    return `Evaluation rules can't filter by scores at the moment. ${suffix}`;
+    return `평가 규칙에서는 아직 점수로 거를 수 없습니다. ${suffix}`;
   }
   const label =
     eventsTableCols.find((column) => column.id === filter.column)?.name ??
     filter.column;
-  return `Evaluation rules can't filter by ${label} at the moment. ${suffix}`;
+  return `평가 규칙에서는 아직 「${label}」(으)로 거를 수 없습니다. ${suffix}`;
 }
 
 export function classifySampleFiltersForRule(filter: FilterState) {

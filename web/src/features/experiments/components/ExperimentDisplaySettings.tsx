@@ -71,68 +71,68 @@ export function ExperimentDisplaySettings({
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="h-8 px-2.5 text-xs">
           <Settings2 size="base" color="default" />
-          <span className="ml-2">Display</span>
+          <span className="ml-2">보기 설정</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>Layout</DropdownMenuLabel>
+        <DropdownMenuLabel>배치</DropdownMenuLabel>
         <OptionItem
           selected={layout === "list"}
           onSelect={() => onLayoutChange("list")}
         >
-          List view: one column per metric
+          목록 보기: 지표마다 열 하나
         </OptionItem>
         <OptionItem
           selected={layout === "grid"}
           onSelect={() => onLayoutChange("grid")}
         >
-          Grid view: one column per experiment
+          격자 보기: 평가 실행마다 열 하나
         </OptionItem>
         <OptionItem
           selected={layout === "matrix"}
           onSelect={() => onLayoutChange("matrix")}
         >
-          Score matrix: scores as rows, runs as columns
+          점수표: 점수는 줄, 평가 실행은 열
         </OptionItem>
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuLabel>Diff</DropdownMenuLabel>
+        <DropdownMenuLabel>다른 점</DropdownMenuLabel>
         <OptionItem
           selected={diffMode === "comparison"}
           onSelect={() => onDiffModeChange("comparison")}
         >
-          Comparison → Baseline
+          견줄 대상 → 기준
         </OptionItem>
         <OptionItem
           selected={diffMode === "expected"}
           onSelect={() => onDiffModeChange("expected")}
         >
-          Expected → Output
+          기대 답 → 출력
         </OptionItem>
         <OptionItem
           selected={diffMode === "off"}
           onSelect={() => onDiffModeChange("off")}
         >
-          Off — values only
+          끔 — 값만 보기
         </OptionItem>
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuLabel>Item Visibility</DropdownMenuLabel>
+        <DropdownMenuLabel>보일 항목</DropdownMenuLabel>
         <OptionItem
           selected={itemVisibility === "baseline-only"}
           disabled={isItemVisibilityDisabled}
           onSelect={() => onItemVisibilityChange("baseline-only")}
         >
-          Show only items in baseline
+          기준에 있는 항목만 보기
         </OptionItem>
         <OptionItem
           selected={itemVisibility === "all"}
           disabled={isItemVisibilityDisabled}
           onSelect={() => onItemVisibilityChange("all")}
         >
-          Show all items
+          모든 항목 보기
         </OptionItem>
       </DropdownMenuContent>
     </DropdownMenu>

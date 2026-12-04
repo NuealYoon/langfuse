@@ -55,7 +55,7 @@ function DatasetRunLegacy() {
         breadcrumb: [
           ...breadcrumb,
           {
-            name: "Experiments",
+            name: "평가 실행",
             href: `/project/${projectId}/datasets/${datasetId}/experiments`,
           },
         ],
@@ -69,7 +69,7 @@ function DatasetRunLegacy() {
             >
               <Button>
                 <Columns3 size="base" color="default" __rawClassName="mr-2" />
-                <span>Compare</span>
+                <span>견주기</span>
               </Button>
             </Link>
             <DetailPageNav
@@ -91,10 +91,10 @@ function DatasetRunLegacy() {
                     {
                       type: "item",
                       id: "delete",
-                      title: "Delete",
+                      title: "지우기",
                       icon: Trash,
                       disabled: disabled
-                        ? { reason: "Missing permission to delete this run" }
+                        ? { reason: "이 평가 실행을 지울 권한이 없습니다" }
                         : undefined,
                       onClick: openDialog,
                     },
@@ -125,12 +125,9 @@ function DatasetRunLegacy() {
             datasetVersion={run.data?.datasetVersion}
           />
         </div>
-        <SidePanel
-          mobileTitle="Experiment run details"
-          id="experiment-run-details"
-        >
+        <SidePanel mobileTitle="평가 실행 자세히" id="experiment-run-details">
           <SidePanelHeader>
-            <SidePanelTitle>Experiment run details</SidePanelTitle>
+            <SidePanelTitle>평가 실행 자세히</SidePanelTitle>
           </SidePanelHeader>
           <SidePanelContent>
             {run.isPending ? (
@@ -139,7 +136,7 @@ function DatasetRunLegacy() {
               <>
                 {run.data?.datasetVersion && preparedDate && (
                   <div className="flex flex-col gap-2 p-1">
-                    <span className="text-sm font-bold">Dataset Version</span>
+                    <span className="text-sm font-bold">데이터셋 버전</span>
                     <Link
                       href={`/project/${projectId}/datasets/${datasetId}/items?version=${run.data.datasetVersion.toISOString()}`}
                       className="text-link hover:text-link-hover text-sm"
@@ -153,20 +150,20 @@ function DatasetRunLegacy() {
                 {!!run.data?.description && (
                   <JSONView
                     json={run.data.description}
-                    title="Description"
+                    title="설명"
                     className="w-full overflow-y-auto"
                   />
                 )}
                 {!!run.data?.metadata && (
                   <JSONView
                     json={run.data.metadata}
-                    title="Metadata"
+                    title="덧붙인 정보"
                     className="w-full overflow-y-auto"
                   />
                 )}
                 {!run.data?.description && !run.data?.metadata && (
                   <div className="text-muted-foreground mt-1 px-1 text-sm">
-                    No description or metadata for this run
+                    이 평가 실행에는 설명이나 덧붙인 정보가 없습니다
                   </div>
                 )}
               </>

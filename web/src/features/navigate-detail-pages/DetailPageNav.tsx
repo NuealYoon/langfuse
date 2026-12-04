@@ -136,7 +136,7 @@ export const DetailPageNav = (props: {
       return (
         <div className="flex flex-row gap-1">
           <HeaderActionButton
-            label="Navigate up"
+            label="위로"
             shortcut="K"
             icon={<ArrowUp size="base" />}
             active={shortcutPulse === "previous"}
@@ -148,7 +148,7 @@ export const DetailPageNav = (props: {
             }}
           />
           <HeaderActionButton
-            label="Navigate down"
+            label="아래로"
             shortcut="J"
             icon={<ArrowDown size="base" />}
             active={shortcutPulse === "next"}
@@ -169,11 +169,11 @@ export const DetailPageNav = (props: {
       );
     return (
       <div className="flex flex-row gap-1">
-        <Tooltip label="Navigate up" shortcut={{ keys: ["K"] }}>
+        <Tooltip label="위로" shortcut={{ keys: ["K"] }}>
           {({ getTriggerProps }) => (
             <Button
               {...getTriggerProps()}
-              aria-label="Navigate up"
+              aria-label="위로"
               variant="outline"
               type="button"
               size={size}
@@ -190,11 +190,11 @@ export const DetailPageNav = (props: {
           )}
         </Tooltip>
 
-        <Tooltip label="Navigate down" shortcut={{ keys: ["J"] }}>
+        <Tooltip label="아래로" shortcut={{ keys: ["J"] }}>
           {({ getTriggerProps }) => (
             <Button
               {...getTriggerProps()}
-              aria-label="Navigate down"
+              aria-label="아래로"
               variant="outline"
               type="button"
               size={size}

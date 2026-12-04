@@ -146,7 +146,7 @@ export function EvaluatorGalleryView({
               {isLoading ? <GallerySkeleton /> : null}
               {errorMessage ? (
                 <div className="text-destructive py-8 text-center text-sm">
-                  Error: {errorMessage}
+                  오류: {errorMessage}
                 </div>
               ) : null}
               {!isLoading && !errorMessage ? (
@@ -178,7 +178,7 @@ export function EvaluatorGalleryView({
                   ))
                 ) : (
                   <div className="text-muted-foreground py-8 text-center text-sm">
-                    No templates match your search.
+                    찾는 틀이 없습니다.
                   </div>
                 )
               ) : null}
@@ -191,7 +191,7 @@ export function EvaluatorGalleryView({
                   role={isLoadingMoreProjectTemplates ? "status" : undefined}
                 >
                   {isLoadingMoreProjectTemplates
-                    ? "Loading more templates…"
+                    ? "틀을 더 불러오는 중…"
                     : null}
                 </div>
               ) : null}

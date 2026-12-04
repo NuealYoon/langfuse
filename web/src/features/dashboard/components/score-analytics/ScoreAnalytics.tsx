@@ -105,7 +105,7 @@ export function ScoreAnalytics(props: {
           <div>
             <h3 className="text-base font-bold">점수 분석</h3>
             <p className="text-muted-foreground text-sm">
-              Aggregate scores and averages over time
+              점수를 모은 값과 시간별 평균
             </p>
           </div>
           <div className="text-muted-foreground flex items-center gap-2">
@@ -138,7 +138,7 @@ export function ScoreAnalytics(props: {
                 {({ getTriggerProps }) => (
                   <button
                     type="button"
-                    aria-label="Widget actions"
+                    aria-label="위젯 작업"
                     className="hover:text-foreground"
                     {...getTriggerProps()}
                   >

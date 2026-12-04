@@ -110,12 +110,12 @@ describe("declared search scopes", () => {
   it("reports only the phrase conflict when a scoped phrase has a compatibility scope", () => {
     const { ast } = parse("content:refund in:id", scopedRegistry);
     expect(astToFilterState(ast, undefined, scopedRegistry).errors).toEqual([
-      "Only one search phrase is supported — use either bare text or one scoped search",
+      "찾을 말은 하나만 넣으세요 — 그냥 글이나 범위를 정한 찾기 가운데 하나만 쓰세요",
     ]);
     const { ast: missingPhrase } = parse("in:id", scopedRegistry);
     expect(
       astToFilterState(missingPhrase, undefined, scopedRegistry).errors,
-    ).toEqual(["Add search text after in:"]);
+    ).toEqual(["in: 뒤에 찾을 말을 넣으세요"]);
   });
 
   it.each([
@@ -476,10 +476,10 @@ describe("astToFilterState", () => {
       },
     ]);
     expect(lower("metadata.attempt:>abc").errors).toEqual([
-      '"metadata.attempt" expects a number, got "abc"',
+      '"metadata.attempt"에는 숫자를 넣으세요. 지금 값: "abc"',
     ]);
     expect(lower("-metadata.attempt:>2").errors).toEqual([
-      "negated comparisons on metadata are not representable — use the opposite comparison (e.g. metadata.attempt:<=n)",
+      "덧붙인 정보의 비교를 부정한 조건은 나타낼 수 없습니다 — 반대 비교를 쓰세요 (예: metadata.attempt:<=n)",
     ]);
     const textOnly = createFieldRegistry({
       ...EVENTS_FIELD_REGISTRY,
@@ -489,7 +489,7 @@ describe("astToFilterState", () => {
       astToFilterState(parse("metadata.attempt:>2").ast, undefined, textOnly)
         .errors,
     ).toEqual([
-      "metadata filters match text — > comparisons are not supported",
+      "덧붙인 정보 필터는 글을 찾습니다 — > 비교는 지원하지 않습니다",
     ]);
     // A numeric `=` has no bar form (`metadata.k:v` is a text match).
     const numericFilters: FilterState = [

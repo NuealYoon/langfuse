@@ -61,7 +61,7 @@ const PAGE_SIZE = 25;
 
 const EXAMPLES = [
   {
-    label: "Root spans",
+    label: "맨 위 span",
     icon: ListTree,
     filters: [
       {
@@ -73,7 +73,7 @@ const EXAMPLES = [
     ] satisfies FilterState,
   },
   {
-    label: "Generations",
+    label: "generation",
     icon: Sparkles,
     filters: [
       {
@@ -85,7 +85,7 @@ const EXAMPLES = [
     ] satisfies FilterState,
   },
   {
-    label: "Experiments",
+    label: "평가 실행",
     icon: FlaskConical,
     filters: [
       {
@@ -97,7 +97,7 @@ const EXAMPLES = [
     ] satisfies FilterState,
   },
   {
-    label: "Tools",
+    label: "도구",
     icon: Wrench,
     filters: [
       {
@@ -203,7 +203,7 @@ export function SampleObservationSelectorBase(
       ? [
           ...EXAMPLES,
           {
-            label: "Datasets",
+            label: "데이터셋",
             icon: Database,
             filters: [
               {
@@ -398,26 +398,26 @@ export function SampleObservationSelectorBase(
       ...leadingColumns,
       createDateTableColumn<SampleObservation>({
         accessorKey: "startTime",
-        header: "Start time",
+        header: "시작 시간",
         size: 170,
         enableHiding: true,
       }),
       createTextTableColumn<SampleObservation>({
         accessorKey: "type",
-        header: "Type",
+        header: "종류",
         size: 110,
         enableHiding: true,
       }),
       createTextTableColumn<SampleObservation>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
         size: 200,
         enableHiding: true,
         mapValue: (value) => value ?? "—",
       }),
       createTextTableColumn<SampleObservation>({
         accessorKey: "traceName",
-        header: "Trace name",
+        header: "Trace 이름",
         size: 180,
         enableHiding: true,
         defaultHidden: true,
@@ -425,7 +425,7 @@ export function SampleObservationSelectorBase(
       }),
       createIOTableColumn<SampleObservation>({
         accessorKey: "input",
-        header: "Input",
+        header: "입력",
         size: 300,
         enableHiding: true,
         getCell: (_value, { row }) => {
@@ -439,7 +439,7 @@ export function SampleObservationSelectorBase(
       }),
       createIOTableColumn<SampleObservation>({
         accessorKey: "output",
-        header: "Output",
+        header: "출력",
         size: 300,
         enableHiding: true,
         getCell: (_value, { row }) => {
@@ -453,7 +453,7 @@ export function SampleObservationSelectorBase(
       }),
       createIOTableColumn<SampleObservation>({
         accessorKey: "metadata",
-        header: "Metadata",
+        header: "덧붙인 정보",
         size: 300,
         enableHiding: true,
         getCell: (_value, { row }) => {
@@ -466,7 +466,7 @@ export function SampleObservationSelectorBase(
       }),
       createTextTableColumn<SampleObservation>({
         accessorKey: "environment",
-        header: "Environment",
+        header: "환경",
         size: 130,
         enableHiding: true,
         defaultHidden: true,
@@ -499,7 +499,7 @@ export function SampleObservationSelectorBase(
     <div className="flex shrink-0 flex-col gap-6">
       <section className="flex flex-col gap-2">
         <SectionHeader
-          title="Filter observations"
+          title="Observation 거르기"
           meta={null}
           description={filterDescription}
           tooltip={filterTooltip}
@@ -567,7 +567,7 @@ export function SampleObservationSelectorBase(
 
       <section className="flex min-h-0 flex-col gap-2">
         <SectionHeader
-          title="Matching observations"
+          title="조건에 맞는 Observation"
           meta={
             options.approxTotalCount !== null ? (
               <span className="text-muted-foreground shrink-0 text-sm">
@@ -628,7 +628,7 @@ export function SampleObservationSelectorBase(
             rowHeight={rowHeight}
             onRowClick={onOpenTrace}
             getRowClassName={getRowClassName}
-            noResultsMessage="No observations match the current filters and time range."
+            noResultsMessage="지금 필터와 기간에 맞는 Observation이 없습니다."
           />
         </div>
       </section>

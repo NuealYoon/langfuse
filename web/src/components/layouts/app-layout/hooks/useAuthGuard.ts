@@ -35,7 +35,7 @@ export function useAuthGuard(
 
   // Loading state
   if (session.status === "loading") {
-    return { action: "loading", message: "Loading" };
+    return { action: "loading", message: "불러오는 중" };
   }
 
   const isUnauthPath = PATH_CONSTANTS.unauthenticated.some((p) =>
@@ -71,7 +71,7 @@ export function useAuthGuard(
     !isPublishable &&
     !isPublicPath
   ) {
-    return { action: "sign-out", message: "Redirecting" };
+    return { action: "sign-out", message: "옮겨 가는 중" };
   }
 
   // Unauthenticated user trying to access protected route
@@ -85,7 +85,7 @@ export function useAuthGuard(
     // (`/project/[projectId]/...`). Storing that as targetPath makes the
     // post-login router.replace throw href-interpolation-failed.
     if (!isReady) {
-      return { action: "loading", message: "Loading" };
+      return { action: "loading", message: "불러오는 중" };
     }
 
     // asPath already includes the base path when accessed via browser.
@@ -104,7 +104,7 @@ export function useAuthGuard(
     return {
       action: "redirect",
       url: `/auth/sign-in${targetPathQuery}`,
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     };
   }
 
@@ -116,7 +116,7 @@ export function useAuthGuard(
     return {
       action: "redirect",
       url: routerRedirectUrl,
-      message: "Redirecting",
+      message: "옮겨 가는 중",
     };
   }
 

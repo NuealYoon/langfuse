@@ -30,16 +30,16 @@ export function PricePreview({
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <h4 className="text-muted-foreground text-sm font-bold">
-            Price Preview
+            가격 미리 보기
           </h4>
         </div>
 
         <div className="space-y-2">
           <div className="border-border text-muted-foreground grid grid-cols-[2fr_1fr_1fr_1fr] gap-2 border-b pb-2 text-xs font-bold">
-            <span>Usage Type</span>
-            <span className="text-right">per unit</span>
-            <span className="text-right">per 1K</span>
-            <span className="text-right">per 1M</span>
+            <span>사용 종류</span>
+            <span className="text-right">1개당</span>
+            <span className="text-right">1천 개당</span>
+            <span className="text-right">100만 개당</span>
           </div>
 
           {prices.map(({ key, usageType, price }) => (

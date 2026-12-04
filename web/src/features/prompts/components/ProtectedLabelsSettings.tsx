@@ -109,12 +109,11 @@ export default function ProtectedLabelsSettings({
 
   return (
     <div>
-      <Header title="Protected Labels" />
+      <Header title="보호된 이름표" />
       <Card className="mb-4 p-3">
         <p className="text-primary mb-4 text-sm">
-          Protected labels can only be modified by users with admin or owner
-          access. This prevents other users from changing or removing these
-          labels from prompts and skills.
+          보호된 이름표는 관리자나 소유자만 바꿀 수 있습니다. 다른 사용자는 이
+          이름표를 Prompt와 skill에서 바꾸거나 뺄 수 없습니다.
         </p>
         <div className="mb-4 flex flex-wrap gap-2">
           {protectedLabels.map((label) => (
@@ -130,11 +129,7 @@ export default function ProtectedLabelsSettings({
                   size="icon"
                   className="h-4 w-4 p-0 hover:bg-transparent"
                   onClick={() => {
-                    if (
-                      confirm(
-                        `Are you sure you want to remove the protected label "${label}"?`,
-                      )
-                    ) {
+                    if (confirm(`보호된 이름표 "${label}"을(를) 뺄까요?`)) {
                       removeProtectedLabel.mutate({ projectId, label });
                     }
                   }}
@@ -169,7 +164,7 @@ export default function ProtectedLabelsSettings({
                           )}
                           disabled={!hasAccess || !hasEntitlement}
                         >
-                          {field.value || "Select or enter a label"}
+                          {field.value || "이름표를 고르거나 적으세요"}
                           <DropdownIndicator direction="up-down" />
                         </Button>
                       </FormControl>
@@ -177,12 +172,12 @@ export default function ProtectedLabelsSettings({
                     <PopoverContent className="w-full p-0">
                       <Command>
                         <CommandInput
-                          placeholder="Search or enter a new label..."
+                          placeholder="이름표를 찾거나 새로 적으세요..."
                           onValueChange={(value) => {
                             field.onChange(value);
                           }}
                         />
-                        <CommandEmpty>No label found</CommandEmpty>
+                        <CommandEmpty>이름표가 없습니다</CommandEmpty>
                         <CommandGroup>
                           {availableLabels.map((label) => (
                             <CommandItem
@@ -220,7 +215,7 @@ export default function ProtectedLabelsSettings({
               hasAccess={hasAccess}
               hasEntitlement={hasEntitlement}
             >
-              Add
+              추가
             </ActionButton>
           </form>
         </Form>

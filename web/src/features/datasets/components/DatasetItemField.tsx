@@ -170,7 +170,7 @@ export const DatasetItemField = ({
       {!isFormField && showPrettyView && pretty.scalar !== null && (
         <div className="ph-no-capture rounded-sm border py-1 pr-2 pl-4 font-mono text-xs/5 wrap-break-word whitespace-pre-wrap">
           {pretty.scalar === "" ? (
-            <span className="text-muted-foreground">empty</span>
+            <span className="text-muted-foreground">비어 있음</span>
           ) : (
             pretty.scalar
           )}

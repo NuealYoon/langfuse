@@ -200,9 +200,7 @@ describe("DataTable custom row height", () => {
       expect(el).toHaveStyle({ height: "6px", bottom: "-3px" });
       expect(el).toHaveAttribute("aria-hidden", "true");
     }
-    expect(screen.getAllByRole("slider", { name: "Row height" })).toHaveLength(
-      1,
-    );
+    expect(screen.getAllByRole("slider", { name: "줄 높이" })).toHaveLength(1);
   });
 
   it("keeps the row-resize cursor off a border the pointer is only passing through", async () => {
@@ -263,7 +261,7 @@ describe("DataTable custom row height", () => {
     );
 
     expect(
-      screen.queryByRole("slider", { name: "Row height" }),
+      screen.queryByRole("slider", { name: "줄 높이" }),
     ).not.toBeInTheDocument();
   });
 
@@ -274,7 +272,7 @@ describe("DataTable custom row height", () => {
     const onCustomRowHeightChange = vi.fn();
     renderResizableTable(onCustomRowHeightChange);
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 100);
       pointAt(handle, "pointermove", 220);
@@ -313,7 +311,7 @@ describe("DataTable custom row height", () => {
       />,
     );
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     expect(handle).toHaveAttribute("aria-valuemin", "28");
     act(() => {
       pointAt(handle, "pointerdown", 100);
@@ -365,7 +363,7 @@ describe("DataTable custom row height", () => {
       />,
     );
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 400);
       pointAt(handle, "pointermove", 0);
@@ -404,7 +402,7 @@ describe("DataTable custom row height", () => {
       />,
     );
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     expect(handle).toHaveAttribute("aria-valuemin", "192");
     act(() => {
       pointAt(handle, "pointerdown", 500);
@@ -433,7 +431,7 @@ describe("DataTable custom row height", () => {
 
     expect(screen.getByText("zeta-score")).not.toHaveClass("truncate");
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 400);
       pointAt(handle, "pointermove", 240);
@@ -461,7 +459,7 @@ describe("DataTable custom row height", () => {
     const onCustomRowHeightChange = vi.fn();
     renderResizableTable(onCustomRowHeightChange);
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 40);
       pointAt(handle, "pointerup", 40);
@@ -480,7 +478,7 @@ describe("DataTable custom row height", () => {
     const onCustomRowHeightChange = vi.fn();
     renderResizableTable(onCustomRowHeightChange);
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     expect(handle).toHaveAttribute("aria-orientation", "vertical");
     expect(handle).toHaveAttribute("aria-valuenow", "96");
     act(() => {
@@ -541,7 +539,7 @@ describe("DataTable custom row height", () => {
     expect(screen.getAllByTestId("row-mode")[0]).toHaveTextContent("compact");
     expect(screen.getByText("zeta-score")).toHaveClass("truncate");
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 0);
       pointAt(handle, "pointermove", 68);
@@ -656,7 +654,7 @@ describe("DataTable custom row height", () => {
       'tr[data-row-index="1"] [data-row-resize-edge="last"]',
     );
     expect(handle).not.toBeNull();
-    expect(screen.getByRole("slider", { name: "Row height" })).toHaveAttribute(
+    expect(screen.getByRole("slider", { name: "줄 높이" })).toHaveAttribute(
       "aria-valuemin",
       "96",
     );
@@ -690,7 +688,7 @@ describe("DataTable custom row height", () => {
       onSelectRowHeight,
     });
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     expect(handle).toHaveAttribute("aria-valuemin", "192");
     act(() => {
       pointAt(handle, "pointerdown", 400);
@@ -721,7 +719,7 @@ describe("DataTable custom row height", () => {
       onSelectRowHeight,
     });
 
-    const handle = screen.getByRole("slider", { name: "Row height" });
+    const handle = screen.getByRole("slider", { name: "줄 높이" });
     act(() => {
       pointAt(handle, "pointerdown", 500);
       pointAt(handle, "pointermove", 0);

@@ -72,9 +72,8 @@ const TruncatedIOSection = ({
         <span className="font-bold">{label}</span>
         {(truncated || rawShown.length < text.length) && (
           <span>
-            {compactNumberFormatter(Math.max(fullLength, text.length), 1)}{" "}
-            characters — showing the first{" "}
-            {compactNumberFormatter(rawShown.length, 1)}
+            {compactNumberFormatter(Math.max(fullLength, text.length), 1)}자 중
+            앞 {compactNumberFormatter(rawShown.length, 1)}자를 보입니다
           </span>
         )}
       </div>
@@ -173,8 +172,8 @@ export const SessionObservationIO = ({
       });
     } catch (error) {
       showErrorToast(
-        "Download failed",
-        "Could not fetch the observation's full I/O. Please try again.",
+        "내려받지 못했습니다",
+        "Observation의 입력 · 출력 전체를 가져오지 못했습니다. 다시 시도하세요.",
         classifyTrpcToastError(error, "observation.download"),
       );
     } finally {
@@ -222,15 +221,15 @@ export const SessionObservationIO = ({
         {ioPreview}
         {observation.metadataTruncated && (
           <p className="text-muted-foreground text-xs">
-            Some metadata values are too large to show here.{" "}
+            덧붙인 정보 일부가 너무 커서 여기에 보일 수 없습니다.{" "}
             <button
               type="button"
               onClick={openInTraceView}
               className="text-primary underline underline-offset-2 hover:no-underline"
             >
-              Open in trace view
-            </button>{" "}
-            for full metadata.
+              Trace 화면
+            </button>
+            에서 모두 볼 수 있습니다.
           </p>
         )}
       </>
@@ -252,14 +251,14 @@ export const SessionObservationIO = ({
   return (
     <div className="flex flex-col gap-2 rounded-md border border-dashed p-3">
       <p className="text-muted-foreground text-xs">
-        This observation&apos;s input/output is too large to display in the
-        session view.
+        이 Observation의 입력 · 출력이 너무 커서 Session 보기에 보일 수
+        없습니다.
       </p>
       {observation.input !== null &&
         observation.input !== undefined &&
         observation.input !== "" && (
           <TruncatedIOSection
-            label="Input"
+            label="입력"
             value={observation.input}
             fullLength={observation.inputLength}
             truncated={observation.inputTruncated}
@@ -269,7 +268,7 @@ export const SessionObservationIO = ({
         observation.output !== undefined &&
         observation.output !== "" && (
           <TruncatedIOSection
-            label="Output"
+            label="출력"
             value={observation.output}
             fullLength={observation.outputLength}
             truncated={observation.outputTruncated}
@@ -279,7 +278,7 @@ export const SessionObservationIO = ({
           observation and was always shown alongside I/O before the cap. */}
       {hasMetadataForDisplay && (
         <TruncatedIOSection
-          label="Metadata"
+          label="덧붙인 정보"
           value={metadataForDisplay}
           fullLength={observation.metadataLength}
           truncated={observation.metadataTruncated}
@@ -288,7 +287,7 @@ export const SessionObservationIO = ({
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" size="sm" onClick={openInTraceView}>
           <ExternalLinkIcon size="base" color="default" __rawClassName="mr-1" />
-          Open in trace view
+          Trace 화면에서 열기
         </Button>
         <Button
           variant="outline"
@@ -305,7 +304,7 @@ export const SessionObservationIO = ({
           ) : (
             <Download size="base" color="default" __rawClassName="mr-1" />
           )}
-          Download I/O
+          입력 · 출력 내려받기
         </Button>
       </div>
     </div>

@@ -28,16 +28,17 @@ export default function TemplatesPage() {
   });
 
   if (!hasReadAccess) {
-    return <div>You do not have access to this page.</div>;
+    return <div>이 화면을 볼 권한이 없습니다.</div>;
   }
 
   return (
     <Page
       headerProps={{
-        title: "Evaluators",
+        title: "평가자",
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
-          description: "View all langfuse managed and custom evaluators.",
+          description:
+            "Langfuse가 관리하는 평가자와 직접 만든 평가자를 모두 봅니다.",
           href: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
         },
         tabsProps: {
@@ -65,7 +66,7 @@ export default function TemplatesPage() {
                 ) : (
                   <Lock size="base" color="default" __rawClassName="mr-2" />
                 )}
-                Custom Evaluator
+                평가자 직접 만들기
               </Link>
             </Button>
           </>

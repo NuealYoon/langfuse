@@ -178,14 +178,14 @@ describe("OrganizationFeaturePreviewsSettings", () => {
     render(<OrganizationFeaturePreviewsSettings orgId="org-1" />);
 
     const switches = screen.getAllByRole("checkbox", {
-      name: /organization default/i,
+      name: /조직 기본값/,
     });
     // Derived, not hardcoded: the page renders one switch per registered
     // preview, so a new preview must not fail this test.
     expect(switches).toHaveLength(featurePreviewFlags.length);
     expect(
       screen.getByRole("checkbox", {
-        name: "Toggle Session Timeline organization default",
+        name: "Session 시간 순서의 조직 기본값 켜고 끄기",
       }),
     ).toBeInTheDocument();
     switches.forEach((featureSwitch) => {
@@ -198,17 +198,17 @@ describe("OrganizationFeaturePreviewsSettings", () => {
     mocks.orgDefaults = [];
     render(<OrganizationFeaturePreviewsSettings orgId="org-1" />);
     const sessionSwitch = screen.getByRole("checkbox", {
-      name: "Toggle Redesigned Session View organization default",
+      name: "새 Session 화면의 조직 기본값 켜고 끄기",
     });
     expect(sessionSwitch).toBeChecked();
     expect(sessionSwitch).toBeEnabled();
     expect(
       screen.getByRole("checkbox", {
-        name: "Toggle Session Timeline organization default",
+        name: "Session 시간 순서의 조직 기본값 켜고 끄기",
       }),
     ).toBeChecked();
     fireEvent.click(sessionSwitch);
-    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
     expect(mocks.mutate).toHaveBeenCalledWith({
       orgId: "org-1",
       flag: "sessionViewV2",
@@ -224,7 +224,7 @@ describe("OrganizationFeaturePreviewsSettings", () => {
 
     expect(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View organization default",
+        name: "새 Session 화면의 조직 기본값 켜고 끄기",
       }),
     ).toBeDisabled();
   });
@@ -236,10 +236,10 @@ describe("OrganizationFeaturePreviewsSettings", () => {
 
     fireEvent.click(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View organization default",
+        name: "새 Session 화면의 조직 기본값 켜고 끄기",
       }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
 
     expect(mocks.mutate).toHaveBeenCalledWith({
       orgId: "org-1",
@@ -263,10 +263,10 @@ describe("OrganizationFeaturePreviewsSettings", () => {
 
     fireEvent.click(
       screen.getByRole("checkbox", {
-        name: "Toggle Redesigned Session View organization default",
+        name: "새 Session 화면의 조직 기본값 켜고 끄기",
       }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
 
     expect(mocks.capture).not.toHaveBeenCalled();
   });

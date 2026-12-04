@@ -494,7 +494,7 @@ export function ChartTooltip({
               </Fragment>
             ))}
             {activeTooltip.type === "empty" ? (
-              <div className="text-muted-foreground">No data available</div>
+              <div className="text-muted-foreground">자료가 없습니다</div>
             ) : null}
             {activeTooltip.hint ? (
               <div
@@ -509,13 +509,12 @@ export function ChartTooltip({
                 <span
                   className={`flex items-center gap-1 [grid-area:1/1] ${activeCopyStatus === "copied" ? "visible" : "invisible"}`}
                 >
-                  Label copied to clipboard{" "}
-                  <Check size="sm" aria-hidden="true" />
+                  이름을 복사했습니다 <Check size="sm" aria-hidden="true" />
                 </span>
                 <span
                   className={`[grid-area:1/1] ${activeCopyStatus === "error" ? "visible" : "invisible"}`}
                 >
-                  Could not copy label
+                  이름을 복사하지 못했습니다
                 </span>
               </div>
             ) : null}

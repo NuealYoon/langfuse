@@ -129,22 +129,18 @@ describe("ExperimentGridCell", () => {
           },
         },
       );
-      expect(
-        screen.queryByLabelText("Changed compared to baseline") !== null,
-      ).toBe(showDiff);
-      expect(
-        screen.queryByText("← Baseline: Incorrect"),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("기준과 견주어 바뀜") !== null).toBe(
+        showDiff,
+      );
+      expect(screen.queryByText("← 기준: Incorrect")).not.toBeInTheDocument();
       const trigger = screen.getByText("accuracy").closest("[tabindex]");
       if (!trigger) throw new Error("Score hover trigger not found");
       fireEvent.mouseEnter(trigger);
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 750));
       });
-      await screen.findByRole("dialog", { name: "Preview" });
-      expect(screen.queryByText("← Baseline: Incorrect") !== null).toBe(
-        showDiff,
-      );
+      await screen.findByRole("dialog", { name: "미리 보기" });
+      expect(screen.queryByText("← 기준: Incorrect") !== null).toBe(showDiff);
       view.unmount();
     }
   });
@@ -152,7 +148,7 @@ describe("ExperimentGridCell", () => {
     const onAnnotate = vi.fn();
     const onExperimentClick = vi.fn();
     renderGridCell(false, undefined, null, onExperimentClick, true, onAnnotate);
-    fireEvent.click(screen.getByRole("button", { name: "Annotate" }));
+    fireEvent.click(screen.getByRole("button", { name: "사람 평가하기" }));
     expect(onAnnotate).toHaveBeenCalledOnce();
     expect(onExperimentClick).not.toHaveBeenCalled();
   });
@@ -193,11 +189,11 @@ describe("ExperimentGridCell", () => {
   it("shows separate labelled metrics", () => {
     renderGridCell(false, { output: false });
 
-    expect(screen.getByText("Latency")).toBeInTheDocument();
-    expect(screen.getByText("Cost")).toBeInTheDocument();
-    expect(screen.getByText("Status")).toBeInTheDocument();
+    expect(screen.getByText("걸린 시간")).toBeInTheDocument();
+    expect(screen.getByText("비용")).toBeInTheDocument();
+    expect(screen.getByText("상태")).toBeInTheDocument();
     // Neither is recorded in this fixture, so both render the affordance.
-    expect(screen.getAllByText("not recorded")).toHaveLength(2);
+    expect(screen.getAllByText("기록 없음")).toHaveLength(2);
   });
 
   it("hides metadata when only scores are selected", () => {
@@ -232,15 +228,15 @@ describe("ExperimentGridCell", () => {
     expect(
       screen
         .getByText("quality")
-        .compareDocumentPosition(screen.getByText("Cost")),
+        .compareDocumentPosition(screen.getByText("비용")),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(
       screen
-        .getByText("Cost")
-        .compareDocumentPosition(screen.getByText("Output")),
+        .getByText("비용")
+        .compareDocumentPosition(screen.getByText("출력")),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     const outputContent =
-      screen.getByText("Output").parentElement?.nextElementSibling;
+      screen.getByText("출력").parentElement?.nextElementSibling;
 
     expect(outputContent).toHaveClass("min-h-16", "flex-1", "overflow-hidden");
     expect(outputContent?.firstElementChild).toBe(screen.getByText("IO cell"));
@@ -261,7 +257,7 @@ describe("ExperimentGridCell", () => {
     });
 
     const executionTraceLink = await waitFor(() =>
-      screen.getByRole("link", { name: "View execution trace" }),
+      screen.getByRole("link", { name: "실행 trace 보기" }),
     );
 
     expect(metadataQuery).toHaveBeenCalledWith(
@@ -270,7 +266,7 @@ describe("ExperimentGridCell", () => {
     );
     expect(screen.getByText("Evaluator comment")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "View score comment" }),
+      screen.queryByRole("button", { name: "점수 의견 보기" }),
     ).not.toBeInTheDocument();
     expect(executionTraceLink).toHaveAttribute(
       "href",

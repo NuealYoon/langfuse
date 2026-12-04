@@ -7,7 +7,7 @@ export default function OnboardingPage() {
   return (
     <>
       <Head>
-        <title>Onboarding | Langfuse</title>
+        <title>처음 시작하기 | Langfuse</title>
       </Head>
       <ConnectedOnboardingSurvey />
     </>

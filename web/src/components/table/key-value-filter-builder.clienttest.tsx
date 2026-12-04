@@ -115,12 +115,12 @@ describe("KeyValueFilterBuilder", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Add condition" }));
-    const key = screen.getByPlaceholderText("Key");
+    fireEvent.click(screen.getByRole("button", { name: "조건 추가" }));
+    const key = screen.getByPlaceholderText("키");
     fireEvent.change(key, { target: { value: "a" } });
     fireEvent.change(key, { target: { value: "accuracy" } });
 
-    expect(screen.getByPlaceholderText("Key")).toHaveValue("accuracy");
+    expect(screen.getByPlaceholderText("키")).toHaveValue("accuracy");
   });
 
   it("preserves incomplete local filters across equivalent parent rerenders", () => {
@@ -132,8 +132,8 @@ describe("KeyValueFilterBuilder", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Add condition" }));
-    fireEvent.change(screen.getByPlaceholderText("Key"), {
+    fireEvent.click(screen.getByRole("button", { name: "조건 추가" }));
+    fireEvent.change(screen.getByPlaceholderText("키"), {
       target: { value: "draft-key" },
     });
 
@@ -150,8 +150,8 @@ describe("KeyValueFilterBuilder", () => {
 
   it("adopts external removals without reviving removed rows or losing incomplete edits", () => {
     render(<MetadataBuilderHarness />);
-    fireEvent.click(screen.getByRole("button", { name: "Add condition" }));
-    fireEvent.change(screen.getAllByPlaceholderText("Key")[2], {
+    fireEvent.click(screen.getByRole("button", { name: "조건 추가" }));
+    fireEvent.change(screen.getAllByPlaceholderText("키")[2], {
       target: { value: "draft-key" },
     });
 

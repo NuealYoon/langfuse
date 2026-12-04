@@ -28,7 +28,7 @@ export function UpdateDatasetDialogContent({
   return (
     <DialogContent className="max-h-[90vh] sm:max-w-2xl md:max-w-3xl">
       <DialogHeader>
-        <DialogTitle>Update dataset</DialogTitle>
+        <DialogTitle>데이터셋 고치기</DialogTitle>
       </DialogHeader>
       <DatasetForm
         mode="update"

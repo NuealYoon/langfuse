@@ -32,8 +32,8 @@ export function ViewModeToggle({
           onValueChange={handleViewTabChange}
         >
           <Tabs.List variant="inset" size="sm">
-            <Tabs.Trigger value="pretty" label="Formatted" />
-            <Tabs.Trigger value="json" label="Raw" />
+            <Tabs.Trigger value="pretty" label="정리해서" />
+            <Tabs.Trigger value="json" label="원본" />
           </Tabs.List>
         </Tabs>
       </div>
@@ -44,7 +44,7 @@ export function ViewModeToggle({
             checked={jsonBetaEnabled}
             onCheckedChange={handleBetaToggle}
           />
-          <span className="text-muted-foreground text-xs">Optimized</span>
+          <span className="text-muted-foreground text-xs">빠르게 보기</span>
         </div>
       )}
     </div>

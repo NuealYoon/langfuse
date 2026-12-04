@@ -96,7 +96,7 @@ export function EditRuleDialog({
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent size="xl" className="max-w-6xl" closeOnInteractionOutside>
         <DialogHeader>
-          <DialogTitle>{rule.data?.name ?? "Evaluation rule"}</DialogTitle>
+          <DialogTitle>{rule.data?.name ?? "평가 규칙"}</DialogTitle>
         </DialogHeader>
         {rule.isPending || !rule.data ? (
           <DialogBody>

@@ -41,7 +41,7 @@ export function ExperimentInputCell({
       {href ? (
         <Link
           href={href}
-          aria-label="Open dataset item"
+          aria-label="데이터셋 문항 열기"
           className="text-muted-foreground hover:text-primary absolute top-1 right-1 rounded-sm p-0.5 focus-visible:ring-2 focus-visible:outline-none"
           onClick={(event) => event.stopPropagation()}
         >

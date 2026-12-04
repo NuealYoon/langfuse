@@ -164,7 +164,7 @@ export function DatasetItemsTable({
   const columns: LangfuseColumnDef<RowData>[] = [
     createLinkTableColumn<RowData>({
       accessorKey: "id",
-      header: "Item id",
+      header: "항목 ID",
       size: 90,
       isFixedPosition: true,
       getCell: (id) => {
@@ -184,10 +184,9 @@ export function DatasetItemsTable({
     }),
     createLinkTableColumn<RowData, RowData["source"]>({
       accessorKey: "source",
-      header: "Source",
+      header: "출처",
       headerTooltip: {
-        description:
-          "Link to the source trace based on which this item was added",
+        description: "이 항목의 바탕이 된 trace로 가는 링크",
       },
       size: 90,
       getCell: (source) => {
@@ -214,7 +213,7 @@ export function DatasetItemsTable({
     }),
     createStatusTableColumn<RowData, DatasetStatus>({
       accessorKey: "status",
-      header: "Status",
+      header: "상태",
       getStatus: (status) =>
         status ? datasetStatusToStatus[status] : undefined,
       size: 80,
@@ -222,20 +221,20 @@ export function DatasetItemsTable({
     }),
     createDateTableColumn<RowData>({
       accessorKey: "createdAt",
-      header: "Created At",
+      header: "만든 때",
       size: 150,
       enableHiding: true,
     }),
     createIOTableColumn<RowData>({
       accessorKey: "input",
-      header: "Input",
+      header: "입력",
       size: 200,
       enableHiding: true,
       singleLine: compactRows,
     }),
     createIOTableColumn<RowData>({
       accessorKey: "expectedOutput",
-      header: "Expected Output",
+      header: "기대 답",
       size: 200,
       enableHiding: true,
       singleLine: compactRows,
@@ -243,7 +242,7 @@ export function DatasetItemsTable({
     }),
     createIOTableColumn<RowData>({
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       size: 200,
       enableHiding: true,
       singleLine: compactRows,
@@ -251,14 +250,14 @@ export function DatasetItemsTable({
     createDropdownTableColumn<RowData, string>({
       id: "actions",
       accessorFn: (row) => row.id,
-      header: "Actions",
+      header: "작업",
       size: 70,
       renderMenu: (id, { row }) => {
         if (!id) return null;
         const status = row.original.status;
         return (
           <>
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>작업</DropdownMenuLabel>
             <DropdownMenuItem
               disabled={!hasAccess || !!selectedVersion}
               onClick={() => {
@@ -267,7 +266,7 @@ export function DatasetItemsTable({
               }}
             >
               <Edit size="base" color="default" __rawClassName="mr-2" />
-              Edit
+              고치기
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={!hasAccess || !!selectedVersion}
@@ -290,7 +289,7 @@ export function DatasetItemsTable({
               }}
             >
               <Archive size="base" color="default" __rawClassName="mr-2" />
-              {status === DatasetStatus.ARCHIVED ? "Unarchive" : "Archive"}
+              {status === DatasetStatus.ARCHIVED ? "보관 풀기" : "보관"}
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={!hasAccess || !!selectedVersion}
@@ -298,7 +297,7 @@ export function DatasetItemsTable({
               onClick={() => {
                 if (
                   window.confirm(
-                    "Are you sure you want to delete this item? This will also delete all run items that belong to this item.",
+                    "이 항목을 지울까요? 이 항목으로 평가 실행한 결과도 모두 지워집니다.",
                   )
                 ) {
                   capture("dataset_item:delete");
@@ -311,7 +310,7 @@ export function DatasetItemsTable({
               }}
             >
               <Trash2 size="base" __rawClassName="mr-2" />
-              Delete
+              지우기
             </DropdownMenuItem>
           </>
         );

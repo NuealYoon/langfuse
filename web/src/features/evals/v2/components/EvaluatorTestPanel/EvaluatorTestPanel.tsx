@@ -20,15 +20,15 @@ export function EvaluatorTestPanel({
         {open ? (
           <div className="flex items-center gap-2">
             <FlaskConical size="base" />
-            <h2 className="font-bold">Test with sample observations</h2>
+            <h2 className="font-bold">표본 Observation으로 시험</h2>
           </div>
         ) : null}
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={open ? "Collapse test panel" : "Expand test panel"}
-          title={open ? "Collapse test panel" : "Expand test panel"}
+          aria-label={open ? "시험 칸 접기" : "시험 칸 펼치기"}
+          title={open ? "시험 칸 접기" : "시험 칸 펼치기"}
           onClick={() => onOpenChange(!open)}
         >
           {open ? (

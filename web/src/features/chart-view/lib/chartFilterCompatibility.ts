@@ -94,7 +94,7 @@ const COMMENT_COLUMNS = new Set(["commentCount", "commentContent"]);
 
 /** Reason shown when full-text search is active — not a `FilterState` column. */
 export const CHART_SEARCH_QUERY_REASON =
-  "Charts can't apply text search at the moment — still narrows the table.";
+  "지금은 차트에 글로 찾기를 걸 수 없습니다 — 표에는 걸립니다.";
 
 /**
  * Reason for a presence check (`has:`/`-has:`, a `null`-type filter). The
@@ -103,11 +103,11 @@ export const CHART_SEARCH_QUERY_REASON =
  * the rows the table selects.
  */
 const CHART_PRESENCE_FILTER_REASON =
-  "Charts can't filter by whether a field is set at the moment — still applies to the table.";
+  "지금은 차트에 값이 있는지로 필터를 걸 수 없습니다 — 표에는 걸립니다.";
 
 /** Fallback for a column, or a filter shape, the chart query has no place for. */
 const CHART_UNSUPPORTED_FIELD_REASON =
-  "Charts can't filter by this field at the moment — still applies to the table.";
+  "지금은 차트에 이 필드로 필터를 걸 수 없습니다 — 표에는 걸립니다.";
 
 /**
  * The reason a filter on `column` is NOT applied to the chart, or `null` if it
@@ -119,11 +119,11 @@ const CHART_UNSUPPORTED_FIELD_REASON =
 export function chartFilterExclusionReason(column: string): string | null {
   if (FORWARDABLE_CHART_FILTER_COLUMNS.has(column)) return null;
   if (MEASURE_COLUMNS.has(column))
-    return "Charts can't filter by latency, cost, or tokens at the moment — still applies to the table.";
+    return "지금은 차트에 걸린 시간 · 비용 · Token으로 필터를 걸 수 없습니다 — 표에는 걸립니다.";
   if (SCORE_COLUMNS.has(column))
-    return "Charts can't filter by scores at the moment — still applies to the table.";
+    return "지금은 차트에 점수로 필터를 걸 수 없습니다 — 표에는 걸립니다.";
   if (COMMENT_COLUMNS.has(column))
-    return "Charts can't filter by comments at the moment — still applies to the table.";
+    return "지금은 차트에 의견으로 필터를 걸 수 없습니다 — 표에는 걸립니다.";
   return CHART_UNSUPPORTED_FIELD_REASON;
 }
 

@@ -119,7 +119,7 @@ export function SessionConversationSidebar(
         measureSummary: (summary) => {
           const text = /^[0-9]+x\s/.test(summary)
             ? summary
-            : `Tool: ${summary}`;
+            : `도구: ${summary}`;
           return (
             context.measureText(text).width + [...text].length * letterSpacing
           );
@@ -237,7 +237,7 @@ export function SessionConversationSidebar(
   if (props.state === "loading") {
     return (
       <SessionSidebar
-        label="Session messages and tools"
+        label="Session의 메시지와 도구"
         isLoading
         search={
           props.searchVisibility !== "hidden"
@@ -254,15 +254,15 @@ export function SessionConversationSidebar(
 
   const searchQuery = props.search.trim();
   const emptyLabel = (() => {
-    if (props.isLoadingTranscripts) return "Loading messages...";
-    if (props.transcriptLoadError) return "Failed to load messages";
-    if (props.search) return "No matching turns";
-    return "No turns";
+    if (props.isLoadingTranscripts) return "메시지를 불러오는 중...";
+    if (props.transcriptLoadError) return "메시지를 불러오지 못했습니다";
+    if (props.search) return "맞는 차례가 없습니다";
+    return "차례가 없습니다";
   })();
 
   return (
     <SessionSidebar
-      label="Session messages and tools"
+      label="Session의 메시지와 도구"
       isListScrolled={isListScrolled}
       search={
         props.searchVisibility !== "hidden"
@@ -279,7 +279,7 @@ export function SessionConversationSidebar(
       <div
         ref={listRef}
         role="region"
-        aria-label="Session turns"
+        aria-label="Session의 차례"
         className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]"
         onScroll={handleListScroll}
         onWheel={cancelPendingFollow}
@@ -336,10 +336,10 @@ export function SessionConversationSidebar(
                 !sidebarTrace.itemId &&
                 (sidebarTrace.threadCount ?? threads.size) > 1;
               const emptyTranscriptLabel = (() => {
-                if (props.search.trim()) return "No matching messages or tools";
+                if (props.search.trim()) return "맞는 메시지나 도구가 없습니다";
                 if (sidebarTrace.emptyTranscriptReason === "reasoning-only")
-                  return "Reasoning only";
-                return "No messages or tools";
+                  return "추론만 있습니다";
+                return "메시지나 도구가 없습니다";
               })();
               return (
                 <div
@@ -359,7 +359,7 @@ export function SessionConversationSidebar(
                     idleGapSeconds >= IDLE_GAP_THRESHOLD_SECONDS && (
                       <div className="mb-2 flex items-center bg-[repeating-linear-gradient(315deg,hsl(var(--foreground)/0.07)_0_1px,transparent_1px_5px)] px-4 py-[5px]">
                         <span className="text-muted-foreground font-mono text-[11px] whitespace-nowrap">
-                          +{formatIdleGap(idleGapSeconds)} idle
+                          +{formatIdleGap(idleGapSeconds)} 쉼
                         </span>
                       </div>
                     )}
@@ -371,7 +371,7 @@ export function SessionConversationSidebar(
                       onSelect={() => props.onSelect(targetIndex)}
                       collapse={{
                         isCollapsed,
-                        label: isCollapsed ? "Expand turn" : "Collapse turn",
+                        label: isCollapsed ? "차례 펼치기" : "차례 접기",
                         onToggle: () => props.onToggleTraceExpanded(itemId),
                       }}
                       highlightQuery={searchQuery}
@@ -392,7 +392,7 @@ export function SessionConversationSidebar(
                           )}
                           {transcriptRows === null && (
                             <p className="text-muted-foreground px-1 py-2 text-xs">
-                              Failed to load messages
+                              메시지를 불러오지 못했습니다
                             </p>
                           )}
                           {transcriptRows?.length === 0 && (
@@ -451,13 +451,13 @@ export function SessionConversationSidebar(
                                             name: row.label,
                                             message:
                                               row.statusMessage ||
-                                              "Tool failed",
+                                              "도구가 실패했습니다",
                                           })),
                                           warnings: warnings.map((row) => ({
                                             name: row.label,
                                             message:
                                               row.statusMessage ||
-                                              "Tool reported a warning",
+                                              "도구가 경고를 냈습니다",
                                           })),
                                         }}
                                       >
@@ -465,7 +465,7 @@ export function SessionConversationSidebar(
                                           <button
                                             {...getTriggerProps()}
                                             type="button"
-                                            aria-label={`Tool: ${group.title}`}
+                                            aria-label={`도구: ${group.title}`}
                                             onClick={() =>
                                               props.onSelect(
                                                 targetIndex,
@@ -483,11 +483,11 @@ export function SessionConversationSidebar(
                                             >
                                               {/^[0-9]+x\s/.test(group.summary)
                                                 ? group.summary
-                                                : `Tool: ${group.summary}`}
+                                                : `도구: ${group.summary}`}
                                             </span>
                                             {errors.length > 0 && (
                                               <SessionToolStatusCountBadge
-                                                aria-label={`${errors.length} tool ${errors.length === 1 ? "error" : "errors"}`}
+                                                aria-label={`도구 오류 ${errors.length}개`}
                                                 count={errors.length}
                                                 severity="error"
                                                 variant="sidebar"
@@ -495,7 +495,7 @@ export function SessionConversationSidebar(
                                             )}
                                             {warnings.length > 0 && (
                                               <SessionToolStatusCountBadge
-                                                aria-label={`${warnings.length} tool ${warnings.length === 1 ? "warning" : "warnings"}`}
+                                                aria-label={`도구 경고 ${warnings.length}개`}
                                                 count={warnings.length}
                                                 severity="warning"
                                                 variant="sidebar"
@@ -532,15 +532,15 @@ export function SessionConversationSidebar(
                                     }
                                   }
                                   const messageLabel = {
-                                    user: "User message",
-                                    assistant: "Assistant message",
-                                    system: "System message",
-                                    tool: `Tool: ${row.label}`,
+                                    user: "사용자 메시지",
+                                    assistant: "어시스턴트 메시지",
+                                    system: "시스템 메시지",
+                                    tool: `도구: ${row.label}`,
                                   }[row.role];
                                   const label =
                                     messageCount === 1
                                       ? messageLabel
-                                      : `${messageCount} ${messageLabel}s`;
+                                      : `${messageLabel} ${messageCount}개`;
                                   const excerpt: ReactNode[] = [];
                                   if (searchQuery) {
                                     const normalizedQuery =
@@ -611,7 +611,7 @@ export function SessionConversationSidebar(
                                       className="ph-no-capture hover:bg-foreground/10 focus-visible:ring-ring flex min-w-0 items-center gap-2 py-1 text-left transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                                       aria-label={
                                         row.role === "tool"
-                                          ? `tool: ${row.label}`
+                                          ? `도구: ${row.label}`
                                           : label
                                       }
                                     >
@@ -623,7 +623,7 @@ export function SessionConversationSidebar(
                                           {row.role === "tool" &&
                                           searchQuery ? (
                                             <>
-                                              Tool:{" "}
+                                              도구:{" "}
                                               <span className="italic">
                                                 {excerpt}
                                               </span>
@@ -642,14 +642,14 @@ export function SessionConversationSidebar(
                                         <SessionToolStatusCountBadge
                                           severity="error"
                                           variant="sidebar"
-                                          aria-label="Tool status: ERROR"
+                                          aria-label="도구 상태: ERROR"
                                         />
                                       )}
                                       {hasWarning && (
                                         <SessionToolStatusCountBadge
                                           severity="warning"
                                           variant="sidebar"
-                                          aria-label="Tool status: WARNING"
+                                          aria-label="도구 상태: WARNING"
                                         />
                                       )}
                                     </button>
@@ -666,8 +666,8 @@ export function SessionConversationSidebar(
                                           message:
                                             row.statusMessage ||
                                             (hasError
-                                              ? "Tool failed"
-                                              : "Tool reported a warning"),
+                                              ? "도구가 실패했습니다"
+                                              : "도구가 경고를 냈습니다"),
                                         }}
                                       >
                                         {({ getTriggerProps }) =>

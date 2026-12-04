@@ -55,12 +55,12 @@ export function QuestionInstructionsField({
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor={id} className="flex items-center gap-1.5">
-        Question
-        <InfoTooltip label="About questions">
-          Ask for one snap judgment a knowledgeable person makes in a second.
-          Name the state field the question is about in backticks, for example
-          “Does `question` request a refund?”. The model reads the state as a
-          JSON object, so the question does not repeat the data.
+        질문
+        <InfoTooltip label="질문 설명">
+          잘 아는 사람이 바로 판단할 수 있는 것 하나를 물으세요. 질문이 가리키는
+          자료의 항목은 백틱으로 감싸 적습니다(예: “`question`이 환불을
+          요청하나요?”). 모델이 자료를 JSON으로 읽으므로 질문에 데이터를 다시
+          적지 않아도 됩니다.
         </InfoTooltip>
       </Label>
       <Textarea
@@ -74,7 +74,7 @@ export function QuestionInstructionsField({
         className={cn(error && "border-destructive")}
       />
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-muted-foreground">Fields:</span>
+        <span className="text-muted-foreground">항목:</span>
         {stateKeys.map((key) => {
           const used = referenced.includes(key);
           return (
@@ -82,7 +82,7 @@ export function QuestionInstructionsField({
               key={key}
               type="button"
               onClick={() => insertKey(key)}
-              title={`Insert \`${key}\` at the cursor`}
+              title={`커서 자리에 \`${key}\` 넣기`}
               className={cn(
                 "rounded border px-1.5 py-0.5 font-mono transition-colors",
                 used
@@ -98,7 +98,7 @@ export function QuestionInstructionsField({
           <span
             key={key}
             className="text-dark-yellow flex items-center gap-1 rounded border border-dashed px-1.5 py-0.5 font-mono"
-            title={`\`${key}\` is not a state field`}
+            title={`\`${key}\` 항목은 자료에 없습니다`}
           >
             <TriangleAlert size="sm" />
             {key}

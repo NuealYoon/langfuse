@@ -56,7 +56,7 @@ describe("MediaTag", () => {
       </div>,
     );
 
-    fireEvent.click(screen.getByRole("link", { name: "Open in new tab" }));
+    fireEvent.click(screen.getByRole("link", { name: "새 탭에서 열기" }));
 
     expect(onParentClick).not.toHaveBeenCalled();
   });
@@ -73,7 +73,7 @@ describe("MediaTag", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "PNG media" }));
+    fireEvent.click(screen.getByRole("button", { name: "PNG 미디어" }));
 
     expect(await screen.findByText("image/png")).toBeInTheDocument();
     expect(onOpenChange).toHaveBeenCalledWith(true);
@@ -96,7 +96,7 @@ describe("MediaTag", () => {
       cancelable: true,
     });
     Object.defineProperty(event, "pointerType", { value: "touch" });
-    fireEvent(screen.getByRole("button", { name: "PNG media" }), event);
+    fireEvent(screen.getByRole("button", { name: "PNG 미디어" }), event);
 
     expect(await screen.findByText("image/png")).toBeInTheDocument();
     expect(event.defaultPrevented).toBe(true);
@@ -107,14 +107,14 @@ describe("MediaTag", () => {
   it("empties the native title while the peek is open so no tooltip overlaps it", () => {
     render(<MediaTag contentType="image/png" status="ready" open />);
 
-    const chip = screen.getByRole("button", { name: "PNG media" });
+    const chip = screen.getByRole("button", { name: "PNG 미디어" });
     expect(chip.querySelector("span")?.getAttribute("title")).toBe("");
   });
 
   it("keeps the MIME type title while the peek is closed", () => {
     render(<MediaTag contentType="image/png" open={false} />);
 
-    const chip = screen.getByRole("button", { name: "PNG media" });
+    const chip = screen.getByRole("button", { name: "PNG 미디어" });
     expect(chip.querySelector("span")?.getAttribute("title")).toBe("image/png");
   });
 
@@ -122,7 +122,7 @@ describe("MediaTag", () => {
     render(<MediaTag contentType={contentType} />);
 
     expect(
-      screen.getByRole("button", { name: `${label} media` }),
+      screen.getByRole("button", { name: `${label} 미디어` }),
     ).toBeInTheDocument();
   });
 
@@ -162,7 +162,9 @@ describe("MediaTag", () => {
 
     fireEvent.error(image!);
 
-    expect(await screen.findByText("Failed to load media")).toBeInTheDocument();
+    expect(
+      await screen.findByText("미디어를 불러오지 못했습니다"),
+    ).toBeInTheDocument();
   });
 
   it("renders an attachment with an explicit open action", () => {
@@ -180,7 +182,7 @@ describe("MediaTag", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Full value attached media" }),
+      screen.getByRole("button", { name: "Full value attached 미디어" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(

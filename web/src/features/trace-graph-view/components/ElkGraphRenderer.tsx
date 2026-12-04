@@ -364,7 +364,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
   if (!graph.nodes.length) {
     return (
       <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
-        No graph data available
+        그래프 자료가 없습니다
       </div>
     );
   }
@@ -373,7 +373,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
     <div
       ref={containerRef}
       role="group"
-      aria-label="Trace agent graph"
+      aria-label="Trace의 에이전트 그래프"
       // `touch-none`: d3-zoom owns pan and pinch here. Without it WebKit zooms
       // the page instead, since `preventDefault` cannot cancel its pinch.
       className="bg-background/50 relative h-full w-full cursor-grab touch-none overflow-hidden active:cursor-grabbing"
@@ -384,11 +384,10 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
     >
       {!layout && !layoutError && (
         <div className="text-muted-foreground absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 text-center text-sm">
-          <span>Laying out graph…</span>
+          <span>그래프를 그리는 중…</span>
           {slowLayout && (
             <span>
-              This is a large graph — the tree and timeline stay usable while it
-              finishes.
+              큰 그래프입니다. 다 그릴 때까지 트리와 시간 흐름은 쓸 수 있습니다.
             </span>
           )}
         </div>
@@ -396,8 +395,8 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
       {layoutError && (
         <div className="text-muted-foreground absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center text-sm">
           <span>
-            Could not lay out the graph. Try the tree or timeline view to
-            explore this trace.
+            그래프를 그리지 못했습니다. 트리나 시간 흐름 보기로 이 Trace를
+            살펴보세요.
           </span>
           <Button
             variant="outline"
@@ -407,7 +406,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
               setLayoutAttempt((n) => n + 1);
             }}
           >
-            Retry
+            다시 시도
           </Button>
         </div>
       )}
@@ -417,14 +416,13 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
         // the tree/timeline instead.
         <div className="text-muted-foreground absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 text-center text-sm">
           <span>
-            This graph is too large to lay out
+            그래프가 너무 커서 그릴 수 없습니다
             {layout.nodeCount != null && layout.edgeCount != null
-              ? ` (${layout.nodeCount.toLocaleString()} nodes, ${layout.edgeCount.toLocaleString()} connections)`
+              ? `(점 ${layout.nodeCount.toLocaleString()}개, 선 ${layout.edgeCount.toLocaleString()}개)`
               : ""}
             .
           </span>
           <span>
-            Try the{" "}
             {/* The expanded graph is an alternative only from another view. */}
             {onShowExpanded && (
               <>
@@ -436,12 +434,12 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
                   }}
                   className="text-primary underline underline-offset-2 hover:opacity-80"
                 >
-                  expanded graph
+                  펼친 그래프
                 </button>
-                ,{" "}
+                나{" "}
               </>
             )}
-            tree or timeline view to explore this trace.
+            트리, 시간 흐름 보기로 이 Trace를 살펴보세요.
           </span>
         </div>
       )}
@@ -566,7 +564,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
           variant="outline"
           size="icon"
           className="bg-background/80 h-7 w-7 backdrop-blur"
-          title="Zoom in"
+          title="키우기"
         >
           <ZoomIn size="base" color="default" />
         </Button>
@@ -575,7 +573,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
           variant="outline"
           size="icon"
           className="bg-background/80 h-7 w-7 backdrop-blur"
-          title="Zoom out"
+          title="줄이기"
         >
           <ZoomOut size="base" color="default" />
         </Button>
@@ -584,7 +582,7 @@ export const ElkGraphRenderer: React.FC<ElkGraphRendererProps> = ({
           variant="outline"
           size="icon"
           className="bg-background/80 h-7 w-7 backdrop-blur"
-          title="Fit to view"
+          title="화면에 맞추기"
         >
           <Maximize size="base" color="default" />
         </Button>

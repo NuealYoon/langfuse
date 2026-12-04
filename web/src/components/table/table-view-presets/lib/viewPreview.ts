@@ -47,11 +47,11 @@ export function summarizeTableViewPreset(view: TableViewPresetState) {
   const previewParts = view.filters.map(formatFilterPreview);
 
   if (previewParts.length < 2 && view.searchQuery?.trim()) {
-    previewParts.push(`Search "${view.searchQuery.trim()}"`);
+    previewParts.push(`찾기 "${view.searchQuery.trim()}"`);
   }
 
   if (previewParts.length < 2 && view.orderBy?.column) {
-    previewParts.push(`Sort ${view.orderBy.column} ${view.orderBy.order}`);
+    previewParts.push(`정렬 ${view.orderBy.column} ${view.orderBy.order}`);
   }
 
   if (
@@ -59,7 +59,7 @@ export function summarizeTableViewPreset(view: TableViewPresetState) {
     (view.columnOrder.length > 0 ||
       Object.keys(view.columnVisibility).length > 0)
   ) {
-    previewParts.push("Saved column layout");
+    previewParts.push("저장한 열 배치");
   }
 
   return previewParts.join(" · ");

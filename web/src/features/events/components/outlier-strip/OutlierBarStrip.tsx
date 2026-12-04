@@ -593,11 +593,11 @@ export function OutlierBarStrip({
               {hovered.value !== null
                 ? metricSpec.format(hovered.value)
                 : hovered.count > 0
-                  ? "no data"
+                  ? "자료 없음"
                   : metricSpec.format(0)}
               {metric !== "count" && (
                 <span className="text-muted-foreground ml-1.5 font-normal">
-                  · {hovered.count} observations
+                  · Observation {hovered.count}개
                 </span>
               )}
             </div>
@@ -643,18 +643,18 @@ export function OutlierBarStrip({
                   {previewStats.value !== null
                     ? metricSpec.format(previewStats.value)
                     : previewStats.count > 0
-                      ? "no data"
+                      ? "자료 없음"
                       : metricSpec.format(0)}
                   {metric !== "count" && (
                     <span className="text-muted-foreground ml-1.5 font-normal">
-                      · {previewStats.count} observations
+                      · Observation {previewStats.count}개
                     </span>
                   )}
                 </div>
               </div>
               <button
                 type="button"
-                aria-label="Dismiss preview"
+                aria-label="미리 보기 닫기"
                 className="text-muted-foreground -mt-0.5 -mr-0.5 p-0.5"
                 onClick={() => {
                   setTouchPreview(null);
@@ -680,7 +680,7 @@ export function OutlierBarStrip({
                   onSelectBucket?.(range, { trigger: "touch_explore" });
                 }}
               >
-                Explore this window
+                이 기간 살펴보기
               </Button>
             )}
           </div>

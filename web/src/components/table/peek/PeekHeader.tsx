@@ -143,7 +143,7 @@ export function PeekHeader({
 
   return (
     <header
-      aria-label="Peek details"
+      aria-label="미리 보기 상세"
       ref={headerRef}
       className="flex min-h-10 shrink-0 flex-row flex-nowrap items-center justify-between gap-2 overflow-hidden pt-3 pr-4 pb-1.5 pl-4"
     >
@@ -166,11 +166,11 @@ export function PeekHeader({
       >
         {hasOpenInTab && !plan.foldOpenInTab && openInNewTab ? (
           <div ref={openInTabRef}>
-            <Tooltip label="Open in new tab" placement="bottom">
+            <Tooltip label="새 탭에서 열기" placement="bottom">
               {({ getTriggerProps }) => (
                 <IconButton
                   {...getTriggerProps()}
-                  label="Open in new tab"
+                  label="새 탭에서 열기"
                   icon={ExternalLink}
                   onClick={openInNewTab}
                 />
@@ -184,13 +184,13 @@ export function PeekHeader({
         >
           {expand && (
             <Tooltip
-              label={expand.isExpanded ? "Collapse" : "Expand"}
+              label={expand.isExpanded ? "접기" : "펼치기"}
               placement="bottom"
             >
               {({ getTriggerProps }) => (
                 <IconButton
                   {...getTriggerProps()}
-                  label={expand.isExpanded ? "Collapse" : "Expand"}
+                  label={expand.isExpanded ? "접기" : "펼치기"}
                   icon={expand.isExpanded ? Minimize2 : Maximize2}
                   onClick={expand.onToggle}
                 />
@@ -228,7 +228,7 @@ export function PeekHeader({
                 {plan.foldOpenInTab && openInNewTab && (
                   <Button
                     variant="ghost"
-                    text="Open in new tab"
+                    text="새 탭에서 열기"
                     icon={ExternalLink}
                     onClick={openInNewTab}
                   />
@@ -237,11 +237,11 @@ export function PeekHeader({
             )}
           >
             {({ getTriggerProps: getMenuTriggerProps }) => (
-              <Tooltip label="More actions" placement="bottom">
+              <Tooltip label="다른 작업" placement="bottom">
                 {({ getTriggerProps }) => (
                   <IconButton
                     {...getMenuTriggerProps(getTriggerProps())}
-                    label="More actions"
+                    label="다른 작업"
                     icon={MoreHorizontal}
                   />
                 )}
@@ -250,11 +250,11 @@ export function PeekHeader({
           </FloatingController>
         )}
         <div ref={closeRef}>
-          <Tooltip label="Close" placement="bottom">
+          <Tooltip label="닫기" placement="bottom">
             {({ getTriggerProps }) => (
               <IconButton
                 {...getTriggerProps()}
-                label="Close"
+                label="닫기"
                 icon={X}
                 onClick={onClose}
               />

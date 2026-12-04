@@ -55,7 +55,7 @@ function AnnotateHeader({
   return (
     <div className="relative">
       <Header
-        title="Annotate"
+        title="사람 평가하기"
         titleClassName="text-foreground text-[16px] leading-6"
         help={
           description
@@ -225,7 +225,7 @@ export function AnnotationFormContent({
     ).size > 1;
   const description =
     targets.length > 1
-      ? "Annotate the trace and observation with scores to capture human evaluation across different dimensions."
+      ? "Trace와 Observation에 점수를 매겨 여러 기준의 사람 평가를 남깁니다."
       : formatAnnotateDescription(primaryTarget.scoreTarget);
   const { selectionOptions } = getScoreConfigSelection({
     targets,
@@ -300,7 +300,7 @@ export function AnnotationFormContent({
                   {(createControl) => (
                     <DropdownMenu
                       maxHeight="18rem"
-                      search={{ placeholder: "Search scores..." }}
+                      search={{ placeholder: "점수 찾기..." }}
                       items={[
                         ...addableOptions.map((option) => ({
                           type: "item" as const,
@@ -324,7 +324,7 @@ export function AnnotationFormContent({
                         {
                           type: "item",
                           id: "create-score-config",
-                          title: "Add score config",
+                          title: "점수 설정 추가",
                           icon: Plus,
                           disabled: createControl.disabled,
                           searchBehavior: "show-when-no-results",
@@ -333,7 +333,7 @@ export function AnnotationFormContent({
                         {
                           type: "item",
                           id: "view-score-config-settings",
-                          title: "Score settings",
+                          title: "점수 설정",
                           icon: ExternalLink,
                           searchBehavior: "hide",
                           href: `/project/${scoreMetadata.projectId}/settings/scores`,
@@ -361,7 +361,7 @@ export function AnnotationFormContent({
                             color="default"
                             aria-hidden="true"
                           />
-                          Add score
+                          점수 추가
                         </Button>
                       )}
                     </DropdownMenu>
@@ -449,7 +449,7 @@ export function AnnotationFormContent({
               <span className="flex items-center gap-1">
                 <KeyboardShortcut size="sm" keys={["ArrowUp"]} />
                 <KeyboardShortcut size="sm" keys={["ArrowDown"]} />
-                move between fields
+                칸 옮기기
               </span>
             )}
             {optionRowCount > 0 && (
@@ -457,13 +457,13 @@ export function AnnotationFormContent({
                 <KeyboardShortcut size="sm" keys={["1"]} />
                 <span className="text-muted-foreground">…</span>
                 <KeyboardShortcut size="sm" keys={["9"]} />
-                select option
+                고르기
               </span>
             )}
             {hasEditableRow && (
               <span className="flex items-center gap-1">
                 <KeyboardShortcut size="sm" keys={["Enter"]} />
-                edit field
+                칸 고치기
               </span>
             )}
           </div>

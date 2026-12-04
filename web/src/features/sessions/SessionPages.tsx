@@ -325,15 +325,15 @@ export const SessionPage: React.FC<{
   const virtualItems = virtualizer.getVirtualItems();
 
   if (session.error?.data?.code === "UNAUTHORIZED")
-    return <ErrorPage message="You do not have access to this session." />;
+    return <ErrorPage message="이 Session을 볼 권한이 없습니다." />;
 
   if (session.error?.data?.code === "NOT_FOUND")
     return (
       <ErrorPage
-        title="Session not found"
-        message="The session is either still being processed or has been deleted."
+        title="Session이 없습니다"
+        message="아직 처리하는 중이거나 지워진 Session입니다."
         additionalButton={{
-          label: "Retry",
+          label: "다시 시도",
           onClick: () => window.location.reload(),
         }}
       />
@@ -398,7 +398,7 @@ export const SessionPage: React.FC<{
                 {
                   id: "session-options",
                   type: "dropdown",
-                  label: "Session actions",
+                  label: "Session 작업",
                   icon: MoreVertical,
                   iconOnly: true,
                   placement: "trailing",
@@ -409,7 +409,7 @@ export const SessionPage: React.FC<{
                       {
                         id: "web-callout",
                         type: "button" as const,
-                        label: `Call ${webCalloutAction.endpointName}`,
+                        label: `${webCalloutAction.endpointName} 부르기`,
                         icon: Webhook,
                         iconOnly: true,
                         disabled: webCalloutAction.isLoading,
@@ -425,7 +425,7 @@ export const SessionPage: React.FC<{
                 {
                   id: "download",
                   type: "button",
-                  label: "Download JSON",
+                  label: "JSON 내려받기",
                   icon: Download,
                   iconOnly: true,
                   onClick: onDownloadSessionAsJson,
@@ -449,7 +449,7 @@ export const SessionPage: React.FC<{
                 {
                   id: "corrections",
                   type: "checkbox",
-                  label: "Show corrections",
+                  label: "고친 답 보기",
                   checked: showCorrections,
                   onCheckedChange: setShowCorrectionsForSession,
                 },
@@ -562,15 +562,15 @@ export const SessionEventsPage: React.FC<{
   );
 
   if (session.error?.data?.code === "UNAUTHORIZED")
-    return <ErrorPage message="You do not have access to this session." />;
+    return <ErrorPage message="이 Session을 볼 권한이 없습니다." />;
 
   if (session.error?.data?.code === "NOT_FOUND")
     return (
       <ErrorPage
-        title="Session not found"
-        message="The session is either still being processed or has been deleted."
+        title="Session이 없습니다"
+        message="아직 처리하는 중이거나 지워진 Session입니다."
         additionalButton={{
-          label: "Retry",
+          label: "다시 시도",
           onClick: () => window.location.reload(),
         }}
       />
@@ -579,10 +579,10 @@ export const SessionEventsPage: React.FC<{
   if (session.error && !session.data && !session.isFetching) {
     return (
       <ErrorPage
-        title="Failed to load session"
-        message="The session could not be loaded. Please try again."
+        title="Session을 불러오지 못했습니다"
+        message="Session을 불러오지 못했습니다. 다시 시도하세요."
         additionalButton={{
-          label: "Retry",
+          label: "다시 시도",
           onClick: () => {
             session.refetch();
           },
@@ -1717,7 +1717,7 @@ const LoadedSessionEventsPage: React.FC<{
                       {
                         id: "session-options",
                         type: "dropdown",
-                        label: "Session actions",
+                        label: "Session 작업",
                         icon: MoreVertical,
                         iconOnly: true,
                         placement: "trailing",
@@ -1744,7 +1744,7 @@ const LoadedSessionEventsPage: React.FC<{
                             {
                               id: "web-callout",
                               type: "button" as const,
-                              label: `Call ${webCalloutAction.endpointName}`,
+                              label: `${webCalloutAction.endpointName} 부르기`,
                               icon: Webhook,
                               iconOnly: true,
                               disabled: webCalloutAction.isLoading,
@@ -1762,7 +1762,7 @@ const LoadedSessionEventsPage: React.FC<{
                             {
                               id: "corrections",
                               type: "checkbox" as const,
-                              label: "Show corrections",
+                              label: "고친 답 보기",
                               checked: showCorrections,
                               onCheckedChange: setShowCorrectionsForSession,
                             },
@@ -1853,16 +1853,13 @@ const LoadedSessionEventsPage: React.FC<{
                               summary={
                                 <>
                                   <span className="text-sm font-bold">
-                                    Session controls
+                                    Session 조작
                                   </span>
                                   <span
                                     className="text-muted-foreground min-w-0 truncate text-xs"
-                                    title={`${session.countTraces} traces · ${usdFormatter(
-                                      session.totalCost ?? 0,
-                                      2,
-                                    )}`}
+                                    title={`Trace ${session.countTraces}개 · ${usdFormatter(session.totalCost ?? 0, 2)}`}
                                   >
-                                    {session.countTraces} traces ·{" "}
+                                    Trace {session.countTraces}개 ·{" "}
                                     {usdFormatter(session.totalCost ?? 0, 2)}
                                   </span>
                                 </>
@@ -1903,7 +1900,7 @@ const LoadedSessionEventsPage: React.FC<{
                                   columnsWithCustomSelect={
                                     filterColumnsWithCustomSelect
                                   }
-                                  label="Filter observations"
+                                  label="Observation 거르기"
                                   // Analytics (LFE-10781): session-detail observation refinement is a
                                   // v3/legacy surface (the v4 events table filters via the grammar bar).
                                   tableName="session-detail"
@@ -1975,7 +1972,7 @@ const LoadedSessionEventsPage: React.FC<{
                                       action,
                                       view: {
                                         id: "messages",
-                                        name: "Messages",
+                                        name: "메시지",
                                         filters: [],
                                         viewMode: "conversational",
                                         unmatchedTraces: "show",
@@ -2196,7 +2193,7 @@ export const SessionIO = ({
         />
       ) : (
         <div className="text-muted-foreground p-2 text-xs">
-          This trace has no input or output.
+          이 Trace에는 입력과 출력이 없습니다.
         </div>
       )}
     </div>

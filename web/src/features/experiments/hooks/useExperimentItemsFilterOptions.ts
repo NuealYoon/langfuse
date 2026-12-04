@@ -44,7 +44,7 @@ export const useExperimentItemsFilterOptions = ({
     scoreColumns,
     isLoading: filterOptions.isLoading,
     error: filterOptions.isError
-      ? "Score filter options could not be loaded. Retry to edit score filters."
+      ? "점수 필터 목록을 불러오지 못했습니다. 점수 필터를 고치려면 다시 시도하세요."
       : null,
     retry,
   };

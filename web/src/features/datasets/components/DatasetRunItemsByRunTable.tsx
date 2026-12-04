@@ -115,7 +115,7 @@ export function DatasetRunItemsByRunTable(props: {
   const columns: LangfuseColumnDef<DatasetRunItemByRunRowData>[] = [
     createLinkTableColumn<DatasetRunItemByRunRowData>({
       accessorKey: "datasetItemId",
-      header: "Dataset Item",
+      header: "데이터셋 문항",
       size: 110,
       isPinnedLeft: true,
       getCell: (datasetItemId) => {
@@ -135,7 +135,7 @@ export function DatasetRunItemsByRunTable(props: {
     }),
     createDateTableColumn<DatasetRunItemByRunRowData>({
       accessorKey: "runAt",
-      header: "Run At",
+      header: "실행한 시간",
       size: 150,
     }),
     createLinkTableColumn<
@@ -169,7 +169,7 @@ export function DatasetRunItemsByRunTable(props: {
     }),
     {
       accessorKey: "latency",
-      header: "Latency",
+      header: "걸린 시간",
       id: "latency",
       size: 70,
       enableHiding: true,
@@ -181,14 +181,14 @@ export function DatasetRunItemsByRunTable(props: {
     },
     createNumberTableColumn<DatasetRunItemByRunRowData>({
       accessorKey: "totalCost",
-      header: "Cost",
+      header: "비용",
       size: 60,
       enableHiding: true,
       formatter: (value) => usdFormatter(value),
     }),
     {
       accessorKey: "scores",
-      header: "Scores",
+      header: "점수",
       id: "scores",
       enableHiding: true,
       defaultHidden: true,
@@ -199,7 +199,7 @@ export function DatasetRunItemsByRunTable(props: {
     },
     {
       accessorKey: "input",
-      header: "Trace Input",
+      header: "trace 입력",
       id: "input",
       size: 200,
       enableHiding: true,
@@ -223,7 +223,7 @@ export function DatasetRunItemsByRunTable(props: {
     },
     {
       accessorKey: "output",
-      header: "Output",
+      header: "출력",
       id: "output",
       size: 200,
       enableHiding: true,
@@ -247,7 +247,7 @@ export function DatasetRunItemsByRunTable(props: {
     },
     {
       accessorKey: "expectedOutput",
-      header: "Expected Output",
+      header: "기대 답",
       id: "expectedOutput",
       size: 200,
       enableHiding: true,

@@ -55,7 +55,7 @@ export const LogViewJsonMode = memo(function LogViewJsonMode({
         <div className="flex flex-1 items-center justify-center">
           <Spinner size="md" variant="muted" />
           <span className="text-muted-foreground ml-2 text-sm">
-            Loading observations (0/{totalCount})...
+            Observation을 불러오는 중 (0/{totalCount})...
           </span>
         </div>
       )}
@@ -64,7 +64,7 @@ export const LogViewJsonMode = memo(function LogViewJsonMode({
       {isError && !isLoading && (
         <div className="flex flex-1 items-center justify-center">
           <div className="border-destructive/50 bg-destructive/10 text-destructive rounded border p-4 text-sm">
-            Failed to load observation data
+            Observation 자료를 불러오지 못했습니다
           </div>
         </div>
       )}
@@ -93,7 +93,7 @@ export const LogViewJsonMode = memo(function LogViewJsonMode({
       {!data && !isLoading && !isError && (
         <div className="flex flex-1 items-center justify-center">
           <div className="text-muted-foreground text-sm">
-            No observation data available
+            Observation 자료가 없습니다
           </div>
         </div>
       )}

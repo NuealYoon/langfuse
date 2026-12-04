@@ -36,9 +36,9 @@ export function AnnotationQueueScoreConfigEditor({
 
   return (
     <ConfirmationDialogController<string[]>
-      title="Remove score configs from queue?"
-      text="After saving, reopened items, including completed items, will no longer show these fields. Historical scores and completion status stay unchanged. The project-wide score configs are kept."
-      confirmLabel="Remove from queue"
+      title="목록에서 점수 설정을 뺄까요?"
+      text="저장하면 이미 끝난 항목을 포함해, 다시 연 항목에 이 칸이 나오지 않습니다. 지난 점수와 완료 상태는 바뀌지 않습니다. 프로젝트의 점수 설정은 그대로 남습니다."
+      confirmLabel="목록에서 빼기"
       variant="default"
       onConfirm={onChange}
     >
@@ -58,7 +58,7 @@ export function AnnotationQueueScoreConfigEditor({
                 disabled={disabled}
                 maxHeight="18rem"
                 placement="bottom-start"
-                search={{ placeholder: "Search scores..." }}
+                search={{ placeholder: "점수 찾기..." }}
                 items={[
                   ...availableConfigs.map((config) => ({
                     type: "item" as const,
@@ -73,7 +73,7 @@ export function AnnotationQueueScoreConfigEditor({
                   {
                     type: "item",
                     id: "create-score-config",
-                    title: "Add score config",
+                    title: "점수 설정 추가",
                     icon: Plus,
                     disabled: createAction.disabled,
                     searchBehavior: "show-when-no-results",
@@ -91,16 +91,16 @@ export function AnnotationQueueScoreConfigEditor({
                     {...getTriggerProps()}
                   >
                     <Plus size="base" color="default" aria-hidden />
-                    Add score
+                    점수 추가
                   </Button>
                 )}
               </DropdownMenu>
-              <Tooltip label="Score configs define the fields annotators see. Adding or removing fields applies when items are reopened, including completed items. Historical scores and completion status stay unchanged. Editing a score config changes its project-wide definition for future scoring wherever it is used.">
+              <Tooltip label="점수 설정은 사람 평가할 때 보이는 칸을 정합니다. 칸을 추가하거나 빼면 이미 끝난 항목을 포함해, 항목을 다시 열 때 적용됩니다. 지난 점수와 완료 상태는 바뀌지 않습니다. 점수 설정을 고치면 그 설정을 쓰는 프로젝트 전체에서 앞으로 매기는 점수에 적용됩니다.">
                 {({ getTriggerProps }) => (
                   <IconButton
                     {...getTriggerProps()}
                     icon={Info}
-                    label="About queue score configs"
+                    label="목록의 점수 설정 안내"
                     size="sm"
                   />
                 )}
@@ -115,7 +115,7 @@ export function AnnotationQueueScoreConfigEditor({
                   getId={(id) => id}
                   getLabel={(id) => configsById.get(id)?.name ?? id}
                   disabled={disabled}
-                  aria-label="Selected score configs"
+                  aria-label="고른 점수 설정"
                   onReorder={(from, to) => onChange(arrayMove(value, from, to))}
                   renderItem={(id) => {
                     const config = configsById.get(id);
@@ -129,14 +129,14 @@ export function AnnotationQueueScoreConfigEditor({
                           >
                             {name}
                           </span>
-                          {config?.isArchived && <Badge text="Archived" />}
+                          {config?.isArchived && <Badge text="보관됨" />}
                           <div className="flex shrink-0 items-center gap-1 opacity-100 group-focus-within/sortable:opacity-100 group-hover/sortable:opacity-100 [@media(hover:hover)]:opacity-0">
                             <IconButton
                               icon={Pencil}
-                              label={`Edit score config ${name}`}
+                              label={`점수 설정 ${name} 고치기`}
                               title={
                                 editAction.disabled?.reason ??
-                                "Edit project-wide score config"
+                                "프로젝트 전체의 점수 설정 고치기"
                               }
                               size="sm"
                               disabled={
@@ -146,8 +146,8 @@ export function AnnotationQueueScoreConfigEditor({
                             />
                             <IconButton
                               icon={X}
-                              label={`Remove ${name} from queue`}
-                              title="Remove from queue"
+                              label={`목록에서 ${name} 빼기`}
+                              title="목록에서 빼기"
                               size="sm"
                               disabled={disabled}
                               onClick={() =>
@@ -225,7 +225,7 @@ function ScoreConfigFieldPreview({
             readOnly
             rows={2}
             className="min-h-16 resize-none text-xs"
-            placeholder="Enter free form text..."
+            placeholder="자유롭게 글을 적으세요..."
           />
         )}
         {config.dataType === "NUMERIC" && (
@@ -235,7 +235,7 @@ function ScoreConfigFieldPreview({
           <SelectInput
             value=""
             onValueChange={() => {}}
-            placeholder="Select category"
+            placeholder="분류를 고르세요"
             options={categories.map((category) => ({
               value: category.label,
               label: category.label,

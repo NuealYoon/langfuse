@@ -29,7 +29,7 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
     return (
       <div className="flex gap-2">
         <span className="text-muted-foreground shrink-0">
-          Est. LLM API Key Cost:
+          예상 LLM API 키 비용:
         </span>
         <Skeleton className="h-4 w-16" />
       </div>
@@ -41,9 +41,9 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
     return (
       <div className="flex gap-2">
         <span className="text-muted-foreground shrink-0">
-          Est. LLM API Key Cost:
+          예상 LLM API 키 비용:
         </span>
-        <span className="text-muted-foreground">No data</span>
+        <span className="text-muted-foreground">자료 없음</span>
       </div>
     );
   }
@@ -60,7 +60,7 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
   return (
     <div className="flex gap-2">
       <span className="text-muted-foreground shrink-0">
-        Est. LLM API Key Cost:
+        예상 LLM API 키 비용:
       </span>
       <span className="flex items-center gap-1 font-bold">
         {formatCostEstimate(totalEstimate)}
@@ -69,8 +69,8 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
           content={
             <div className="space-y-2">
               <p className="text-xs">
-                Expected cost on your linked API key (not Langfuse). Estimated
-                from average evaluator execution cost over the last 7 days.
+                연결한 API 키에서 나갈 것으로 보이는 비용입니다(Langfuse 비용이
+                아닙니다). 최근 7일 평가자 실행 비용의 평균으로 어림했습니다.
               </p>
               <div className="space-y-1">
                 {evaluators.map(({ id, name }) => {
@@ -86,7 +86,7 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
                       <span className="shrink-0 tabular-nums">
                         {entry
                           ? formatCostEstimate(entry.avgCost * observationCount)
-                          : "No data"}
+                          : "자료 없음"}
                       </span>
                     </div>
                   );
@@ -94,7 +94,7 @@ export function EstimatedCostRow(props: EstimatedCostRowProps) {
               </div>
               {isPartial ? (
                 <p className="text-muted-foreground text-xs">
-                  *Partial estimate. Some evaluators have no execution history.
+                  *일부만 어림했습니다. 실행한 적이 없는 평가자가 있습니다.
                 </p>
               ) : null}
             </div>

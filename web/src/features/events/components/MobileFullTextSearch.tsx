@@ -61,8 +61,8 @@ export function MobileFullTextSearch({
       size="large"
       placeholder={
         tableAllowsFullTextSearch
-          ? "Search…"
-          : `Search (${metadataSearchFields?.join(", ") ?? ""})`
+          ? "찾기…"
+          : `찾기(${metadataSearchFields?.join(", ") ?? ""})`
       }
       value={draft}
       onChange={(next) => {

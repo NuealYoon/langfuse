@@ -23,8 +23,8 @@ const traceData = (
     ...overrides,
   });
 
-const dismiss = () => fireEvent.click(screen.getByLabelText("Dismiss"));
-const isVisible = () => !!screen.queryByText(/Showing the first/);
+const dismiss = () => fireEvent.click(screen.getByLabelText("닫기"));
+const isVisible = () => !!screen.queryByText(/처음 Observation/);
 
 describe("TraceTruncationNotice", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -35,11 +35,9 @@ describe("TraceTruncationNotice", () => {
 
     render(<TraceTruncationNotice />);
 
-    expect(
-      screen.getByText(/Showing the first 25,000 observations/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/처음 Observation 25,000개/)).toBeInTheDocument();
     // An overflow flag is not a count — the copy must not promise a total.
-    expect(screen.queryByText(/of 25,001|total/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/25,001|전체|모두|총/)).not.toBeInTheDocument();
   });
 
   it.each([
@@ -58,10 +56,8 @@ describe("TraceTruncationNotice", () => {
 
       render(<TraceTruncationNotice />);
 
-      expect(screen.getByText(/loaded separately/)).toBeInTheDocument();
-      expect(!!screen.queryByText(/appears at the top level/)).toBe(
-        claimsPosition,
-      );
+      expect(screen.getByText(/따로 불러왔/)).toBeInTheDocument();
+      expect(!!screen.queryByText(/맨 위에 보입니다/)).toBe(claimsPosition);
     },
   );
 
@@ -79,7 +75,7 @@ describe("TraceTruncationNotice", () => {
     // that is new information rather than the same notice nagging again.
     traceData({ detachedObservationId: "obs-past-cap" });
     rerender(<TraceTruncationNotice />);
-    expect(screen.getByText(/loaded separately/)).toBeInTheDocument();
+    expect(screen.getByText(/따로 불러왔/)).toBeInTheDocument();
 
     // Dismiss that one and select a normal row again: selection flips the
     // message BACK, and it must stay gone instead of re-appearing on every
@@ -96,7 +92,7 @@ describe("TraceTruncationNotice", () => {
       detachedObservationIsMisplaced: true,
     });
     rerender(<TraceTruncationNotice />);
-    expect(screen.getByText(/appears at the top level/)).toBeInTheDocument();
+    expect(screen.getByText(/맨 위에 보입니다/)).toBeInTheDocument();
   });
 
   it("renders nothing for a trace under the cap", () => {

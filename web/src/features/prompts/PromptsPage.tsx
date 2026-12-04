@@ -77,7 +77,7 @@ export default function PromptsPage() {
     } catch (error) {
       showToast({
         type: "ERROR",
-        title: "Failed to export prompts. Please try again.",
+        title: "Prompt를 내보내지 못했습니다. 다시 시도하세요.",
         analytics: classifyTrpcToastError(error, "prompt.export"),
       });
     } finally {
@@ -126,7 +126,7 @@ export default function PromptsPage() {
         title: "Prompts",
         help: {
           description:
-            "Manage and version your prompts in Langfuse. Edit and update them via the UI and SDK. Retrieve the production version via the SDKs. Learn more in the docs.",
+            "Langfuse에서 Prompt를 관리하고 버전을 매깁니다. 화면과 SDK로 고치고, production 버전은 SDK로 가져옵니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/prompt-management/get-started",
         },
         actionButtonsRight: (
@@ -140,13 +140,13 @@ export default function PromptsPage() {
                   {
                     type: "item",
                     id: "latest",
-                    title: "Latest version per prompt",
+                    title: "Prompt마다 최신 버전",
                     onClick: () => handleExport("latest"),
                   },
                   {
                     type: "item",
                     id: "all",
-                    title: "All versions",
+                    title: "모든 버전",
                     onClick: () => handleExport("all"),
                   },
                 ]}

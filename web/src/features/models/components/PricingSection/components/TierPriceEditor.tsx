@@ -64,10 +64,10 @@ export function TierPriceEditor({
 
   return (
     <div className="space-y-3">
-      <FormLabel>Prices</FormLabel>
+      <FormLabel>가격</FormLabel>
       <div className="text-muted-foreground grid grid-cols-2 gap-1 text-sm">
-        <span>Usage type</span>
-        <span>Price per unit</span>
+        <span>사용 종류</span>
+        <span>1개당 가격</span>
       </div>
       {usageTypeRows.map((row, index) => (
         // The row key is opaque form state, so no edit can reorder or remount
@@ -82,8 +82,8 @@ export function TierPriceEditor({
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Key (e.g. input, output)"
-                      aria-label={`Usage type ${index + 1}`}
+                      placeholder="키(예: input, output)"
+                      aria-label={`사용 종류 ${index + 1}`}
                     />
                   </FormControl>
                   <FormMessage />
@@ -110,8 +110,8 @@ export function TierPriceEditor({
                       {...field}
                       value={field.value ?? ""}
                       inputMode="decimal"
-                      placeholder="Price per unit"
-                      aria-label={`${tierName} price for ${nameOf(index) || `usage type ${index + 1}`}`}
+                      placeholder="1개당 가격"
+                      aria-label={`${tierName}의 ${nameOf(index) || `사용 종류 ${index + 1}`} 가격`}
                     />
                   </FormControl>
                   <FormMessage />
@@ -122,7 +122,7 @@ export function TierPriceEditor({
               <Button
                 type="button"
                 variant="outline"
-                title="Remove price"
+                title="가격 빼기"
                 size="icon"
                 disabled={usageTypeRows.length <= 1}
                 onClick={() => onRemoveUsageType(index)}
@@ -141,7 +141,7 @@ export function TierPriceEditor({
           className="flex items-center gap-1"
         >
           <PlusCircle size="base" color="default" />
-          <span>Add Price</span>
+          <span>가격 추가</span>
         </Button>
       )}
       <PricePreview prices={previewPrices} />

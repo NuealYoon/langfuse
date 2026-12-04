@@ -129,8 +129,8 @@ export function PromptMessagePreview({
                             ? FoldVertical
                             : UnfoldVertical,
                           label: state.allRowsExpanded
-                            ? "Collapse all rows"
-                            : "Expand all rows",
+                            ? "모든 줄 접기"
+                            : "모든 줄 펼치기",
                           onClick: state.toggleAllRows,
                         },
                       ]

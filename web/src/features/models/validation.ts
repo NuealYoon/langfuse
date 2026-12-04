@@ -44,7 +44,7 @@ const FormUsageTypeSchema = z.object({
   key: z.string(),
   // Trimmed here, so every later check and the submitted payload see one
   // normalised name. The value in the input is untouched while typing.
-  name: z.string().trim().min(1, "Usage type required"),
+  name: z.string().trim().min(1, "사용 종류를 적으세요"),
 });
 
 export type FormUsageType = z.infer<typeof FormUsageTypeSchema>;
@@ -52,7 +52,7 @@ export type FormUsageType = z.infer<typeof FormUsageTypeSchema>;
 // Form-level tier schema. Prices are keyed by usage type row key and held as
 // strings, so a half-typed "0." or "0.0000025" survives every keystroke.
 const FormPricingTierSchema = z.object({
-  name: z.string().trim().min(1, "Tier name is required"),
+  name: z.string().trim().min(1, "단계 이름을 적으세요"),
   isDefault: z.boolean(),
   conditions: z.array(PricingTierConditionSchema),
   prices: z.record(z.string(), z.string()),
@@ -100,7 +100,7 @@ export const UpsertModelSchema = z
       return result.valid;
     },
     {
-      message: "Invalid pricing tiers configuration",
+      message: "가격 단계 설정이 올바르지 않습니다",
       path: ["pricingTiers"],
     },
   );
@@ -122,7 +122,7 @@ export const FormUpsertModelSchema = z
           }
         },
         {
-          message: "Tokenizer config needs to be valid JSON",
+          message: "Tokenizer 설정은 올바른 JSON이어야 합니다",
         },
       )
       .transform((value) => (value === "{}" ? undefined : value))
@@ -139,7 +139,7 @@ export const FormUpsertModelSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["usageTypes", index, "name"],
-        message: `Duplicate usage type "${name}"`,
+        message: `사용 종류 "${name}"이(가) 겹칩니다`,
       }),
     );
 
@@ -149,14 +149,14 @@ export const FormUpsertModelSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["pricingTiers", index, "name"],
-        message: "Tier names must be unique",
+        message: "단계 이름은 서로 달라야 합니다",
       }),
     );
     tiersMissingConditions(pricingTiers).forEach((index) =>
       ctx.addIssue({
         code: "custom",
         path: ["pricingTiers", index, "conditions"],
-        message: "Non-default tiers need at least one condition",
+        message: "기본이 아닌 단계에는 조건이 하나 이상 있어야 합니다",
       }),
     );
 
@@ -166,7 +166,7 @@ export const FormUpsertModelSchema = z
           ctx.addIssue({
             code: "custom",
             path: ["pricingTiers", tierIndex, "prices", row.key],
-            message: "Enter a price of 0 or more",
+            message: "0 이상의 가격을 적으세요",
           });
         }
       });
@@ -181,6 +181,12 @@ export enum PriceUnit {
   Per1KUnits = "per 1K units",
   Per1MUnits = "per 1M units",
 }
+
+export const priceUnitLabels: Record<PriceUnit, string> = {
+  [PriceUnit.PerUnit]: "1개당",
+  [PriceUnit.Per1KUnits]: "1천 개당",
+  [PriceUnit.Per1MUnits]: "100만 개당",
+};
 
 export const ModelLastUsedQueryResult = z.array(
   z.object({

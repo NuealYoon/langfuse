@@ -101,8 +101,8 @@ function GalleryShowAllToggle({
       <ExpandToggle
         variant="underline"
         expanded={expanded}
-        label={`Show all ${totalCount} templates`}
-        expandedLabel="Show fewer"
+        label={`틀 ${totalCount}개 모두 보기`}
+        expandedLabel="줄여 보기"
         onExpandedChange={onToggle}
       />
     </div>
@@ -130,7 +130,7 @@ function GalleryCategoryBlock({
     <>
       <EvaluatorGallerySectionHeader label={section.label}>
         {isSafety ? (
-          <InfoTooltip label={`About ${section.label}`}>
+          <InfoTooltip label={`${section.label} 설명`}>
             {EVALUATOR_GALLERY_SAFETY_CALLOUT}
           </InfoTooltip>
         ) : null}

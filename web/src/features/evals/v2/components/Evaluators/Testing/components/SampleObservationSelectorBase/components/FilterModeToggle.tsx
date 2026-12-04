@@ -15,9 +15,9 @@ export function FilterModeToggle({
       value={mode}
       onValueChange={(value) => onChange(value as EvaluatorFilterExperience)}
     >
-      <Tabs.List variant="inset" size="md" aria-label="Filter editor mode">
-        <Tabs.Trigger value="query" icon={Braces} label="Query" />
-        <Tabs.Trigger value="builder" icon={ListFilter} label="Builder" />
+      <Tabs.List variant="inset" size="md" aria-label="필터 편집 방식">
+        <Tabs.Trigger value="query" icon={Braces} label="검색식" />
+        <Tabs.Trigger value="builder" icon={ListFilter} label="고르기" />
       </Tabs.List>
     </Tabs>
   );

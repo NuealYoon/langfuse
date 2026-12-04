@@ -130,7 +130,7 @@ function LoadedTraceDetailViewHeader({
   const { isV4 } = useReadPath();
   const isMobile = useIsMobile();
   const mobileActionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const commentActionLabel = commentCount ? "Comments" : "Comment";
+  const commentActionLabel = commentCount ? "의견" : "의견";
   const mobileCommentActionLabel =
     commentCount && !commentDrawerControl.disabled
       ? `${commentActionLabel} (${commentCount})`
@@ -183,7 +183,7 @@ function LoadedTraceDetailViewHeader({
                   >
                     {({ getTriggerProps }) => (
                       <HeaderActionButton
-                        label="Options"
+                        label="설정"
                         icon={<EllipsisVertical size="base" color="default" />}
                         {...getTriggerProps()}
                       />
@@ -208,14 +208,14 @@ function LoadedTraceDetailViewHeader({
                                 {
                                   type: "item" as const,
                                   id: "annotate",
-                                  title: "Annotate",
+                                  title: "사람 평가하기",
                                   icon: annotationDisabled
                                     ? LockIcon
                                     : SquarePen,
                                   disabled: annotationDisabled
                                     ? {
                                         reason:
-                                          "You don't have permission to annotate.",
+                                          "사람 평가를 할 권한이 없습니다.",
                                       }
                                     : undefined,
                                   onClick: () => {
@@ -244,8 +244,7 @@ function LoadedTraceDetailViewHeader({
                               : MessageSquare,
                             disabled: commentDrawerControl.disabled
                               ? {
-                                  reason:
-                                    "You don't have permission to comment.",
+                                  reason: "의견을 남길 권한이 없습니다.",
                                 }
                               : undefined,
                             onClick: () => {
@@ -258,7 +257,7 @@ function LoadedTraceDetailViewHeader({
                           {
                             type: "submenu" as const,
                             id: "add-to",
-                            title: "Add to",
+                            title: "추가하기",
                             icon: PlusIcon,
                             items: addToItems,
                           },
@@ -273,7 +272,7 @@ function LoadedTraceDetailViewHeader({
                           <Button
                             variant="outline"
                             size="icon"
-                            aria-label="More actions"
+                            aria-label="더 많은 작업"
                             className="ml-auto shrink-0"
                             {...getTriggerProps({
                               ref: mobileActionsTriggerRef,
@@ -301,7 +300,7 @@ function LoadedTraceDetailViewHeader({
                           {...getTriggerProps()}
                         >
                           <PlusIcon size="base" color="default" />
-                          <span>Add to</span>
+                          <span>추가하기</span>
                           <DropdownIndicator size="sm" nudge />
                         </Button>
                       )}
@@ -330,7 +329,7 @@ function LoadedTraceDetailViewHeader({
                         ) : (
                           <SquarePen size="base" color="default" />
                         )}
-                        <span>Annotate</span>
+                        <span>사람 평가하기</span>
                       </Button>
                     )}
                     <Button
@@ -364,7 +363,7 @@ function LoadedTraceDetailViewHeader({
                     >
                       {({ getTriggerProps }) => (
                         <HeaderActionButton
-                          label="Add to"
+                          label="추가하기"
                           icon={<PlusIcon size="base" />}
                           {...getTriggerProps()}
                         />
@@ -372,7 +371,7 @@ function LoadedTraceDetailViewHeader({
                     </DropdownMenu>
                     {!isAnnotationMode && (
                       <HeaderActionButton
-                        label="Annotate"
+                        label="사람 평가하기"
                         icon={
                           annotationDisabled ? (
                             <LockIcon size="base" />

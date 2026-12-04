@@ -362,8 +362,8 @@ export function useTableViewManager({
         validFilters.length !== viewData.filters.length
       ) {
         showErrorToast(
-          "Outdated view",
-          "This view is outdated. Some old filters or ordering may have been ignored. Please update your view.",
+          "오래된 보기",
+          "오래된 보기라 예전 필터나 정렬 중 일부를 쓰지 못했을 수 있습니다. 보기를 고쳐 주세요.",
           {
             operation: "saved_view.apply",
             errorOrigin: "frontend",
@@ -616,14 +616,14 @@ export function useTableViewManager({
         viewId: requestedViewId,
       });
       showErrorToast(
-        "View no longer available",
-        "This suggested view was retired — showing the default view instead.",
+        "이제 쓸 수 없는 보기",
+        "이 추천 보기는 없어졌습니다. 대신 기본 보기를 보여 드립니다.",
         classifyTrpcToastError(selectedViewError, "saved_view.apply"),
         "WARNING",
       );
     } else {
       showErrorToast(
-        "Error applying view",
+        "보기를 쓰지 못했습니다",
         selectedViewError.message,
         classifyTrpcToastError(selectedViewError, "saved_view.apply"),
         "WARNING",

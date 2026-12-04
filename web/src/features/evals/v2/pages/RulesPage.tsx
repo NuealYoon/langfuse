@@ -35,14 +35,14 @@ export function RulesPage() {
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
           description:
-            "Rules define which incoming observations reusable evaluators run on.",
+            "규칙은 들어오는 Observation 중 어디에 평가자를 실행할지 정합니다.",
         },
         actionButtonsRight: (
           <Button
             disabled={!hasWriteAccess}
             onClick={() => setCreateOpen(true)}
           >
-            <Plus size="base" color="default" __rawClassName="mr-2" /> New rule
+            <Plus size="base" color="default" __rawClassName="mr-2" /> 새 규칙
           </Button>
         ),
         tabsProps: {

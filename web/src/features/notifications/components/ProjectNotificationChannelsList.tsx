@@ -52,7 +52,7 @@ export function ProjectNotificationChannelsList({
   return (
     <div className="flex flex-col gap-4">
       {isLoading && (
-        <p className="text-muted-foreground text-sm">Loading channels...</p>
+        <p className="text-muted-foreground text-sm">채널을 불러오는 중…</p>
       )}
       {!isLoading && channels && channels.length > 0 && (
         <div className="flex flex-col gap-3">
@@ -75,7 +75,7 @@ export function ProjectNotificationChannelsList({
                   variant="ghost"
                   size="icon"
                   onClick={() => onEdit(channel)}
-                  title="Edit channel"
+                  title="채널 고치기"
                 >
                   <Pencil size="base" color="default" />
                 </Button>
@@ -84,7 +84,7 @@ export function ProjectNotificationChannelsList({
                   size="icon"
                   disabled={isDeleting}
                   onClick={() => onDelete(channel.id)}
-                  title="Delete channel"
+                  title="채널 지우기"
                 >
                   <Trash2 size="base" color="default" />
                 </Button>
@@ -99,7 +99,7 @@ export function ProjectNotificationChannelsList({
         <div>
           <Button variant="secondary" onClick={onAdd}>
             <Plus size="base" __rawClassName="mr-2" />
-            Add channel
+            채널 추가
           </Button>
         </div>
       )}

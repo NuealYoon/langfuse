@@ -101,10 +101,10 @@ export function PricingSection({ form }: PricingSectionProps) {
     return (
       <div className="space-y-4">
         <div>
-          <FormLabel>Prices</FormLabel>
+          <FormLabel>가격</FormLabel>
           <FormDescription>
-            Set prices per usage type for this model. Usage types must exactly
-            match the keys of the ingested usage details.
+            이 모델의 가격을 사용 종류별로 정합니다. 사용 종류는 들어온 사용량
+            정보의 키와 정확히 같아야 합니다.
           </FormDescription>
         </div>
 
@@ -117,7 +117,7 @@ export function PricingSection({ form }: PricingSectionProps) {
 
         <Button type="button" variant="ghost" onClick={addTier}>
           <PlusCircle size="base" color="default" __rawClassName="mr-2" />
-          Add Custom Pricing Tier
+          가격 단계 추가
         </Button>
       </div>
     );
@@ -130,10 +130,10 @@ export function PricingSection({ form }: PricingSectionProps) {
   return (
     <div className="space-y-4">
       <div>
-        <FormLabel>Pricing Tiers</FormLabel>
+        <FormLabel>가격 단계</FormLabel>
         <FormDescription>
-          Define pricing rules evaluated in priority order. Tiers are checked
-          from top to bottom until conditions match.
+          가격 규칙을 우선순위에 따라 정합니다. 위에서 아래로 살피다가 조건에
+          맞는 단계를 적용합니다.
         </FormDescription>
       </div>
 
@@ -169,7 +169,7 @@ export function PricingSection({ form }: PricingSectionProps) {
 
       <Button type="button" variant="outline" onClick={addTier}>
         <PlusCircle size="base" color="default" __rawClassName="mr-2" />
-        Add Custom Tier
+        단계 추가
       </Button>
     </div>
   );

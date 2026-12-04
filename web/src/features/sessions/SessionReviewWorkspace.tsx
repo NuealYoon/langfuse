@@ -114,7 +114,7 @@ export function SessionReviewWorkspace({
           </Panel>
           <Separator
             disabled={!open}
-            aria-label="Resize review panel"
+            aria-label="평가 칸 크기 바꾸기"
             className={cn(
               "border-border relative self-stretch",
               vertical

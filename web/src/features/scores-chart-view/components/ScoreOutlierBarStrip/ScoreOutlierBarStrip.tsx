@@ -459,7 +459,7 @@ export function ScoreOutlierBarStrip({
         >
           {hasActivity
             ? `이 기간에 ${metricSpec.shortLabel} 자료가 없습니다`
-            : "No scores in range"}
+            : "이 기간에 점수가 없습니다"}
         </span>
       )}
 
@@ -488,7 +488,7 @@ export function ScoreOutlierBarStrip({
               {hovered.value !== null
                 ? metricSpec.format(hovered.value)
                 : hovered.count > 0
-                  ? "no data"
+                  ? "자료 없음"
                   : metricSpec.format(0)}
               {/* No "· N scores" suffix here in Value mode: `hovered.count` is
                   the every-listable-type total (from the count-only query),
@@ -540,14 +540,14 @@ export function ScoreOutlierBarStrip({
                     : previewStats.value !== null
                       ? metricSpec.format(previewStats.value)
                       : previewStats.count > 0
-                        ? "no data"
+                        ? "자료 없음"
                         : metricSpec.format(0)}
                   {/* Same omission as the hover tooltip above — see its comment. */}
                 </div>
               </div>
               <button
                 type="button"
-                aria-label="Dismiss preview"
+                aria-label="미리 보기 닫기"
                 className="text-muted-foreground -mt-0.5 -mr-0.5 p-0.5"
                 onClick={() => {
                   setTouchPreview(null);
@@ -573,7 +573,7 @@ export function ScoreOutlierBarStrip({
                   onSelectBucket?.(range, { trigger: "touch_explore" });
                 }}
               >
-                Explore this window
+                이 기간 살펴보기
               </Button>
             )}
           </div>

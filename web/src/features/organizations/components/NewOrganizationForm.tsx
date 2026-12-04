@@ -37,9 +37,7 @@ export const NewOrganizationForm = ({
     } catch (error) {
       form.setError("name", {
         message:
-          error instanceof Error
-            ? error.message
-            : "Failed to create organization",
+          error instanceof Error ? error.message : "조직을 만들지 못했습니다",
       });
     }
   }
@@ -62,7 +60,7 @@ export const NewOrganizationForm = ({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Organization name</FormLabel>
+              <FormLabel>조직 이름</FormLabel>
               <FormControl>
                 <Input
                   placeholder="my-org"
@@ -80,11 +78,11 @@ export const NewOrganizationForm = ({
           render={({ field }) => (
             <FormItem className="flex flex-row items-start justify-between gap-4 rounded-md border p-3">
               <div className="flex flex-col gap-1">
-                <FormLabel>Enable AI powered features</FormLabel>
+                <FormLabel>AI 기능 쓰기</FormLabel>
                 <p className="text-muted-foreground text-sm">
                   {isLangfuseCloud
-                    ? "Relevant project data can be sent to AWS Bedrock within your Langfuse data region. Your data will not be used to train models."
-                    : "Relevant project data can be sent to the model provider configured by your instance administrator."}{" "}
+                    ? "관련된 프로젝트 데이터를 Langfuse 데이터 리전 안의 AWS Bedrock으로 보낼 수 있습니다. 보낸 데이터는 모델 훈련에 쓰지 않습니다."
+                    : "관련된 프로젝트 데이터를 서버 관리자가 정한 모델 제공 업체로 보낼 수 있습니다."}{" "}
                   {isLangfuseCloud && (
                     <a
                       href="https://langfuse.com/security/ai-features"
@@ -92,7 +90,7 @@ export const NewOrganizationForm = ({
                       rel="noopener noreferrer"
                       className="text-primary inline-flex items-center gap-1 hover:underline"
                     >
-                      Learn more
+                      더 알아보기
                       <ExternalLink size="sm" />
                     </a>
                   )}
@@ -102,14 +100,14 @@ export const NewOrganizationForm = ({
                 <Switch
                   checked={field.value}
                   onCheckedChange={field.onChange}
-                  aria-label="Enable AI powered features"
+                  aria-label="AI 기능 쓰기"
                 />
               </FormControl>
             </FormItem>
           )}
         />
         <Button type="submit" loading={form.formState.isSubmitting}>
-          Create
+          새로 만들기
         </Button>
       </form>
     </Form>

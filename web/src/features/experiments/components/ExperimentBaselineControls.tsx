@@ -84,9 +84,9 @@ export function ExperimentBaselineControls({
             );
             onBaselineChange(id);
           }}
-          placeholder={baselineName ?? baselineId ?? "Select baseline..."}
-          emptyText="No experiments found"
-          searchPlaceholder="Search experiments..."
+          placeholder={baselineName ?? baselineId ?? "기준을 고르세요..."}
+          emptyText="평가 실행이 없습니다"
+          searchPlaceholder="평가 실행 찾기..."
           disabled={isLoading}
           className={cn(
             "rounded-l-none border-l-0",
@@ -111,8 +111,8 @@ export function ExperimentBaselineControls({
             onBaselineClear();
           }}
           disabled={isLoading}
-          title="Clear baseline"
-          aria-label="Clear baseline"
+          title="기준 풀기"
+          aria-label="기준 풀기"
         >
           <X size="base" color="default" />
         </Button>

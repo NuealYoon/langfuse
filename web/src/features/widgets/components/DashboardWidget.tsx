@@ -476,7 +476,7 @@ export function DashboardWidget({
     },
     onError: (e) => {
       showErrorToast(
-        "Failed to clone widget",
+        "위젯을 복제하지 못했습니다",
         e.message,
         classifyTrpcToastError(e, "widget.clone"),
       );
@@ -497,7 +497,7 @@ export function DashboardWidget({
       onDeleteWidget(placement.id);
       return;
     }
-    if (onDeleteWidget && confirm("Please confirm deletion")) {
+    if (onDeleteWidget && confirm("정말 지울까요?")) {
       onDeleteWidget(placement.id);
     }
   };
@@ -506,7 +506,7 @@ export function DashboardWidget({
     // Built-in widgets have a subtitle even before their definition is available.
     return (
       <WidgetChartCard
-        title="Loading widget"
+        title="위젯을 불러오는 중"
         description={dashboardOwner === "LANGFUSE" ? "\u00a0" : undefined}
         content={{ type: "loading", progress: { type: "spinner" } }}
       />
@@ -516,10 +516,10 @@ export function DashboardWidget({
   if (!widget.data) {
     return (
       <WidgetChartCard
-        title="Widget unavailable"
+        title="쓸 수 없는 위젯"
         content={{
           type: "error",
-          message: widget.error?.message ?? "Widget not found",
+          message: widget.error?.message ?? "위젯이 없습니다",
         }}
       />
     );
@@ -555,11 +555,11 @@ export function DashboardWidget({
       });
       showSuccessToast({
         operation: "widget.copy",
-        title: "Widget copied",
-        description: "Paste it on any dashboard with Cmd/Ctrl+V.",
+        title: "위젯을 복사했습니다",
+        description: "아무 대시보드에서 Cmd/Ctrl+V로 붙여 넣으세요.",
       });
     } catch {
-      showErrorToast("Copy failed", "Could not write to the clipboard.", {
+      showErrorToast("복사하지 못했습니다", "클립보드에 쓰지 못했습니다.", {
         operation: "widget.copy",
         errorOrigin: "frontend",
         errorCategory: "permission",
@@ -596,7 +596,7 @@ export function DashboardWidget({
             ? {
                 text: "Langfuse",
                 description:
-                  "Maintained by Langfuse — editing creates your own copy",
+                  "Langfuse가 관리하는 위젯입니다. 고치면 복사본을 만듭니다",
               }
             : undefined
         }
@@ -611,7 +611,7 @@ export function DashboardWidget({
             return {
               type: "error",
               layout: loadingStateLayout,
-              message: chartLoadingState.hintText ?? "Query failed",
+              message: chartLoadingState.hintText ?? "조회하지 못했습니다",
               onRetry: handleRetry,
             };
           if (queryResult.isPending)
@@ -630,7 +630,7 @@ export function DashboardWidget({
               ? [
                   {
                     id: "edit",
-                    label: "Edit widget",
+                    label: "위젯 고치기",
                     icon: PencilIcon,
                     onClick: () => {
                       if (isLockedEditable) {
@@ -657,8 +657,8 @@ export function DashboardWidget({
                     type: "item" as const,
                     id: "view-as-table",
                     title: viewAsTableHint
-                      ? `View as table (${viewAsTableHint.count} filter${viewAsTableHint.count === 1 ? "" : "s"} not shown in the table)`
-                      : "View as table",
+                      ? `표로 보기(표에 걸 수 없는 필터 ${viewAsTableHint.count}개)`
+                      : "표로 보기",
                     tooltip: viewAsTableHint?.title,
                     icon: TableIcon,
                     onClick: handleViewAsTable,
@@ -672,7 +672,7 @@ export function DashboardWidget({
             {
               type: "item",
               id: "copy",
-              title: "Copy widget",
+              title: "위젯 복사",
               icon: CopyIcon,
               onClick: handleCopyToClipboard,
             },
@@ -681,7 +681,7 @@ export function DashboardWidget({
                   {
                     type: "item" as const,
                     id: "clone",
-                    title: "Clone",
+                    title: "복제",
                     icon: CopyPlusIcon,
                     onClick: () =>
                       onDuplicateWidget(placement, widgetExportSource),
@@ -692,17 +692,17 @@ export function DashboardWidget({
             {
               type: "item",
               id: "download-json",
-              title: "Download as JSON",
+              title: "JSON으로 내려받기",
               icon: FileJsonIcon,
               onClick: handleDownloadJson,
             },
             {
               type: "item",
               id: "download-csv",
-              title: "Download data as CSV",
+              title: "자료를 CSV로 내려받기",
               icon: DownloadIcon,
               disabled: queryResult.isPending
-                ? { reason: "Chart data is still loading" }
+                ? { reason: "차트 자료를 아직 불러오는 중입니다" }
                 : undefined,
               onClick: () =>
                 downloadChartDataCsv(transformedData, widget.data.name),
@@ -716,7 +716,7 @@ export function DashboardWidget({
                   {
                     type: "item" as const,
                     id: "delete",
-                    title: "Delete",
+                    title: "지우기",
                     icon: TrashIcon,
                     variant: "destructive" as const,
                     onClick: handleDelete,

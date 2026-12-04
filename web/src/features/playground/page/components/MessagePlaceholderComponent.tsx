@@ -32,7 +32,7 @@ export const MessagePlaceholderComponent: React.FC<{
 
         // Basic validation: must be an array of objects
         if (!Array.isArray(parsed)) {
-          setError("Input must be an array of objects");
+          setError("객체의 배열로 적으세요");
           return;
         }
 
@@ -43,7 +43,7 @@ export const MessagePlaceholderComponent: React.FC<{
         );
 
         if (!allObjects) {
-          setError("All items must be objects");
+          setError("모든 항목이 객체여야 합니다");
           return;
         }
 
@@ -51,7 +51,7 @@ export const MessagePlaceholderComponent: React.FC<{
         updateMessagePlaceholderValue(name, parsed as ChatMessage[]);
         setError(null);
       } catch {
-        setError("Invalid JSON format");
+        setError("JSON 형식이 올바르지 않습니다");
       }
     },
     [name, updateMessagePlaceholderValue],
@@ -69,13 +69,13 @@ export const MessagePlaceholderComponent: React.FC<{
             className={`min-w-[90px] truncate font-mono ${hasConflict ? "text-red-500" : ""}`}
             title={name}
           >
-            {name ? name : "Unnamed placeholder"}
+            {name ? name : "이름 없는 자리 표시"}
           </p>
         </span>
         <Button
           variant="ghost"
           size="icon"
-          title="Delete placeholder"
+          title="자리 표시 지우기"
           disabled={isUsed}
           onClick={() => deleteMessagePlaceholder(name)}
           className="p-0"
@@ -101,7 +101,7 @@ export const MessagePlaceholderComponent: React.FC<{
 
       {hasConflict && (
         <p className="mt-1 text-xs text-red-500">
-          Placeholder name conflicts with variable. Names must be unique.
+          자리 표시 이름이 변수 이름과 겹칩니다. 서로 다른 이름을 쓰세요.
         </p>
       )}
       {error && <p className="mt-1 text-xs text-red-500">{error}</p>}

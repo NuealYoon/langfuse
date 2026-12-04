@@ -16,7 +16,7 @@ describe("getWidgetMetricPresentation", () => {
       name: "millisecond widgets",
       metric: { measure: "latency", agg: "p95" },
       view: "traces",
-      label: "Duration",
+      label: "걸린 시간",
       sampleValue: 1500,
       formatted: { suffix: "s" },
     },
@@ -46,7 +46,7 @@ describe("getWidgetMetricPresentation", () => {
       version: "v1",
     });
 
-    expect(presentation.label).toBe("Tokens");
+    expect(presentation.label).toBe("Token");
     expect(presentation.metricFormatter).toBeUndefined();
   });
 

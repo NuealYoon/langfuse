@@ -66,7 +66,7 @@ function PageNumberInput({
 
   return (
     <Input
-      aria-label="Page number"
+      aria-label="쪽 번호"
       type="number"
       min={1}
       max={pageCount}
@@ -159,7 +159,7 @@ export function PaginationBar(props: PaginationBarProps) {
                   icon={ChevronsLeft}
                   onClick={() => onChange({ ...state, pageIndex: 0 })}
                   disabled={!canGoBack}
-                  label="Go to first page"
+                  label="첫 쪽으로"
                   variant="outline"
                 />
               </span>
@@ -190,7 +190,7 @@ export function PaginationBar(props: PaginationBarProps) {
                     onChange({ ...state, pageIndex: pageCount - 1 })
                   }
                   disabled={!canGoForward}
-                  label="Go to last page"
+                  label="마지막 쪽으로"
                   variant="outline"
                 />
               </span>

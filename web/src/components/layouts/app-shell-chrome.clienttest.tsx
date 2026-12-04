@@ -176,7 +176,7 @@ describe("mobile page action focus handoff", () => {
       screen.queryByRole("heading", { name: "Session ID" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "More actions" }),
+      screen.queryByRole("button", { name: "다른 작업" }),
     ).not.toBeInTheDocument();
   });
 
@@ -198,7 +198,7 @@ describe("mobile page action focus handoff", () => {
 
     expect(screen.getByRole("button", { name: "New evaluator" })).toBeVisible();
     expect(
-      screen.queryByRole("button", { name: "More actions" }),
+      screen.queryByRole("button", { name: "다른 작업" }),
     ).not.toBeInTheDocument();
   });
 
@@ -232,7 +232,7 @@ describe("mobile page action focus handoff", () => {
         <input aria-label="Review field" />
       </>,
     );
-    const trigger = screen.getByRole("button", { name: "More actions" });
+    const trigger = screen.getByRole("button", { name: "다른 작업" });
     trigger.focus();
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("button", { name: "Open review" }));

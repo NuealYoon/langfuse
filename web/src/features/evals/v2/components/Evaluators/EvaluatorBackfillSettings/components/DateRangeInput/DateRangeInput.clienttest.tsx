@@ -19,19 +19,13 @@ describe("DateRangeInput", () => {
       />,
     );
 
-    expect(screen.getByLabelText("Start date")).toHaveAttribute(
+    expect(screen.getByLabelText("시작일")).toHaveAttribute(
       "min",
       "2026-03-07",
     );
-    expect(screen.getByLabelText("Start date")).toHaveAttribute(
-      "max",
-      value.to,
-    );
-    expect(screen.getByLabelText("End date")).toHaveAttribute(
-      "min",
-      value.from,
-    );
-    expect(screen.getByLabelText("End date")).toHaveAttribute(
+    expect(screen.getByLabelText("시작일")).toHaveAttribute("max", value.to);
+    expect(screen.getByLabelText("종료일")).toHaveAttribute("min", value.from);
+    expect(screen.getByLabelText("종료일")).toHaveAttribute(
       "max",
       "2026-09-07",
     );
@@ -41,7 +35,7 @@ describe("DateRangeInput", () => {
     const onValueChange = vi.fn();
     render(<DateRangeInput value={value} onValueChange={onValueChange} />);
 
-    fireEvent.change(screen.getByLabelText("Start date"), {
+    fireEvent.change(screen.getByLabelText("시작일"), {
       target: { value: "2026-08-30" },
     });
     expect(onValueChange).toHaveBeenLastCalledWith({
@@ -49,7 +43,7 @@ describe("DateRangeInput", () => {
       to: value.to,
     });
 
-    fireEvent.change(screen.getByLabelText("End date"), {
+    fireEvent.change(screen.getByLabelText("종료일"), {
       target: { value: "2026-09-06" },
     });
     expect(onValueChange).toHaveBeenLastCalledWith({

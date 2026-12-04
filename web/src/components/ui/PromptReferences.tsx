@@ -184,7 +184,7 @@ export const PromptReferenceButton = ({
       onClick={() =>
         window.open(getPromptReferenceUrl(projectId, promptRef), "_blank")
       }
-      title={`Open prompt: ${promptRefTitle}`}
+      title={`Prompt 열기: ${promptRefTitle}`}
     >
       <FileCode size="base" color="muted" />
       <span className="truncate font-bold" title={promptRefTitle}>

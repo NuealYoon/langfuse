@@ -19,7 +19,7 @@ function explain(query: string, index = 0): string | null {
 describe("explainSegment", () => {
   it.each([
     ["Session ID", SESSIONS_FIELD_REGISTRY],
-    ["Score name", SCORES_FIELD_REGISTRY],
+    ["점수 이름", SCORES_FIELD_REGISTRY],
   ] as const)("explains the default field %s", (subject, registry) => {
     const segment = deriveComposerSegments(
       '"refund policy"',
@@ -28,96 +28,102 @@ describe("explainSegment", () => {
     )[0]!;
     expect(explainSegment(segment, registry)).toEqual({
       subject,
-      predicate: 'contains "refund policy".',
+      predicate: '값에 "refund policy" 글자가 있습니다.',
     });
   });
 
   it("explains search scopes separately from column filters", () => {
     expect(explain('content:"refund policy"')).toBe(
-      'Content — search only input and output for "refund policy".',
+      '내용 — 입력과 출력에서만 찾기: "refund policy".',
     );
     expect(explain('all:"refund policy"')).toBe(
-      'All fields — search IDs, names, input and output for "refund policy".',
+      '모든 필드 — ID, 이름, 입력, 출력에서 찾기: "refund policy".',
     );
     expect(explain('input:"refund policy"')).toBe(
-      'Input contains "refund policy".',
+      '입력 값에 "refund policy" 글자가 있습니다.',
     );
   });
 
   it("explains a restored search scope as a scope selection", () => {
     expect(explain('in:(id OR input) "refund policy"')).toBe(
-      "Search scope uses id or input.",
+      "찾기 범위 id 또는 input에서 찾습니다.",
     );
     expect(explain('in:(id OR input) "refund policy"', 1)).toBe(
-      'Full-text search for "refund policy" — uses the scope selected by in:.',
+      '글로 찾기 "refund policy" — in:으로 고른 범위에서 찾습니다.',
     );
     expect(explain('"refund policy"')).toBe(
-      'Full-text search for "refund policy" — matches ids, names, input & output.',
+      '글로 찾기 "refund policy" — ID, 이름, 입력, 출력에서 찾습니다.',
     );
   });
 
   it("explains the shapes users misread", () => {
     // The reported confusion: what does a leading dash mean, and what is `env`?
     expect(explain("-env:langfuse-experiments")).toBe(
-      'Environment is not "langfuse-experiments".',
+      '환경 값이 "langfuse-experiments"인 것은 뺍니다.',
     );
-    expect(explain("name:(a OR b)")).toBe('Name is exactly "a" or "b".');
-    expect(explain("latency:>2")).toBe("Latency is above 2 seconds.");
+    expect(explain("name:(a OR b)")).toBe(
+      '이름 값이 정확히 "a" 또는 "b"입니다.',
+    );
+    expect(explain("latency:>2")).toBe("걸린 시간 값이 2초보다 큽니다.");
   });
 
   it("names the operator each `=` default actually lowers to", () => {
     // Same-looking syntax, three different operators — the whole point of the
     // tooltip. Text columns contain, option columns and metadata match exactly.
-    expect(explain("name:chat")).toBe('Name contains "chat".');
-    expect(explain("name:=chat")).toBe('Name is exactly "chat".');
+    expect(explain("name:chat")).toBe('이름 값에 "chat" 글자가 있습니다.');
+    expect(explain("name:=chat")).toBe('이름 값이 정확히 "chat"입니다.');
     expect(explain("metadata.region:eu")).toBe(
-      'Metadata "region" is exactly "eu".',
+      '덧붙인 정보 "region" 값이 정확히 "eu"입니다.',
     );
-    expect(explain("level:ERROR")).toBe('Status is "ERROR".');
+    expect(explain("level:ERROR")).toBe('상태 값이 "ERROR"입니다.');
     expect(explain("statusMessage:chat*")).toBe(
-      'Status message starts with "chat".',
+      '상태 글 값이 "chat" 글자로 시작합니다.',
     );
     // `:=` and the bare form lower to the same numeric filter, so a number
     // never reads as a quoted string.
     expect(explain("latency:=2")).toBe(explain("latency:2"));
-    expect(explain("latency:=2")).toBe("Latency is 2 seconds.");
+    expect(explain("latency:=2")).toBe("걸린 시간 값이 2초입니다.");
   });
 
   it("reads a negated comparison as its flipped operator, like the lowering", () => {
     // Comparisons and booleans invert (INVERTED_COMPARISON / !value) instead of
     // hiding, so the copy must too.
-    expect(explain("-latency:>2")).toBe("Latency is 2 seconds or less.");
-    expect(explain("isRootObservation:true")).toBe("Is root observation.");
-    expect(explain("-isRootObservation:true")).toBe("Is not root observation.");
-    expect(explain("isRootObservation:false")).toBe("Is not root observation.");
-    expect(explain("hasInput:false")).toBe("Has no input.");
-    expect(explain("-name:*chat*")).toBe('Name does not contain "chat".');
+    expect(explain("-latency:>2")).toBe("걸린 시간 값이 2초 이하입니다.");
+    expect(explain("isRootObservation:true")).toBe("맨 위 Observation임.");
+    expect(explain("-isRootObservation:true")).toBe(
+      "맨 위 Observation이 아님.",
+    );
+    expect(explain("isRootObservation:false")).toBe(
+      "맨 위 Observation이 아님.",
+    );
+    expect(explain("hasInput:false")).toBe("입력이 없음.");
+    expect(explain("-name:*chat*")).toBe('이름 값에 "chat" 글자가 없습니다.');
     expect(explain("startTime:>2026-06-01")).toBe(
-      "Start time is after 2026-06-01.",
+      "시작 시간 값이 2026-06-01 뒤입니다.",
     );
     expect(explain("-level:(ERROR OR WARNING)")).toBe(
-      'Status is none of "ERROR", "WARNING".',
+      '상태 값이 "ERROR", "WARNING"인 것은 모두 뺍니다.',
     );
   });
 
   it("explains groups, null checks, scores, free text and keywords", () => {
     expect(explain("tags:(a AND b)")).toBe(
-      'Trace tags include all of "a" and "b".',
+      'Trace 태그 값에 "a", "b"이(가) 모두 있습니다.',
     );
-    expect(explain("tags:a")).toBe('Trace tags include "a".');
-    expect(explain("has:endTime")).toBe("End time is set.");
-    expect(explain("-has:endTime")).toBe("End time is not set.");
+    expect(explain("tags:a")).toBe('Trace 태그 값에 "a"이(가) 있습니다.');
+    expect(explain("has:endTime")).toBe("끝난 시간 값이 있습니다.");
+    expect(explain("-has:endTime")).toBe("끝난 시간 값이 없습니다.");
     expect(explain("scores.accuracy:>0.8")).toBe(
-      'Score "accuracy" is above 0.8.',
+      '점수 "accuracy" 값이 0.8보다 큽니다.',
     );
-    expect(explain("totalCost:>0.5")).toBe("Total cost is above $0.5.");
+    expect(explain("totalCost:>0.5")).toBe("전체 비용 값이 $0.5보다 큽니다.");
     // The label already says "per second" — don't spell the unit out twice.
-    expect(explain("tps:>=50")).toBe("Tokens per second is 50 or more.");
+    expect(explain("tps:>=50")).toBe("초당 Token 값이 50 이상입니다.");
     expect(explain("refund policy")).toBe(
-      'Full-text search for "refund policy" — matches ids, names, input & output.',
+      '글로 찾기 "refund policy" — ID, 이름, 입력, 출력에서 찾습니다.',
     );
     expect(explain("level:ERROR AND latency:>2", 1)).toBe(
-      "AND — every filter has to match.",
+      "AND — 모든 필터에 맞아야 합니다.",
     );
   });
 

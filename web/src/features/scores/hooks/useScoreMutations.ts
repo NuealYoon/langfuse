@@ -58,7 +58,7 @@ export function useScoreMutations() {
       // Rollback failed create from cache
       cacheRollbackSet(variables.id);
       showErrorToast(
-        "Failed to create score",
+        "점수를 만들지 못했습니다",
         scoreWriteErrorDescription(err),
         classifyTrpcToastError(err, "score.create"),
         "WARNING",
@@ -113,7 +113,7 @@ export function useScoreMutations() {
         cacheRollbackSet(variables.id);
       }
       showErrorToast(
-        "Failed to update score",
+        "점수를 고치지 못했습니다",
         scoreWriteErrorDescription(err),
         classifyTrpcToastError(err, "score.update"),
         "WARNING",
@@ -135,7 +135,7 @@ export function useScoreMutations() {
       // Rollback
       cacheRollbackDelete(variables.id, context?.previousCacheValue);
       showErrorToast(
-        "Failed to delete score",
+        "점수를 지우지 못했습니다",
         scoreWriteErrorDescription(err),
         classifyTrpcToastError(err, "score.delete"),
         "WARNING",

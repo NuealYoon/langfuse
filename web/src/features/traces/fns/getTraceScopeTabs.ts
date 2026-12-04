@@ -10,7 +10,7 @@ export function getTraceScopeTabs({
   onValueChange: (value: "trace" | "session") => void;
 }): EntityTitleTabsProps {
   return {
-    label: "Trace detail scope",
+    label: "Trace를 보는 범위",
     value,
     options: [
       { value: "trace", label: "Trace", itemType: "TRACE" },
@@ -20,7 +20,7 @@ export function getTraceScopeTabs({
         itemType: "SESSION",
         disabled: !canSelectSession,
         disabledReason:
-          "Session view requires project access and a trace belonging to a session.",
+          "Session을 보려면 프로젝트 권한이 있고 Trace가 Session에 속해야 합니다.",
       },
     ],
     onValueChange: (next) => {

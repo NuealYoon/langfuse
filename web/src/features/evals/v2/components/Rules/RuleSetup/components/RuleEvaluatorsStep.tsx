@@ -77,22 +77,22 @@ export function RuleEvaluatorsStep({
               <p className="font-mono leading-none font-bold whitespace-nowrap tabular-nums">
                 ≈ {usdFormatter(totalCostUsd, 2, 2)}
               </p>
-              <InfoTooltip label="About total estimated LLM costs">
-                Sum of the available weekly LLM cost estimates for attached
-                evaluators.
+              <InfoTooltip label="LLM 예상 총비용 설명">
+                붙은 평가자 중 예상 비용을 알 수 있는 것의 주간 LLM 비용을 더한
+                값입니다.
               </InfoTooltip>
             </div>
             <p className="text-muted-foreground text-xs whitespace-nowrap">
-              estimated LLM costs / week
+              주마다 드는 LLM 예상 비용
             </p>
           </div>
         ) : costEstimate.status === "estimating" ? (
           <Skeleton className="ml-auto h-5 w-28" />
         ) : (
           <div>
-            <p className="font-mono font-bold">Unavailable</p>
+            <p className="font-mono font-bold">알 수 없음</p>
             <p className="text-muted-foreground text-xs whitespace-nowrap">
-              estimated LLM costs / week
+              주마다 드는 LLM 예상 비용
             </p>
           </div>
         )}
@@ -102,8 +102,8 @@ export function RuleEvaluatorsStep({
   return (
     <Stepper
       number={2}
-      title="Attach evaluators"
-      description="Choose which evaluators should run on matching observations."
+      title="평가자 붙이기"
+      description="조건에 맞는 Observation에 실행할 평가자를 고르세요."
     >
       <EvaluatorAssignmentsEditor
         evaluatorOptions={evaluatorOptions}
@@ -117,7 +117,7 @@ export function RuleEvaluatorsStep({
       />
       {costEstimate.status === "error" && assignments.length > 0 ? (
         <p className="text-muted-foreground text-xs">
-          Cost estimates are temporarily unavailable.
+          지금은 예상 비용을 계산할 수 없습니다.
         </p>
       ) : null}
     </Stepper>

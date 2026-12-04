@@ -58,19 +58,19 @@ function buildDisplayItems({
   const settings = [
     {
       id: "show-corrections",
-      title: "Show corrections",
+      title: "고친 답 보기",
       checked: showCorrections,
       onChange: onShowCorrectionsChange,
     },
     {
       id: "show-tool-calls",
-      title: "Show tool calls",
+      title: "도구 호출 보기",
       checked: showInlineToolCalls,
       onChange: onShowInlineToolCallsChange,
     },
     {
       id: "show-system-prompt",
-      title: "Show system prompt",
+      title: "시스템 Prompt 보기",
       checked: showSystemPrompt,
       onChange: onShowSystemPromptChange,
     },
@@ -119,7 +119,7 @@ export function useSessionHeaderMenuItems({
     ? (["events_full", "events_core"] as const).map((table) => ({
         type: "item" as const,
         id: `copy-${table}-query`,
-        title: `Copy ${table} query`,
+        title: `${table} 쿼리 복사`,
         icon: CopyIcon,
         onClick: async () => {
           await copy(buildSessionClickHouseQuery(table, projectId, sessionId));
@@ -132,7 +132,7 @@ export function useSessionHeaderMenuItems({
     {
       type: "item",
       id: "copy-session-id",
-      title: "Copy session ID",
+      title: "Session ID 복사",
       icon: isCopied ? CheckIcon : CopyIcon,
       onClick: () => {
         capture("session_detail:copy_session_id_click");
@@ -146,7 +146,7 @@ export function useSessionHeaderMenuItems({
           {
             type: "submenu" as const,
             id: "display",
-            title: "Display",
+            title: "보이는 것",
             items: displayItems,
           },
         ]

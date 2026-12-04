@@ -55,11 +55,11 @@ export function EvaluatorSampleObservationSelector({
         header: () => (
           <div className="flex w-full justify-center">
             <Star aria-hidden="true" size="base" />
-            <span className="sr-only">Sample</span>
+            <span className="sr-only">표본</span>
           </div>
         ),
         headerBlock: true,
-        headerLabel: "Sample",
+        headerLabel: "표본",
         size: 72,
         enableHiding: false,
         isFixedPosition: true,
@@ -75,7 +75,7 @@ export function EvaluatorSampleObservationSelector({
               id={`sample-selection-${selectionGroupName}-${row.original.id}`}
               name={selectionGroupName}
               checked={selectedObservationId === row.original.id}
-              aria-label={`Use ${row.original.name ?? row.original.id} as sample`}
+              aria-label={`${row.original.name ?? row.original.id} 항목을 표본으로 쓰기`}
               onChange={() => onSelect(row.original)}
             />
           </label>
@@ -102,13 +102,11 @@ export function EvaluatorSampleObservationSelector({
       getRowClassName={(observation) =>
         observation.id === selectedObservationId ? "bg-muted/50" : ""
       }
-      filterDescription="Filter the observations to a representative sample for testing this evaluator."
-      filterTooltip="These filters control which observations you can pick to test with."
-      matchingDescription="Select an observation to test the evaluator and verify the variable mapping."
-      matchingTooltip="Observations matching the current filters and global time range."
-      formatCount={(count) =>
-        `(${compactNumberFormatter(count)} ${count === 1 ? "match" : "matches"})`
-      }
+      filterDescription="이 평가자를 시험할 만한 대표 표본이 나오도록 Observation을 거르세요."
+      filterTooltip="시험에 고를 수 있는 Observation을 이 필터로 정합니다."
+      matchingDescription="평가자를 시험하고 변수 연결을 확인할 Observation을 고르세요."
+      matchingTooltip="지금 필터와 전체 기간에 맞는 Observation입니다."
+      formatCount={(count) => `(${compactNumberFormatter(count)}개)`}
       mapObservedOptions={preserveObservedOptions}
     />
   );

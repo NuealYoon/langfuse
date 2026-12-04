@@ -20,11 +20,11 @@ export function EvaluatorBulkDeleteDialog({
       onOpenChange={onOpenChange}
       title={
         scope === "allMatching"
-          ? "Delete all matching evaluators?"
-          : "Delete selected evaluators?"
+          ? "조건에 맞는 평가자를 모두 지울까요?"
+          : "고른 평가자를 지울까요?"
       }
-      description="All versions and evaluation rule assignments will be deleted."
-      confirmLabel="Delete evaluators"
+      description="모든 버전과 평가 규칙 연결을 지웁니다."
+      confirmLabel="평가자 지우기"
       loading={isDeleting}
       onConfirm={onConfirm}
     />

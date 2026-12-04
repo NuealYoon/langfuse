@@ -131,18 +131,18 @@ it("waits for initial refresh and retains drafts across panel unmounts and backg
 
   mocks.fetchedAfterMount = true;
   view.rerender(<SetupPanel />);
-  fireEvent.change(screen.getByRole("textbox", { name: "Name" }), {
+  fireEvent.change(screen.getByRole("textbox", { name: "이름" }), {
     target: { value: "Draft name" },
   });
   fireEvent.change(
-    screen.getByRole("textbox", { name: "Description (optional)" }),
+    screen.getByRole("textbox", { name: "설명 (적지 않아도 됨)" }),
     { target: { value: "Draft description" } },
   );
-  fireEvent.mouseDown(screen.getByRole("tab", { name: "Annotation panel" }));
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "사람 평가 화면" }));
   fireEvent.click(screen.getByRole("button", { name: "Add existing config" }));
   fireEvent.click(screen.getByRole("button", { name: "Hide setup" }));
   expect(
-    screen.queryByRole("textbox", { name: "Name" }),
+    screen.queryByRole("textbox", { name: "이름" }),
   ).not.toBeInTheDocument();
 
   mocks.queue = {
@@ -153,29 +153,31 @@ it("waits for initial refresh and retains drafts across panel unmounts and backg
   mocks.refetchFailed = true;
   view.rerender(<SetupPanel />);
   fireEvent.click(screen.getByRole("button", { name: "Show setup" }));
-  expect(screen.getByRole("tab", { name: "Annotation panel" })).toHaveAttribute(
+  expect(screen.getByRole("tab", { name: "사람 평가 화면" })).toHaveAttribute(
     "aria-selected",
     "true",
   );
   expect(screen.getByLabelText("Selected config IDs")).toHaveTextContent(
     "first-config,second-config",
   );
-  fireEvent.mouseDown(screen.getByRole("tab", { name: "Settings" }));
-  expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue(
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "설정" }));
+  expect(screen.getByRole("textbox", { name: "이름" })).toHaveValue(
     "Draft name",
   );
   expect(
-    screen.getByRole("textbox", { name: "Description (optional)" }),
+    screen.getByRole("textbox", { name: "설명 (적지 않아도 됨)" }),
   ).toHaveValue("Draft description");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Discard" })).toBeEnabled(),
+    expect(screen.getByRole("button", { name: "되돌리기" })).toBeEnabled(),
   );
 
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled(),
+    expect(
+      screen.getByRole("button", { name: "바뀐 내용 저장" }),
+    ).toBeEnabled(),
   );
-  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  fireEvent.click(screen.getByRole("button", { name: "바뀐 내용 저장" }));
   await waitFor(() =>
     expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
       projectId: "project",
@@ -190,7 +192,7 @@ it("waits for initial refresh and retains drafts across panel unmounts and backg
 it("saves only changed config IDs without overwriting concurrent queue metadata", async () => {
   mocks.fetchedAfterMount = true;
   const view = render(<SetupPanel />);
-  fireEvent.mouseDown(screen.getByRole("tab", { name: "Annotation panel" }));
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "사람 평가 화면" }));
   fireEvent.click(screen.getByRole("button", { name: "Add existing config" }));
   mocks.queue = {
     ...mocks.queue,
@@ -200,9 +202,11 @@ it("saves only changed config IDs without overwriting concurrent queue metadata"
   view.rerender(<SetupPanel />);
 
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled(),
+    expect(
+      screen.getByRole("button", { name: "바뀐 내용 저장" }),
+    ).toBeEnabled(),
   );
-  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  fireEvent.click(screen.getByRole("button", { name: "바뀐 내용 저장" }));
   await waitFor(() =>
     expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
       projectId: "project",
@@ -223,17 +227,19 @@ it("allows a metadata-only save for an initially unconfigured queue", async () =
   mocks.fetchedAfterMount = true;
   mocks.queue.scoreConfigs = [];
   render(<SetupPanel />);
-  fireEvent.change(screen.getByRole("textbox", { name: "Name" }), {
+  fireEvent.change(screen.getByRole("textbox", { name: "이름" }), {
     target: { value: "Renamed empty queue" },
   });
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Discard" })).toBeEnabled(),
+    expect(screen.getByRole("button", { name: "되돌리기" })).toBeEnabled(),
   );
 
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled(),
+    expect(
+      screen.getByRole("button", { name: "바뀐 내용 저장" }),
+    ).toBeEnabled(),
   );
-  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  fireEvent.click(screen.getByRole("button", { name: "바뀐 내용 저장" }));
   await waitFor(() =>
     expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
       projectId: "project",
@@ -247,33 +253,35 @@ it("allows a metadata-only save for an initially unconfigured queue", async () =
 it("keeps the mobile setup sheet open when initial data arrives and retains drafts when reopened", async () => {
   mocks.isMobile = true;
   const view = render(<MobileSetupPanel />);
-  fireEvent.click(screen.getByTitle("Show queue setup"));
+  fireEvent.click(screen.getByTitle("Queue setup 보기"));
   expect(screen.getByRole("dialog")).toBeVisible();
 
   mocks.fetchedAfterMount = true;
   view.rerender(<MobileSetupPanel />);
   expect(screen.getByRole("dialog")).toBeVisible();
-  fireEvent.change(screen.getByRole("textbox", { name: "Name" }), {
+  fireEvent.change(screen.getByRole("textbox", { name: "이름" }), {
     target: { value: "Mobile draft" },
   });
-  fireEvent.mouseDown(screen.getByRole("tab", { name: "Annotation panel" }));
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "사람 평가 화면" }));
   fireEvent.click(screen.getByRole("button", { name: "Add existing config" }));
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  fireEvent.click(screen.getByRole("button", { name: "닫기" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByTitle("Show queue setup"));
-  expect(screen.getByRole("tab", { name: "Annotation panel" })).toHaveAttribute(
+  fireEvent.click(screen.getByTitle("Queue setup 보기"));
+  expect(screen.getByRole("tab", { name: "사람 평가 화면" })).toHaveAttribute(
     "aria-selected",
     "true",
   );
   expect(screen.getByLabelText("Selected config IDs")).toHaveTextContent(
     "first-config,second-config",
   );
-  fireEvent.mouseDown(screen.getByRole("tab", { name: "Settings" }));
-  expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue(
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "설정" }));
+  expect(screen.getByRole("textbox", { name: "이름" })).toHaveValue(
     "Mobile draft",
   );
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled(),
+    expect(
+      screen.getByRole("button", { name: "바뀐 내용 저장" }),
+    ).toBeEnabled(),
   );
 });
 

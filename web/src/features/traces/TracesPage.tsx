@@ -47,7 +47,7 @@ export default function TracesPage() {
           divider: false,
           help: {
             description:
-              "A trace represents a single function/api invocation. Traces contain observations. See [docs](https://langfuse.com/docs/observability/data-model) to learn more.",
+              "Trace는 함수나 API를 한 번 부른 기록이며 Observation을 담습니다. 자세한 것은 [문서](https://langfuse.com/docs/observability/data-model)를 보세요.",
             href: "https://langfuse.com/docs/observability/data-model",
           },
         }}
@@ -67,8 +67,8 @@ export default function TracesPage() {
         help: {
           description: (
             <>
-              A trace represents a single function/api invocation. Traces
-              contain observations. See{" "}
+              Trace는 함수나 API를 한 번 부른 기록이며 Observation을 담습니다.
+              자세한 것은{" "}
               <a
                 href="https://langfuse.com/docs/observability/data-model"
                 target="_blank"
@@ -76,9 +76,9 @@ export default function TracesPage() {
                 className="decoration-primary/30 hover:decoration-primary underline"
                 onClick={(e) => e.stopPropagation()}
               >
-                docs
-              </a>{" "}
-              to learn more.
+                문서
+              </a>
+              를 보세요.
             </>
           ),
           href: "https://langfuse.com/docs/observability/data-model",

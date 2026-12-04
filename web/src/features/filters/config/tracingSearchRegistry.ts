@@ -43,19 +43,19 @@ function tracingFieldRegistry(
       traceScores: false,
       allowFreeText: true,
       defaultSearchType: ["id"],
-      freeTextScopeLabel: "IDs, user IDs and names",
+      freeTextScopeLabel: "ID, 사용자 ID, 이름",
       searchScopes: allowsFullTextSearch
         ? {
             ...EVENTS_FIELD_REGISTRY.searchScopes,
             input: {
               searchType: ["input"],
-              label: "Input",
-              description: "search only the input payload",
+              label: "입력",
+              description: "입력에서만 찾기",
             },
             output: {
               searchType: ["output"],
-              label: "Output",
-              description: "search only the output payload",
+              label: "출력",
+              description: "출력에서만 찾기",
             },
           }
         : {},

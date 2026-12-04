@@ -199,10 +199,10 @@ export function EvaluatorGalleryDialog({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <DialogTitle className="text-lg sm:text-xl">
-                Add an evaluator
+                평가자 추가
               </DialogTitle>
               <DialogDescription>
-                Pick a template or start from scratch.
+                틀을 고르거나 처음부터 만드세요.
               </DialogDescription>
             </div>
           </div>

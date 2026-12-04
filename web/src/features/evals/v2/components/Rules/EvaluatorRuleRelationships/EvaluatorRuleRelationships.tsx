@@ -177,11 +177,11 @@ function EvaluatorRuleRelationshipsSheet({
           onFocusOutside={keepSheetOpenForRelationshipOverlay}
         >
           <SheetHeader>
-            <SheetTitle>Rules</SheetTitle>
+            <SheetTitle>규칙</SheetTitle>
             <SheetDescription>
               {assignments.isPending
-                ? "Loading attached rules…"
-                : `This evaluator is used by ${assignmentCount} ${assignmentCount === 1 ? "rule" : "rules"}. Attach it to a rule to run the evaluator on incoming observations.`}
+                ? "붙은 규칙을 불러오는 중…"
+                : `규칙 ${assignmentCount}개가 이 평가자를 씁니다. 규칙에 붙이면 들어오는 Observation에 이 평가자를 실행합니다.`}
             </SheetDescription>
           </SheetHeader>
 
@@ -218,7 +218,7 @@ function EvaluatorRuleRelationshipsSheet({
                       </button>
                       <Badge
                         color={evaluationRule.enabled ? "success" : "filled"}
-                        text={evaluationRule.enabled ? "Active" : "Inactive"}
+                        text={evaluationRule.enabled ? "켜짐" : "꺼짐"}
                       />
                       {requiresLegacyMigrationAction({
                         targetObject: evaluationRule.targetObject,
@@ -240,7 +240,7 @@ function EvaluatorRuleRelationshipsSheet({
                               }),
                             );
                           }}
-                          title="Upgrade now"
+                          title="지금 바꾸기"
                           showChevron={false}
                           compact
                         />
@@ -260,7 +260,7 @@ function EvaluatorRuleRelationshipsSheet({
                         }
                       >
                         <Unlink size="base" color="default" />
-                        Disconnect
+                        연결 끊기
                       </Button>
                     </li>
                   ))}
@@ -280,7 +280,7 @@ function EvaluatorRuleRelationshipsSheet({
                   .filter((rule) => attachedRuleIds.has(rule.id))
                   .map((rule) => ({
                     rule,
-                    reason: "This evaluator is already attached.",
+                    reason: "이 평가자가 이미 붙어 있습니다.",
                   }))}
                 availableRules={(rules.data?.rules ?? []).filter(
                   (rule) => !attachedRuleIds.has(rule.id),
@@ -300,10 +300,10 @@ function EvaluatorRuleRelationshipsSheet({
                               },
                             ]
                           : [],
-                      title: "Attach evaluator to rule",
+                      title: "평가자를 규칙에 붙이기",
                       description:
-                        "This rule is active. Based on matching observations and the latest evaluator trace from the last seven days:",
-                      confirmLabel: "Attach evaluator to rule",
+                        "이 규칙은 켜져 있습니다. 최근 7일의 조건에 맞는 Observation과 마지막 평가 Trace로 계산했습니다:",
+                      confirmLabel: "평가자를 규칙에 붙이기",
                       onConfirm: async () => {
                         await attach.mutateAsync({
                           projectId,
@@ -332,10 +332,10 @@ function EvaluatorRuleRelationshipsSheet({
                       >
                         <span className="flex items-center gap-2 text-sm font-bold">
                           <Link2 size="base" />
-                          Attach to rule
+                          규칙에 붙이기
                         </span>
                         <span className="text-muted-foreground text-sm font-normal">
-                          Choose a rule that should run this evaluator.
+                          이 평가자를 실행할 규칙을 고르세요.
                         </span>
                       </button>
                     ) : (
@@ -351,7 +351,7 @@ function EvaluatorRuleRelationshipsSheet({
                           color="default"
                           __rawClassName="mr-1.5"
                         />
-                        Attach another rule
+                        규칙 더 붙이기
                       </Button>
                     )}
                   </PopoverTrigger>

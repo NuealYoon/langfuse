@@ -8,16 +8,14 @@ import { Bot, SquareTerminal, Sparkles } from "@langfuse/icons";
 const DocsButton = ({ href }: { href: string }) => (
   <Button asChild variant="ghost">
     <Link href={href} target="_blank">
-      Documentation ↗
+      문서 ↗
     </Link>
   </Button>
 );
 
 const ManageApiKeysButton = ({ projectId }: { projectId: string }) => (
   <Button asChild variant="secondary">
-    <Link href={`/project/${projectId}/settings/api-keys`}>
-      Manage API keys
-    </Link>
+    <Link href={`/project/${projectId}/settings/api-keys`}>API 키 관리</Link>
   </Button>
 );
 
@@ -26,9 +24,9 @@ export function DeveloperToolsSettings({ projectId }: { projectId: string }) {
     <div>
       <Header title="MCP & CLI" />
       <p className="text-muted-foreground mb-6 text-sm">
-        Bring Langfuse into your terminal and AI coding agents. These tools let
-        you and your agents read and write Langfuse data—traces, prompts,
-        datasets, scores, and more—without leaving your development environment.
+        터미널과 AI 코딩 agent에서 Langfuse를 쓰세요. 개발하던 곳을 벗어나지
+        않고 trace, Prompt, 데이터셋, 점수 같은 Langfuse 자료를 나와 agent가
+        읽고 쓸 수 있습니다.
       </p>
       <div className="space-y-6">
         <Card className="p-4">
@@ -37,11 +35,10 @@ export function DeveloperToolsSettings({ projectId }: { projectId: string }) {
             <span className="font-bold">Agent Skill</span>
           </div>
           <p className="text-primary mb-4 text-sm">
-            The Langfuse Agent Skill is an open-source skill following
-            Anthropic&apos;s Agent Skills standard. It equips AI coding agents
-            (Claude Code, Cursor, Windsurf) with native Langfuse capabilities
-            and conditions them to follow best practices, so agents produce
-            better results when it is installed.
+            Langfuse Agent Skill은 Anthropic의 Agent Skills 표준을 따르는 공개
+            소스 skill입니다. AI 코딩 agent(Claude Code, Cursor, Windsurf)가
+            Langfuse 기능을 쓰고 권하는 방식을 따르게 해서 더 좋은 결과를
+            냅니다.
           </p>
           <CodeBlock
             language="shell"
@@ -56,14 +53,13 @@ export function DeveloperToolsSettings({ projectId }: { projectId: string }) {
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <Bot size="lg" color="foreground" />
-            <span className="font-bold">MCP Server</span>
+            <span className="font-bold">MCP 서버</span>
           </div>
           <p className="text-primary mb-4 text-sm">
-            The Langfuse MCP server lets AI assistants and agents interact with
-            your Langfuse data programmatically via the Model Context Protocol.
-            It supports both read and write operations, and you can restrict it
-            to read-only access with an allowlist. Authenticate with a
-            project-scoped API key pair.
+            Langfuse MCP 서버를 쓰면 AI 도우미와 agent가 Model Context
+            Protocol로 Langfuse 자료를 다룰 수 있습니다. 읽기와 쓰기를 모두
+            지원하고, 허용 목록으로 읽기만 하게 막을 수 있습니다. 프로젝트의 API
+            키 한 쌍으로 인증합니다.
           </p>
           <CodeBlock
             language="shell"
@@ -83,10 +79,10 @@ export function DeveloperToolsSettings({ projectId }: { projectId: string }) {
             <span className="font-bold">CLI</span>
           </div>
           <p className="text-primary mb-4 text-sm">
-            The Langfuse CLI provides terminal access to the full Langfuse API.
-            It wraps every API endpoint, so you can manage traces, prompts,
-            datasets, scores, and sessions directly from your shell or scripts.
-            It uses the same API key pair as the Langfuse SDKs.
+            Langfuse CLI로 터미널에서 Langfuse API 전체를 쓸 수 있습니다. 모든
+            API 주소를 감싸고 있어 trace, Prompt, 데이터셋, 점수, session을
+            셸이나 스크립트에서 바로 다룹니다. Langfuse SDK와 같은 API 키 한
+            쌍을 씁니다.
           </p>
           <CodeBlock
             language="shell"

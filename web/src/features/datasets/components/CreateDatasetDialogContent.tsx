@@ -27,7 +27,7 @@ export function CreateDatasetDialogContent({
   return (
     <DialogContent className="max-h-[90vh] sm:max-w-2xl md:max-w-3xl">
       <DialogHeader>
-        <DialogTitle>Create new dataset</DialogTitle>
+        <DialogTitle>새 데이터셋 만들기</DialogTitle>
       </DialogHeader>
       <DatasetForm
         mode="create"

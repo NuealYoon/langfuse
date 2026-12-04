@@ -109,9 +109,9 @@ const DatasetRunTableMultiSelectAction = ({
 
   return (
     <ConfirmationDialogController
-      title="Please confirm"
-      text={`This action cannot be undone and removes all the data associated with ${selectedRunIds.length} dataset run${selectedRunIds.length > 1 ? "s" : ""}.`}
-      confirmLabel="Delete Experiments"
+      title="확인하세요"
+      text={`평가 실행 ${selectedRunIds.length}개에 딸린 자료를 모두 지웁니다. 되돌릴 수 없습니다.`}
+      confirmLabel="평가 실행 지우기"
       variant="destructive"
       loading={mutDelete.isPending}
       onConfirm={async () => {
@@ -130,7 +130,7 @@ const DatasetRunTableMultiSelectAction = ({
               disabled={selectedRunIds.length < 1}
               onClick={() => capture("dataset_run:compare_view_click")}
             >
-              Actions ({selectedRunIds.length} selected)
+              작업 ({selectedRunIds.length}개 고름)
               <DropdownIndicator nudge />
             </Button>
           </DropdownMenuTrigger>
@@ -144,12 +144,12 @@ const DatasetRunTableMultiSelectAction = ({
             >
               <DropdownMenuItem>
                 <Columns3 size="base" color="default" __rawClassName="mr-2" />
-                <span>Compare</span>
+                <span>견주기</span>
               </DropdownMenuItem>
             </Link>
             <DropdownMenuItem key="delete" onClick={openDialog}>
               <Trash size="base" color="default" __rawClassName="mr-2" />
-              <span>Delete</span>
+              <span>지우기</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -359,7 +359,7 @@ function DatasetRunsTableInternal(
                   setSelectedRows({});
                 }
               }}
-              aria-label="Select all"
+              aria-label="모두 고르기"
               variant="muted"
             />
           </div>
@@ -370,7 +370,7 @@ function DatasetRunsTableInternal(
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label="Select row"
+            aria-label="줄 고르기"
             variant="muted"
           />
         );
@@ -378,7 +378,7 @@ function DatasetRunsTableInternal(
     },
     createLinkTableColumn<DatasetRunRowData>({
       accessorKey: "name",
-      header: "Name",
+      header: "이름",
       size: 150,
       isFixedPosition: true,
       isPinnedLeft: true,
@@ -395,7 +395,7 @@ function DatasetRunsTableInternal(
     }),
     createLinkTableColumn<DatasetRunRowData>({
       accessorKey: "id",
-      header: "Id",
+      header: "ID",
       size: 150,
       enableHiding: true,
       defaultHidden: true,
@@ -412,13 +412,13 @@ function DatasetRunsTableInternal(
     }),
     createTextTableColumn<DatasetRunRowData>({
       accessorKey: "description",
-      header: "Description",
+      header: "설명",
       size: 300,
       enableHiding: true,
     }),
     createNumberTableColumn<DatasetRunRowData, bigint>({
       accessorKey: "countRunItems",
-      header: "Run Items",
+      header: "실행한 항목",
       size: 90,
       enableHiding: true,
       formatter: (value) => String(value),
@@ -429,7 +429,7 @@ function DatasetRunsTableInternal(
     }),
     createNumberTableColumn<DatasetRunRowData>({
       accessorKey: "avgLatency",
-      header: "Latency (avg)",
+      header: "걸린 시간 (평균)",
       size: 120,
       enableHiding: true,
       formatter: (value) => formatIntervalSeconds(value),
@@ -440,7 +440,7 @@ function DatasetRunsTableInternal(
     }),
     createNumberTableColumn<DatasetRunRowData>({
       accessorKey: "avgTotalCost",
-      header: "Trace Cost (avg)",
+      header: "trace 비용 (평균)",
       size: 130,
       enableHiding: true,
       formatter: (value) => usdFormatter(value),
@@ -451,7 +451,7 @@ function DatasetRunsTableInternal(
     }),
     createNumberTableColumn<DatasetRunRowData>({
       accessorKey: "totalCost",
-      header: "Trace Cost (sum)",
+      header: "trace 비용 (합계)",
       size: 130,
       enableHiding: true,
       formatter: (value) => usdFormatter(value),
@@ -462,7 +462,7 @@ function DatasetRunsTableInternal(
     }),
     {
       accessorKey: "runScores",
-      header: "Run-Level Scores",
+      header: "평가 실행 점수",
       id: "runScores",
       enableHiding: true,
       defaultHidden: true,
@@ -475,7 +475,7 @@ function DatasetRunsTableInternal(
     },
     {
       accessorKey: "runItemScores",
-      header: "Run Item Scores",
+      header: "항목 점수",
       id: "runItemScores",
       enableHiding: true,
       defaultHidden: true,
@@ -486,13 +486,13 @@ function DatasetRunsTableInternal(
     },
     createDateTableColumn<DatasetRunRowData>({
       accessorKey: "createdAt",
-      header: "Created",
+      header: "만든 때",
       size: 150,
       enableHiding: true,
     }),
     createIOTableColumn<DatasetRunRowData>({
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       size: 200,
       enableHiding: true,
       getCell: (value) => value || undefined,
@@ -501,18 +501,18 @@ function DatasetRunsTableInternal(
     createDropdownTableColumn<DatasetRunRowData, DatasetRunRowData["id"]>({
       id: "actions",
       accessorFn: (row) => row.id,
-      header: "Actions",
+      header: "작업",
       size: 70,
       renderMenu: (id) =>
         id ? (
           <>
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>작업</DropdownMenuLabel>
             <DropdownMenuItem
               disabled={!hasDeleteAccess}
               onSelect={() => props.openDeleteDatasetRunDialog(id)}
             >
               <Trash size="base" color="default" __rawClassName="mr-2" />
-              Delete
+              지우기
             </DropdownMenuItem>
           </>
         ) : null,
@@ -624,7 +624,7 @@ function DatasetRunsTableInternal(
                             : {
                                 type: "empty",
                                 description:
-                                  "No chart data available for the selected runs.",
+                                  "고른 평가 실행에는 그래프로 보일 자료가 없습니다.",
                               }
                         }
                       />
@@ -805,9 +805,9 @@ export function DatasetRunsTable(props: DatasetRunsTableProps) {
 
   return (
     <ConfirmationDialogController
-      title="Please confirm"
-      text="This action cannot be undone. Traces linked to this run must be deleted manually."
-      confirmLabel="Delete Dataset Run"
+      title="확인하세요"
+      text="되돌릴 수 없습니다. 이 평가 실행에 이어진 trace는 따로 지워야 합니다."
+      confirmLabel="평가 실행 지우기"
       variant="destructive"
       loading={deleteDatasetRun.isPending}
       onConfirm={async () => {

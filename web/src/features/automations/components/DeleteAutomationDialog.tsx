@@ -12,11 +12,11 @@ export function DeleteAutomationDialog({
   return (
     <Dialog
       size="sm"
-      title="Please confirm"
-      text="This action permanently deletes this automation and execution history. This cannot be undone."
+      title="정말 지울까요?"
+      text="이 자동 실행과 실행 기록을 완전히 지웁니다. 되돌릴 수 없습니다."
       actions={[
         {
-          label: "Delete Automation",
+          label: "자동 실행 지우기",
           variant: "destructive",
           loading: isPending,
           onClick: onConfirm,

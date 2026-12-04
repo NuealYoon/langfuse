@@ -108,7 +108,7 @@ export function usePivotTable({
           id: "dimension",
           label: config?.dimensions?.length
             ? config.dimensions.map(formatMetricName).join(" / ")
-            : "Dimension",
+            : "기준",
         },
         ...metrics.map((metric) => {
           const sort = (() => {

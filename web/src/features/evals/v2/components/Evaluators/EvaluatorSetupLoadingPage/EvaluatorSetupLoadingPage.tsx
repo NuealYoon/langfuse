@@ -11,9 +11,9 @@ export function EvaluatorSetupLoadingPage({
   return (
     <Page
       headerProps={{
-        title: mode === "create" ? "New evaluator" : "Configure evaluator",
+        title: mode === "create" ? "새 평가자" : "평가자 설정",
         breadcrumb: projectId
-          ? [{ name: "Evaluators", href: `/project/${projectId}/evals` }]
+          ? [{ name: "평가자", href: `/project/${projectId}/evals` }]
           : undefined,
       }}
     >

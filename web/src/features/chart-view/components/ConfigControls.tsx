@@ -26,6 +26,7 @@ import {
   DIMENSIONS,
   getMetric,
   GRANULARITIES,
+  GRANULARITY_LABELS,
   METRICS,
 } from "../vocab";
 
@@ -46,7 +47,7 @@ export const MetricSelect = React.memo(function MetricSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as MetricKey)}>
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Metric">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="지표">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -76,7 +77,7 @@ export const AggregationSelect = React.memo(function AggregationSelect({
       onValueChange={(v) => onChange(v as AggregationFn)}
       disabled={options.length <= 1}
     >
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Aggregation">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="모으는 방법">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -99,7 +100,7 @@ export const BreakdownSelect = React.memo(function BreakdownSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as DimensionKey)}>
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Breakdown dimension">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="나누는 기준">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -128,13 +129,13 @@ export const GranularitySelect = React.memo(function GranularitySelect({
       onValueChange={(v) => onChange(v as TimeGranularity)}
       disabled={disabled}
     >
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Time granularity">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="시간 간격">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {GRANULARITIES.map((g) => (
           <SelectItem key={g} value={g}>
-            {g}
+            {GRANULARITY_LABELS[g]}
           </SelectItem>
         ))}
       </SelectContent>
@@ -162,7 +163,7 @@ export const ChartTypePicker = React.memo(function ChartTypePicker({
         variant="inset"
         size="md"
         layout={layout}
-        aria-label="Chart type"
+        aria-label="차트 종류"
       >
         {CHART_TYPES.map((ct) => {
           const Icon = ct.icon;

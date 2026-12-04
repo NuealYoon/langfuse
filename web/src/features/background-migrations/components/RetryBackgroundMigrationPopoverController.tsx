@@ -30,14 +30,14 @@ export function RetryBackgroundMigrationPopoverController({
         utils.backgroundMigrations.invalidate();
         showSuccessToast({
           operation: "background_migration.retry",
-          title: "Migration scheduled for retry",
+          title: "마이그레이션을 다시 시도합니다",
           description: "",
         });
       },
       onError: (error) => {
         showToast({
           type: "ERROR",
-          title: error?.message || "Failed to retry migration",
+          title: error?.message || "마이그레이션을 다시 시도하지 못했습니다",
           analytics: classifyTrpcToastError(
             error,
             "background_migration.retry",
@@ -53,7 +53,7 @@ export function RetryBackgroundMigrationPopoverController({
     if (!adminApiKey.trim()) {
       showToast({
         type: "ERROR",
-        title: "Admin API key is required",
+        title: "관리자 API 키를 적으세요",
         analytics: {
           operation: "background_migration.retry",
           errorOrigin: "frontend",
@@ -83,20 +83,20 @@ export function RetryBackgroundMigrationPopoverController({
       modal={false}
       renderContent={({ closePopover }) => (
         <>
-          <h2 className="mb-3 font-bold">Retry Background Migration</h2>
+          <h2 className="mb-3 font-bold">백그라운드 마이그레이션 다시 시도</h2>
           <p className="mb-4 text-sm">
-            This action schedules the migration for retry. Restart the worker
-            containers to re-initiate the migration.
+            마이그레이션을 다시 시도하도록 예약합니다. worker 컨테이너를 다시
+            시작하면 마이그레이션이 시작됩니다.
           </p>
 
           <div className="mb-4">
             <Label htmlFor="admin-api-key" className="text-sm font-bold">
-              Admin API Key
+              관리자 API 키
             </Label>
             <Input
               id="admin-api-key"
               type="password"
-              placeholder="Enter admin API key"
+              placeholder="관리자 API 키를 적으세요"
               value={adminApiKey}
               onChange={(e) => setAdminApiKey(e.target.value)}
               className="mt-1"
@@ -106,15 +106,15 @@ export function RetryBackgroundMigrationPopoverController({
               name="admin-api-key"
             />
             <p className="text-muted-foreground mt-1 text-xs">
-              Required for security. This key must match your ADMIN_API_KEY
-              environment variable{" ("}
+              보안을 위해 필요합니다. ADMIN_API_KEY 환경 변수와 같아야 합니다
+              {" ("}
               <a
                 href="https://langfuse.com/self-hosting/administration/organization-management-api#authentication"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary underline"
               >
-                Docs
+                문서
               </a>
               ).
             </p>
@@ -130,7 +130,7 @@ export function RetryBackgroundMigrationPopoverController({
               }}
               disabled={isLoading}
             >
-              Cancel
+              취소
             </Button>
             <Button
               type="button"
@@ -139,7 +139,7 @@ export function RetryBackgroundMigrationPopoverController({
               onClick={() => handleRetry(closePopover)}
               disabled={isLoading}
             >
-              Retry Migration
+              다시 시도
             </Button>
           </div>
         </>

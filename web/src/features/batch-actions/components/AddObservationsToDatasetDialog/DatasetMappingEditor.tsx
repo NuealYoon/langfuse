@@ -56,7 +56,7 @@ export function DatasetMappingEditor({
           selector={
             <div className="flex items-end gap-3">
               <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <span className="text-sm font-bold">Target dataset</span>
+                <span className="text-sm font-bold">넣을 데이터셋</span>
                 <Combobox
                   name="Target dataset"
                   options={options.map((option) => ({
@@ -68,9 +68,9 @@ export function DatasetMappingEditor({
                     const selected = options.find((option) => option.id === id);
                     if (selected) actions.selectDataset(selected);
                   }}
-                  placeholder="Select dataset"
-                  searchPlaceholder="Search datasets..."
-                  emptyText="No datasets found."
+                  placeholder="데이터셋 고르기"
+                  searchPlaceholder="데이터셋 찾기..."
+                  emptyText="데이터셋이 없습니다."
                   disabled={pending}
                 />
               </div>
@@ -80,11 +80,11 @@ export function DatasetMappingEditor({
                 disabled={pending}
               >
                 <Plus size="base" color="default" />
-                Create dataset
+                데이터셋 새로 만들기
               </Button>
             </div>
           }
-          previewDescription={`Sample from the first selected observation. The same mappings apply to all ${count} observations.`}
+          previewDescription={`고른 것 가운데 첫 Observation의 값입니다. 같은 연결을 Observation ${count}개 모두에 적용합니다.`}
           preview={
             loading ? (
               <Skeleton className="h-48 w-full" />
@@ -118,14 +118,14 @@ export function DatasetMappingEditor({
       </DialogBody>
       <DialogFooter>
         <Button variant="outline" disabled={pending} onClick={onClose}>
-          Cancel
+          취소
         </Button>
         <Button
           disabled={!dataset || !valid || loading || unavailable || count === 0}
           loading={pending}
           onClick={() => onSubmit(dataset)}
         >
-          Add {count} observation{count === 1 ? "" : "s"}
+          Observation {count}개 추가
         </Button>
       </DialogFooter>
     </>
@@ -145,10 +145,10 @@ function DatasetMappingPreview({
     return (
       <div className="flex flex-col items-start gap-2">
         <p className="text-muted-foreground text-sm">
-          Preview could not be loaded.
+          미리 보기를 불러오지 못했습니다.
         </p>
         <Button variant="outline" onClick={onRetry}>
-          Try again
+          다시 시도
         </Button>
       </div>
     );

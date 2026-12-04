@@ -18,13 +18,13 @@ export function EvaluationTypeConfiguration({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span>Use</span>
+      <span>방법</span>
       <EvaluationTypeToggle
         value={mode}
         onValueChange={onModeChange}
         disabled={disabled}
       />
-      <span>{mode === "CODE" ? "written in" : "with"}</span>
+      <span>{mode === "CODE" ? "언어" : "모델"}</span>
       {children}
     </div>
   );

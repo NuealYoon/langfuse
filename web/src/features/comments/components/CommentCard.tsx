@@ -72,7 +72,7 @@ export function CommentCard({
           className="text-muted-foreground max-w-full truncate px-1 text-xs"
           title={authorName}
         >
-          {isOwnComment ? "You" : authorName}
+          {isOwnComment ? "나" : authorName}
         </span>
         <div className={commentCardVariants({ highlighted, isOwnComment })}>
           <MarkdownView

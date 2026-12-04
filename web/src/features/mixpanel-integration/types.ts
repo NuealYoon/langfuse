@@ -4,15 +4,15 @@ import { z } from "zod";
 export const MIXPANEL_REGIONS = [
   {
     subdomain: "api",
-    description: "US (api.mixpanel.com)",
+    description: "미국(api.mixpanel.com)",
   },
   {
     subdomain: "api-eu",
-    description: "EU (api-eu.mixpanel.com)",
+    description: "유럽(api-eu.mixpanel.com)",
   },
   {
     subdomain: "api-in",
-    description: "India (api-in.mixpanel.com)",
+    description: "인도(api-in.mixpanel.com)",
   },
 ] as const;
 

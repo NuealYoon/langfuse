@@ -133,15 +133,12 @@ export const ScoreRow = ({
             <h4 className="text-sm font-bold">{name}</h4>
 
             <div className="space-y-2 text-xs">
-              <ScoreDetailRow
-                label="Value"
-                value={resolveScoreValue(aggregate)}
-              />
-              <ScoreDetailRow label="Source" value={source} />
+              <ScoreDetailRow label="값" value={resolveScoreValue(aggregate)} />
+              <ScoreDetailRow label="가져올 곳" value={source} />
 
               {aggregate.comment && (
                 <ScoreDetailRow
-                  label="Comment"
+                  label="의견"
                   value={
                     <span
                       title={aggregate.comment}
@@ -159,7 +156,7 @@ export const ScoreRow = ({
 
               {aggregate.hasMetadata && (
                 <ScoreDetailRow
-                  label="Metadata"
+                  label="덧붙인 정보"
                   value={
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -169,9 +166,9 @@ export const ScoreRow = ({
                               return metadata &&
                                 Object.keys(metadata).length > 0
                                 ? JSON.stringify(metadata)
-                                : "Loading...";
+                                : "불러오는 중...";
                             } catch {
-                              return "Invalid JSON";
+                              return "올바르지 않은 JSON";
                             }
                           })()}
                         </span>

@@ -81,22 +81,22 @@ export const ErrorNotification: React.FC<ErrorNotificationProps> = ({
         )}
         {path && (
           <div className={`text-sm leading-tight ${textColor}`}>
-            Path: {path}
+            경로: {path}
           </div>
         )}
         {traceId && (
           <div
             className={`flex items-start gap-1 text-sm leading-tight ${textColor}`}
           >
-            <span className="min-w-0 break-all">Error ID: {traceId}</span>
+            <span className="min-w-0 break-all">오류 ID: {traceId}</span>
             <button
               className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center border-none bg-transparent p-0 ${textColor}`}
               onClick={() => copy(traceId).catch(() => undefined)}
               onPointerDown={(e) => {
                 e.stopPropagation();
               }}
-              aria-label="Copy error ID"
-              title="Copy error ID"
+              aria-label="오류 ID 복사"
+              title="오류 ID 복사"
             >
               {isCopied ? <Check size="base" /> : <Copy size="base" />}
             </button>
@@ -122,7 +122,7 @@ export const ErrorNotification: React.FC<ErrorNotificationProps> = ({
               });
             }}
           >
-            Report issue to Langfuse team
+            Langfuse 팀에 문제 알리기
           </Button>
         )}
       </div>
@@ -142,7 +142,7 @@ export const ErrorNotification: React.FC<ErrorNotificationProps> = ({
           e.stopPropagation();
           e.preventDefault();
         }}
-        aria-label="Close"
+        aria-label="닫기"
       >
         <X size="base" />
       </button>

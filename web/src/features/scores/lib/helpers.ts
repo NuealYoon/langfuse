@@ -35,11 +35,11 @@ export const isSessionScore = (
 export const formatAnnotateDescription = <Target extends ScoreTarget>(
   scoreTarget: Target,
 ): string => {
-  let sourceEntity = "session";
+  let sourceEntity = "Session";
   if (isTraceScore(scoreTarget)) {
-    sourceEntity = scoreTarget.observationId ? "observation" : "trace";
+    sourceEntity = scoreTarget.observationId ? "Observation" : "Trace";
   }
-  return `Annotate ${sourceEntity} with scores to capture human evaluation across different dimensions.`;
+  return `${sourceEntity}에 점수를 매겨 여러 기준의 사람 평가를 남깁니다.`;
 };
 
 export function formatScoreRange(
@@ -47,7 +47,7 @@ export function formatScoreRange(
   max: number | null | undefined,
 ) {
   if (min != null && max != null) return `${min} – ${max}`;
-  if (min != null) return `Min ${min}`;
-  if (max != null) return `Max ${max}`;
-  return "Enter a number";
+  if (min != null) return `${min} 이상`;
+  if (max != null) return `${max} 이하`;
+  return "숫자를 적으세요";
 }

@@ -20,9 +20,9 @@ export interface SessionDetailSystemPreset {
 export const SESSION_DETAIL_SYSTEM_PRESETS: SessionDetailSystemPreset[] = [
   {
     id: `${SYSTEM_PRESET_ID_PREFIX}with_io__`,
-    name: "All observations with I/O",
+    name: "입력 · 출력이 있는 모든 Observation",
     description:
-      "Every observation that has input or output — a chat renders as a chat, an agent run shows its tool calls",
+      "입력이나 출력이 있는 모든 Observation입니다. 채팅은 채팅으로, 에이전트 실행은 도구 호출로 보입니다",
     // Expressed as real, renderable filters (the "Has Input" / "Has Output"
     // boolean columns lower to `input != ''` / `output != ''`), so the view
     // shows up in the "Filter observations" UI like any other filter — no
@@ -46,15 +46,15 @@ export const SESSION_DETAIL_SYSTEM_PRESETS: SessionDetailSystemPreset[] = [
   },
   {
     id: `${SYSTEM_PRESET_ID_PREFIX}all__`,
-    name: "All observations",
+    name: "모든 Observation",
     description:
-      "Every observation in each trace, including ones without input/output",
+      "입력 · 출력이 없는 것까지, Trace마다 모든 Observation을 봅니다",
     filters: [],
   },
   {
     id: `${SYSTEM_PRESET_ID_PREFIX}first_generation__`,
-    name: "First LLM Call per Trace",
-    description: "Shows only the first generation in each trace",
+    name: "Trace마다 첫 LLM 호출",
+    description: "Trace마다 첫 generation만 봅니다",
     filters: [
       {
         column: "type",
@@ -72,8 +72,8 @@ export const SESSION_DETAIL_SYSTEM_PRESETS: SessionDetailSystemPreset[] = [
   },
   {
     id: `${SYSTEM_PRESET_ID_PREFIX}last_generation__`,
-    name: "Last LLM Call per Trace",
-    description: "Shows only the last generation in each trace",
+    name: "Trace마다 마지막 LLM 호출",
+    description: "Trace마다 마지막 generation만 봅니다",
     filters: [
       {
         column: "type",

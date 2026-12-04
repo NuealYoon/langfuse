@@ -395,7 +395,7 @@ const ExpectedMatchChip = ({ matches }: { matches: boolean }) => (
   <span className="mt-0.5 ml-1 inline-flex shrink-0">
     <Badge
       color={matches ? "success" : "error"}
-      text={matches ? "match" : "differs"}
+      text={matches ? "같음" : "다름"}
     />
   </span>
 );
@@ -445,7 +445,7 @@ const StackedOutputCell = ({
         <div className="flex min-h-0 items-start overflow-hidden py-0.5 pr-1 pl-1.5">
           <div className="flex h-full min-h-0 min-w-0 items-start">
             <span className="text-muted-foreground mt-0.5 mr-1 shrink-0 text-[10px] font-bold uppercase">
-              Exp
+              실행
             </span>
             <ConnectedIOTableCell
               isLoading={false}
@@ -659,7 +659,7 @@ export default function ExperimentItemsTable({
     optionsError:
       filterOptionsError ??
       (isFilterOptionsLoading
-        ? "Score options are still loading. Try again when they have loaded."
+        ? "점수 목록을 아직 불러오는 중입니다. 다 불러온 뒤 다시 시도하세요."
         : null),
   });
 
@@ -1099,8 +1099,8 @@ export default function ExperimentItemsTable({
                         baselineName: runNameOf(baselineId),
                         ...(diff.type === "CATEGORICAL"
                           ? {
-                              baselineText: diff.from ?? "several values",
-                              currentText: diff.to ?? "several values",
+                              baselineText: diff.from ?? "여러 값",
+                              currentText: diff.to ?? "여러 값",
                             }
                           : {
                               baselineText: scoreValueOf(
@@ -1127,7 +1127,7 @@ export default function ExperimentItemsTable({
                         {diff?.type === "CATEGORICAL" && (
                           <span
                             className="text-muted-foreground text-xs"
-                            aria-label="Changed compared to baseline"
+                            aria-label="기준과 견주어 바뀜"
                             title={diffTitle}
                           >
                             ↻
@@ -1204,7 +1204,7 @@ export default function ExperimentItemsTable({
 
   const expectedOutputColumn = createIOTableColumn<ExperimentItemsTableRow>({
     accessorKey: "expectedOutput",
-    header: "Expected Output",
+    header: "기대 답",
     size: 300,
     enableHiding: true,
     defaultHidden: true,
@@ -1272,7 +1272,7 @@ export default function ExperimentItemsTable({
           />
         ),
         headerBlock: true,
-        headerLabel: "Input",
+        headerLabel: "입력",
         headerClassName: "align-top",
         isPinnedLeft: true,
         size: 300,
@@ -1287,7 +1287,7 @@ export default function ExperimentItemsTable({
       // are the drill-down a regression sends you to (peek carries it too).
       {
         accessorKey: "observationScores",
-        header: "Observation Scores",
+        header: "observation 점수",
         id: "observationScores",
         enableHiding: true,
         cell: () => {
@@ -1299,7 +1299,7 @@ export default function ExperimentItemsTable({
       },
       {
         accessorKey: "traceScores",
-        header: "Trace Scores",
+        header: "trace 점수",
         id: "traceScores",
         enableHiding: true,
         cell: () => {
@@ -1315,7 +1315,7 @@ export default function ExperimentItemsTable({
       {
         accessorKey: "output",
         id: "output",
-        header: "Output",
+        header: "출력",
         size: 300,
         enableHiding: true,
         defaultHidden: true,
@@ -1486,8 +1486,8 @@ export default function ExperimentItemsTable({
       {
         accessorKey: "experimentId",
         id: "experimentId",
-        headerLabel: "Experiment",
-        header: () => renderExperimentSpecificHeader("Experiment"),
+        headerLabel: "평가 실행",
+        header: () => renderExperimentSpecificHeader("평가 실행"),
         size: 150,
         defaultHidden: true,
         enableHiding: true,
@@ -1786,7 +1786,7 @@ export default function ExperimentItemsTable({
     if (rows.length > 0 || (items.rows ?? []).length === 0) return undefined;
     if (scoreComparisonPills.length !== 1)
       return scoreComparisonPills.length > 1
-        ? "No item on this page matches every score comparison."
+        ? "점수 비교 조건에 모두 맞는 항목이 이 쪽에 없습니다."
         : undefined;
     const [pill] = scoreComparisonPills;
     return describeEmptyScoreComparison({
@@ -1905,12 +1905,12 @@ export default function ExperimentItemsTable({
         {
           id: ActionId.ObservationBatchEvaluation,
           type: BatchActionType.Create,
-          label: "Evaluate",
-          description: "Run evaluators on selected items",
+          label: "평가하기",
+          description: "고른 항목에 평가자를 돌립니다",
           disabled: isBatchEvaluationDisabled,
           disabledReason: groupedFilters.error
-            ? "Fix unavailable filter targets before evaluating items."
-            : "Select individual rows to evaluate when experiments have different filters.",
+            ? "항목을 평가하기 전에 쓸 수 없는 필터 대상을 고치세요."
+            : "평가 실행마다 필터가 다를 때는 줄을 하나씩 골라 평가하세요.",
           icon: <LightbulbIcon size="base" __rawClassName="sm:mr-2" />,
           customDialog: true,
           accessCheck: {
@@ -2034,7 +2034,7 @@ export default function ExperimentItemsTable({
                 >
                   <span className="text-destructive">{filterOptionsError}</span>
                   <Button
-                    text="Retry filter options"
+                    text="필터 목록 다시 불러오기"
                     variant="secondary"
                     size="sm"
                     onClick={retryFilterOptions}
@@ -2079,7 +2079,7 @@ export default function ExperimentItemsTable({
               ) : (
                 <div className="flex flex-1 items-center justify-center">
                   <span className="text-muted-foreground text-sm">
-                    Please select a baseline experiment.
+                    기준이 될 평가 실행을 고르세요.
                   </span>
                 </div>
               )
@@ -2126,7 +2126,7 @@ export default function ExperimentItemsTable({
               ) : (
                 <div className="flex flex-1 items-center justify-center">
                   <span className="text-muted-foreground text-sm">
-                    Please select a baseline experiment.
+                    기준이 될 평가 실행을 고르세요.
                   </span>
                 </div>
               )
@@ -2154,7 +2154,7 @@ export default function ExperimentItemsTable({
                 noResultsMessage={
                   !hasSelectedRuns ? (
                     <span className="text-muted-foreground text-sm">
-                      Please select a baseline experiment.
+                      기준이 될 평가 실행을 고르세요.
                     </span>
                   ) : scoreComparisonEmptyMessage ? (
                     <span className="text-muted-foreground text-sm">

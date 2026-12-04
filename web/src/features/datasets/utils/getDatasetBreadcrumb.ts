@@ -14,7 +14,7 @@ export const getDatasetBreadcrumb = (
     segments.length > 0 ? segments[segments.length - 1] : undefined;
 
   return [
-    { name: "Datasets", href: `/project/${projectId}/datasets` },
+    { name: "데이터셋", href: `/project/${projectId}/datasets` },
     ...breadcrumbItems.map((item) => ({
       name: item.name,
       href: `/project/${projectId}/datasets?folder=${encodeURIComponent(item.folderPath)}`,

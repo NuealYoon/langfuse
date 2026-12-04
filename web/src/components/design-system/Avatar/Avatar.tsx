@@ -61,7 +61,7 @@ function avatarHoverLabel(displayName: string, email?: string) {
   if (name && mail && name.toLowerCase() !== mail.toLowerCase()) {
     return `${name}\n${mail}`;
   }
-  return name || mail || "User";
+  return name || mail || "사용자";
 }
 
 const Avatar = React.forwardRef<
@@ -70,7 +70,7 @@ const Avatar = React.forwardRef<
 >(({ src, displayName, email, size, shape, tone = "muted", ...props }, ref) => {
   const hoverLabel = avatarHoverLabel(displayName, email);
   const accessibleName = hoverLabel.split("\n").join(", ");
-  const normalizedDisplayName = displayName.trim() || email?.trim() || "User";
+  const normalizedDisplayName = displayName.trim() || email?.trim() || "사용자";
   const initials = normalizedDisplayName
     .split(/\s+/)
     .slice(0, 2)

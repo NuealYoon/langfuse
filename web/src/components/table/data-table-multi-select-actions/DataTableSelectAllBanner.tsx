@@ -19,11 +19,12 @@ export function DataTableSelectAllBanner({
     <div className="bg-light-blue/40 dark:bg-light-blue/50 @container mb-2 flex flex-wrap items-center justify-center gap-2 rounded-sm p-2">
       {selectAll ? (
         <span className="text-sm">
-          All{" "}
           <span className="font-bold">
-            {exactCount === null ? "matching" : numberFormatter(exactCount, 0)}
-          </span>{" "}
-          items are selected.{" "}
+            {exactCount === null
+              ? "조건에 맞는 항목"
+              : `항목 ${numberFormatter(exactCount, 0)}개`}
+          </span>
+          {exactCount === null ? "을 " : "를 "}모두 골랐습니다.{" "}
           <Button
             variant="ghost"
             className="text-accent-dark-blue hover:text-accent-dark-blue/80 h-auto p-0 font-bold"
@@ -32,13 +33,14 @@ export function DataTableSelectAllBanner({
               setRowSelection({});
             }}
           >
-            Clear selection
+            고른 것 지우기
           </Button>
         </span>
       ) : (
         <span className="text-sm">
-          All <span className="font-bold">{numberFormatter(pageSize, 0)}</span>{" "}
-          items on this page are selected.{" "}
+          이 쪽의 항목{" "}
+          <span className="font-bold">{numberFormatter(pageSize, 0)}</span>개를
+          모두 골랐습니다.{" "}
           <Button
             variant="ghost"
             className="text-accent-dark-blue hover:text-accent-dark-blue/80 h-auto p-0 font-bold"
@@ -47,11 +49,8 @@ export function DataTableSelectAllBanner({
             }}
           >
             {exactCount === null || totalPages === null
-              ? "Select all matching items"
-              : `Select all ${numberFormatter(
-                  exactCount,
-                  0,
-                )} items across ${numberFormatter(totalPages, 0)} pages`}
+              ? "조건에 맞는 항목 모두 고르기"
+              : `${numberFormatter(totalPages, 0)}쪽에 있는 항목 ${numberFormatter(exactCount, 0)}개 모두 고르기`}
           </Button>
         </span>
       )}

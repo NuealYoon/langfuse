@@ -87,9 +87,7 @@ describe("DeleteOrganizationDialogController", () => {
     fireEvent.change(screen.getByPlaceholderText("acme"), {
       target: { value: "acme" },
     });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Delete Organization" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "조직 지우기" }));
 
     await waitFor(() =>
       expect(mocks.calls).toEqual(["session.update", "push:/"]),

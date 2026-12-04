@@ -17,27 +17,27 @@ import { dashboardWidgetChartTypeIcons } from "@/src/features/widgets/chart-libr
 const TYPE_COLUMN_SIZE = 140;
 
 const chartTypeLabels: Record<DashboardWidgetChartType, string> = {
-  LINE_TIME_SERIES: "Line Chart",
-  AREA_TIME_SERIES: "Area Chart",
-  BAR_TIME_SERIES: "Bar Chart",
-  HORIZONTAL_BAR: "Horizontal Bar Chart",
-  VERTICAL_BAR: "Vertical Bar Chart",
-  PIE: "Pie Chart",
-  NUMBER: "Big Number",
-  HISTOGRAM: "Histogram",
-  PIVOT_TABLE: "Pivot Table",
+  LINE_TIME_SERIES: "Line 그래프",
+  AREA_TIME_SERIES: "영역 그래프",
+  BAR_TIME_SERIES: "막대 그래프",
+  HORIZONTAL_BAR: "가로 막대 그래프",
+  VERTICAL_BAR: "세로 막대 그래프",
+  PIE: "원 그래프",
+  NUMBER: "큰 숫자",
+  HISTOGRAM: "히스토그램",
+  PIVOT_TABLE: "피벗 표",
 };
 
 const chartDisplayModes: Record<DashboardWidgetChartType, string> = {
-  LINE_TIME_SERIES: "Time Series",
-  AREA_TIME_SERIES: "Time Series",
-  BAR_TIME_SERIES: "Time Series",
-  HORIZONTAL_BAR: "Total Value",
-  VERTICAL_BAR: "Total Value",
-  PIE: "Total Value",
-  NUMBER: "Total Value",
-  HISTOGRAM: "Total Value",
-  PIVOT_TABLE: "Total Value",
+  LINE_TIME_SERIES: "시간별",
+  AREA_TIME_SERIES: "시간별",
+  BAR_TIME_SERIES: "시간별",
+  HORIZONTAL_BAR: "전체 값",
+  VERTICAL_BAR: "전체 값",
+  PIE: "전체 값",
+  NUMBER: "전체 값",
+  HISTOGRAM: "전체 값",
+  PIVOT_TABLE: "전체 값",
 };
 
 const viewBadgeVariants = {
@@ -100,7 +100,7 @@ export function DashboardWidgetTable({
     () => [
       createLinkTableColumn<WidgetTableRow>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
         enableSorting: true,
         size: 200,
         getCell: (name, { row }) =>
@@ -116,13 +116,13 @@ export function DashboardWidgetTable({
       }),
       createTextTableColumn<WidgetTableRow>({
         accessorKey: "description",
-        header: "Description",
+        header: "설명",
         size: 300,
       }),
       createBadgeTableColumn<WidgetTableRow>({
         range: "decorative",
         accessorKey: "view",
-        header: "View Type",
+        header: "자료 종류",
         enableSorting: true,
         size: TYPE_COLUMN_SIZE,
         getBadge: (view) => ({
@@ -134,7 +134,7 @@ export function DashboardWidgetTable({
       createBadgeTableColumn<WidgetTableRow>({
         range: "decorative",
         accessorKey: "chartType",
-        header: "Chart Type",
+        header: "그래프 종류",
         enableSorting: true,
         size: TYPE_COLUMN_SIZE,
         getBadge: (chartType) => ({
@@ -151,28 +151,28 @@ export function DashboardWidgetTable({
         accessorFn: (row) =>
           chartDisplayModes[row.chartType as DashboardWidgetChartType],
         id: "displayMode",
-        header: "Display Mode",
+        header: "보이는 방식",
         enableSorting: true,
         size: TYPE_COLUMN_SIZE,
         getBadge: (displayMode) => ({
           value: displayMode,
-          variant: displayMode === "Time Series" ? "blue" : "teal",
+          variant: displayMode === "시간별" ? "blue" : "teal",
           icon:
-            displayMode === "Time Series"
+            displayMode === "시간별"
               ? dashboardWidgetChartTypeIcons.LINE_TIME_SERIES
               : dashboardWidgetChartTypeIcons.NUMBER,
         }),
       }),
       createDateTableColumn<WidgetTableRow>({
         accessorKey: "createdAt",
-        header: "Created At",
+        header: "만든 때",
         enableSorting: true,
         mode: "relative",
         size: 100,
       }),
       createDateTableColumn<WidgetTableRow>({
         accessorKey: "updatedAt",
-        header: "Updated At",
+        header: "고친 때",
         enableSorting: true,
         mode: "relative",
         size: 100,
@@ -187,24 +187,24 @@ export function DashboardWidgetTable({
       {
         id: "copy",
         type: "item",
-        title: "Copy widget",
+        title: "위젯 복사",
         icon: Copy,
         onClick: () => onCopy(row),
       },
       {
         id: "clone",
         type: "item",
-        title: "Clone",
+        title: "복제",
         icon: CopyPlus,
         disabled: hasCUDAccess
           ? undefined
-          : { reason: "You do not have permission to clone widgets" },
+          : { reason: "위젯을 복제할 권한이 없습니다" },
         onClick: () => onDuplicate(row),
       },
       {
         id: "download",
         type: "item",
-        title: "Download as JSON",
+        title: "JSON으로 내려받기",
         icon: FileJson,
         onClick: () => onDownload(row),
       },
@@ -212,14 +212,14 @@ export function DashboardWidgetTable({
       {
         id: "delete",
         type: "item",
-        title: "Delete",
+        title: "지우기",
         icon: Trash,
         variant: "destructive",
         disabled:
           hasCUDAccess && row.owner !== "LANGFUSE"
             ? undefined
             : {
-                reason: "You do not have permission to delete this widget",
+                reason: "이 위젯을 지울 권한이 없습니다",
               },
         onClick: () => onDelete(row),
       },

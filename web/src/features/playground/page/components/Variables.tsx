@@ -7,9 +7,9 @@ export const Variables = () => {
 
   const renderNoVariables = () => (
     <div className="text-xs">
-      <p className="mb-2">No variables defined.</p>
+      <p className="mb-2">정한 변수가 없습니다.</p>
       <p>
-        Use double curly braces in your prompts to add a variable:
+        Prompt에 중괄호를 두 번 겹쳐 쓰면 변수가 추가됩니다:
         &#123;&#123;exampleVariable&#125;&#125;
       </p>
     </div>

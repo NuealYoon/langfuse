@@ -58,20 +58,16 @@ export default function RenameProject() {
 
   return (
     <div>
-      <Header title="Project Name" />
+      <Header title="프로젝트 이름" />
       <Card className="mb-4 p-3">
         {form.getValues().name !== "" ? (
           <p className="text-primary mb-4 text-sm">
-            Your Project will be renamed from &quot;
-            {project?.name ?? ""}
-            &quot; to &quot;
-            <b>{form.watch().name}</b>&quot;.
+            프로젝트 이름을 &quot;{project?.name ?? ""}&quot;에서 &quot;
+            <b>{form.watch().name}</b>&quot;(으)로 바꿉니다.
           </p>
         ) : (
           <p className="text-primary mb-4 text-sm">
-            Your Project is currently named &quot;
-            <b>{project?.name ?? ""}</b>
-            &quot;.
+            지금 프로젝트 이름은 &quot;<b>{project?.name ?? ""}</b>&quot;입니다.
           </p>
         )}
         <Form {...form}>
@@ -94,7 +90,7 @@ export default function RenameProject() {
                         disabled={!hasAccess}
                       />
                       {!hasAccess && (
-                        <span title="No access">
+                        <span title="권한이 없습니다">
                           <LockIcon
                             size="base"
                             __rawClassName="text-muted absolute top-1/2 right-3 -translate-y-1/2 transform"
@@ -115,7 +111,7 @@ export default function RenameProject() {
                 disabled={form.getValues().name === "" || !hasAccess}
                 className="mt-4"
               >
-                Save
+                저장
               </Button>
             )}
           </form>

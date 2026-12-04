@@ -64,7 +64,7 @@ describe("WebhookActionHandler.validateFormData URL changes", () => {
 
   it("requires stored secret headers to be re-entered when the URL changes", () => {
     expect(validate("https://example.org/hook").errors).toEqual([
-      "Header 1: Re-enter the secret value when changing the webhook URL",
+      "헤더 1: Webhook URL을 바꿀 때는 비밀 값을 다시 적으세요",
     ]);
   });
 

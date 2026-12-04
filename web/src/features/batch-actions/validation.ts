@@ -45,7 +45,7 @@ export const CreateObservationBatchEvaluationActionSchema = z
     if (value.evalVersion !== "v2") {
       ctx.addIssue({
         code: "custom",
-        message: "Variable mapping overrides require evaluator v2.",
+        message: "변수 연결을 바꾸려면 평가자 v2가 필요합니다.",
         path: ["evaluatorMappings"],
       });
       return;
@@ -57,14 +57,14 @@ export const CreateObservationBatchEvaluationActionSchema = z
       if (!evaluatorIds.has(mapping.evaluatorId)) {
         ctx.addIssue({
           code: "custom",
-          message: "Mapping override must refer to a selected evaluator.",
+          message: "고른 평가자의 연결만 바꿀 수 있습니다.",
           path: ["evaluatorMappings", index, "evaluatorId"],
         });
       }
       if (mappingIds.has(mapping.evaluatorId)) {
         ctx.addIssue({
           code: "custom",
-          message: "An evaluator can only have one mapping override.",
+          message: "평가자 하나에 연결은 한 번만 바꿀 수 있습니다.",
           path: ["evaluatorMappings", index, "evaluatorId"],
         });
       }

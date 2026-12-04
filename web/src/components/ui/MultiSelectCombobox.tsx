@@ -38,7 +38,7 @@ export function MultiSelectCombobox<T>({
   onSearchChange,
   searchResults,
   isLoading = false,
-  placeholder = "Search...",
+  placeholder = "찾기...",
   hasMoreResults = false,
   renderItem,
   renderSelectedItem,
@@ -243,7 +243,7 @@ export function MultiSelectCombobox<T>({
                   <MoreHorizontal size="base" />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs italic">
-                      More results available, refine your search
+                      결과가 더 있습니다. 찾는 글을 더 자세히 적으세요
                     </p>
                   </div>
                 </div>
@@ -252,8 +252,8 @@ export function MultiSelectCombobox<T>({
           ) : (
             <div className="bg-background text-muted-foreground absolute top-0 z-10 w-full rounded-md border py-6 text-center text-xs shadow-md">
               {searchQuery
-                ? `No results found for "${searchQuery}"`
-                : "No results available"}
+                ? `"${searchQuery}"에 맞는 결과가 없습니다`
+                : "결과가 없습니다"}
             </div>
           )}
         </div>

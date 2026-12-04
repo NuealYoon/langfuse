@@ -62,7 +62,7 @@ export function ReactionBar({
                       key={user.id}
                       className="text-muted-foreground text-xs"
                     >
-                      {user.name || "Unknown user"}
+                      {user.name || "알 수 없는 사용자"}
                     </div>
                   ))}
                 </div>

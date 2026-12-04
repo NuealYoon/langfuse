@@ -68,40 +68,35 @@ export default function MixpanelIntegrationPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Mixpanel Integration",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "Mixpanel 연동",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
         actionButtonsRight: (
           <Button asChild variant="secondary">
             <Link href="https://langfuse.com/integrations/analytics/mixpanel">
-              Integration Docs ↗
+              연동 문서 ↗
             </Link>
           </Button>
         ),
       }}
     >
       <p className="text-primary mb-4 text-sm">
-        Integrate with{" "}
+        Langfuse의 Trace, generation, 점수를{" "}
         <Link href="https://mixpanel.com" className="underline">
           Mixpanel
-        </Link>{" "}
-        to sync your Langfuse traces, generations, and scores for advanced
-        product analytics. Upon activation, all historical data from your
-        project will be synced. After the initial sync, new data is
-        automatically synced every hour to keep your Mixpanel dashboards up to
-        date.
+        </Link>
+        로 보내 더 자세히 분석합니다. 켜면 프로젝트의 지난 데이터를 모두 보내고,
+        그다음부터는 새 데이터를 한 시간마다 자동으로 보냅니다.
       </p>
       {!hasAccess && (
         <p className="text-sm">
-          Your current role does not grant you access to these settings, please
-          reach out to your project admin or owner.
+          지금 역할로는 이 설정을 볼 수 없습니다. 프로젝트 관리자나 소유자에게
+          문의하세요.
         </p>
       )}
       {hasAccess && (
         <>
-          <Header title="Configuration" />
+          <Header title="설정" />
           <Card className="p-3">
             <MixpanelLogo className="text-foreground mb-4 w-20" />
             {!state.data || !project ? (
@@ -122,12 +117,12 @@ export default function MixpanelIntegrationPage() {
       )}
       {state.data?.config?.enabled && (
         <>
-          <Header title="Status" className="mt-8" />
+          <Header title="상태" className="mt-8" />
           <p className="text-primary text-sm">
-            Data synced until:{" "}
+            여기까지 보냈습니다:{" "}
             {state.data?.config?.lastSyncAt
               ? new Date(state.data.config.lastSyncAt).toLocaleString()
-              : "Never (pending)"}
+              : "아직 없음(대기 중)"}
           </p>
         </>
       )}
@@ -180,7 +175,7 @@ const MixpanelIntegrationSettingsForm = ({
           ctx.addIssue({
             code: "custom",
             path: ["mixpanelProjectToken"],
-            message: "Mixpanel Project Token is required",
+            message: "Mixpanel 프로젝트 Token을 적으세요",
           });
         }
         if (!isExportSourceSelectable(data.exportSource, exportSourceCtx)) {
@@ -188,7 +183,7 @@ const MixpanelIntegrationSettingsForm = ({
             code: "custom",
             path: ["exportSource"],
             message:
-              "This export source is not available on this deployment. Select an available export source to save.",
+              "이 서버에서는 쓸 수 없는 내보낼 데이터입니다. 저장하려면 쓸 수 있는 것을 고르세요.",
           });
         }
       }),
@@ -246,12 +241,12 @@ const MixpanelIntegrationSettingsForm = ({
           name="mixpanelRegion"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Mixpanel Region</FormLabel>
+              <FormLabel>Mixpanel 리전</FormLabel>
               <FormControl>
                 <SelectInput
                   onValueChange={field.onChange}
                   value={field.value}
-                  placeholder="Select a region"
+                  placeholder="리전 고르기"
                   options={MIXPANEL_REGIONS.map((region) => ({
                     value: region.subdomain,
                     label: region.description,
@@ -259,7 +254,7 @@ const MixpanelIntegrationSettingsForm = ({
                 />
               </FormControl>
               <FormDescription>
-                Select the Mixpanel region where your project is hosted
+                프로젝트가 있는 Mixpanel 리전을 고르세요
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -270,7 +265,7 @@ const MixpanelIntegrationSettingsForm = ({
           name="mixpanelProjectToken"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Mixpanel Project Token</FormLabel>
+              <FormLabel>Mixpanel 프로젝트 Token</FormLabel>
               <FormControl>
                 <PasswordInput
                   {...field}
@@ -279,8 +274,8 @@ const MixpanelIntegrationSettingsForm = ({
               </FormControl>
               <FormDescription>
                 {state
-                  ? "Leave blank to keep the current token."
-                  : "You can find your Project Token in your Mixpanel project settings"}
+                  ? "비워 두면 지금 Token을 그대로 씁니다."
+                  : "프로젝트 Token은 Mixpanel의 프로젝트 설정에 있습니다"}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -293,7 +288,7 @@ const MixpanelIntegrationSettingsForm = ({
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="flex items-center gap-1.5 pt-2">
-                  Export Source
+                  내보낼 데이터
                   <Tooltip>
                     <TooltipTrigger>
                       <Info size="base" color="muted" />
@@ -317,7 +312,7 @@ const MixpanelIntegrationSettingsForm = ({
                           rel="noopener noreferrer"
                           className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-xs hover:underline"
                         >
-                          For further information see
+                          더 알아보기
                           <ExternalLink size="sm" />
                         </a>
                       </div>
@@ -328,14 +323,14 @@ const MixpanelIntegrationSettingsForm = ({
                   <SelectInput
                     onValueChange={field.onChange}
                     value={field.value}
-                    placeholder="Select data to export"
+                    placeholder="내보낼 데이터 고르기"
                     options={exportSourceOptions.map((option) => {
                       if (option.unavailable) {
                         return {
                           value: option.value,
-                          label: `${option.label} (not available on this deployment)`,
+                          label: `${option.label}(이 서버에서 쓸 수 없음)`,
                           disabled: true as const,
-                          disabledReason: "Not available on this deployment.",
+                          disabledReason: "이 서버에서는 쓸 수 없습니다.",
                         };
                       }
 
@@ -344,8 +339,8 @@ const MixpanelIntegrationSettingsForm = ({
                   />
                 </FormControl>
                 <FormDescription>
-                  Choose which data sources to export to Mixpanel. Scores are
-                  always included.
+                  Mixpanel로 내보낼 데이터를 고르세요. 점수는 항상 함께
+                  내보냅니다.
                 </FormDescription>
                 <FormMessage />
               </FormItem>
@@ -355,7 +350,7 @@ const MixpanelIntegrationSettingsForm = ({
         {!watchedValidation.ok && (
           <Alert variant="destructive">
             <Alert.Title>
-              Saved export source is no longer available
+              저장된 내보낼 데이터를 더는 쓸 수 없습니다
             </Alert.Title>
             <Alert.Description>
               {getExportSourceUnavailableMessage(watchedValidation.reason)}
@@ -367,7 +362,7 @@ const MixpanelIntegrationSettingsForm = ({
           name="enabled"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Enabled</FormLabel>
+              <FormLabel>켜기</FormLabel>
               <FormControl>
                 <div className="mt-1 ml-4">
                   <Switch
@@ -389,22 +384,18 @@ const MixpanelIntegrationSettingsForm = ({
           loading={mut.isPending}
           onClick={mixpanelForm.handleSubmit(onSubmit)}
         >
-          Save
+          저장
         </Button>
         <Button
           variant="ghost"
           loading={mutDelete.isPending}
           disabled={!state}
           onClick={() => {
-            if (
-              confirm(
-                "Are you sure you want to reset the Mixpanel integration for this project?",
-              )
-            )
+            if (confirm("이 프로젝트의 Mixpanel 연동을 초기화할까요?"))
               mutDelete.mutate({ projectId });
           }}
         >
-          Reset
+          초기화
         </Button>
       </div>
     </Form>

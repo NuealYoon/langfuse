@@ -324,7 +324,7 @@ export function ScoresOutlierStrip({
           stepMs={stepMs}
           metric={mode}
           widthPx={chartWidth}
-          disabledReason="Chart unavailable for the current filters"
+          disabledReason="지금 필터로는 그래프를 볼 수 없습니다"
         />
       ) : (
         <ScoreOutlierBarStrip

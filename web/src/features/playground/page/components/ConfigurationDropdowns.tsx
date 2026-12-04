@@ -108,7 +108,7 @@ export const ConfigurationDropdowns: React.FC = () => {
         >
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm" className="h-8 gap-2">
-              {getResponsiveContent("Tools", Wrench)}
+              {getResponsiveContent("도구", Wrench)}
               {toolsCount > 0 && (
                 <Badge color="filled" size="sm" text={String(toolsCount)} />
               )}
@@ -121,9 +121,9 @@ export const ConfigurationDropdowns: React.FC = () => {
             style={toolsPopoverWidth ? { width: toolsPopoverWidth } : undefined}
           >
             <div className="mb-3">
-              <h4 className="mb-1 text-sm font-bold">Tools</h4>
+              <h4 className="mb-1 text-sm font-bold">도구</h4>
               <p className="text-muted-foreground text-xs">
-                Configure tools for your model to use.
+                모델이 쓸 도구를 정합니다.
               </p>
             </div>
             {toolsCount > 0 ? (
@@ -133,7 +133,7 @@ export const ConfigurationDropdowns: React.FC = () => {
             ) : (
               <div className="mb-3">
                 <p className="text-muted-foreground text-xs">
-                  No tools attached.
+                  붙인 도구가 없습니다.
                 </p>
               </div>
             )}
@@ -164,7 +164,7 @@ export const ConfigurationDropdowns: React.FC = () => {
         >
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm" className="h-8 gap-2">
-              {getResponsiveContent("Schema", Braces)}
+              {getResponsiveContent("스키마", Braces)}
               {hasSchema > 0 && (
                 <Badge color="filled" size="sm" text={String(hasSchema)} />
               )}
@@ -173,9 +173,9 @@ export const ConfigurationDropdowns: React.FC = () => {
           </PopoverTrigger>
           <PopoverContent className="w-80 p-4" align="start">
             <div className="mb-3">
-              <h4 className="mb-1 text-sm font-bold">Structured Output</h4>
+              <h4 className="mb-1 text-sm font-bold">구조화된 출력</h4>
               <p className="text-muted-foreground text-xs">
-                Configure JSON schema for structured output.
+                구조화된 출력에 쓸 JSON 스키마를 정합니다.
               </p>
             </div>
             {structuredOutputSchema ? (
@@ -187,7 +187,7 @@ export const ConfigurationDropdowns: React.FC = () => {
             ) : (
               <div className="mb-3">
                 <p className="text-muted-foreground text-xs">
-                  No schema provided.
+                  정한 스키마가 없습니다.
                 </p>
               </div>
             )}
@@ -215,7 +215,7 @@ export const ConfigurationDropdowns: React.FC = () => {
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm" className="h-8 gap-2">
-              {getResponsiveContent("Variables", Variable, "Vars")}
+              {getResponsiveContent("변수", Variable)}
               {variablesCount > 0 && (
                 <Badge color="filled" size="sm" text={String(variablesCount)} />
               )}
@@ -225,10 +225,10 @@ export const ConfigurationDropdowns: React.FC = () => {
           <PopoverContent className="w-80 p-4" align="start">
             <div className="mb-3">
               <h4 className="mb-1 text-sm font-bold">
-                Variables & Message Placeholders
+                변수와 메시지 자리 표시
               </h4>
               <p className="text-muted-foreground text-xs">
-                Configure variables and message placeholders for your prompts.
+                Prompt에 쓸 변수와 메시지 자리 표시를 정합니다.
               </p>
             </div>
             {variablesCount > 0 ? (
@@ -238,13 +238,11 @@ export const ConfigurationDropdowns: React.FC = () => {
               >
                 <div className="space-y-4">
                   <div>
-                    <h5 className="mb-2 text-xs font-bold">Variables</h5>
+                    <h5 className="mb-2 text-xs font-bold">변수</h5>
                     <Variables />
                   </div>
                   <div>
-                    <h5 className="mb-2 text-xs font-bold">
-                      Message Placeholders
-                    </h5>
+                    <h5 className="mb-2 text-xs font-bold">메시지 자리 표시</h5>
                     <MessagePlaceholders />
                   </div>
                 </div>
@@ -252,7 +250,7 @@ export const ConfigurationDropdowns: React.FC = () => {
             ) : (
               <div className="mb-3">
                 <p className="text-muted-foreground text-xs">
-                  No variables or message placeholders defined.
+                  정한 변수나 메시지 자리 표시가 없습니다.
                 </p>
               </div>
             )}

@@ -38,7 +38,7 @@ export const RoleSelectItem = ({
         <div className="flex flex-col">
           <span className="font-bold">
             {label}
-            {keepDefaultNote ? " (keep default role)" : ""}
+            {keepDefaultNote ? " (기본 역할 유지)" : ""}
           </span>
           <span className="text-muted-foreground text-xs">
             {def.description}
@@ -49,7 +49,7 @@ export const RoleSelectItem = ({
             </span>
           )}
         </div>
-        <Tooltip label="View permissions" hoverableContent={false} delay={0}>
+        <Tooltip label="권한 보기" hoverableContent={false} delay={0}>
           {({ getTriggerProps }) => (
             <button
               type="button"
@@ -61,7 +61,7 @@ export const RoleSelectItem = ({
                 e.stopPropagation();
                 onViewPermissions(role);
               }}
-              aria-label={`View ${label} permissions`}
+              aria-label={`${label} 권한 보기`}
               className="text-muted-foreground hover:bg-background hover:text-foreground pointer-events-auto ml-auto flex h-6 w-6 shrink-0 items-center justify-center self-center rounded-full opacity-0 group-hover:opacity-100 group-data-disabled:opacity-100 group-data-highlighted:opacity-100 focus-visible:opacity-100"
             >
               <SquareArrowOutUpRight size="base" />

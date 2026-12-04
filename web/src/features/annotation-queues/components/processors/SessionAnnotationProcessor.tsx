@@ -156,7 +156,7 @@ export const SessionAnnotationProcessor: React.FC<
                 ) : (
                   <>
                     <MessageSquare size="base" color="default" />
-                    <span>Add comment</span>
+                    <span>의견 추가</span>
                     {getNumberFromMap(
                       sessionCommentCounts.data,
                       item.objectId,
@@ -180,11 +180,11 @@ export const SessionAnnotationProcessor: React.FC<
           <div className="flex max-w-full min-w-0 shrink flex-col">
             <div className="flex max-w-full min-w-0 flex-wrap items-center gap-1">
               {data?.environment && (
-                <Badge color="filled" text={`Env: ${data.environment}`} />
+                <Badge color="filled" text={`환경: ${data.environment}`} />
               )}
               <Badge
                 color="outline"
-                text={`Total traces: ${totalTracesForBadge}`}
+                text={`전체 trace: ${totalTracesForBadge}`}
               />
             </div>
           </div>
@@ -214,7 +214,7 @@ export const SessionAnnotationProcessor: React.FC<
           {/* Error state for v4 beta traces */}
           {isV4 && tracesFromEventsQuery.isError && (
             <div className="text-destructive p-2 text-sm">
-              Failed to load traces for this session.
+              이 session의 trace를 불러오지 못했습니다.
             </div>
           )}
           {/* Trace list - v4 path uses LazyTraceEventsRow for deferred loading */}
@@ -270,7 +270,7 @@ export const SessionAnnotationProcessor: React.FC<
                 <DsButton
                   variant="text"
                   size="sm"
-                  text={`Load ${Math.min(traces.length - visibleTraces, PAGE_SIZE)} More`}
+                  text={`${Math.min(traces.length - visibleTraces, PAGE_SIZE)}개 더 불러오기`}
                   onClick={handleLoadMoreTraces}
                 />
               </div>

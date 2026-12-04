@@ -47,9 +47,7 @@ export function useTraceSearchMatches(): TraceSearchMatches | undefined {
       // to be showing: the number has to be the number the flat result list
       // would give for the same query.
       label:
-        matchedIds.size === 0
-          ? "No matches"
-          : `${matchedIds.size} ${matchedIds.size === 1 ? "match" : "matches"}`,
+        matchedIds.size === 0 ? "맞는 것 없음" : `${matchedIds.size}개 찾음`,
     };
   }, [searchItems, searchQuery]);
 }

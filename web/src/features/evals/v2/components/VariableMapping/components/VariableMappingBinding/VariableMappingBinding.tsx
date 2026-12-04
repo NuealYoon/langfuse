@@ -20,7 +20,7 @@ export function VariableMappingBinding({
     return (
       <span
         className="min-w-0 truncate font-mono text-sm"
-        title={`${columnLabel}: ${jsonSelector ?? ""} — custom path`}
+        title={`${columnLabel}: ${jsonSelector ?? ""} (직접 입력한 경로)`}
       >
         {columnLabel}: {jsonSelector}
       </span>

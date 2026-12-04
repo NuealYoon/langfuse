@@ -1,3 +1,4 @@
+import { priceUnitLabels } from "@/src/features/models/validation";
 import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
@@ -91,10 +92,10 @@ export default function ModelDetailPage() {
   if (!isLoading && !model) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center">
-        <div className="mb-4 text-xl font-bold">Model not found</div>
+        <div className="mb-4 text-xl font-bold">모델을 찾을 수 없습니다</div>
         <Button variant="outline" asChild>
           <Link href={`/project/${projectId}/settings/models`}>
-            Return to Models page
+            모델 화면으로 돌아가기
           </Link>
         </Button>
       </div>
@@ -104,7 +105,7 @@ export default function ModelDetailPage() {
   const isLangfuseModel = !Boolean(model?.projectId);
 
   if (isLoading || !model) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중…</div>;
   }
 
   return (
@@ -113,16 +114,16 @@ export default function ModelDetailPage() {
       headerProps={{
         title: model.modelName,
         help: {
-          description: "Model configuration and pricing details",
+          description: "모델 설정과 가격 정보",
           href: "https://langfuse.com/docs/model-usage-and-cost",
         },
         breadcrumb: [
           {
-            name: "Settings",
+            name: "설정",
             href: `/project/${router.query.projectId as string}/settings`,
           },
           {
-            name: "Models",
+            name: "모델",
             href: `/project/${router.query.projectId as string}/settings/models`,
           },
           { name: model.modelName },
@@ -155,22 +156,22 @@ export default function ModelDetailPage() {
       <div className="grid grid-cols-2 gap-6 p-2">
         <Card>
           <CardHeader>
-            <CardTitle>Model configuration</CardTitle>
+            <CardTitle>모델 설정</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
             <div>
               <div className="text-muted-foreground text-sm font-bold">
-                Match Pattern
+                맞춤 패턴
               </div>
               <div className="mt-1 font-mono text-sm">{model.matchPattern}</div>
             </div>
 
             <div>
               <div className="text-muted-foreground text-sm font-bold">
-                Maintained by
+                관리하는 곳
               </div>
               <div className="mt-1 text-sm">
-                {isLangfuseModel ? "Langfuse" : "User"}
+                {isLangfuseModel ? "Langfuse" : "사용자"}
               </div>
             </div>
           </CardContent>
@@ -179,18 +180,18 @@ export default function ModelDetailPage() {
         <Card id="pricing-section">
           <CardHeader>
             <div className="flex flex-col gap-2">
-              <CardTitle>Pricing</CardTitle>
+              <CardTitle>가격</CardTitle>
               {model.pricingTiers.length > 1 && (
                 <div className="flex items-center gap-4">
                   <label className="text-muted-foreground text-sm font-bold">
-                    Pricing Tier
+                    가격 단계
                   </label>
                   <Select
                     value={activeTier?.id ?? ""}
                     onValueChange={setSelectedTierId}
                   >
                     <SelectTrigger className="w-[200px]">
-                      <SelectValue placeholder="Select tier" />
+                      <SelectValue placeholder="단계 고르기" />
                     </SelectTrigger>
                     <SelectContent>
                       {model.pricingTiers.map((tier) => (
@@ -207,12 +208,9 @@ export default function ModelDetailPage() {
                       collisionPadding={20}
                       content={
                         <div className="max-h-[80vh] w-[400px] overflow-auto p-3">
-                          <p className="text-sm font-bold">
-                            Pricing Tier Conditions
-                          </p>
+                          <p className="text-sm font-bold">가격 단계의 조건</p>
                           <p className="text-muted-foreground pt-2 text-sm">
-                            This tier is applied when the following conditions
-                            are met:
+                            아래 조건에 모두 맞으면 이 단계를 적용합니다.
                           </p>
                           <div className="mt-2">
                             <CodeMirrorEditor
@@ -238,7 +236,7 @@ export default function ModelDetailPage() {
                           {...getTriggerProps()}
                         >
                           <InfoIcon size="base" color="default" />
-                          <span>Conditions</span>
+                          <span>조건</span>
                         </Button>
                       )}
                     </HoverCard>
@@ -250,9 +248,9 @@ export default function ModelDetailPage() {
           <CardContent>
             <div className="flex flex-col gap-2">
               <div className="border-border text-muted-foreground grid grid-cols-2 gap-2 border-b text-sm font-bold">
-                <span>Usage Type</span>
+                <span>사용 종류</span>
                 <span className="flex items-center gap-2">
-                  <span>Price {priceUnit}</span>
+                  <span>가격({priceUnitLabels[priceUnit]})</span>
                   <PriceUnitSelector />
                 </span>
               </div>
@@ -281,13 +279,13 @@ export default function ModelDetailPage() {
         <Card className="col-span-2 min-w-0">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
-              <span>Model observations</span>
+              <span>모델의 Observation</span>
               <Button variant="ghost" asChild>
                 <Link
                   href={`/project/${projectId}/observations`}
                   className="flex items-center gap-1"
                 >
-                  <span className="text-sm">View all</span>
+                  <span className="text-sm">모두 보기</span>
                   <SquareArrowOutUpRight size="base" color="default" />
                 </Link>
               </Button>

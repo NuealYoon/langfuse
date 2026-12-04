@@ -67,8 +67,8 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
   const capture = usePostHogClientCapture();
   const createDisabled = !canCreate || limitReached;
   const disabledReason = limitReached
-    ? "Alert limit reached"
-    : "You do not have permission to create alerts";
+    ? "알림을 더 만들 수 없습니다"
+    : "알림을 만들 권한이 없습니다";
   const alertCount = connectedAlerts.length;
   const isAggregateCost = props.scope === "allEvaluators";
   const supportsCostAlert =
@@ -120,7 +120,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
             {canRead && connectedAlerts.length > 0 ? (
               <div className="p-2">
                 <p className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-wider uppercase">
-                  Connected · {connectedAlerts.length}
+                  연결됨 · {connectedAlerts.length}
                   {hasMore ? "+" : ""}
                 </p>
                 <div className="space-y-1">
@@ -172,7 +172,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
                       )
                     }
                   >
-                    <span>See all alerts</span>
+                    <span>알림 모두 보기</span>
                     <ArrowUpRight
                       size="base"
                       color="muted"
@@ -185,15 +185,15 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
               <div className="px-4 py-3">
                 <p className="text-sm font-bold">
                   {isAggregateCost
-                    ? "No alerts on evaluator cost"
-                    : "No alerts on this evaluator"}
+                    ? "평가자 비용 알림이 없습니다"
+                    : "이 평가자의 알림이 없습니다"}
                 </p>
                 <p className="text-muted-foreground mt-0.5 text-xs">
                   {isAggregateCost
-                    ? "Get notified when evaluator cost crosses a threshold."
+                    ? "평가자 비용이 기준값을 넘으면 알려 줍니다."
                     : supportsCostAlert
-                      ? "Get notified when this evaluator's scores or cost cross a threshold."
-                      : "Get notified when this evaluator's score crosses a threshold."}
+                      ? "이 평가자의 점수나 비용이 기준값을 넘으면 알려 줍니다."
+                      : "이 평가자의 점수가 기준값을 넘으면 알려 줍니다."}
                 </p>
               </div>
             )}
@@ -201,7 +201,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
             {connectedAlerts.length > 0 ? (
               <div className="flex items-center justify-between gap-3 p-2">
                 <span className="text-muted-foreground flex h-8 items-center px-1 text-sm leading-none">
-                  Add alert
+                  알림 추가
                 </span>
                 <div className="flex flex-wrap items-center justify-end gap-1.5">
                   {selectedScoreDataType ? (
@@ -221,7 +221,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
                       }
                     >
                       <Gauge size="base" color="muted" />
-                      Score
+                      점수
                     </Button>
                   ) : null}
                   {supportsCostAlert ? (
@@ -240,7 +240,7 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
                       }
                     >
                       <DollarSign size="base" color="muted" />
-                      Cost
+                      비용
                     </Button>
                   ) : null}
                 </div>
@@ -261,10 +261,9 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
                   >
                     <Gauge size="base" color="muted" />
                     <div>
-                      <p>Score threshold</p>
+                      <p>점수 기준값</p>
                       <p className="text-muted-foreground text-xs">
-                        Alert when this evaluator&apos;s score crosses a
-                        threshold
+                        이 평가자의 점수가 기준값을 넘으면 알림
                       </p>
                     </div>
                     <ArrowUpRight
@@ -287,11 +286,11 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
                   >
                     <DollarSign size="base" color="muted" />
                     <div>
-                      <p>Cost threshold</p>
+                      <p>비용 기준값</p>
                       <p className="text-muted-foreground text-xs">
                         {isAggregateCost
-                          ? "Alert when evaluator cost crosses a threshold"
-                          : "Alert on spend from running this evaluator"}
+                          ? "평가자 비용이 기준값을 넘으면 알림"
+                          : "이 평가자를 실행하는 데 든 비용 알림"}
                       </p>
                     </div>
                     <ArrowUpRight
@@ -319,10 +318,10 @@ export function EvaluatorAlertButton(props: EvaluatorAlertButtonProps) {
             variant="outline"
             aria-label={
               isLoading
-                ? "Loading evaluator alerts"
+                ? "평가자 알림을 불러오는 중"
                 : alertCount > 0
-                  ? `${alertCount} connected evaluator alert${alertCount === 1 ? "" : "s"}`
-                  : "Add evaluator alert"
+                  ? `연결된 평가자 알림 ${alertCount}개`
+                  : "평가자 알림 추가"
             }
             className="w-auto max-w-full justify-start"
           >

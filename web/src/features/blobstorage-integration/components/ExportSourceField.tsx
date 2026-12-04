@@ -63,7 +63,7 @@ export const ExportSourceField = ({
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center gap-1.5 pt-2">
-                Export Source
+                내보낼 데이터
                 <Tooltip>
                   <TooltipTrigger>
                     <Info size="base" color="muted" />
@@ -87,7 +87,7 @@ export const ExportSourceField = ({
                         rel="noopener noreferrer"
                         className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-xs hover:underline"
                       >
-                        For further information see
+                        더 알아보기
                         <ExternalLink size="sm" />
                       </a>
                     </div>
@@ -99,14 +99,14 @@ export const ExportSourceField = ({
                   onValueChange={field.onChange}
                   value={field.value}
                   disabled={exportSourceLocked}
-                  placeholder="Select data to export"
+                  placeholder="내보낼 데이터 고르기"
                   options={exportSourceOptions.map((option) => {
                     if (option.unavailable) {
                       return {
                         value: option.value,
-                        label: `${option.label} (not available on this deployment)`,
+                        label: `${option.label}(이 서버에서 쓸 수 없음)`,
                         disabled: true as const,
-                        disabledReason: "Not available on this deployment.",
+                        disabledReason: "이 서버에서는 쓸 수 없습니다.",
                       };
                     }
 
@@ -115,8 +115,8 @@ export const ExportSourceField = ({
                 />
               </FormControl>
               <FormDescription>
-                Choose which data sources to export to blob storage. Scores are
-                always included.
+                Blob 저장소로 내보낼 데이터를 고르세요. 점수는 항상 함께
+                내보냅니다.
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -126,7 +126,7 @@ export const ExportSourceField = ({
 
       {!watchedValidation.ok && (
         <Alert variant="destructive">
-          <Alert.Title>Saved export source is no longer available</Alert.Title>
+          <Alert.Title>저장된 내보낼 데이터를 더는 쓸 수 없습니다</Alert.Title>
           <Alert.Description>
             {/* Reason-specific body; texts live in the shared lookup. */}
             {getExportSourceUnavailableMessage(watchedValidation.reason)}

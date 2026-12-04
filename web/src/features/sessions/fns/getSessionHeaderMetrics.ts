@@ -28,7 +28,7 @@ export function getSessionHeaderMetrics({
     {
       id: "traces",
       type: "value",
-      text: `${numberFormatter(countTraces, 0)} ${countTraces === 1 ? "trace" : "traces"}`,
+      text: `Trace ${numberFormatter(countTraces, 0)}개`,
       searchText: `traces ${countTraces}`,
     },
   ];
@@ -37,7 +37,7 @@ export function getSessionHeaderMetrics({
       id: "duration",
       type: "value",
       text: formatIntervalSeconds(durationSeconds),
-      title: "session duration",
+      title: "Session에 걸린 시간",
       searchText: `duration ${durationSeconds}`,
     });
   if (totalCost > 0 || durationSeconds === undefined)
@@ -48,7 +48,7 @@ export function getSessionHeaderMetrics({
         durationSeconds === undefined
           ? usdFormatter(totalCost, 2)
           : formatMetricCost(totalCost),
-      title: `exact $${totalCost.toFixed(6)}`,
+      title: `정확한 값 $${totalCost.toFixed(6)}`,
       searchText: `cost ${totalCost}`,
     });
   if (usage && usage.total > 0)
@@ -65,7 +65,7 @@ export function getSessionHeaderMetrics({
       type: "link",
       href: `/project/${projectId}/users/${encodeURIComponent(user)}`,
       text: user,
-      label: "user",
+      label: "사용자",
       searchText: `user ${user}`,
       overflowOnly: index >= 3,
     }),

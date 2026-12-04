@@ -23,7 +23,7 @@ export function ModelBadge({
       <Metric
         href={`/project/${projectId}/settings/models/${internalModelId}`}
         value={model}
-        title="View model details"
+        title="모델 자세히 보기"
       />
     );
   }
@@ -52,7 +52,7 @@ export function ModelBadge({
       {({ openDialog }) => (
         <button
           type="button"
-          title="Create model definition"
+          title="모델 정의 새로 만들기"
           className="inline-flex cursor-pointer font-mono"
           onClick={openDialog}
         >

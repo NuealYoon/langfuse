@@ -14,16 +14,16 @@ const TraceRedirectPage = ({
 }) => {
   const router = useRouter();
   if (router.isFallback) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중...</div>;
   }
 
   if (notFound) {
     return (
       <ErrorPage
-        title="Trace not found"
-        message="The trace is either still being processed or has been deleted."
+        title="Trace가 없습니다"
+        message="아직 처리하는 중이거나 지워진 Trace입니다."
         additionalButton={{
-          label: "Retry",
+          label: "다시 시도",
           onClick: () => window.location.reload(),
         }}
       />
@@ -33,13 +33,13 @@ const TraceRedirectPage = ({
   if (duplicatesFound) {
     return (
       <ErrorPage
-        title="Trace not found"
-        message="Please upgrade the SDK as the URL schema has changed."
+        title="Trace가 없습니다"
+        message="URL 형식이 바뀌었으니 SDK를 올리세요."
       />
     );
   }
 
-  return <div>Redirecting...</div>;
+  return <div>옮겨 가는 중...</div>;
 };
 
 export default TraceRedirectPage;

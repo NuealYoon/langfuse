@@ -41,13 +41,13 @@ export function CategoryEditorPopover({
           <div>
             <p className="text-sm font-bold">{title}</p>
             <p className="text-muted-foreground text-xs">
-              Set the returned label.
+              돌려줄 이름표를 정하세요.
             </p>
           </div>
           <Input
             id={`score-output-category-${idSuffix}`}
-            aria-label="Category label"
-            placeholder="Category label"
+            aria-label="분류 이름표"
+            placeholder="분류 이름표"
             value={choice.label}
             onChange={(event) => onChange({ label: event.target.value })}
             onKeyDown={(event) => {
@@ -70,17 +70,17 @@ export function CategoryEditorPopover({
                   variant="ghost"
                   size="sm"
                   className="text-destructive hover:text-destructive"
-                  aria-label="Delete category"
+                  aria-label="분류 지우기"
                   onClick={onDelete}
                 >
                   <Trash2 size="base" __rawClassName="mr-1.5" />
-                  Delete
+                  지우기
                 </Button>
               </PopoverClose>
             ) : null}
             <PopoverClose asChild>
               <Button type="button" size="sm" onClick={onDone}>
-                Done
+                완료
               </Button>
             </PopoverClose>
           </div>

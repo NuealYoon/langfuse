@@ -24,10 +24,8 @@ export default function BlobStorageIntegrationPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Blob Storage Integration",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "Blob 저장소 연동",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
         actionButtonsRight: (
           <Button asChild variant="secondary">
@@ -35,35 +33,32 @@ export default function BlobStorageIntegrationPage() {
               href="https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage"
               target="_blank"
             >
-              Integration Docs ↗
+              연동 문서 ↗
             </Link>
           </Button>
         ),
       }}
     >
       <p className="text-primary mb-4 text-sm">
-        Configure scheduled exports of your trace data to Amazon S3,
-        S3-compatible storages, Azure Blob Storage, or Google Cloud Storage. Set
-        up a hourly, daily, or weekly export to your own storage for data
-        analysis or backup purposes. Use the &quot;Validate&quot; button to test
-        your configuration by uploading a small test file, and the &quot;Run
-        Now&quot; button to trigger an immediate export.
+        Trace 데이터를 Amazon S3, S3 호환 저장소, Azure Blob Storage, Google
+        Cloud Storage로 정해진 때마다 내보냅니다. 데이터 분석이나 백업을 위해
+        매시간, 매일, 매주 내 저장소로 내보낼 수 있습니다. 「확인」을 누르면
+        작은 시험 파일을 올려 설정이 맞는지 보고, 「지금 실행」을 누르면 바로
+        내보냅니다.
       </p>
       {!hasEntitlement ? (
-        <p className="text-sm">
-          This feature is not available in your current plan.
-        </p>
+        <p className="text-sm">지금 요금제에서는 쓸 수 없는 기능입니다.</p>
       ) : !hasAccess ? (
         <p className="text-sm">
-          Your current role does not grant you access to these settings, please
-          reach out to your project admin or owner.
+          지금 역할로는 이 설정을 볼 수 없습니다. 프로젝트 관리자나 소유자에게
+          문의하세요.
         </p>
       ) : (
         <>
           {state.data?.config && (
             <BlobStorageStatusSection config={state.data.config} />
           )}
-          <Header title="Configuration" className="mt-8" />
+          <Header title="설정" className="mt-8" />
           <Card className="p-3">
             {!state.data ? (
               <IntegrationSettingsSkeleton />

@@ -43,15 +43,15 @@ export function ConnectedDashboardWidgetTable() {
     onError: (error) => {
       if (error.data?.code === "CONFLICT") {
         showErrorToast(
-          "Widget in use",
-          "Widget is still in use. Please remove it from all dashboards before deleting it.",
+          "쓰고 있는 위젯입니다",
+          "아직 쓰고 있는 위젯입니다. 모든 대시보드에서 뺀 뒤에 지우세요.",
           classifyTrpcToastError(error, "widget.delete"),
         );
         return;
       }
 
       showErrorToast(
-        "Failed to delete widget",
+        "위젯을 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "widget.delete"),
       );
@@ -60,9 +60,9 @@ export function ConnectedDashboardWidgetTable() {
 
   return (
     <ConfirmationDialogController
-      title="Delete widget"
-      text="This action permanently deletes this widget. If the widget is currently used in any dashboard, you will need to remove it from those dashboards first."
-      confirmLabel="Delete Widget"
+      title="위젯 지우기"
+      text="이 위젯을 완전히 지웁니다. 대시보드에서 쓰고 있으면 먼저 그 대시보드에서 빼야 합니다."
+      confirmLabel="위젯 지우기"
       variant="destructive"
       loading={deleteWidget.isPending}
       onConfirm={async () => {
@@ -139,8 +139,8 @@ function ConnectedDashboardWidgetTableContent({
         });
       } catch (error) {
         showErrorToast(
-          "Failed to download widget",
-          error instanceof Error ? error.message : "Unknown error",
+          "위젯을 내려받지 못했습니다",
+          error instanceof Error ? error.message : "알 수 없는 오류",
           classifyTrpcToastError(error, "widget.download"),
         );
       }
@@ -164,13 +164,13 @@ function ConnectedDashboardWidgetTableContent({
         });
         showSuccessToast({
           operation: "widget.copy",
-          title: "Widget copied",
-          description: "Paste it on any dashboard with Cmd/Ctrl+V.",
+          title: "위젯을 복사했습니다",
+          description: "아무 대시보드에서 Cmd/Ctrl+V로 붙여 넣으세요.",
         });
       } catch (error) {
         showErrorToast(
-          "Failed to copy widget",
-          error instanceof Error ? error.message : "Unknown error",
+          "위젯을 복사하지 못했습니다",
+          error instanceof Error ? error.message : "알 수 없는 오류",
           failurePhase === "trpc"
             ? classifyTrpcToastError(error, "widget.copy")
             : {
@@ -204,13 +204,13 @@ function ConnectedDashboardWidgetTableContent({
         utils.dashboardWidgets.invalidate();
         showSuccessToast({
           operation: "widget.clone",
-          title: "Widget cloned",
-          description: `Created "${exportSource.name} (Copy)".`,
+          title: "위젯을 복제했습니다",
+          description: `"${exportSource.name} (Copy)" 위젯을 만들었습니다.`,
         });
       } catch (error) {
         showErrorToast(
-          "Failed to duplicate widget",
-          error instanceof Error ? error.message : "Unknown error",
+          "위젯을 복제하지 못했습니다",
+          error instanceof Error ? error.message : "알 수 없는 오류",
           classifyTrpcToastError(error, "widget.clone"),
         );
       }

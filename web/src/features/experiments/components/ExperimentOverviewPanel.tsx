@@ -76,21 +76,21 @@ export function ExperimentOverviewPanel({
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-bold">Baseline details</h3>
+      <h3 className="text-lg font-bold">기준 자세히</h3>
 
       {experiment ? (
         <>
           <div>
             <ExperimentOverviewSectionHeading>
-              Overview
+              한눈에 보기
             </ExperimentOverviewSectionHeading>
             <div className="space-y-3 text-sm">
-              <ExperimentOverviewField label="Name">
+              <ExperimentOverviewField label="이름">
                 <div className="font-bold">{experiment.name}</div>
               </ExperimentOverviewField>
 
               {experiment.description && (
-                <ExperimentOverviewField label="Description">
+                <ExperimentOverviewField label="설명">
                   <div className="break-words">{displayDescription}</div>
                   {isLongDescription && (
                     <div>
@@ -104,7 +104,7 @@ export function ExperimentOverviewPanel({
                 </ExperimentOverviewField>
               )}
 
-              <ExperimentOverviewField label="Dataset">
+              <ExperimentOverviewField label="데이터셋">
                 <Link
                   href={`/project/${projectId}/datasets/${encodeURIComponent(experiment.datasetId)}`}
                   className="text-primary hover:underline"
@@ -130,7 +130,7 @@ export function ExperimentOverviewPanel({
               )}
 
               {(provider || model) && (
-                <ExperimentOverviewField label="Model">
+                <ExperimentOverviewField label="모델">
                   <div>
                     {provider && model
                       ? `${provider}/${model}`
@@ -139,7 +139,7 @@ export function ExperimentOverviewPanel({
                 </ExperimentOverviewField>
               )}
 
-              <ExperimentOverviewField label="Start Time">
+              <ExperimentOverviewField label="시작 시간">
                 {preparedStartTime ? (
                   <span title={preparedStartTime.title}>
                     {preparedStartTime.display}
@@ -181,7 +181,7 @@ export function ExperimentOverviewPanel({
         </>
       ) : (
         <p className="text-muted-foreground text-sm">
-          Select a baseline to view its details.
+          자세히 보려면 기준을 고르세요.
         </p>
       )}
     </div>

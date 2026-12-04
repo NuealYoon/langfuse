@@ -21,14 +21,14 @@ export default function DefaultEvaluationModelPage() {
     <Page
       withPadding
       headerProps={{
-        title: "Default Evaluation Model",
+        title: "기본 평가 모델",
         help: {
-          description: "Configure a default evaluation model for your project.",
+          description: "프로젝트의 기본 평가 모델을 정합니다.",
           href: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
         },
         breadcrumb: [
           {
-            name: "Evaluator Library",
+            name: "평가자 모음",
             href: `/project/${projectId}/evals/templates`,
           },
         ],

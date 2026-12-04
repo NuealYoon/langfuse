@@ -90,7 +90,7 @@ type SidebarVersionState =
     };
 
 const selfHostedPlanLabels = {
-  oss: { short: "OSS", long: "Open source" },
+  oss: { short: "OSS", long: "오픈소스" },
   "self-hosted:pro": {
     short: "Pro",
     long: planLabels["self-hosted:pro"],
@@ -226,19 +226,19 @@ export function AppSidebar({
             <>
               <Link
                 href={`/organization/${organization.id}`}
-                aria-label={`${organization.name} projects`}
+                aria-label={`${organization.name} 프로젝트`}
                 className="ph-no-capture relative z-10 -ml-1 flex shrink-0 items-center group-data-[collapsible=icon]:ml-0"
               >
                 {logo.lightModeHref && logo.darkModeHref ? (
                   <>
                     <img
                       src={logo.lightModeHref}
-                      alt="Logo"
+                      alt="로고"
                       className="mr-1 size-7 object-contain group-data-[collapsible=icon]:mr-0 dark:hidden"
                     />
                     <img
                       src={logo.darkModeHref}
-                      alt="Logo"
+                      alt="로고"
                       className="mr-1 hidden size-7 object-contain group-data-[collapsible=icon]:mr-0 dark:block"
                     />
                   </>
@@ -556,7 +556,7 @@ function SidebarNotifications({
             size="sm"
             className="absolute top-2.5 right-1.5 h-5 w-5 p-0"
             onClick={() => state.onDismiss(frontNotification.id)}
-            title="Dismiss"
+            title="닫기"
           >
             <X size="base" color="default" />
           </Button>
@@ -591,7 +591,7 @@ function SidebarNotifications({
                     target="_blank"
                     onClick={() => state.onLinkClick(frontNotification.id)}
                   >
-                    {frontNotification.linkTitle ?? "Learn more"} &rarr;
+                    {frontNotification.linkTitle ?? "더 알아보기"} &rarr;
                   </Link>
                 </Button>
               ))}
@@ -732,13 +732,13 @@ function NavUser({
 const DemoBadge = () => {
   return (
     <SidebarGroup spacing="flushTop" className="border-b">
-      <SidebarGroupLabel>Demo project (view only)</SidebarGroupLabel>
+      <SidebarGroupLabel>데모 프로젝트(보기 전용)</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              tooltip="Use demo app to create traces"
+              tooltip="데모 앱으로 Trace 만들기"
               variant="cta"
             >
               <Link
@@ -747,15 +747,15 @@ const DemoBadge = () => {
                 rel="noopener noreferrer"
               >
                 <ExternalLink size="base" />
-                <span>Use demo app</span>
+                <span>데모 앱 쓰기</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Your Langfuse organizations">
+            <SidebarMenuButton asChild tooltip="내 Langfuse 조직">
               <Link href="/">
                 <Grid2X2 size="base" />
-                <span>Your Langfuse orgs</span>
+                <span>내 Langfuse 조직</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -826,11 +826,11 @@ const getVersionStatusDot = (
 ): React.ComponentProps<typeof AttentionDot> | null => {
   const { update, backgroundMigrationStatus } = details;
   if (backgroundMigrationStatus) {
-    return { label: "Background migration running", tone: "migration" };
+    return { label: "뒤에서 자료를 옮기는 중", tone: "migration" };
   }
   if (update) {
     return {
-      label: `New ${update.updateType} version available`,
+      label: `새 ${update.updateType} 버전이 있습니다`,
       tone: update.updateType,
     };
   }
@@ -851,13 +851,13 @@ const VersionMenuItems = ({
       {update ? (
         <>
           <DropdownMenuLabel>
-            New {update.updateType} version: {update.latestRelease}
+            새 {update.updateType} 버전: {update.latestRelease}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
         </>
       ) : state.deployment === "self-hosted" ? (
         <>
-          <DropdownMenuLabel>This is the latest release</DropdownMenuLabel>
+          <DropdownMenuLabel>최신 버전입니다</DropdownMenuLabel>
           <DropdownMenuSeparator />
         </>
       ) : null}
@@ -876,18 +876,18 @@ const VersionMenuItems = ({
           target="_blank"
         >
           <SiGithub size="base" color="default" __rawClassName="mr-2" />
-          Releases
+          나온 버전
         </Link>
       </DropdownMenuItem>
       {state.deployment === "self-hosted" && (
         <DropdownMenuItem asChild>
           <Link href="/background-migrations">
             <ArrowUp10 size="base" color="default" __rawClassName="mr-2" />
-            Background migrations
+            뒤에서 자료 옮기기
             {backgroundMigrationStatus && (
               <span className="ml-2 inline-flex">
                 <AttentionDot
-                  label="Background migration running"
+                  label="뒤에서 자료를 옮기는 중"
                   tone="migration"
                 />
               </span>
@@ -898,20 +898,20 @@ const VersionMenuItems = ({
       <DropdownMenuItem asChild>
         <Link href="https://langfuse.com/changelog" target="_blank">
           <Newspaper size="base" color="default" __rawClassName="mr-2" />
-          Changelog
+          바뀐 내용
         </Link>
       </DropdownMenuItem>
       <DropdownMenuItem asChild>
         <Link href="https://langfuse.com/roadmap" target="_blank">
           <Map size="base" color="default" __rawClassName="mr-2" />
-          Roadmap
+          앞으로의 계획
         </Link>
       </DropdownMenuItem>
       {state.deployment === "self-hosted" && (
         <DropdownMenuItem asChild>
           <Link href="https://langfuse.com/pricing-self-host" target="_blank">
             <Info size="base" color="default" __rawClassName="mr-2" />
-            Compare versions
+            버전 견주기
           </Link>
         </DropdownMenuItem>
       )}
@@ -928,11 +928,11 @@ const VersionMenuItems = ({
                 color="default"
                 __rawClassName="mr-2"
               />
-              Update
+              업데이트
               {!backgroundMigrationStatus && (
                 <span className="ml-2 inline-flex">
                   <AttentionDot
-                    label="Update available"
+                    label="업데이트가 있습니다"
                     tone={update.updateType}
                   />
                 </span>

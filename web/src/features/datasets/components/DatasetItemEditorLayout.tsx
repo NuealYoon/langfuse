@@ -20,7 +20,7 @@ export function DatasetItemEditorLayout({
         </div>
         <aside className="bg-muted/20 flex min-w-0 flex-col gap-4 border-t p-4 md:overflow-y-auto md:border-t-0 md:border-l">
           <div className="flex flex-col gap-1">
-            <h3 className="text-sm font-bold">Dataset item preview</h3>
+            <h3 className="text-sm font-bold">데이터셋 문항 미리 보기</h3>
             <p className="text-muted-foreground text-xs">
               {previewDescription}
             </p>

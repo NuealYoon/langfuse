@@ -56,19 +56,19 @@ export function VersionUpdateBannerView({
     >
       <Sparkles size="base" __rawClassName="text-primary" />
       <span className="text-foreground text-sm whitespace-nowrap">
-        Langfuse just got an update
+        Langfuse가 새로 바뀌었습니다
       </span>
       <Button size="sm" className="rounded-full" onClick={onReload}>
         <RotateCw size="base" __rawClassName="mr-1.5" />
-        Reload
+        새로 고침
       </Button>
       <Button
         size="icon-sm"
         variant="ghost"
         className="text-muted-foreground rounded-full"
         onClick={onDismiss}
-        aria-label="Dismiss"
-        title="Dismiss"
+        aria-label="닫기"
+        title="닫기"
       >
         <X size="base" color="default" />
       </Button>

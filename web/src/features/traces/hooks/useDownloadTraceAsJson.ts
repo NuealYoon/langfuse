@@ -62,7 +62,7 @@ export function useDownloadTraceAsJson({
       if (observations.length >= TRACE_DOWNLOAD_OMIT_LARGE_FIELDS_THRESHOLD) {
         showToast({
           type: "WARNING",
-          title: `Trace download excludes IO, metadata, toolDefinitions, and toolCalls for traces with ${TRACE_DOWNLOAD_OMIT_LARGE_FIELDS_THRESHOLD}+ observations.`,
+          title: `Observation이 ${TRACE_DOWNLOAD_OMIT_LARGE_FIELDS_THRESHOLD}개 이상인 Trace를 내려받으면 입력 · 출력, 덧붙인 정보, toolDefinitions, toolCalls가 빠집니다.`,
           analytics: {
             operation: "trace.download",
             errorOrigin: "frontend",
@@ -76,7 +76,7 @@ export function useDownloadTraceAsJson({
         title:
           error instanceof Error
             ? error.message
-            : "Failed to download trace JSON",
+            : "Trace JSON을 내려받지 못했습니다",
         analytics: {
           operation: "trace.download",
           errorOrigin: isV4 ? "network" : "frontend",

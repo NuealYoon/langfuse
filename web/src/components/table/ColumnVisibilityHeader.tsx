@@ -17,7 +17,7 @@ export function ColumnVisibilityHeader({
           onClick={onRestoreDefaults}
         >
           <RotateCcw size="base" color="default" />
-          Restore Defaults
+          처음 설정으로
         </Button>
       )}
     </div>

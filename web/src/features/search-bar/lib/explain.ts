@@ -44,7 +44,7 @@ function quote(value: string): string {
 function joinValues(values: string[], conjunction: "or" | "and"): string {
   const quoted = values.map(quote);
   if (quoted.length <= 1) return quoted[0] ?? '""';
-  return `${quoted.slice(0, -1).join(", ")} ${conjunction} ${quoted.at(-1)}`;
+  return `${quoted.slice(0, -1).join(", ")}${conjunction === "or" ? " 또는 " : ", "}${quoted.at(-1)}`;
 }
 
 /** Plain list — reads better than "or" after a "none of". */
@@ -58,8 +58,7 @@ function commaList(values: string[]): string {
  */
 function amount(raw: string, field: FieldDef | undefined): string {
   const value = raw.trim();
-  if (field?.unit === "s")
-    return `${value} ${value === "1" ? "second" : "seconds"}`;
+  if (field?.unit === "s") return `${value}초`;
   if (field?.unit === "$") return `$${value}`;
   return value;
 }
@@ -70,13 +69,13 @@ function subjectOf(ref: FieldRef): string {
     case "field":
       return ref.field.label;
     case "metadata":
-      return `Metadata ${quote(ref.key)}`;
+      return `덧붙인 정보 ${quote(ref.key)}`;
     case "keyedOptions":
       return `${ref.namespace[0]!.toUpperCase()}${ref.namespace.slice(1)} ${quote(ref.key)}`;
     case "scores":
       return ref.level === "trace"
-        ? `Trace score ${quote(ref.key)}`
-        : `Score ${quote(ref.key)}`;
+        ? `Trace 점수 ${quote(ref.key)}`
+        : `점수 ${quote(ref.key)}`;
     case "searchScope":
       return ref.scope.label;
     case "pseudo":
@@ -95,18 +94,18 @@ function comparisonPredicate(
   const raw = values[0] ?? "";
   if (field?.kind === "datetime") {
     return {
-      ">": `is after ${raw}`,
-      ">=": `is on or after ${raw}`,
-      "<": `is before ${raw}`,
-      "<=": `is on or before ${raw}`,
+      ">": `값이 ${raw} 뒤입니다`,
+      ">=": `값이 ${raw} 또는 그 뒤입니다`,
+      "<": `값이 ${raw} 앞입니다`,
+      "<=": `값이 ${raw} 또는 그 앞입니다`,
     }[effective];
   }
   const value = amount(raw, field);
   return {
-    ">": `is above ${value}`,
-    ">=": `is ${value} or more`,
-    "<": `is below ${value}`,
-    "<=": `is ${value} or less`,
+    ">": `값이 ${value}보다 큽니다`,
+    ">=": `값이 ${value} 이상입니다`,
+    "<": `값이 ${value}보다 작습니다`,
+    "<=": `값이 ${value} 이하입니다`,
   }[effective];
 }
 
@@ -119,40 +118,41 @@ function defaultOpPredicate(ref: FieldRef, seg: FilterSegment): string {
   // plain text column.
   if (ref.type === "metadata") {
     return negated
-      ? `is not exactly ${joinValues(values, "or")}`
-      : `is exactly ${joinValues(values, "or")}`;
+      ? `값이 정확히 ${joinValues(values, "or")}인 것은 뺍니다`
+      : `값이 정확히 ${joinValues(values, "or")}입니다`;
   }
   if (ref.type === "scores" || ref.type === "keyedOptions") {
     if (negated)
       return many
-        ? `is none of ${commaList(values)}`
-        : `is not ${quote(values[0] ?? "")}`;
-    return `is ${joinValues(values, "or")}`;
+        ? `값이 ${commaList(values)}인 것은 모두 뺍니다`
+        : `값이 ${quote(values[0] ?? "")}인 것은 뺍니다`;
+    return `값이 ${joinValues(values, "or")}입니다`;
   }
   if (ref.type === "field" && ref.field.syncMode === "arrayOption") {
-    if (valueOp === "and") return `include all of ${joinValues(values, "and")}`;
+    if (valueOp === "and")
+      return `값에 ${joinValues(values, "and")}이(가) 모두 있습니다`;
     if (negated)
       return many
-        ? `include none of ${commaList(values)}`
-        : `do not include ${quote(values[0] ?? "")}`;
-    return `include ${joinValues(values, "or")}`;
+        ? `값에 ${commaList(values)}이(가) 하나도 없습니다`
+        : `값에 ${quote(values[0] ?? "")}이(가) 없습니다`;
+    return `값에 ${joinValues(values, "or")}이(가) 있습니다`;
   }
   // Bare `=` on a text column is a substring search; grouped values are an
   // exact set (stringOptions), so they read differently.
   if (ref.type === "field" && ref.field.syncMode === "textSearch" && !many) {
     return negated
-      ? `does not contain ${quote(values[0] ?? "")}`
-      : `contains ${quote(values[0] ?? "")}`;
+      ? `값에 ${quote(values[0] ?? "")} 글자가 없습니다`
+      : `값에 ${quote(values[0] ?? "")} 글자가 있습니다`;
   }
   const exactly =
     ref.type === "field" && ref.field.syncMode === "textSearch"
-      ? "exactly "
+      ? "정확히 "
       : "";
   if (negated)
     return many
-      ? `is none of ${commaList(values)}`
-      : `is not ${exactly}${quote(values[0] ?? "")}`;
-  return `is ${exactly}${joinValues(values, "or")}`;
+      ? `값이 ${commaList(values)}인 것은 모두 뺍니다`
+      : `값이 ${exactly}${quote(values[0] ?? "")}인 것은 뺍니다`;
+  return `값이 ${exactly}${joinValues(values, "or")}입니다`;
 }
 
 function predicateOf(ref: FieldRef, seg: FilterSegment): string {
@@ -165,22 +165,22 @@ function predicateOf(ref: FieldRef, seg: FilterSegment): string {
   // seconds" — not a quoted, unitless "is exactly "2"" for the `:=` spelling.
   if (ref.type === "field" && ref.field.kind === "number") {
     const value = amount(values[0] ?? "", ref.field);
-    return negated ? `is not ${value}` : `is ${value}`;
+    return negated ? `값이 ${value}인 것은 뺍니다` : `값이 ${value}입니다`;
   }
 
   switch (op) {
     case "exact":
       return negated
-        ? `is not exactly ${joinValues(values, "or")}`
-        : `is exactly ${joinValues(values, "or")}`;
+        ? `값이 정확히 ${joinValues(values, "or")}인 것은 뺍니다`
+        : `값이 정확히 ${joinValues(values, "or")}입니다`;
     case "~":
       return negated
-        ? `does not contain ${joinValues(values, "or")}`
-        : `contains ${joinValues(values, "or")}`;
+        ? `값에 ${joinValues(values, "or")} 글자가 없습니다`
+        : `값에 ${joinValues(values, "or")} 글자가 있습니다`;
     case "^":
-      return `starts with ${quote(values[0] ?? "")}`;
+      return `값이 ${quote(values[0] ?? "")} 글자로 시작합니다`;
     case "$":
-      return `ends with ${quote(values[0] ?? "")}`;
+      return `값이 ${quote(values[0] ?? "")} 글자로 끝납니다`;
     default:
       return defaultOpPredicate(ref, seg);
   }
@@ -203,17 +203,17 @@ function explainHas(
     const ref = registry.resolveField(value);
     return ref === null ? value : subjectOf(ref);
   });
-  const verb = labels.length > 1 ? "are" : "is";
+
   return {
-    subject: labels.join(" and "),
-    predicate: seg.negated ? `${verb} not set.` : `${verb} set.`,
+    subject: labels.join(", "),
+    predicate: seg.negated ? "값이 없습니다." : "값이 있습니다.",
   };
 }
 
 const KEYWORDS: Record<string, TokenExplanation> = {
-  AND: { subject: "AND", predicate: "— every filter has to match." },
-  OR: { subject: "OR", predicate: "— either side can match." },
-  NOT: { subject: "NOT", predicate: "— excludes the filter that follows." },
+  AND: { subject: "AND", predicate: "— 모든 필터에 맞아야 합니다." },
+  OR: { subject: "OR", predicate: "— 둘 가운데 하나만 맞아도 됩니다." },
+  NOT: { subject: "NOT", predicate: "— 뒤에 오는 필터에 맞는 것을 뺍니다." },
 };
 
 function hasCompatibilityScope(ast: ASTNode, registry: FieldRegistry): boolean {
@@ -241,14 +241,14 @@ export function explainSegment(
         return ref.id === "has"
           ? explainHas(seg, registry)
           : {
-              subject: "Search scope",
-              predicate: `uses ${seg.values.join(" or ")}.`,
+              subject: "찾기 범위",
+              predicate: `${seg.values.join(" 또는 ")}에서 찾습니다.`,
             };
       }
       if (ref.type === "searchScope") {
         return {
           subject: ref.scope.label,
-          predicate: `— ${ref.scope.description} for ${quote(seg.values[0] ?? "")}.`,
+          predicate: `— ${ref.scope.description}: ${quote(seg.values[0] ?? "")}.`,
         };
       }
       if (ref.type === "field" && ref.field.kind === "boolean") {
@@ -274,7 +274,10 @@ export function explainSegment(
           return null;
         return {
           subject: ref.field.label,
-          predicate: `${filter.operator} ${quote(filter.value)}.`,
+          predicate:
+            filter.operator === "contains"
+              ? `값에 ${quote(filter.value)} 글자가 있습니다.`
+              : `${filter.operator} ${quote(filter.value)}.`,
         };
       }
       const phrase = quote(lowered.searchQuery ?? seg.raw.trim());
@@ -287,16 +290,16 @@ export function explainSegment(
           astToFilterState(query.ast, undefined, registry).errors.length === 0
         ) {
           return {
-            subject: "Full-text search",
-            predicate: `for ${phrase} — uses the scope selected by in:.`,
+            subject: "글로 찾기",
+            predicate: `${phrase} — in:으로 고른 범위에서 찾습니다.`,
           };
         }
       }
       return {
-        subject: "Full-text search",
+        subject: "글로 찾기",
         predicate: registry.freeTextScopeLabel
-          ? `for ${phrase} — matches ${registry.freeTextScopeLabel}.`
-          : `for ${phrase}.`,
+          ? `${phrase} — ${registry.freeTextScopeLabel}에서 찾습니다.`
+          : `${phrase}.`,
       };
     }
     case "operator":

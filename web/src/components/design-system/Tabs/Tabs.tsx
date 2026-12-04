@@ -24,7 +24,7 @@ const rootFillClassName =
 
 const tabsTriggerLabelClassName = "min-w-0 truncate leading-normal";
 
-const overflowTriggerLabel = "More tabs";
+const overflowTriggerLabel = "다른 탭";
 
 const tabsListVariants = cva(
   "items-center [&>:not([role=tab])]:flex [&>:not([role=tab])>[role=tab]]:w-full",
@@ -520,8 +520,8 @@ function TabsOverflowList({
       <div className="flex h-full min-w-0 flex-1">
         <div className="w-full sm:hidden">
           <SelectInput
-            aria-label={ariaLabel ?? "Tabs"}
-            placeholder="Select tab"
+            aria-label={ariaLabel ?? "탭"}
+            placeholder="탭 고르기"
             value={root?.value ?? ""}
             onValueChange={(value) => root?.onValueChange?.(value)}
             options={triggers.map(({ props }) => ({
@@ -532,12 +532,12 @@ function TabsOverflowList({
                 props.value,
               icon: props.icon,
               badges: props.internal
-                ? [{ text: "Internal", color: "amber" as const }]
+                ? [{ text: "내부용", color: "amber" as const }]
                 : undefined,
               ...(props.disabled
                 ? {
                     disabled: true as const,
-                    disabledReason: props.tooltip ?? "Not available",
+                    disabledReason: props.tooltip ?? "쓸 수 없습니다",
                   }
                 : { disabled: false as const }),
             }))}
@@ -592,7 +592,7 @@ function TabsOverflowList({
                       <TabsInternalBadge />
                     ) : undefined,
                     disabled: trigger.props.disabled
-                      ? { reason: trigger.props.tooltip ?? "Not available" }
+                      ? { reason: trigger.props.tooltip ?? "쓸 수 없습니다" }
                       : undefined,
                     id: trigger.props.value,
                     onClick: () => selectFromMenu(trigger.props.value),

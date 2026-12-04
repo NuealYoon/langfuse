@@ -40,7 +40,7 @@ export function useEvaluatorTestAvailability({
   );
   const modelReason = useStore(store, (state) =>
     state.type === "LLM_AS_JUDGE" && !hasValidModel
-      ? "Select a model before running a test."
+      ? "시험하기 전에 모델을 고르세요."
       : null,
   );
 
@@ -51,13 +51,13 @@ export function useEvaluatorTestAvailability({
     return modelReason;
   }
   if (!definitionAvailable) {
-    return "Complete the evaluator before running a test.";
+    return "시험하기 전에 평가자를 다 채우세요.";
   }
   if (!selectedObservation) {
-    return "Select a sample observation first.";
+    return "표본 Observation을 먼저 고르세요.";
   }
   if (!sampleObject) {
-    return "Loading the selected sample.";
+    return "고른 표본을 불러오는 중입니다.";
   }
   return null;
 }

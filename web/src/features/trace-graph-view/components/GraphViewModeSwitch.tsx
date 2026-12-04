@@ -16,14 +16,14 @@ const MODES: {
   {
     mode: "aggregated",
     icon: Combine,
-    label: "Aggregated",
-    title: "Repeated steps grouped into one node — the overall shape",
+    label: "묶어 보기",
+    title: "되풀이된 단계를 점 하나로 묶어 전체 모양을 봅니다",
   },
   {
     mode: "expanded",
     icon: Route,
-    label: "Expanded",
-    title: "Every call as its own node, in the order it ran",
+    label: "펼쳐 보기",
+    title: "호출 하나하나를 실행한 순서대로 보여 줍니다",
   },
 ];
 
@@ -40,7 +40,7 @@ export function GraphViewModeSwitch({
         value={value}
         onValueChange={(mode) => onChange(mode as GraphViewMode)}
       >
-        <Tabs.List variant="inset" size="md" aria-label="Graph mode">
+        <Tabs.List variant="inset" size="md" aria-label="그래프 보기">
           {MODES.map(({ mode, icon: Icon, label, title }) => (
             <Tabs.Trigger key={mode} value={mode} title={title}>
               <Icon aria-hidden="true" size="base" />

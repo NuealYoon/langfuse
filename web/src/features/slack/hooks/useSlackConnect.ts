@@ -45,11 +45,11 @@ export function useSlackConnect({
 
   const connect = async () => {
     if (!integrationStatus?.installUrl) {
-      const errorMessage = "Install URL not available. Please try again.";
+      const errorMessage = "설치 주소를 찾지 못했습니다. 다시 시도하세요.";
       setConnectError(errorMessage);
       onError?.(new Error(errorMessage));
       if (shouldToast)
-        showErrorToast("Connection Failed", errorMessage, {
+        showErrorToast("연결하지 못했습니다", errorMessage, {
           operation: "slack.connect",
           errorOrigin: "backend",
           errorCategory: "product_state",
@@ -68,7 +68,7 @@ export function useSlackConnect({
       );
 
       if (!popup) {
-        throw new Error("Popup blocked. Please allow popups and try again.");
+        throw new Error("팝업이 막혔습니다. 팝업을 허용한 뒤 다시 시도하세요.");
       }
 
       popupRef.current = popup;
@@ -85,8 +85,8 @@ export function useSlackConnect({
           if (shouldToast)
             showSuccessToast({
               operation: "slack.connect",
-              title: "Slack Connected",
-              description: `Successfully connected to ${event.data.teamName}.`,
+              title: "Slack을 연결했습니다",
+              description: `${event.data.teamName}에 연결했습니다.`,
             });
 
           onSuccess?.();
@@ -103,7 +103,7 @@ export function useSlackConnect({
           setIsConnecting(false);
 
           if (shouldToast)
-            showErrorToast("Connection Failed", event.data.error, {
+            showErrorToast("연결하지 못했습니다", event.data.error, {
               operation: "slack.connect",
               errorOrigin: "backend",
               errorCategory: "internal",
@@ -140,11 +140,11 @@ export function useSlackConnect({
     } catch (error) {
       setIsConnecting(false);
       const errorMessage =
-        error instanceof Error ? error.message : "Failed to connect to Slack";
+        error instanceof Error ? error.message : "Slack에 연결하지 못했습니다";
       setConnectError(errorMessage);
       onError?.(new Error(errorMessage));
       if (shouldToast)
-        showErrorToast("Connection Failed", errorMessage, {
+        showErrorToast("연결하지 못했습니다", errorMessage, {
           operation: "slack.connect",
           errorOrigin: "frontend",
           errorCategory: "product_state",

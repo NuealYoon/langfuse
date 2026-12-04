@@ -66,7 +66,7 @@ export function Table<TData extends object>({
   orderBy,
   setOrderBy,
   loadingRowCount = 8,
-  noResultsMessage = "No results",
+  noResultsMessage = "결과가 없습니다",
   onRowClick,
   getRowLabel,
   selectedRowId,
@@ -112,7 +112,7 @@ export function Table<TData extends object>({
                     >
                       <IconButton
                         icon={MoreVertical}
-                        label="Open actions menu"
+                        label="작업 메뉴 열기"
                         size="sm"
                         variant="subtle"
                         disabled
@@ -125,7 +125,7 @@ export function Table<TData extends object>({
                   {({ getTriggerProps }) => (
                     <IconButton
                       icon={MoreVertical}
-                      label="Open actions menu"
+                      label="작업 메뉴 열기"
                       size="sm"
                       variant="subtle"
                       {...getTriggerProps()}
@@ -220,7 +220,7 @@ export function Table<TData extends object>({
                         {!header.isPlaceholder && isSortable && setOrderBy && (
                           <button
                             type="button"
-                            aria-label={`Sort by ${headerTitle ?? header.column.id}`}
+                            aria-label={`${headerTitle ?? header.column.id} 순으로 정렬`}
                             className="hover:text-foreground focus-visible:ring-ring group/sort flex min-w-0 cursor-pointer items-center rounded-sm outline-none focus-visible:ring-2"
                             onClick={() => {
                               if (!isSorted) {
@@ -285,7 +285,7 @@ export function Table<TData extends object>({
                       {header.column.getCanResize() && (
                         <button
                           type="button"
-                          aria-label={`Resize ${headerTitle ?? header.column.id} column`}
+                          aria-label={`${headerTitle ?? header.column.id} 열 너비 바꾸기`}
                           tabIndex={-1}
                           onClick={(event) => {
                             event.preventDefault();

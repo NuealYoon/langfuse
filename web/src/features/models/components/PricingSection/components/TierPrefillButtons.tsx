@@ -35,7 +35,7 @@ const TEMPLATES: { label: string; usageTypes: string[] }[] = [
 export function TierPrefillButtons({ onPrefill }: TierPrefillButtonsProps) {
   return (
     <div className="space-y-2">
-      <FormDescription>Prefill usage types from template:</FormDescription>
+      <FormDescription>틀에서 사용 종류 채우기:</FormDescription>
       <div className="flex gap-2">
         {TEMPLATES.map((template) => (
           <Button

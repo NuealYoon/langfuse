@@ -109,13 +109,13 @@ export function DeleteButton({
   if (!deleteBlocker) {
     return (
       <ConfirmationDialogController
-        title={`Delete ${entityToDeleteName}?`}
+        title={`지울까요? (${entityToDeleteName})`}
         text={
           customDeletePrompt ??
-          `This action cannot be undone. It removes all the data associated with this ${entityToDeleteName}. If this is the project default, it will be deleted for all users.`
+          `되돌릴 수 없습니다. 이것에 딸린 자료를 모두 지웁니다(${entityToDeleteName}). 프로젝트 기본값이면 모든 사용자에게서 지워집니다.`
         }
         confirmationText={deleteConfirmation}
-        confirmLabel={`Delete ${entityToDeleteName}`}
+        confirmLabel={`${entityToDeleteName} 지우기`}
         variant="destructive"
         loading={isDeleteMutationLoading || isDeleted}
         onConfirm={() => executeDeleteMutation(onDeleteSuccess)}
@@ -124,12 +124,12 @@ export function DeleteButton({
           icon ? (
             <IconOnlyButton
               icon={<TrashIcon size="base" />}
-              label={title ?? "Delete"}
-              aria-label={ariaLabel ?? "delete"}
+              label={title ?? "지우기"}
+              aria-label={ariaLabel ?? "지우기"}
               disabledReason={
                 hasAccess
                   ? undefined
-                  : `You don't have permission to delete this ${entityToDeleteName}.`
+                  : `지울 권한이 없습니다(${entityToDeleteName}).`
               }
               variant={variant ?? "outline"}
               size={size ?? "icon"}
@@ -162,7 +162,7 @@ export function DeleteButton({
               ) : (
                 <LockIcon size="base" color="default" __rawClassName="mr-2" />
               )}
-              Delete
+              지우기
             </Button>
           )
         }
@@ -186,12 +186,12 @@ export function DeleteButton({
           <span className="inline-flex">
             <IconOnlyButton
               icon={<TrashIcon size="base" />}
-              label={title ?? "Delete"}
-              aria-label={ariaLabel ?? "delete"}
+              label={title ?? "지우기"}
+              aria-label={ariaLabel ?? "지우기"}
               disabledReason={
                 hasAccess
                   ? undefined
-                  : `You don't have permission to delete this ${entityToDeleteName}.`
+                  : `지울 권한이 없습니다(${entityToDeleteName}).`
               }
               variant={variant ?? "outline"}
               size={size ?? "icon"}
@@ -228,7 +228,7 @@ export function DeleteButton({
             ) : (
               <LockIcon size="base" color="default" __rawClassName="mr-2" />
             )}
-            Delete
+            지우기
           </Button>
         </PopoverTrigger>
       )}
@@ -252,8 +252,8 @@ export function DeleteMonitorButton(props: DeleteButtonProps) {
     onSuccess: () => {
       showSuccessToast({
         operation: "monitor.delete",
-        title: "Alert deleted",
-        description: "The alert has been deleted successfully",
+        title: "알림을 지웠습니다",
+        description: "알림을 지웠습니다",
       });
       utils.monitors.invalidate();
     },
@@ -283,8 +283,8 @@ export function DeleteMonitorButton(props: DeleteButtonProps) {
           source: isTableAction ? "table-single-row" : "monitor",
         })
       }
-      entityToDeleteName="alert"
-      customDeletePrompt="This action cannot be undone. It stops all evaluations and removes its alert history."
+      entityToDeleteName="알림"
+      customDeletePrompt="되돌릴 수 없습니다. 검사를 모두 멈추고 알림 기록을 지웁니다."
       executeDeleteMutation={executeDeleteMutation}
       isDeleteMutationLoading={monitorMutation.isPending}
     />
@@ -304,8 +304,8 @@ export function DeleteEvalConfigButton(props: DeleteButtonProps) {
     onSuccess: () => {
       showSuccessToast({
         operation: "evaluator.delete",
-        title: "Running evaluator deleted",
-        description: "The running evaluator has been deleted successfully",
+        title: "실행 중인 평가자를 지웠습니다",
+        description: "실행 중인 평가자를 지웠습니다",
       });
       utils.evals.invalidate();
     },
@@ -338,8 +338,8 @@ export function DeleteEvalConfigButton(props: DeleteButtonProps) {
           source: isTableAction ? "table-single-row" : "eval config detail",
         })
       }
-      customDeletePrompt="This action cannot be undone and removes all logs associated with this running evaluator. Scores produced by this evaluator will not be deleted."
-      entityToDeleteName="running evaluator"
+      customDeletePrompt="되돌릴 수 없습니다. 이 평가자의 실행 기록을 모두 지웁니다. 이 평가자가 매긴 점수는 지우지 않습니다."
+      entityToDeleteName="실행 중인 평가자"
       executeDeleteMutation={executeDeleteMutation}
       isDeleteMutationLoading={evaluatorMutation.isPending}
     />
@@ -361,9 +361,9 @@ export function DeleteEvaluationModelButton(
       onSuccess: () => {
         showSuccessToast({
           operation: "evaluation_model.delete",
-          title: "Default evaluation model deleted",
+          title: "기본 평가 모델을 지웠습니다",
           description:
-            "The default evaluation model has been deleted. Any running evaluations relying on the default model will be inactivated. Queued jobs will fail.",
+            "기본 평가 모델을 지웠습니다. 이 모델을 쓰던 평가는 꺼지고, 대기 중인 작업은 실패합니다.",
         });
         utils.defaultLlmModel.fetchDefaultModel.invalidate({ projectId });
       },
@@ -396,8 +396,8 @@ export function DeleteEvaluationModelButton(
           source: isTableAction ? "table-single-row" : "evaluator",
         })
       }
-      entityToDeleteName="default evaluation model"
-      customDeletePrompt="Deleting this model might cause running evaluators to fail. Please make sure you have no running evaluators relying on this model."
+      entityToDeleteName="기본 평가 모델"
+      customDeletePrompt="이 모델을 지우면 실행 중인 평가자가 실패할 수 있습니다. 이 모델을 쓰는 평가자가 없는지 먼저 확인하세요."
       deleteConfirmation="delete"
       executeDeleteMutation={executeDeleteMutation}
       isDeleteMutationLoading={isPending}

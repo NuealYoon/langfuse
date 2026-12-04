@@ -210,9 +210,9 @@ function CopyableText({
         <span className="inline-flex translate-y-px">
           <IconButton
             icon={isCopied ? Check : Copy}
-            label={isCopied ? "Copied" : "Copy to clipboard"}
+            label={isCopied ? "복사했습니다" : "복사"}
             size="xs"
-            title="Copy to clipboard"
+            title="복사"
             onClick={async (event) => {
               const button = event.currentTarget;
               try {

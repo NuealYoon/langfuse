@@ -14,7 +14,7 @@ export function EvaluatorBadge({
       href={`/project/${projectId}/evals/v2/${encodeURIComponent(evaluatorId)}`}
       newTab
       noCapture
-      label="evaluator"
+      label="평가자"
       value={evaluatorName ?? evaluatorId}
     />
   );

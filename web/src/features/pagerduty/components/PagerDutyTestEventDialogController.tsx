@@ -18,9 +18,9 @@ export function PagerDutyTestEventDialogController({
 }) {
   return (
     <ConfirmationDialogController<PagerDutyTestEventTarget>
-      title="Send PagerDuty test event"
-      text="This triggers a real critical test alert on the PagerDuty service and pages whoever is on call. Resolve it here once it arrives."
-      confirmLabel="Send test event"
+      title="PagerDuty 시험 이벤트 보내기"
+      text="PagerDuty 서비스에 실제 심각 등급의 시험 알림을 만들고 당번을 호출합니다. 알림이 도착하면 여기서 해결하세요."
+      confirmLabel="시험 이벤트 보내기"
       variant="default"
       loading={testEvent.isSending}
       error={testEvent.sendError}

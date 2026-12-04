@@ -102,15 +102,15 @@ function TracePanelDetailContent() {
     case "not-found":
       return (
         <PanelMessage
-          title="Observation not found"
-          body="This observation is not part of this trace. It may have been deleted."
+          title="Observation이 없습니다"
+          body="이 Trace에 없는 Observation입니다. 지워졌을 수 있습니다."
         />
       );
     case "error":
       return (
         <PanelMessage
-          title="Could not load observation"
-          body="Loading this observation failed. Reload the page to try again."
+          title="Observation을 불러오지 못했습니다"
+          body="Observation을 불러오지 못했습니다. 화면을 새로 고쳐 다시 시도하세요."
         />
       );
     case "trace":
@@ -152,16 +152,16 @@ function ConnectedSessionTraceDetail({
   if (result.isError) {
     return (
       <PanelMessage
-        title="Could not load trace"
-        body="Loading this trace failed. Reload the page to try again."
+        title="Trace를 불러오지 못했습니다"
+        body="Trace를 불러오지 못했습니다. 화면을 새로 고쳐 다시 시도하세요."
       />
     );
   }
   if (result.isNotFound) {
     return (
       <PanelMessage
-        title="Trace not found"
-        body="This trace may have been deleted."
+        title="Trace가 없습니다"
+        body="지워진 Trace일 수 있습니다."
       />
     );
   }

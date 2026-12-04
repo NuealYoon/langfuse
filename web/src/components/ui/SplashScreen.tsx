@@ -163,7 +163,7 @@ export function SplashScreen({
       {gettingStarted && (
         <div className="w-full max-w-3xl">
           <Alert icon={InfoIcon}>
-            <Alert.Title>Getting Started</Alert.Title>
+            <Alert.Title>시작하기</Alert.Title>
             <Alert.Description>{gettingStarted}</Alert.Description>
           </Alert>
         </div>

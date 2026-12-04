@@ -56,13 +56,13 @@ describe("ScoreColumnHeaderSummary", () => {
     );
 
     expect(screen.getByText("32.11")).toBeInTheDocument();
-    expect(screen.getByText("AVG")).toBeInTheDocument();
+    expect(screen.getByText("평균")).toBeInTheDocument();
     expect(screen.getByText("44.03")).toBeInTheDocument();
     expect(screen.getByText("28.50")).toBeInTheDocument();
     expect(screen.queryByText(/versus/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/^vs /)).not.toBeInTheDocument();
     expect(screen.queryByText("candidate-a")).not.toBeInTheDocument();
-    expect(screen.queryByText("Baseline")).not.toBeInTheDocument();
+    expect(screen.queryByText("기준")).not.toBeInTheDocument();
   });
 
   it("hides aggregates when the page summary is collapsed", () => {
@@ -86,7 +86,7 @@ describe("ScoreColumnHeaderSummary", () => {
     );
 
     expect(screen.getByText("quality (eval)")).toBeInTheDocument();
-    expect(screen.queryByText("AVG")).not.toBeInTheDocument();
+    expect(screen.queryByText("평균")).not.toBeInTheDocument();
     expect(screen.queryByText("44.03")).not.toBeInTheDocument();
   });
 });

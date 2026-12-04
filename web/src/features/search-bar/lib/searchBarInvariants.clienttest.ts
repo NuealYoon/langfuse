@@ -929,9 +929,7 @@ describe("search bar invariants — sessions registry", () => {
     expect(dangling.status).toBe("invalid");
     if (dangling.status !== "invalid") throw new Error("expected invalid");
     expect(
-      dangling.diagnostics.some((d) =>
-        /add a key after the dot/.test(d.message),
-      ),
+      dangling.diagnostics.some((d) => /점 뒤에 키를 넣으세요/.test(d.message)),
     ).toBe(true);
 
     // Quoting it makes it an explicit literal, so it searches ids like any word.
@@ -1227,7 +1225,7 @@ describe("search bar invariants — users registry", () => {
     // output". On this page it matches user ids and nothing else, and there is
     // no `input:`/`output:` field to switch into — offering the rewrite would
     // hand the user a token the parser rejects.
-    expect(USERS_FIELD_REGISTRY.freeTextScopeLabel).toBe("user IDs");
+    expect(USERS_FIELD_REGISTRY.freeTextScopeLabel).toBe("사용자 ID");
     expect(USERS_FIELD_REGISTRY.resolveField("input")).toBeNull();
     expect(USERS_FIELD_REGISTRY.resolveField("output")).toBeNull();
 

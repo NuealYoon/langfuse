@@ -39,7 +39,7 @@ export function RulesOverviewSelectionBarView({
           disabled={!hasWriteAccess || statusChangePending}
           onClick={onEnable}
         >
-          <Play size="base" color="default" __rawClassName="mr-2" /> Enable
+          <Play size="base" color="default" __rawClassName="mr-2" /> 켜기
         </Button>
         <Button
           type="button"
@@ -48,7 +48,7 @@ export function RulesOverviewSelectionBarView({
           disabled={!hasWriteAccess || statusChangePending}
           onClick={onDisable}
         >
-          <Pause size="base" color="default" __rawClassName="mr-2" /> Disable
+          <Pause size="base" color="default" __rawClassName="mr-2" /> 끄기
         </Button>
         <Button
           type="button"
@@ -57,15 +57,15 @@ export function RulesOverviewSelectionBarView({
           disabled={!hasWriteAccess}
           onClick={onDelete}
         >
-          <Trash2 size="base" color="default" __rawClassName="mr-2" /> Delete
+          <Trash2 size="base" color="default" __rawClassName="mr-2" /> 지우기
         </Button>
       </OverviewSelectionBar>
       <ConfirmDialog
         open={deleteDialogOpen}
         onOpenChange={onDeleteDialogOpenChange}
-        title="Delete evaluation rules?"
-        description={`This permanently deletes ${selectedCount} rule${selectedCount === 1 ? "" : "s"} and its evaluator assignments.`}
-        confirmLabel="Delete"
+        title="평가 규칙을 지울까요?"
+        description={`규칙 ${selectedCount}개와 평가자 연결을 완전히 지웁니다.`}
+        confirmLabel="지우기"
         loading={deletePending}
         onConfirm={onConfirmDelete}
       />

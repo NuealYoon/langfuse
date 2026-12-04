@@ -27,7 +27,7 @@ const OverviewPanelToggle = React.forwardRef<
     variant="outline"
     size="icon"
     onClick={() => onOpenChange(!open)}
-    title={open ? "Hide details" : "Show details"}
+    title={open ? "상세 숨기기" : "상세 보기"}
     className={className}
     {...props}
   >

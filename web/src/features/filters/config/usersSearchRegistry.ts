@@ -51,7 +51,7 @@ export const USERS_FIELD_REGISTRY: FieldRegistry = createFieldRegistry({
   // own lane rather than being rewritten onto a column.
   allowFreeText: true,
   defaultTextField: null,
-  freeTextScopeLabel: "user IDs",
+  freeTextScopeLabel: "사용자 ID",
   // Leads with a bare word: the substring user-id lookup is what this page is
   // searched for, and it is the one lane the `key:value` examples cannot show.
   searchExamples: ["alice", "level:ERROR", "-env:dev", "traceTags:billing"],
@@ -79,7 +79,7 @@ export const LEGACY_USERS_FIELD_REGISTRY = fieldRegistryFromColumns(
     scores: false,
     traceScores: false,
     allowFreeText: true,
-    freeTextScopeLabel: "user IDs",
+    freeTextScopeLabel: "사용자 ID",
     searchExamples: ["alice", "-env:dev", "tags:billing"],
     fields: { environment: { aliases: ["env"] } },
   },

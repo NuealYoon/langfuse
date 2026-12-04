@@ -162,7 +162,7 @@ describe("ErrorNotification", () => {
 
     await waitFor(() => expect(mocks.capture).toHaveBeenCalledTimes(1));
     fireEvent.click(
-      screen.getByRole("button", { name: "Report issue to Langfuse team" }),
+      screen.getByRole("button", { name: "Langfuse 팀에 문제 알리기" }),
     );
 
     expect(mocks.capture).toHaveBeenLastCalledWith("toast:report_issue", {
@@ -174,7 +174,7 @@ describe("ErrorNotification", () => {
       isOperationFallback: false,
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "닫기" }));
     expect(mocks.capture).toHaveBeenLastCalledWith("toast:dismiss", {
       toastType: "ERROR",
       source: "application",

@@ -55,8 +55,8 @@ export const JSONSchemaEditor: React.FC<JSONSchemaEditorProps> = ({
       onChange(prettified);
     } catch {
       showErrorToast(
-        "Failed to prettify JSON",
-        "Please verify your input is valid JSON",
+        "JSON을 정리하지 못했습니다",
+        "JSON 형식이 맞는지 확인하세요",
         {
           operation: "json_schema.prettify",
           errorOrigin: "frontend",
@@ -73,14 +73,14 @@ export const JSONSchemaEditor: React.FC<JSONSchemaEditorProps> = ({
       <div className="flex flex-col gap-2">
         {showHelp && (
           <p className="text-muted-foreground text-sm">
-            Define the structure using JSON Schema format.{" "}
+            JSON Schema 형식으로 구조를 정합니다.{" "}
             <a
               href="https://json-schema.org/learn/miscellaneous-examples"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-foreground inline-flex items-center underline"
             >
-              See JSON Schema examples
+              JSON Schema 예시 보기
               <ArrowUpRight size="sm" __rawClassName="ml-0.5" />
             </a>
           </p>
@@ -102,11 +102,11 @@ export const JSONSchemaEditor: React.FC<JSONSchemaEditorProps> = ({
             disabled={disabled}
             className="absolute top-3 right-3 text-xs"
           >
-            Prettify
+            정리하기
           </Button>
         </div>
         <p className="text-muted-foreground text-xs">
-          Must be a valid JSON Schema object
+          올바른 JSON Schema 객체여야 합니다
         </p>
       </div>
     );

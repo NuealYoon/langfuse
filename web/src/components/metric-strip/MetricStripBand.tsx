@@ -70,7 +70,7 @@ export const MetricStripBand = forwardRef<
     {
       measured = true,
       status,
-      emptyMessage = "No Data",
+      emptyMessage = "자료가 없습니다",
       contentHeightClass = DEFAULT_CONTENT_HEIGHT_CLASS,
       stale = false,
       header,

@@ -26,13 +26,13 @@ export function DuplicateDatasetDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to duplicate this dataset." };
+    : { reason: "이 데이터셋을 복제할 권한이 없습니다." };
 
   return (
     <ConfirmationDialogController
-      title="Duplicate dataset?"
-      text="This creates a copy of the dataset and all of its items."
-      confirmLabel="Duplicate dataset"
+      title="데이터셋을 복제할까요?"
+      text="데이터셋과 그 항목을 모두 복사해 새로 만듭니다."
+      confirmLabel="데이터셋 복제"
       variant="default"
       disabled={!hasAccess}
       loading={duplicateDataset.isPending}

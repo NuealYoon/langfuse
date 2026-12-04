@@ -23,8 +23,8 @@ export function ExperimentListInputHeader({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1 py-0.5">
-      <span className="truncate" title="Input">
-        Input
+      <span className="truncate" title="입력">
+        입력
       </span>
       <button
         type="button"
@@ -40,7 +40,7 @@ export function ExperimentListInputHeader({
         ) : (
           <DropdownIndicator direction="right" size="sm" nudge />
         )}
-        SUMMARY · this page ({itemCount} items)
+        요약 · 이 쪽 (항목 {itemCount}개)
       </button>
       {experiments.map((experiment) => {
         const colorStyles = getExperimentColorStyles(

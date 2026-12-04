@@ -193,10 +193,10 @@ export function DetailHeaderActionsMenuController({
           {
             type: "item" as const,
             id: "web-callout",
-            title: `Call ${webCalloutAction.endpointName}`,
+            title: `${webCalloutAction.endpointName} 부르기`,
             icon: Webhook,
             disabled: webCalloutAction.isLoading
-              ? { reason: "Web callout is running" }
+              ? { reason: "웹 호출을 실행하는 중입니다" }
               : undefined,
             onClick: () => {
               webCalloutAction.invokeCallout().catch(() => undefined);
@@ -210,7 +210,7 @@ export function DetailHeaderActionsMenuController({
           {
             type: "item" as const,
             id: "filter-by-name",
-            title: `Filter by name:${spanName}`,
+            title: `name:${spanName}으로 거르기`,
             onClick: () => {
               router.push(href).catch(() => undefined);
             },
@@ -222,7 +222,7 @@ export function DetailHeaderActionsMenuController({
           {
             type: "item" as const,
             id: "filter-by-type",
-            title: `Filter by ${filterTypeLabel}`,
+            title: `${filterTypeLabel}으로 거르기`,
             onClick: () => {
               router.push(typeHref).catch(() => undefined);
             },
@@ -235,7 +235,7 @@ export function DetailHeaderActionsMenuController({
     ...idItems.map((item) => ({
       type: "item" as const,
       id: `copy-${item.name}`,
-      title: `Copy ${item.name}`,
+      title: `${item.name} 복사`,
       icon: copiedId === item.id ? CheckIcon : CopyIcon,
       onClick: () => handleCopy(item.id),
     })),
@@ -244,7 +244,7 @@ export function DetailHeaderActionsMenuController({
           {
             type: "item" as const,
             id: "copy-clickhouse-query",
-            title: "Copy ClickHouse query",
+            title: "ClickHouse 쿼리 복사",
             badge: <FeatureReleaseStatus status="internal" />,
             icon: copiedId === clickHouseQuery ? CheckIcon : CopyIcon,
             onClick: () => handleCopy(clickHouseQuery),

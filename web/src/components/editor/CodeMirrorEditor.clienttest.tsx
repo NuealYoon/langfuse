@@ -37,7 +37,7 @@ describe("getPromptVariableDiagnostics", () => {
     expect(getPromptVariableDiagnostics("Use {{{placeholder} here")).toEqual([
       expect.objectContaining({
         from: 5,
-        message: "Unclosed variable brackets",
+        message: "변수의 괄호를 닫지 않았습니다",
       }),
     ]);
   });
@@ -48,7 +48,7 @@ describe("getPromptVariableDiagnostics", () => {
     ).toContainEqual(
       expect.objectContaining({
         from: 4,
-        message: "Variables cannot span multiple lines",
+        message: "변수는 여러 줄에 걸쳐 쓸 수 없습니다",
       }),
     );
   });
@@ -60,7 +60,7 @@ describe("getPromptVariableDiagnostics", () => {
     expect(getPromptVariableDiagnostics(content)).toEqual([
       expect.objectContaining({
         from: 0,
-        message: "Unclosed variable brackets",
+        message: "변수의 괄호를 닫지 않았습니다",
       }),
     ]);
     expect(performance.now() - startedAt).toBeLessThan(100);

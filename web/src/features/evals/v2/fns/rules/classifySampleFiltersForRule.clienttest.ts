@@ -31,8 +31,8 @@ describe("classifySampleFiltersForRule", () => {
 
     expect(result.supportedFilters).toEqual([filters[0]]);
     expect([...result.unsupportedReasons.keys()]).toEqual([1, 2]);
-    expect(result.unsupportedReasons.get(1)).toMatch(/cost/i);
-    expect(result.unsupportedReasons.get(2)).toMatch(/scores/i);
+    expect(result.unsupportedReasons.get(1)).toMatch(/비용/);
+    expect(result.unsupportedReasons.get(2)).toMatch(/점수/);
   });
 
   it("supports filters backed directly by the evaluation payload", () => {

@@ -82,7 +82,7 @@ export function SessionTimelineCollapsibleRow({
             type="button"
             className="text-muted-foreground hover:text-foreground shrink-0 rounded-sm p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-expanded={isExpanded}
-            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${label}`}
+            aria-label={`${label} ${isExpanded ? "접기" : "펼치기"}`}
             onClick={() => onExpandedChange(!isExpanded)}
           >
             <ChevronDown

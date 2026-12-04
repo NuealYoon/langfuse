@@ -34,8 +34,8 @@ import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePos
 function unknownScoresMessage(names: string[]): string {
   const quoted = names.map((n) => `"${n}"`).join(", ");
   return names.length === 1
-    ? `No score named ${quoted} exists in this project — that filter was not applied.`
-    : `No scores named ${quoted} exist in this project — those filters were not applied.`;
+    ? `이 프로젝트에 ${quoted} 점수가 없어 그 필터는 걸지 않았습니다.`
+    : `이 프로젝트에 ${quoted} 점수가 없어 그 필터들은 걸지 않았습니다.`;
 }
 
 export function SearchBarAiPrompt({
@@ -106,8 +106,8 @@ export function SearchBarAiPrompt({
   const refineContext = useStore(store, (s) => s.draft).trim();
   const refining = refineContext.length > 0;
   const placeholder = refining
-    ? "Refine your filters — e.g. only errors, or drop the env filter"
-    : "Describe the filters you want — e.g. slow production errors from today";
+    ? "필터를 다듬으세요 — 예: 오류만, 환경 필터 빼기"
+    : "원하는 필터를 글로 적으세요 — 예: 오늘 production에서 난 느린 오류";
 
   const generateFilter = api.searchBar.generateFilter.useMutation();
   const pending = generateFilter.isPending;
@@ -162,7 +162,7 @@ export function SearchBarAiPrompt({
           reason: "stale",
           isV4,
         });
-        setError("Filters changed while generating — try again.");
+        setError("만드는 동안 필터가 바뀌었습니다. 다시 시도하세요.");
         return;
       }
       if (result.filters.length === 0) {
@@ -177,7 +177,7 @@ export function SearchBarAiPrompt({
         setError(
           result.unknownScoreNames.length > 0
             ? unknownScoresMessage(result.unknownScoreNames)
-            : "Couldn't build filters from that — try rephrasing.",
+            : "그 글로는 필터를 만들지 못했습니다. 다르게 적어 보세요.",
         );
         return;
       }
@@ -192,7 +192,7 @@ export function SearchBarAiPrompt({
         // Partial apply: the rest of the filters went through, so exit as
         // usual but surface which score clause was dropped and why.
         showErrorToast(
-          "Score filter skipped",
+          "점수 필터를 건너뛰었습니다",
           unknownScoresMessage(result.unknownScoreNames),
           {
             operation: "filter_ai.generate",
@@ -216,7 +216,7 @@ export function SearchBarAiPrompt({
         reason: "error",
         isV4,
       });
-      setError("Couldn't reach the AI service. Please try again.");
+      setError("AI 서비스에 연결하지 못했습니다. 다시 시도하세요.");
     }
   };
 
@@ -239,7 +239,7 @@ export function SearchBarAiPrompt({
             onMouseDown={(event) => event.preventDefault()}
             className="text-muted-foreground mb-1.5 flex min-w-0 items-center gap-1.5 pl-1 text-xs"
           >
-            <span className="shrink-0">Refining</span>
+            <span className="shrink-0">다듬는 필터</span>
             <code
               className="ph-no-capture bg-muted text-foreground/80 min-w-0 truncate rounded px-1.5 py-0.5 font-mono text-[11px]"
               title={refineContext}
@@ -253,8 +253,8 @@ export function SearchBarAiPrompt({
               you're in a sub-mode you can leave. */}
           <button
             type="button"
-            aria-label="Back to search"
-            title="Back (Esc)"
+            aria-label="찾기로 돌아가기"
+            title="돌아가기 (Esc)"
             onMouseDown={(event) => event.preventDefault()}
             onClick={onExit}
             className="text-muted-foreground hover:text-foreground hover:bg-accent -ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
@@ -267,7 +267,7 @@ export function SearchBarAiPrompt({
             value={value}
             disabled={pending}
             placeholder={placeholder}
-            aria-label="Ask AI to build filters"
+            aria-label="AI로 필터 만들기"
             data-testid="search-bar-ai-input"
             spellCheck={false}
             autoComplete="off"
@@ -305,14 +305,14 @@ export function SearchBarAiPrompt({
                 __rawClassName="animate-spin"
                 aria-hidden="true"
               />
-              Generating…
+              만드는 중…
             </span>
           ) : (
             <div className="flex shrink-0 items-center gap-1.5">
               {value.trim().length > 0 && (
                 <span className="hidden md:inline-flex">
                   <KeyboardShortcut
-                    title="Press Enter to generate"
+                    title="Enter를 누르면 만듭니다"
                     keys={["Enter"]}
                   />
                 </span>
@@ -322,8 +322,8 @@ export function SearchBarAiPrompt({
               </span>
               <button
                 type="button"
-                aria-label="Generate filters"
-                title="Generate filters (Enter)"
+                aria-label="필터 만들기"
+                title="필터 만들기 (Enter)"
                 data-testid="search-bar-ai-submit"
                 disabled={value.trim().length === 0}
                 onMouseDown={(event) => event.preventDefault()}

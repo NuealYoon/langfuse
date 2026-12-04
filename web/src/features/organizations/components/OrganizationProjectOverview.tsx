@@ -51,8 +51,8 @@ const lastTraceLabel = (lastTraceAt: Date | string | null | undefined) =>
 
 /** Marks the project that receives the org's AI Gateway traces. */
 const GatewayProjectMark = () => (
-  <span className="flex shrink-0" title="Receives AI Gateway traces">
-    <Waypoints size="base" color="default" aria-label="AI Gateway project" />
+  <span className="flex shrink-0" title="AI Gateway의 Trace를 받습니다">
+    <Waypoints size="base" color="default" aria-label="AI Gateway 프로젝트" />
   </span>
 );
 
@@ -112,7 +112,7 @@ const OrganizationProjectTiles = ({
                 <Link
                   href={`/project/${project.id}`}
                   className="absolute inset-0"
-                  aria-label={`Go to project ${project.name}`}
+                  aria-label={`프로젝트 ${project.name}(으)로 가기`}
                 />
               )}
               <CardHeader>
@@ -153,7 +153,7 @@ const OrganizationProjectTiles = ({
               )}
               {project.deletedAt && (
                 <CardContent>
-                  <CardDescription>Project is being deleted</CardDescription>
+                  <CardDescription>프로젝트를 지우는 중입니다</CardDescription>
                 </CardContent>
               )}
             </Card>
@@ -185,7 +185,7 @@ const OrganizationProjectTiles = ({
                 </CardFooter>
               ) : (
                 <CardContent>
-                  <CardDescription>Project is being deleted</CardDescription>
+                  <CardDescription>프로젝트를 지우는 중입니다</CardDescription>
                 </CardContent>
               )}
             </Card>
@@ -251,7 +251,7 @@ const SingleOrganizationPage = ({
     return (
       <ContainerPage
         headerProps={{
-          title: "Demo Organization",
+          title: "시연 조직",
         }}
       >
         <DemoOrganizationTile />
@@ -346,8 +346,8 @@ export const OrganizationProjectOverview = () => {
   if (landing && !landing.canUseGateway) {
     return (
       <ErrorPage
-        title="No access to this organization"
-        message="AI Gateway is not enabled for this organization. Ask an organization admin to change your role."
+        title="이 조직을 볼 권한이 없습니다"
+        message="이 조직에는 AI Gateway가 켜져 있지 않습니다. 조직 관리자에게 역할을 바꿔 달라고 하세요."
       />
     );
   }
@@ -359,8 +359,8 @@ export const OrganizationProjectOverview = () => {
   if (!org) {
     return (
       <ErrorPage
-        title="Organization not found"
-        message="This organization does not exist or you do not have access to it."
+        title="조직을 찾을 수 없습니다"
+        message="이 조직이 없거나 볼 권한이 없습니다."
       />
     );
   }

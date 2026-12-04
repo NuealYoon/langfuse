@@ -28,9 +28,9 @@ export function SourceFieldSelector({
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="input">Input</SelectItem>
-        <SelectItem value="output">Output</SelectItem>
-        <SelectItem value="metadata">Metadata</SelectItem>
+        <SelectItem value="input">입력</SelectItem>
+        <SelectItem value="output">출력</SelectItem>
+        <SelectItem value="metadata">덧붙인 정보</SelectItem>
       </SelectContent>
     </Select>
   );

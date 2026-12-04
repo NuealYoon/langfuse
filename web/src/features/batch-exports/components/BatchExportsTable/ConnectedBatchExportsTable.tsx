@@ -73,9 +73,9 @@ export function ConnectedBatchExportsTable({
 
   return (
     <ConfirmationDialogController<string>
-      title="Cancel batch export?"
-      text="Are you sure you want to cancel this batch export? This action cannot be undone."
-      confirmLabel="Yes, cancel export"
+      title="묶어 내보내기를 취소할까요?"
+      text="이 묶어 내보내기를 취소할까요? 되돌릴 수 없습니다."
+      confirmLabel="네, 취소합니다"
       variant="destructive"
       loading={cancelBatchExport.isPending}
       error={cancelBatchExport.error?.message}

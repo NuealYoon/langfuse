@@ -15,6 +15,7 @@ import { createTextTableColumn } from "@/src/components/design-system/table/colu
 import {
   type GetModelResult,
   type PriceUnit,
+  priceUnitLabels,
 } from "@/src/features/models/validation";
 import { PriceBreakdownTooltip } from "@/src/features/models/components/PriceBreakdownTooltip";
 
@@ -29,15 +30,14 @@ export type ModelTableRow = {
 
 const modelConfigDescriptions = {
   modelName:
-    "Standardized model name. Generations are assigned to this model name if they match the `matchPattern` upon ingestion.",
-  matchPattern:
-    "Regex pattern to match `model` parameter of generations to model pricing",
+    "표준 모델 이름입니다. 들어온 generation이 `matchPattern`에 맞으면 이 이름이 붙습니다.",
+  matchPattern: "generation의 `model` 값을 모델 가격에 맞추는 정규식",
   startDate:
-    "Date to start pricing model. If not set, model is active unless a more recent version exists.",
-  prices: "Prices per usage type",
+    "가격을 적용하기 시작하는 날짜입니다. 비워 두면 더 새로운 버전이 없는 동안 쓰입니다.",
+  prices: "사용 종류별 가격",
   maintainer:
-    "Maintainer of the model. Langfuse managed models can be cloned, user managed models can be edited and deleted. To supersede a Langfuse managed model, set the custom model name to the Langfuse model name.",
-  lastUsed: "Start time of the latest generation using this model",
+    "모델을 관리하는 곳입니다. Langfuse가 관리하는 모델은 복제할 수 있고, 사용자가 관리하는 모델은 고치거나 지울 수 있습니다. Langfuse 모델을 대신하려면 같은 이름으로 모델을 만드세요.",
+  lastUsed: "이 모델을 쓴 마지막 generation의 시작 시간",
 } as const;
 
 export function ModelDefinitionsTable({
@@ -75,7 +75,7 @@ export function ModelDefinitionsTable({
   const columns: LangfuseColumnDef<ModelTableRow>[] = [
     createTextTableColumn<ModelTableRow>({
       accessorKey: "modelName",
-      header: "Model Name",
+      header: "모델 이름",
       headerTooltip: {
         description: modelConfigDescriptions.modelName,
       },
@@ -83,7 +83,7 @@ export function ModelDefinitionsTable({
     }),
     createBadgeTableColumn<ModelTableRow>({
       accessorKey: "maintainer",
-      header: "Maintainer",
+      header: "관리하는 곳",
       headerTooltip: {
         description: modelConfigDescriptions.maintainer,
       },
@@ -99,7 +99,7 @@ export function ModelDefinitionsTable({
       headerTooltip: {
         description: modelConfigDescriptions.matchPattern,
       },
-      header: "Match Pattern",
+      header: "맞춤 패턴",
       size: 200,
     }),
     {
@@ -108,7 +108,7 @@ export function ModelDefinitionsTable({
       header: () => {
         return (
           <div className="flex items-center gap-2">
-            <span>Prices {priceUnit}</span>
+            <span>가격({priceUnitLabels[priceUnit]})</span>
             {priceUnitSelector}
           </div>
         );
@@ -135,7 +135,7 @@ export function ModelDefinitionsTable({
     createDateTableColumn<ModelTableRow>({
       accessorFn: () => undefined,
       id: "lastUsed",
-      header: "Last used",
+      header: "마지막 사용",
       emptyValue: "-",
       headerTooltip: {
         description: modelConfigDescriptions.lastUsed,
@@ -159,12 +159,12 @@ export function ModelDefinitionsTable({
               {
                 id: "clone",
                 type: "item",
-                title: "Clone model",
+                title: "모델 복제",
                 icon: Copy,
                 disabled: modelActions.canEdit
                   ? undefined
                   : {
-                      reason: "You do not have permission to clone this model",
+                      reason: "이 모델을 복제할 권한이 없습니다",
                     },
                 onClick: () => modelActions.onClone(model),
               },
@@ -173,23 +173,23 @@ export function ModelDefinitionsTable({
               {
                 id: "edit",
                 type: "item",
-                title: "Edit model",
+                title: "모델 고치기",
                 icon: Pencil,
                 disabled: modelActions.canEdit
                   ? undefined
-                  : { reason: "You do not have permission to edit this model" },
+                  : { reason: "이 모델을 고칠 권한이 없습니다" },
                 onClick: () => modelActions.onEdit(model),
               },
               {
                 id: "delete",
                 type: "item",
-                title: "Delete model",
+                title: "모델 지우기",
                 icon: Trash,
                 variant: "destructive",
                 disabled: modelActions.canEdit
                   ? undefined
                   : {
-                      reason: "You do not have permission to delete this model",
+                      reason: "이 모델을 지울 권한이 없습니다",
                     },
                 onClick: () => modelActions.onDelete(model),
               },
@@ -200,7 +200,7 @@ export function ModelDefinitionsTable({
       data={data}
       pagination={pagination}
       loadingRowCount={Math.min(pagination.state.pageSize, 8)}
-      search={{ ...search, placeholder: "Search models" }}
+      search={{ ...search, placeholder: "모델 찾기" }}
       rowHeight={rowHeight}
       rowHeightControl={{ rowHeight, onRowHeightChange }}
       toolbarActions={toolbarActions}

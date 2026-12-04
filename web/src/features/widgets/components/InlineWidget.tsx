@@ -294,7 +294,7 @@ export function useWidgetChart({
         metricField,
         aggregation: metric.agg,
         dimensionValue: entityIsCategory
-          ? (xAxisValue ?? "Unknown")
+          ? (xAxisValue ?? "모름")
           : item[dimensionField],
         timeDimension: xAxisValue,
         isTimeSeries,
@@ -302,7 +302,7 @@ export function useWidgetChart({
         normalizeHistogram: false,
       });
       if (entityIsCategory) {
-        return { ...dataPoint, dimension: xAxisValue ?? "Unknown" };
+        return { ...dataPoint, dimension: xAxisValue ?? "모름" };
       }
       return dataPoint;
     });
@@ -509,7 +509,8 @@ export function WidgetContent({
                 : {
                     type: "error",
                     message:
-                      chartLoadingState.hintText ?? "Unable to load chart data",
+                      chartLoadingState.hintText ??
+                      "차트 자료를 불러오지 못했습니다",
                     onRetry,
                     layout: layoutHint ?? "default",
                   }

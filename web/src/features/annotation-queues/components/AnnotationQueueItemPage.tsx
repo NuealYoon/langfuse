@@ -158,8 +158,8 @@ function AnnotationQueueRunLoader({
   if (bootstrap.isError) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3">
-        <p>Unable to load the annotation queue.</p>
-        <Button onClick={() => bootstrap.refetch()}>Try again</Button>
+        <p>사람 평가 목록을 불러오지 못했습니다.</p>
+        <Button onClick={() => bootstrap.refetch()}>다시 시도</Button>
       </div>
     );
   }
@@ -393,8 +393,8 @@ function AnnotationQueueRunContent({
   if (!relevantItem && !(itemId && seenItemIds.includes(itemId))) {
     return (
       <SplashScreen
-        title="All queue items processed"
-        description="There are no more items left to annotate."
+        title="목록의 항목을 모두 처리했습니다"
+        description="더 평가할 항목이 없습니다."
       />
     );
   }
@@ -415,9 +415,8 @@ function AnnotationQueueRunContent({
         <Card className="flex h-full w-full flex-col items-center justify-center overflow-hidden border-none">
           <SearchXIcon size="xl" color="muted" __rawClassName="mb-2" />
           <span className="text-muted-foreground max-w-96 text-sm text-wrap">
-            Item has been <strong>deleted from annotation queue</strong>.
-            Previously added scores and underlying reference trace are
-            unaffected by this action.
+            이 항목은 <strong>사람 평가 목록에서 지워졌습니다</strong>. 이미
+            매긴 점수와 원래 trace는 그대로 남습니다.
           </span>
         </Card>
       );
@@ -467,7 +466,7 @@ function AnnotationQueueRunContent({
             disabled={isTransitioning || !hasAccess}
             onClick={() => run.actions.retry(dependencies)}
           >
-            Try again
+            다시 시도
           </Button>
         </div>
       )}
@@ -477,7 +476,7 @@ function AnnotationQueueRunContent({
             <span className="bg-muted grid h-9 min-w-16 items-center rounded-md p-1 text-center text-sm">
               {progressIndex + 1} / {totalItems}
             </span>
-            <Tooltip label="Previous item" shortcut={{ keys: ["ArrowLeft"] }}>
+            <Tooltip label="이전 항목" shortcut={{ keys: ["ArrowLeft"] }}>
               {({ getTriggerProps }) => (
                 <Button
                   {...getTriggerProps()}
@@ -492,7 +491,7 @@ function AnnotationQueueRunContent({
                     shortcutPulse === "back" &&
                       "border-primary/60 bg-accent/60 ring-primary/20 ring-2",
                   )}
-                  aria-label="Previous item"
+                  aria-label="이전 항목"
                 >
                   <ArrowLeft size="base" color="default" />
                 </Button>
@@ -501,25 +500,25 @@ function AnnotationQueueRunContent({
             {/* Shortcut legend so annotators can discover keyboard-first flow */}
             <span className="text-muted-foreground hidden items-center gap-1.5 pl-1 text-[11px] lg:flex">
               <KeyboardShortcut size="sm" keys={["Mod", "Enter"]} />
-              complete + next ·
+              끝내고 다음으로 ·
               <KeyboardShortcut size="sm" keys={["ArrowRight"]} />
-              skip
+              건너뛰기
             </span>
             <button
               type="button"
               onClick={() => setShowShortcuts(true)}
               className="text-muted-foreground hover:text-foreground hidden items-center gap-1 text-[11px] transition-colors lg:flex"
-              aria-label="Show keyboard shortcuts"
+              aria-label="단축키 보기"
             >
               <KeyboardShortcut size="sm" keys={["?"]} />
-              shortcuts
+              단축키
             </button>
           </div>
         )}
         <div className="flex w-full min-w-[265px] items-center justify-end gap-2">
           {!isSingleItem && (
             <Tooltip
-              label="Skip to next item"
+              label="다음 항목으로 건너뛰기"
               shortcut={{ keys: ["ArrowRight"] }}
             >
               {({ getTriggerProps }) => (
@@ -537,7 +536,7 @@ function AnnotationQueueRunContent({
                       "border-primary/60 bg-accent/60 ring-primary/20 ring-2",
                   )}
                   variant="outline"
-                  aria-label="Skip to next item"
+                  aria-label="다음 항목으로 건너뛰기"
                 >
                   <ArrowRight size="base" color="default" />
                 </Button>
@@ -549,8 +548,8 @@ function AnnotationQueueRunContent({
               <Tooltip
                 label={
                   isSingleItem
-                    ? "Mark completed"
-                    : "Mark completed + go to next item"
+                    ? "끝냄으로 표시"
+                    : "끝냄으로 표시하고 다음 항목으로"
                 }
                 shortcut={isSingleItem ? undefined : { keys: ["Mod", "Enter"] }}
               >
@@ -567,7 +566,7 @@ function AnnotationQueueRunContent({
                       isTransitioning || !hasAccess || objectData.isError
                     }
                   >
-                    <span>Mark Completed</span>
+                    <span>끝냄으로 표시</span>
                     {!isSingleItem && (
                       <span className="hidden md:inline-flex">
                         <KeyboardShortcut
@@ -581,7 +580,7 @@ function AnnotationQueueRunContent({
               </Tooltip>
             ) : (
               <div className="border-dark-green bg-light-green inline-flex h-9 w-full items-center justify-center rounded-md border px-8 text-sm font-bold">
-                Completed
+                끝남
               </div>
             ))}
         </div>
@@ -591,56 +590,56 @@ function AnnotationQueueRunContent({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
               <Keyboard size="base" />
-              Keyboard shortcuts
+              단축키
             </DialogTitle>
           </DialogHeader>
           <DialogBody className="gap-4 py-3">
             <div>
               <p className="text-muted-foreground mb-1 text-xs font-bold tracking-wide uppercase">
-                Navigate
+                이동
               </p>
-              <ShortcutRow label="Complete & go to next item">
+              <ShortcutRow label="끝내고 다음 항목으로">
                 <KeyboardShortcut size="sm" keys={["Mod", "Enter"]} />
               </ShortcutRow>
-              <ShortcutRow label="Skip to next item">
+              <ShortcutRow label="다음 항목으로 건너뛰기">
                 <KeyboardShortcut size="sm" keys={["ArrowRight"]} />
               </ShortcutRow>
-              <ShortcutRow label="Previous item">
+              <ShortcutRow label="이전 항목">
                 <KeyboardShortcut size="sm" keys={["ArrowLeft"]} />
               </ShortcutRow>
             </div>
             <div>
               <p className="text-muted-foreground mb-1 text-xs font-bold tracking-wide uppercase">
-                Score the item
+                항목에 점수 매기기
               </p>
-              <ShortcutRow label="Move between score fields">
+              <ShortcutRow label="점수 칸 사이 이동">
                 <KeyboardShortcut size="sm" keys={["ArrowUp"]} />
                 <KeyboardShortcut size="sm" keys={["ArrowDown"]} />
               </ShortcutRow>
-              <ShortcutRow label="Select an option on the focused field">
+              <ShortcutRow label="지금 칸에서 선택지 고르기">
                 <KeyboardShortcut size="sm" keys={["1"]} />
                 <span className="text-muted-foreground text-xs">–</span>
                 <KeyboardShortcut size="sm" keys={["9"]} />
               </ShortcutRow>
-              <ShortcutRow label="Edit a field / open a dropdown">
+              <ShortcutRow label="칸 고치기 / 목록 열기">
                 <KeyboardShortcut size="sm" keys={["Enter"]} />
               </ShortcutRow>
-              <ShortcutRow label="Commit a number / leave a text field">
+              <ShortcutRow label="숫자 확정 / 글 칸에서 나가기">
                 <KeyboardShortcut size="sm" keys={["Escape"]} />
                 <span className="text-muted-foreground text-xs">/</span>
                 <KeyboardShortcut size="sm" keys={["Tab"]} />
               </ShortcutRow>
             </div>
             <p className="text-muted-foreground border-t pt-3 text-xs">
-              Bare{" "}
+              글 칸(예: Feedback) 안에서{" "}
               <span className="hidden md:inline-flex">
                 <KeyboardShortcut size="sm" keys={["Enter"]} />
-              </span>{" "}
-              inside a text field (e.g. Feedback) inserts a new line — use{" "}
+              </span>
+              만 누르면 줄이 바뀝니다. 끝내려면{" "}
               <span className="hidden md:inline-flex">
                 <KeyboardShortcut size="sm" keys={["Mod", "Enter"]} />
-              </span>{" "}
-              to complete.
+              </span>
+              를 누르세요.
             </p>
           </DialogBody>
         </DialogContent>

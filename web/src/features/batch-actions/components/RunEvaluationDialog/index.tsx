@@ -127,7 +127,7 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
     api.batchAction.runEvaluation.create.useMutation({
       onError: (error) => {
         showErrorToast(
-          "Failed to schedule evaluation",
+          "평가를 예약하지 못했습니다",
           error.message,
           classifyTrpcToastError(error, "evaluation.queue"),
         );
@@ -137,7 +137,7 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
   const displayCount = selectAll ? totalCount : selectedObservationIds.length;
   const isExperimentsSource = sourceTable === SourceTable.EXPERIMENTS;
   const scopeLabel =
-    sourceTable === SourceTable.EVENTS ? "observation" : "experiment item";
+    sourceTable === SourceTable.EVENTS ? "Observation" : "평가 실행 항목";
   const experimentItemsExperimentCount =
     sourceTable === SourceTable.EXPERIMENT_ITEMS
       ? (props.experimentCount ?? 0)
@@ -234,12 +234,12 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
   });
   const mappingRunDisabledReason = (() => {
     if (selectedCount === 0) {
-      return "Select at least one evaluator.";
+      return "평가자를 하나 이상 고르세요.";
     }
     if (mappingsComplete) {
       return null;
     }
-    return "Map every evaluator variable to a source column before running.";
+    return "실행하기 전에 평가자의 변수를 모두 가져올 열에 연결하세요.";
   })();
 
   const toggleEvaluatorSelection = (evaluatorId: string) => {
@@ -303,15 +303,15 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
 
     showSuccessToast({
       operation: "evaluation.queue",
-      title: "Evaluation queued",
+      title: "평가를 예약했습니다",
       description: isExperimentsSource
-        ? `Scheduled evaluation for items from ${displayCount} selected experiment${displayCount === 1 ? "" : "s"} with ${evaluatorIds.length} ${evaluatorIds.length === 1 ? "evaluator" : "evaluators"}.`
+        ? `고른 평가 실행 ${displayCount}개의 항목을 평가자 ${evaluatorIds.length}개로 평가하도록 예약했습니다.`
         : sourceTable === SourceTable.EXPERIMENT_ITEMS
-          ? `Scheduled evaluation for up to ${displayCount} experiment item${displayCount === 1 ? "" : "s"} across ${experimentItemsExperimentCount} experiment${experimentItemsExperimentCount === 1 ? "" : "s"} with ${evaluatorIds.length} ${evaluatorIds.length === 1 ? "evaluator" : "evaluators"}.`
-          : `Scheduled evaluation for ${displayCount} selected ${scopeLabel}${displayCount === 1 ? "" : "s"} with ${evaluatorIds.length} ${evaluatorIds.length === 1 ? "evaluator" : "evaluators"}.`,
+          ? `평가 실행 ${experimentItemsExperimentCount}개의 항목을 ${displayCount}개까지 평가자 ${evaluatorIds.length}개로 평가하도록 예약했습니다.`
+          : `고른 ${scopeLabel} ${displayCount}개를 평가자 ${evaluatorIds.length}개로 평가하도록 예약했습니다.`,
       link: {
         href: `/project/${projectId}/settings/batch-actions`,
-        text: "View batch actions",
+        text: "묶음 작업 보기",
       },
     });
 
@@ -342,17 +342,17 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
         <DialogHeader>
           <DialogTitle>
             {isExperimentsSource
-              ? `Evaluate items from ${displayCount} experiment${displayCount === 1 ? "" : "s"}`
+              ? `평가 실행 ${displayCount}개의 항목 평가`
               : sourceTable === SourceTable.EXPERIMENT_ITEMS
-                ? `Evaluate up to ${displayCount} experiment item${displayCount === 1 ? "" : "s"} across ${experimentItemsExperimentCount} experiment${experimentItemsExperimentCount === 1 ? "" : "s"}`
-                : `Evaluate ${displayCount} ${scopeLabel}${displayCount === 1 ? "" : "s"}`}
+                ? `평가 실행 ${experimentItemsExperimentCount}개의 항목을 ${displayCount}개까지 평가`
+                : `${scopeLabel} ${displayCount}개 평가`}
           </DialogTitle>
           <DialogDescription>
             {step === "confirm"
-              ? "Review your evaluation configuration before running."
+              ? "실행하기 전에 평가 설정을 살펴보세요."
               : showMappingEditor
-                ? "Select evaluators and review their variable mappings."
-                : "Select one or more evaluators."}
+                ? "평가자를 고르고 변수 연결을 살펴보세요."
+                : "평가자를 하나 이상 고르세요."}
           </DialogDescription>
         </DialogHeader>
 
@@ -419,7 +419,7 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
               disabled={runEvaluationMutation.isPending}
             >
               <ChevronLeft size="base" color="default" __rawClassName="mr-1" />
-              Back
+              뒤로
             </Button>
           ) : (
             <div />
@@ -450,17 +450,14 @@ export function RunEvaluationDialog(props: RunEvaluationDialogProps) {
                 onClick={() => setStep("confirm")}
                 disabled={isExperiencePending || selectedCount === 0}
               >
-                Continue{" "}
-                {selectedCount > 0
-                  ? `with ${selectedCount} evaluator(s)`
-                  : null}
+                계속 {selectedCount > 0 ? `(평가자 ${selectedCount}개)` : null}
               </Button>
             ) : (
               <Button
                 onClick={onSubmit}
                 loading={runEvaluationMutation.isPending}
               >
-                Run Evaluation
+                평가 실행
               </Button>
             )}
           </div>
@@ -484,10 +481,10 @@ function CreateEvaluatorButton({
         onClick={onClick}
         target="_blank"
         rel="noreferrer"
-        aria-label="Create new Evaluator (opens in a new tab)"
+        aria-label="평가자 새로 만들기(새 탭에서 열림)"
       >
         <Plus size="base" aria-hidden="true" />
-        Create new Evaluator
+        평가자 새로 만들기
         <ExternalLink size="base" aria-hidden="true" />
       </Link>
     </Button>
@@ -512,8 +509,8 @@ function MappingRunButton({
       loading={loading}
       className={disabledReason ? "pointer-events-none" : undefined}
     >
-      Run Evaluation
-      {selectedCount > 0 ? ` with ${selectedCount} evaluator(s)` : null}
+      평가 실행
+      {selectedCount > 0 ? ` (평가자 ${selectedCount}개)` : null}
     </Button>
   );
 

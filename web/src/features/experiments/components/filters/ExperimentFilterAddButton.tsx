@@ -43,7 +43,7 @@ function renderTrigger({
 }: Parameters<ComponentProps<typeof PopoverController>["children"]>[0]) {
   return (
     <Trigger asChild>
-      <Button text="Add filter" icon={Plus} variant="secondary" size="sm" />
+      <Button text="필터 추가" icon={Plus} variant="secondary" size="sm" />
     </Trigger>
   );
 }

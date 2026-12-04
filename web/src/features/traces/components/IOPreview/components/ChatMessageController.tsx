@@ -69,7 +69,7 @@ export function ChatMessageController({
 }) {
   const [showPassthrough, setShowPassthrough] = useState(false);
   const [collapsed, setCollapsed] = useState(defaultCollapsed ?? false);
-  const sectionTitle = title || (isOutputMessage ? "Output" : "Input");
+  const sectionTitle = title || (isOutputMessage ? "출력" : "입력");
   const showData = contentMode !== "conversation";
 
   const data = ((): MessageData | { kind: "empty" } => {
@@ -78,9 +78,9 @@ export function ChatMessageController({
     if (isPlaceholderMessage(message)) {
       return {
         kind: "message",
-        title: "Placeholder",
-        content: message.name || "Unnamed placeholder",
-        originalContent: message.name || "Unnamed placeholder",
+        title: "자리 표시",
+        content: message.name || "이름 없는 자리 표시",
+        originalContent: message.name || "이름 없는 자리 표시",
         includeMessageExtras: false,
       };
     }
@@ -121,9 +121,7 @@ export function ChatMessageController({
     !collapsed && showData && hasPassthroughJson(message)
       ? {
           icon: showPassthrough ? ListChevronsDownUp : ListChevronsUpDown,
-          label: showPassthrough
-            ? "Show formatted view"
-            : "Show passthrough JSON data",
+          label: showPassthrough ? "정리해 보기" : "넘겨받은 JSON 자료 보기",
           onClick: () => setShowPassthrough((value) => !value),
           active: showPassthrough,
         }

@@ -63,8 +63,8 @@ export function LargeStringFallback({
             <span className="text-foreground font-bold">{title}</span>
           ) : null}
           <span>
-            Large string — {compactNumberFormatter(value.length, 1)} characters,
-            truncated to keep the tab responsive
+            긴 글({compactNumberFormatter(value.length, 1)}글자)이라 화면이
+            느려지지 않게 줄였습니다
           </span>
         </div>
         <pre className="bg-muted/50 max-h-40 overflow-hidden rounded-md border p-2 font-mono text-xs break-all whitespace-pre-wrap">
@@ -73,7 +73,7 @@ export function LargeStringFallback({
         <div>
           <Button variant="outline" size="sm" onClick={onDownload}>
             <Download size="base" color="default" __rawClassName="mr-1" />
-            Download full value
+            전체 값 내려받기
           </Button>
         </div>
       </div>

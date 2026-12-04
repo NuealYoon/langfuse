@@ -109,7 +109,7 @@ export function ToolCallInvocationsView({
             <div className="pt-1 [&_.io-message-content]:px-0">
               {hasResponse && (
                 <div className="text-muted-foreground mb-1.5 text-xs font-bold">
-                  Arguments
+                  인수
                 </div>
               )}
               <PrettyJsonView json={parsedArguments} currentView="pretty" />
@@ -121,9 +121,9 @@ export function ToolCallInvocationsView({
             {response && (
               <div className="pt-2 [&_.io-message-content]:px-0">
                 <div className="text-muted-foreground mb-1.5 text-xs font-bold">
-                  Response
+                  응답
                   {response.isError && (
-                    <span className="text-dark-red ml-1">(error)</span>
+                    <span className="text-dark-red ml-1">(오류)</span>
                   )}
                 </div>
                 {response.message && renderResponse(response.message)}

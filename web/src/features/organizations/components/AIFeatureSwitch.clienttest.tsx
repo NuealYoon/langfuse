@@ -81,11 +81,9 @@ describe("AIFeatureSwitch", () => {
 
     render(<AIFeatureSwitch />);
 
+    expect(screen.getByText("조직에서 AI 기능 쓰기")).toBeInTheDocument();
     expect(
-      screen.getByText("Enable AI powered features for your organization"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText("AI Data Use for Product/Service Improvement"),
+      screen.queryByText("제품 · 서비스 개선을 위한 AI 데이터 사용"),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByText(/Traces are sent to Langfuse Cloud/),
@@ -96,7 +94,7 @@ describe("AIFeatureSwitch", () => {
     render(<AIFeatureSwitch />);
 
     expect(
-      screen.getByText("AI Data Use for Product/Service Improvement"),
+      screen.getByText("제품 · 서비스 개선을 위한 AI 데이터 사용"),
     ).toBeInTheDocument();
     expect(
       screen.queryByText(/Traces are sent to Langfuse Cloud/),
@@ -109,7 +107,7 @@ describe("AIFeatureSwitch", () => {
     render(<AIFeatureSwitch />);
 
     expect(
-      screen.queryByText("AI Data Use for Product/Service Improvement"),
+      screen.queryByText("제품 · 서비스 개선을 위한 AI 데이터 사용"),
     ).not.toBeInTheDocument();
   });
 });

@@ -214,28 +214,28 @@ export function AuthenticatedLayout({
       ? [
           {
             type: "action" as const,
-            name: "View mode",
+            name: "보기 방식",
             onClick: () => setInternalViewModeOpen(true),
           },
         ]
       : []),
     {
       type: "link" as const,
-      name: "Settings",
+      name: "설정",
       href: accountSettingsPath(currentOrganization?.id),
     },
     ...(showV4Migration
       ? [
           {
             type: "link" as const,
-            name: "V4 migration",
+            name: "V4로 옮기기",
             href: "/v4-migration",
           },
         ]
       : []),
     {
       type: "action" as const,
-      name: "Theme",
+      name: "화면 색",
       onClick: () => {},
       content: <ThemeToggle />,
     },
@@ -243,7 +243,7 @@ export function AuthenticatedLayout({
       ? [
           {
             type: "action" as const,
-            name: "Feature preview",
+            name: "새 기능 미리 보기",
             onClick: () => setFeaturePreviewOpen(true),
           },
         ]
@@ -252,13 +252,13 @@ export function AuthenticatedLayout({
       ? [
           {
             type: "submenu" as const,
-            name: "Regions",
+            name: "지역",
             subItems: regionMenuItems,
             content: (
               <>
-                Regions
+                지역
                 <div className="ml-2 inline-flex rounded bg-black/5 p-1 text-xs dark:bg-white/10">
-                  Current: {currentRegion}
+                  지금: {currentRegion}
                 </div>
               </>
             ),
@@ -269,20 +269,20 @@ export function AuthenticatedLayout({
       ? [
           {
             type: "submenu" as const,
-            name: "Instances",
+            name: "서버",
             subItems: instanceMenuItems,
             content: currentInstance ? (
               <>
-                Instances
+                서버
                 <div className="ml-2 inline-flex rounded bg-black/5 p-1 text-xs dark:bg-white/10">
-                  Current: {currentInstance.name}
+                  지금: {currentInstance.name}
                 </div>
               </>
             ) : undefined,
           },
         ]
       : []),
-    { type: "action" as const, name: "Sign out", onClick: onSignOut },
+    { type: "action" as const, name: "로그아웃", onClick: onSignOut },
   ];
 
   return (

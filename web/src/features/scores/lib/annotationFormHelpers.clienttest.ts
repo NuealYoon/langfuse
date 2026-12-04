@@ -14,7 +14,7 @@ describe("numeric score validation", () => {
     "rejects non-finite values (%s) as invalid numbers",
     (value) => {
       expect(validateNumericScore({ value, minValue: 1, maxValue: 5 })).toBe(
-        "Enter a number",
+        "숫자를 적으세요",
       );
     },
   );
@@ -23,13 +23,13 @@ describe("numeric score validation", () => {
       validateNumericScore({ value: null, minValue: 1, maxValue: 5 }),
     ).toBeNull();
     expect(validateNumericScore({ value: 0, minValue: 1, maxValue: 5 })).toBe(
-      "Enter a value between 1 and 5",
+      "1부터 5까지의 값을 적으세요",
     );
     expect(validateNumericScore({ value: 0, minValue: 1 })).toBe(
-      "Enter a value of at least 1",
+      "1 이상의 값을 적으세요",
     );
     expect(validateNumericScore({ value: 6, maxValue: 5 })).toBe(
-      "Enter a value of at most 5",
+      "5 이하의 값을 적으세요",
     );
     expect(
       validateNumericScore({ value: 2.5, minValue: 1, maxValue: 5 }),
@@ -52,14 +52,14 @@ describe("nextCategoryValue", () => {
 describe("validateNewCategoryLabel", () => {
   it("rejects a blank label", () => {
     expect(validateNewCategoryLabel("   ", [{ label: "internal_user" }])).toBe(
-      "Category name is required",
+      "분류 이름을 적으세요",
     );
   });
 
   it("rejects a duplicate label", () => {
     expect(
       validateNewCategoryLabel("internal_user", [{ label: "internal_user" }]),
-    ).toBe("A category with this name already exists");
+    ).toBe("이름이 같은 분류가 이미 있습니다");
   });
 
   it("accepts a unique trimmed label", () => {
@@ -72,16 +72,16 @@ describe("validateNewCategoryLabel", () => {
 describe("getAddCategoryActionLabel", () => {
   it("uses the typed name when it is new", () => {
     expect(getAddCategoryActionLabel("pen_testing", ["internal_user"])).toBe(
-      'Add "pen_testing"',
+      "「pen_testing」 추가",
     );
   });
 
   it("falls back when the search is empty or already exists", () => {
     expect(getAddCategoryActionLabel("", ["internal_user"])).toBe(
-      "Add new category",
+      "분류 새로 추가",
     );
     expect(getAddCategoryActionLabel("internal_user", ["internal_user"])).toBe(
-      "Add new category",
+      "분류 새로 추가",
     );
   });
 });
@@ -151,7 +151,7 @@ describe("appendCategoryToExisting", () => {
     const result = appendCategoryToExisting(existing, "internal_user");
     expect(result).toEqual({
       ok: false,
-      error: "A category with this name already exists",
+      error: "이름이 같은 분류가 이미 있습니다",
     });
   });
 });

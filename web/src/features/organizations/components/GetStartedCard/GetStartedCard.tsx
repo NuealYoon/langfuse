@@ -19,13 +19,13 @@ export const GetStartedCard = ({
 }) => (
   <Card>
     <CardHeader>
-      <CardTitle data-testid="create-new-project-title">Get Started</CardTitle>
+      <CardTitle data-testid="create-new-project-title">시작하기</CardTitle>
     </CardHeader>
     <CardContent>
       <CardDescription>
         {canCreateOrganizations
-          ? "Create an organization to get started. Alternatively, ask your organization admin to invite you."
-          : "You need to get invited to an organization to get started with Langfuse."}
+          ? "조직을 만들어 시작하세요. 또는 조직 관리자에게 초대해 달라고 하세요."
+          : "Langfuse를 시작하려면 조직에 초대를 받아야 합니다."}
       </CardDescription>
     </CardContent>
     <CardFooter className="flex gap-4">
@@ -33,14 +33,14 @@ export const GetStartedCard = ({
         <Button data-testid="create-project-btn" asChild>
           <Link href={createOrganizationRoute}>
             <PlusIcon size="base" __rawClassName="mr-2" aria-hidden="true" />
-            New Organization
+            새 조직
           </Link>
         </Button>
       )}
       <Button variant="secondary" asChild>
         <Link href="https://langfuse.com/docs" target="_blank">
           <BookOpen size="base" __rawClassName="mr-2" aria-hidden="true" />
-          Docs
+          문서
         </Link>
       </Button>
       <Button variant="secondary" asChild>
@@ -50,7 +50,7 @@ export const GetStartedCard = ({
             __rawClassName="mr-2"
             aria-hidden="true"
           />
-          Ask AI
+          AI에게 묻기
         </Link>
       </Button>
     </CardFooter>

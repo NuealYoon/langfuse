@@ -10,12 +10,12 @@ const evaluatorStatusOptions = [
 const evaluatorTypeOptions = [
   {
     value: EvalTemplateType.LLM_AS_JUDGE,
-    displayValue: "LLM as a judge",
+    displayValue: "LLM-as-a-judge",
   },
-  { value: EvalTemplateType.CODE, displayValue: "Code" },
+  { value: EvalTemplateType.CODE, displayValue: "코드" },
   {
     value: EvalTemplateType.DECISION_MODEL,
-    displayValue: "Decision model",
+    displayValue: "판정 모델",
   },
 ];
 
@@ -110,15 +110,15 @@ export const evaluationRuleTableFilterConfig: FilterConfig = {
       type: "boolean",
       column: "enabled",
       label: "켜짐",
-      trueLabel: "Enabled",
-      falseLabel: "Disabled",
+      trueLabel: "켜짐",
+      falseLabel: "꺼짐",
     },
     {
       type: "boolean",
       column: "upgradeRequired",
       label: "새 버전 필요",
-      trueLabel: "Required",
-      falseLabel: "Not required",
+      trueLabel: "필요",
+      falseLabel: "필요 없음",
     },
   ],
 };

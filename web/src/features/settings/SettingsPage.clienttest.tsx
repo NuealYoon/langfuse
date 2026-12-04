@@ -67,7 +67,7 @@ describe("buildSettingsPages", () => {
     });
 
     expect(summarize(pages)).toEqual([
-      { section: "Account Settings", slug: "index", content: true },
+      { section: "계정 설정", slug: "index", content: true },
       {
         section: "Organization",
         slug: "index",
@@ -105,7 +105,7 @@ describe("buildSettingsPages", () => {
 
     expect(summarize(pages)).toEqual([
       {
-        section: "Account Settings",
+        section: "계정 설정",
         slug: "index",
         href: "/account/settings?organizationId=org-1",
         internal: true,

@@ -31,8 +31,8 @@ export const useViewMutations = ({
       utils.TableViewPresets.getByTableName.invalidate();
       showSuccessToast({
         operation: "saved_view.update",
-        title: "View updated",
-        description: `${data.view.name} has been updated to reflect your current table state`,
+        title: "보기를 고쳤습니다",
+        description: `지금 표 설정을 이 보기에 저장했습니다: ${data.view.name}`,
       });
     },
   });
@@ -59,14 +59,14 @@ export const useViewMutations = ({
           .then(() =>
             showSuccessToast({
               operation: "saved_view.permalink_copy",
-              title: "Permalink copied to clipboard",
-              description: "You can now share the permalink with others",
+              title: "링크를 복사했습니다",
+              description: "이제 다른 사람에게 링크를 보낼 수 있습니다",
             }),
           )
           .catch(() =>
             showErrorToast(
-              "Failed to copy permalink",
-              "Could not write to the clipboard. Please copy the link manually.",
+              "링크를 복사하지 못했습니다",
+              "클립보드에 쓸 수 없습니다. 링크를 직접 복사하세요.",
               {
                 operation: "saved_view.permalink_copy",
                 errorOrigin: "frontend",

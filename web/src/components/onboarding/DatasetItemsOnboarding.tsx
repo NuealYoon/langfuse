@@ -56,7 +56,7 @@ const DatasetItemEntryPointRow = ({
       }
       title={
         !hasAccess
-          ? "You don't have access to this feature, please contact your administrator"
+          ? "이 기능을 쓸 권한이 없습니다. 관리자에게 문의하세요"
           : undefined
       }
     >
@@ -88,8 +88,8 @@ export const DatasetItemsOnboarding = ({
 
   return (
     <SplashScreen
-      title="Add items to your dataset"
-      description="Datasets are collections of specific edge cases and underrepresented patterns used to evaluate your application."
+      title="데이터셋에 항목 추가"
+      description="데이터셋은 앱을 평가할 때 쓰는 문항 모음입니다. 드문 경우나 놓치기 쉬운 경우를 모아 둡니다."
     >
       <div className="flex flex-col gap-4">
         <CsvUploadDialog
@@ -101,8 +101,8 @@ export const DatasetItemsOnboarding = ({
           <DialogTrigger asChild disabled={!hasProjectAccess}>
             <DatasetItemEntryPointRow
               icon={<Upload size="lg" />}
-              title="Upload CSV"
-              description="Import dataset items from a CSV file"
+              title="CSV 올리기"
+              description="CSV 파일에서 데이터셋 문항을 가져옵니다"
               onClick={() => {
                 if (hasProjectAccess) {
                   capture("dataset_item:upload_csv_button_click");
@@ -122,8 +122,8 @@ export const DatasetItemsOnboarding = ({
           <DialogTrigger asChild disabled={!hasProjectAccess}>
             <DatasetItemEntryPointRow
               icon={<Braces size="lg" />}
-              title="Add Manually"
-              description="Manually input a single item"
+              title="직접 추가"
+              description="항목 하나를 직접 적습니다"
               onClick={() => {
                 if (hasProjectAccess) {
                   capture("dataset_item:new_form_open");
@@ -134,7 +134,7 @@ export const DatasetItemsOnboarding = ({
           </DialogTrigger>
           <DialogContent size="lg">
             <DialogHeader>
-              <DialogTitle>Create dataset item</DialogTitle>
+              <DialogTitle>새 데이터셋 문항</DialogTitle>
             </DialogHeader>
             <NewDatasetItemForm
               projectId={projectId}
@@ -154,16 +154,16 @@ export const DatasetItemsOnboarding = ({
         >
           <DatasetItemEntryPointRow
             icon={<Code size="lg" />}
-            title="Add via Code"
-            description="Use our Python/TS/JS SDKs or custom API"
+            title="코드로 추가"
+            description="Python/TS/JS SDK나 API를 씁니다"
           />
         </Link>
 
         <Link href={`/project/${projectId}/observations`}>
           <DatasetItemEntryPointRow
             icon={<ListTree size="lg" />}
-            title="Select Observations"
-            description="Select observations in the observations table and use a batch action to add them to your dataset"
+            title="Observation 고르기"
+            description="Observation 표에서 여러 개를 골라 한꺼번에 데이터셋에 추가합니다"
             onClick={() => {
               capture("dataset_item:select_observations_button_click");
             }}

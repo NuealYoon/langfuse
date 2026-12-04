@@ -281,11 +281,11 @@ export function useEventsTableData({
       }
       showSuccessToast({
         operation: "observation.add_to_annotation_queue",
-        title: "Observations added to queue",
-        description: `Selected observations will be added to queue "${data.queueName}". This may take a minute.`,
+        title: "Observation을 목록에 추가했습니다",
+        description: `고른 Observation을 목록 「${data.queueName}」에 추가합니다. 1분쯤 걸릴 수 있습니다.`,
         link: {
           href: `/project/${projectId}/annotation-queues/${data.queueId}`,
-          text: `View queue "${data.queueName}"`,
+          text: `목록 「${data.queueName}」 보기`,
         },
       });
     },

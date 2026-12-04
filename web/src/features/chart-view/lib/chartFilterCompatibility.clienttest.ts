@@ -35,19 +35,19 @@ describe("chartFilterExclusionReason", () => {
   });
 
   it("groups measures, scores, and comments by reason", () => {
-    expect(chartFilterExclusionReason("latency")).toMatch(/latency, cost/i);
+    expect(chartFilterExclusionReason("latency")).toMatch(/걸린 시간 · 비용/);
     expect(chartFilterExclusionReason("cachedInputTokens")).toMatch(
-      /latency, cost/i,
+      /걸린 시간 · 비용/,
     );
     expect(chartFilterExclusionReason("cachedInputCost")).toMatch(
-      /latency, cost/i,
+      /걸린 시간 · 비용/,
     );
-    expect(chartFilterExclusionReason("totalCost")).toMatch(/latency, cost/i);
-    expect(chartFilterExclusionReason("scores_avg")).toMatch(/scores/i);
+    expect(chartFilterExclusionReason("totalCost")).toMatch(/걸린 시간 · 비용/);
+    expect(chartFilterExclusionReason("scores_avg")).toMatch(/점수/);
     expect(chartFilterExclusionReason("trace_score_categories")).toMatch(
-      /scores/i,
+      /점수/,
     );
-    expect(chartFilterExclusionReason("commentContent")).toMatch(/comments/i);
+    expect(chartFilterExclusionReason("commentContent")).toMatch(/의견/);
   });
 });
 
@@ -85,7 +85,7 @@ describe("chartConditionExclusionReason", () => {
         operator: "is not null",
         value: "",
       }),
-    ).toMatch(/is set/i);
+    ).toMatch(/값이 있는지/);
   });
 
   it("keeps the column reason for an unsupported column", () => {
@@ -96,7 +96,7 @@ describe("chartConditionExclusionReason", () => {
         operator: ">",
         value: 2,
       }),
-    ).toMatch(/latency, cost/i);
+    ).toMatch(/걸린 시간 · 비용/);
   });
 });
 
@@ -143,12 +143,14 @@ describe("chartFacetExclusionReason", () => {
         ],
         "userId",
       ),
-    ).toMatch(/is set/i);
+    ).toMatch(/값이 있는지/);
   });
 
   it("falls back to the column policy for a facet with no condition", () => {
     expect(chartFacetExclusionReason([], "metadata")).toBeNull();
-    expect(chartFacetExclusionReason([], "latency")).toMatch(/latency, cost/i);
+    expect(chartFacetExclusionReason([], "latency")).toMatch(
+      /걸린 시간 · 비용/,
+    );
   });
 
   it("ignores conditions on other columns", () => {
@@ -244,20 +246,18 @@ describe("chartSearchFieldReason", () => {
   });
 
   it("classifies unsupported grammar fields by group", () => {
-    expect(chartSearchFieldReason("latency")).toMatch(/latency, cost/i);
-    expect(chartSearchFieldReason("cost")).toMatch(/latency, cost/i); // -> totalCost
-    expect(chartSearchFieldReason("scores.accuracy")).toMatch(/scores/i);
-    expect(chartSearchFieldReason("traceScores.helpfulness")).toMatch(
-      /scores/i,
-    );
+    expect(chartSearchFieldReason("latency")).toMatch(/걸린 시간 · 비용/);
+    expect(chartSearchFieldReason("cost")).toMatch(/걸린 시간 · 비용/); // -> totalCost
+    expect(chartSearchFieldReason("scores.accuracy")).toMatch(/점수/);
+    expect(chartSearchFieldReason("traceScores.helpfulness")).toMatch(/점수/);
     // a search-bar startTime bound the chart can't honour
-    expect(chartSearchFieldReason("startTime")).toMatch(/this field/i);
+    expect(chartSearchFieldReason("startTime")).toMatch(/이 필드/);
   });
 
   it.each(["content", "all", "in"])(
     "marks the %s text search as unapplied",
     (field) => {
-      expect(chartSearchFieldReason(field)).toMatch(/search/i);
+      expect(chartSearchFieldReason(field)).toMatch(/찾기/);
     },
   );
 
@@ -266,12 +266,12 @@ describe("chartSearchFieldReason", () => {
   });
 
   it("deactivates the has: presence pseudo-field (null-checks aren't charted)", () => {
-    expect(chartSearchFieldReason("has")).toMatch(/is set/i);
+    expect(chartSearchFieldReason("has")).toMatch(/값이 있는지/);
   });
 
   it("deactivates a numeric metadata comparison but not a metadata text match", () => {
     expect(chartSearchFieldReason("metadata.attempt", undefined, ">")).toMatch(
-      /this field/i,
+      /이 필드/,
     );
     expect(
       chartSearchFieldReason("metadata.attempt", undefined, "="),
@@ -295,6 +295,6 @@ describe("classifyChartFilters", () => {
     const { forwarded, excluded } = classifyChartFilters(filters);
     expect(forwarded.map((f) => f.column)).toEqual(["environment"]);
     expect([...excluded.keys()].sort()).toEqual(["latency", "scores_avg"]);
-    expect(excluded.get("latency")).toMatch(/latency, cost/i);
+    expect(excluded.get("latency")).toMatch(/걸린 시간 · 비용/);
   });
 });

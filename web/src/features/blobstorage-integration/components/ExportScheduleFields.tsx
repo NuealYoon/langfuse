@@ -31,23 +31,23 @@ export const ExportScheduleFields = ({
         name="exportFrequency"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Export Frequency</FormLabel>
+            <FormLabel>내보내는 주기</FormLabel>
             <FormControl>
               <SelectInput
                 value={field.value}
                 onValueChange={field.onChange}
-                placeholder="Select frequency"
+                placeholder="주기 고르기"
                 options={[
-                  { value: "every_20_minutes", label: "Every 20 Minutes" },
-                  { value: "hourly", label: "Hourly" },
-                  { value: "daily", label: "Daily" },
-                  { value: "weekly", label: "Weekly" },
+                  { value: "every_20_minutes", label: "20분마다" },
+                  { value: "hourly", label: "매시간" },
+                  { value: "daily", label: "매일" },
+                  { value: "weekly", label: "매주" },
                 ]}
               />
             </FormControl>
             <FormDescription>
-              How often the data should be exported. Changes are taken into
-              consideration from the next run onwards.
+              데이터를 얼마나 자주 내보낼지 정합니다. 바꾼 내용은 다음 실행부터
+              적용됩니다.
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -59,12 +59,12 @@ export const ExportScheduleFields = ({
         name="fileType"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>File Type</FormLabel>
+            <FormLabel>파일 종류</FormLabel>
             <FormControl>
               <SelectInput
                 value={field.value}
                 onValueChange={field.onChange}
-                placeholder="Select file type"
+                placeholder="파일 종류 고르기"
                 options={[
                   {
                     value: BlobStorageIntegrationFileType.PARQUET,
@@ -87,8 +87,8 @@ export const ExportScheduleFields = ({
             </FormControl>
             <FormDescription>
               {field.value === BlobStorageIntegrationFileType.PARQUET
-                ? "Apache Parquet — a columnar binary format encoded and compressed by ClickHouse. Gzip compression does not apply."
-                : "The file format for exported data."}
+                ? "Apache Parquet은 ClickHouse가 압축해 만드는 열 방식 이진 형식입니다. Gzip 압축은 적용되지 않습니다."
+                : "내보낼 데이터의 파일 형식입니다."}
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -100,32 +100,31 @@ export const ExportScheduleFields = ({
         name="exportMode"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Export Mode</FormLabel>
+            <FormLabel>내보내는 범위</FormLabel>
             <FormControl>
               <SelectInput
                 value={field.value}
                 onValueChange={field.onChange}
-                placeholder="Select export mode"
+                placeholder="내보내는 범위 고르기"
                 options={[
                   {
                     value: BlobStorageExportMode.FULL_HISTORY,
-                    label: "Full history",
+                    label: "전체 기록",
                   },
                   {
                     value: BlobStorageExportMode.FROM_TODAY,
-                    label: "Today",
+                    label: "오늘부터",
                   },
                   {
                     value: BlobStorageExportMode.FROM_CUSTOM_DATE,
-                    label: "Custom date",
+                    label: "날짜 직접 정하기",
                   },
                 ]}
               />
             </FormControl>
             <FormDescription>
-              Choose when to start exporting data. &quot;Today&quot; and
-              &quot;Custom date&quot; modes will not include historical data
-              before the specified date.
+              언제부터의 데이터를 내보낼지 고르세요. 「오늘부터」와 「날짜 직접
+              정하기」는 그 날짜 전의 데이터를 내보내지 않습니다.
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -138,7 +137,7 @@ export const ExportScheduleFields = ({
           name="exportStartDate"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Export Start Date</FormLabel>
+              <FormLabel>내보내기 시작 날짜</FormLabel>
               <FormControl>
                 <Input
                   type="date"
@@ -157,11 +156,11 @@ export const ExportScheduleFields = ({
                       : null;
                     field.onChange(date);
                   }}
-                  placeholder="Select start date"
+                  placeholder="시작 날짜 고르기"
                 />
               </FormControl>
               <FormDescription>
-                Data before this date will not be included in exports
+                이 날짜 전의 데이터는 내보내지 않습니다
               </FormDescription>
               <FormMessage />
             </FormItem>

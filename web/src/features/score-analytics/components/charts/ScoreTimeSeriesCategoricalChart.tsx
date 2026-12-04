@@ -46,7 +46,7 @@ export function ScoreTimeSeriesCategoricalChart({
   if (chartData.length === 0 || series.length === 0) {
     return (
       <div className="text-muted-foreground flex h-[200px] items-center justify-center text-sm">
-        No time series data available
+        시간별 자료가 없습니다
       </div>
     );
   }
@@ -57,7 +57,7 @@ export function ScoreTimeSeriesCategoricalChart({
   ) {
     return (
       <div className="text-muted-foreground flex h-[200px] items-center justify-center text-sm">
-        No data points available for the selected time range
+        고른 기간에 자료가 없습니다
       </div>
     );
   }

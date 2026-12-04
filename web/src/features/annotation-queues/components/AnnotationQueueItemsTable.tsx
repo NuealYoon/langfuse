@@ -101,11 +101,11 @@ const QueueItemTableMultiSelectAction = ({
           {
             type: "item",
             id: "delete",
-            title: "Delete",
+            title: "지우기",
             icon: Trash,
             disabled: hasDeleteAccess
               ? undefined
-              : { reason: "Missing permission to delete queue items" },
+              : { reason: "목록 항목을 지울 권한이 없습니다" },
             onClick: () => {
               setOpen(true);
             },
@@ -114,7 +114,7 @@ const QueueItemTableMultiSelectAction = ({
       >
         {({ getTriggerProps }) => (
           <Button disabled={selectedItemIds.length < 1} {...getTriggerProps()}>
-            Actions ({selectedItemIds.length} selected)
+            작업 ({selectedItemIds.length}개 고름)
             <DropdownIndicator nudge />
           </Button>
         )}
@@ -129,11 +129,10 @@ const QueueItemTableMultiSelectAction = ({
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete queue items</DialogTitle>
+            <DialogTitle>목록 항목 지우기</DialogTitle>
             <DialogDescription>
-              This action cannot be undone and removes the selected annotation
-              queue item(s), but
-              <strong> does not delete associated scores.</strong>
+              고른 사람 평가 목록 항목을 뺍니다. 되돌릴 수 없지만{" "}
+              <strong>딸린 점수는 지워지지 않습니다.</strong>
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="sm:justify-start">
@@ -153,7 +152,7 @@ const QueueItemTableMultiSelectAction = ({
                   });
               }}
             >
-              Delete {selectedItemIds.length} item(s)
+              항목 {selectedItemIds.length}개 지우기
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -245,7 +244,7 @@ export function AnnotationQueueItemsTable({
                   setSelectedRows({});
                 }
               }}
-              aria-label="Select all"
+              aria-label="모두 고르기"
               variant="muted"
             />
           </div>
@@ -257,7 +256,7 @@ export function AnnotationQueueItemsTable({
             <Checkbox
               checked={row.getIsSelected()}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label="Select row"
+              aria-label="줄 고르기"
               variant="muted"
             />
           </span>
@@ -266,7 +265,7 @@ export function AnnotationQueueItemsTable({
     },
     createLinkTableColumn<QueueItemRowData>({
       accessorKey: "id",
-      header: "Id",
+      header: "ID",
       size: 70,
       isFixedPosition: true,
       getCell: (id) => {
@@ -285,7 +284,7 @@ export function AnnotationQueueItemsTable({
     }),
     {
       accessorKey: "objectType",
-      header: "Type",
+      header: "종류",
       id: "objectType",
       size: 50,
       cell: ({ row }) => {
@@ -296,10 +295,10 @@ export function AnnotationQueueItemsTable({
     },
     createLinkTableColumn<QueueItemRowData, QueueItemRowData["source"]>({
       accessorKey: "source",
-      header: "Source",
+      header: "출처",
       headerTooltip: {
         description:
-          "Link to the source trace, observation or session based on which this item was added",
+          "이 항목의 바탕이 된 trace, observation 또는 session으로 가는 링크",
       },
       size: 50,
       getCell: (_, { row }) => {
@@ -340,14 +339,14 @@ export function AnnotationQueueItemsTable({
     }),
     createIdTableColumn<QueueItemRowData>({
       accessorKey: "sourceId",
-      header: "Source ID",
+      header: "출처 ID",
       size: 50,
       enableHiding: true,
       defaultHidden: true,
     }),
     createStatusTableColumn<QueueItemRowData, AnnotationQueueStatus>({
       accessorKey: "status",
-      header: "Status",
+      header: "상태",
       getStatus: (status) =>
         status
           ? (
@@ -362,7 +361,7 @@ export function AnnotationQueueItemsTable({
     }),
     {
       accessorKey: "completedAt",
-      header: "Completed At",
+      header: "끝난 시간",
       id: "completedAt",
       defaultHidden: true,
       enableHiding: true,
@@ -370,7 +369,7 @@ export function AnnotationQueueItemsTable({
     },
     createUserTableColumn<QueueItemRowData, QueueItemRowData["annotatorUser"]>({
       accessorKey: "annotatorUser",
-      header: "Completed by",
+      header: "끝낸 사람",
       enableHiding: true,
       size: 80,
       variant: "avatar",
@@ -492,7 +491,7 @@ export function AnnotationQueueItemsTable({
         }
         help={{
           description:
-            "Add traces and/or observations to your annotation queue to have them annotated by your team across predefined dimensions.",
+            "trace나 observation을 사람 평가 목록에 추가하면 팀이 미리 정한 기준으로 평가할 수 있습니다.",
           href: "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
         }}
         pagination={{

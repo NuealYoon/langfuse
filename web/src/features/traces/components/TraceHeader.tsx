@@ -93,7 +93,7 @@ function LoadedTraceHeader({
     metrics.push({
       id: "traces",
       type: "value",
-      text: `${sessionTraces.length} traces`,
+      text: `Trace ${sessionTraces.length}개`,
       searchText: `traces ${sessionTraces.length}`,
     });
   if (latency != null)
@@ -105,7 +105,7 @@ function LoadedTraceHeader({
     });
   if (aggregatedMetrics.totalCost != null && aggregatedMetrics.costDetails) {
     const text = formatMetricCost(aggregatedMetrics.totalCost);
-    const title = `exact $${aggregatedMetrics.totalCost.toFixed(6)}`;
+    const title = `정확한 값 $${aggregatedMetrics.totalCost.toFixed(6)}`;
     if (hasBreakdown(aggregatedMetrics.costDetails)) {
       metrics.push({
         id: "cost",
@@ -152,7 +152,7 @@ function LoadedTraceHeader({
       type: "link",
       href: `/project/${trace.projectId}/users/${encodeURIComponent(trace.userId)}`,
       text: trace.userId,
-      label: "user",
+      label: "사용자",
       searchText: `user ${trace.userId}`,
     });
   if (topicFacets.some((facet) => facet.summary)) {
@@ -160,14 +160,14 @@ function LoadedTraceHeader({
     const lead = assigned[0];
     const text = lead?.topicName
       ? `${lead.topicName}${assigned.length > 1 ? ` +${assigned.length - 1}` : ""}`
-      : "Topics";
+      : "주제";
     metrics.push({
       id: "topics",
       type: "details",
       text,
-      title: "Topics",
+      title: "주제",
       href: `/project/${encodeURIComponent(trace.projectId)}/topics`,
-      linkText: "Open in Topics →",
+      linkText: "주제에서 열기 →",
       searchText: topicFacets
         .map(
           (facet) =>
@@ -298,7 +298,7 @@ function ConnectedTraceHeaderWorkflowActions({
                 objectType,
                 objectStartTime: sessionId ? undefined : trace.timestamp,
               });
-            const commentLabel = count > 0 ? `Comments (${count})` : "Comment";
+            const commentLabel = count > 0 ? `의견 (${count})` : "의견";
             const annotationUnavailable =
               annotationDisabled ||
               isPlaceholderData ||
@@ -312,7 +312,7 @@ function ConnectedTraceHeaderWorkflowActions({
                   isPlaceholderData,
                 ]),
                 type: "dropdown",
-                label: "Add to",
+                label: "추가하기",
                 icon: PlusIcon,
                 items,
                 count: totalCount,
@@ -323,7 +323,7 @@ function ConnectedTraceHeaderWorkflowActions({
                     {
                       id: "annotate",
                       type: "button",
-                      label: "Annotate",
+                      label: "사람 평가하기",
                       icon: SquarePen,
                       disabled: annotationUnavailable,
                       onClick: openAnnotation,

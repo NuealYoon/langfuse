@@ -100,18 +100,18 @@ describe("SignOutAllSessionsButton", () => {
     render(<AccountSettingsPage />);
 
     const buttons = screen.getAllByRole("button", {
-      name: "Sign Out of All Sessions",
+      name: "모든 기기에서 로그아웃",
     });
     fireEvent.click(buttons[0]!);
     fireEvent.click(
-      screen.getAllByRole("button", { name: "Sign Out of All Sessions" })[1] ??
-        screen.getByRole("button", { name: "Sign Out of All Sessions" }),
+      screen.getAllByRole("button", { name: "모든 기기에서 로그아웃" })[1] ??
+        screen.getByRole("button", { name: "모든 기기에서 로그아웃" }),
     );
 
     await waitFor(() => {
       expect(showSuccessToastMock).toHaveBeenCalledWith({
-        title: "Signed Out of All Sessions",
-        description: "All sessions have been invalidated.",
+        title: "모든 기기에서 로그아웃했습니다",
+        description: "모든 로그인을 끊었습니다.",
         operation: "account.revoke_sessions",
       });
     });
@@ -125,17 +125,17 @@ describe("SignOutAllSessionsButton", () => {
     render(<AccountSettingsPage />);
 
     const buttons = screen.getAllByRole("button", {
-      name: "Sign Out of All Sessions",
+      name: "모든 기기에서 로그아웃",
     });
     fireEvent.click(buttons[0]!);
     fireEvent.click(
-      screen.getAllByRole("button", { name: "Sign Out of All Sessions" })[1] ??
-        screen.getByRole("button", { name: "Sign Out of All Sessions" }),
+      screen.getAllByRole("button", { name: "모든 기기에서 로그아웃" })[1] ??
+        screen.getByRole("button", { name: "모든 기기에서 로그아웃" }),
     );
 
     await waitFor(() => {
       expect(showErrorToastMock).toHaveBeenCalledWith(
-        "Failed to Sign Out of All Sessions",
+        "모든 기기에서 로그아웃하지 못했습니다",
         "UNAUTHORIZED",
         {
           operation: "account.revoke_sessions",

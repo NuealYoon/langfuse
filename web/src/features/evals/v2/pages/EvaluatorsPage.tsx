@@ -132,7 +132,7 @@ function EvaluatorsOverviewSelectionBar({
         onClick={() => onDeleteSelection({ selectAll, selectedIds })}
       >
         <Trash2 size="base" color="default" __rawClassName="sm:mr-2" />
-        <span className="hidden sm:inline">Delete</span>
+        <span className="hidden sm:inline">지우기</span>
       </Button>
     </OverviewSelectionBar>
   );
@@ -229,7 +229,7 @@ export default function EvaluatorsPage() {
               ...facet,
               renderOptionSuffix: (model: string) =>
                 model === projectDefaultModel.defaultModel?.model ? (
-                  <Badge color="filled" text="Project default" />
+                  <Badge color="filled" text="프로젝트 기본값" />
                 ) : null,
             }
           : facet,
@@ -351,8 +351,8 @@ export default function EvaluatorsPage() {
       });
       showSuccessToast({
         operation: "evaluator.bulk_delete",
-        title: "Evaluators deleted",
-        description: `${deletedCount} evaluator${deletedCount === 1 ? "" : "s"} deleted.`,
+        title: "평가자를 지웠습니다",
+        description: `평가자 ${deletedCount}개를 지웠습니다.`,
       });
       await Promise.all([
         utils.evalsV2.list.invalidate({ projectId }),
@@ -617,8 +617,7 @@ export default function EvaluatorsPage() {
         title: "평가자",
         titleBadges: <V4MigrationUpdateRequiredBadge />,
         help: {
-          description:
-            "Create reusable evaluator definitions and test them before activation.",
+          description: "여러 곳에서 쓸 평가자를 만들고, 켜기 전에 시험합니다.",
         },
         mobileActionButtons: showOnboarding ? (
           <Button size="sm" onClick={openGalleryFromNewEvaluatorButton}>
@@ -660,7 +659,7 @@ export default function EvaluatorsPage() {
                     selectedModel={null}
                     missingDefaultLabel="기본 모델 정하기"
                     loading={projectDefaultModel.update.isPending}
-                    loadingText="Setting model..."
+                    loadingText="모델을 정하는 중…"
                     disabled={
                       !projectDefaultModel.canUpdate ||
                       !projectDefaultModel.canRead ||
@@ -805,7 +804,7 @@ export default function EvaluatorsPage() {
                   onRowClick={(row) =>
                     router.push(`/project/${projectId}/evals/${row.id}`)
                   }
-                  noResultsMessage="No evaluators found."
+                  noResultsMessage="평가자가 없습니다."
                 />
               </div>
             </SearchableTableFilterLayout>

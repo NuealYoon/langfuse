@@ -32,7 +32,7 @@ export const shouldShowEvalTemplate = (
 };
 
 export const CODE_EVAL_ESCAPE_CONFIRM_MESSAGE =
-  "Close code editor? Unsaved changes will be lost.";
+  "코드 편집기를 닫을까요? 저장하지 않은 내용은 사라집니다.";
 
 export function resolveCodeEvalTarget(target: EvalTargetObject) {
   if (target === EvalTargetObject.TRACE) return EvalTargetObject.EVENT;

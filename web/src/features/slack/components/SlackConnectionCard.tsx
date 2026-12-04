@@ -84,15 +84,13 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            Slack Connection
-          </CardTitle>
-          <CardDescription>Checking connection status...</CardDescription>
+          <CardTitle className="flex items-center gap-2">Slack 연결</CardTitle>
+          <CardDescription>연결 상태를 확인하는 중…</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-muted-foreground flex items-center gap-2">
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            <span>Loading...</span>
+            <span>불러오는 중…</span>
           </div>
         </CardContent>
       </Card>
@@ -104,15 +102,13 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            Slack Connection
-          </CardTitle>
-          <CardDescription>Error loading connection status</CardDescription>
+          <CardTitle className="flex items-center gap-2">Slack 연결</CardTitle>
+          <CardDescription>연결 상태를 불러오지 못했습니다</CardDescription>
         </CardHeader>
         <CardContent>
           <Alert icon={AlertCircle}>
             <Alert.Description>
-              Failed to load Slack integration status. Please try again.
+              Slack 연동 상태를 불러오지 못했습니다. 다시 시도하세요.
             </Alert.Description>
           </Alert>
         </CardContent>
@@ -125,11 +121,9 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            Slack Connection
-          </CardTitle>
+          <CardTitle className="flex items-center gap-2">Slack 연결</CardTitle>
           <CardDescription>
-            Connect your Slack workspace to send notifications
+            알림을 보내려면 Slack 워크스페이스를 연결하세요
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -141,13 +135,13 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
 
           <div className="space-y-2">
             <p className="text-muted-foreground text-sm">
-              Connect your Slack workspace to enable real-time notifications for
-              your automations.
+              Slack 워크스페이스를 연결하면 자동 실행의 알림을 바로 받을 수
+              있습니다.
             </p>
 
             {!canManageIntegration && (
               <p className="text-muted-foreground text-sm">
-                Ask a project admin to connect Slack.
+                프로젝트 관리자에게 Slack을 연결해 달라고 하세요.
               </p>
             )}
 
@@ -171,33 +165,33 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          Slack Connection
-        </CardTitle>
-        <CardDescription>Connected to your Slack workspace</CardDescription>
+        <CardTitle className="flex items-center gap-2">Slack 연결</CardTitle>
+        <CardDescription>
+          Slack 워크스페이스에 연결되어 있습니다
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Connection Status */}
         <div className="flex items-center gap-2">
           <CheckCircle size="base" __rawClassName="text-green-500" />
-          <span className="text-sm font-bold">Connected</span>
+          <span className="text-sm font-bold">연결됨</span>
         </div>
 
         {/* Team Information */}
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold">Workspace:</span>
+            <span className="text-sm font-bold">워크스페이스:</span>
             <Badge color="filled" text={integrationStatus.teamName ?? ""} />
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold">Team ID:</span>
+            <span className="text-sm font-bold">팀 ID:</span>
             <Badge color="outline" text={integrationStatus.teamId ?? ""} />
           </div>
 
           {integrationStatus.botUserId && (
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold">Bot User:</span>
+              <span className="text-sm font-bold">봇 사용자:</span>
               <Badge color="outline" text={integrationStatus.botUserId} />
             </div>
           )}
@@ -214,7 +208,7 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
           >
             {({ isPending, openDialog }) => (
               <Button
-                text="Disconnect"
+                text="연결 끊기"
                 icon={Unlink}
                 variant="destructive"
                 size="sm"
@@ -225,7 +219,7 @@ export const SlackConnectionCard: React.FC<SlackConnectionCardProps> = ({
           </SlackDisconnectDialogController>
 
           <Button
-            text="Refresh Status"
+            text="상태 새로 고침"
             variant="secondary"
             size="sm"
             onClick={() => refetchStatus()}

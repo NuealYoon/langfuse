@@ -16,7 +16,7 @@ function HoverCardController({
       {...props}
       renderContent={(floatingProps) => (
         <div
-          aria-label="Preview"
+          aria-label="미리 보기"
           className="animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 outline-hidden"
           {...floatingProps}
         >

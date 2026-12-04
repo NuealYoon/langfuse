@@ -41,7 +41,7 @@ export const AutomationSidebar: React.FC<AutomationSidebarProps> = ({
         )}
       >
         <div className="text-muted-foreground p-4 text-center text-sm">
-          Loading automations...
+          자동 실행을 불러오는 중…
         </div>
       </div>
     );
@@ -56,8 +56,7 @@ export const AutomationSidebar: React.FC<AutomationSidebarProps> = ({
         )}
       >
         <div className="text-muted-foreground p-4 text-center text-sm">
-          No automations configured. Create your first automation to streamline
-          workflows.
+          자동 실행이 없습니다. 첫 자동 실행을 만들어 보세요.
         </div>
       </div>
     );

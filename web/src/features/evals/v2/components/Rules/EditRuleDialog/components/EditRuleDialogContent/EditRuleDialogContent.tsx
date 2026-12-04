@@ -113,8 +113,8 @@ export function EditRuleDialogContent({
     }
     showSuccessToast({
       operation: "evaluation_rule.update",
-      title: "Rule saved",
-      description: "Your changes have been saved.",
+      title: "규칙을 저장했습니다",
+      description: "바뀐 내용을 저장했습니다.",
     });
     await Promise.all([
       utils.evalsV2.rules.list.invalidate({ projectId }),

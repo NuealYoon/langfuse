@@ -35,7 +35,7 @@ export function BatchExportsTable({
     () => [
       createTextTableColumn<BatchExportRow>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
         size: 200,
         tooltip: ({ row }) => {
           const { createdAt, finishedAt, expiresAt } = row.original;
@@ -49,7 +49,7 @@ export function BatchExportsTable({
       {
         accessorKey: "status",
         id: "status",
-        header: "Status",
+        header: "상태",
         size: 90,
         cell: ({ row }) => {
           const { status, log } = row.original;
@@ -70,7 +70,7 @@ export function BatchExportsTable({
                 <button
                   type="button"
                   {...getTriggerProps()}
-                  aria-label="Export error"
+                  aria-label="내보내기 오류"
                 >
                   {badge}
                 </button>
@@ -82,7 +82,7 @@ export function BatchExportsTable({
       {
         accessorKey: "isDownloadable",
         id: "action",
-        header: "Action",
+        header: "작업",
         size: 130,
         // One state-dependent action per row: Cancel while queued/processing,
         // Download (or Expired) once completed — the states never coexist.
@@ -96,12 +96,12 @@ export function BatchExportsTable({
                 loading={downloadingIds.has(id)}
                 onClick={() => onDownload(id)}
               >
-                Download
+                내려받기
               </ActionButton>
             );
           }
           if (status === "COMPLETED" && isExpired) {
-            return <span className="text-muted-foreground">Expired</span>;
+            return <span className="text-muted-foreground">기한 지남</span>;
           }
           if (status === "QUEUED" || status === "PROCESSING") {
             return (
@@ -110,7 +110,7 @@ export function BatchExportsTable({
                 size="sm"
                 onClick={() => onCancel(id)}
               >
-                Cancel
+                취소
               </ActionButton>
             );
           }
@@ -119,7 +119,7 @@ export function BatchExportsTable({
       },
       createDateTableColumn<BatchExportRow>({
         accessorKey: "expiresAt",
-        header: "Expires",
+        header: "기한",
         size: 130,
         mode: "relative",
         emptyValue: "-",
@@ -136,15 +136,15 @@ export function BatchExportsTable({
       }),
       createTextTableColumn<BatchExportRow>({
         accessorKey: "format",
-        header: "Format",
+        header: "형식",
         size: 70,
       }),
       createUserTableColumn<BatchExportRow>({
         accessorKey: "user",
-        header: "Created By",
+        header: "만든 사람",
         size: 150,
         variant: "avatar",
-        emptyValue: "Unknown",
+        emptyValue: "알 수 없음",
       }),
     ],
     [downloadingIds, hasCancelAccess, onCancel, onDownload],

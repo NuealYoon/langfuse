@@ -84,8 +84,8 @@ export function VisualizationFrame({ content }: { content: Visualization }) {
       {seriesOverflow &&
         seriesOverflow.totalCount > seriesOverflow.visibleCount && (
           <p className="text-muted-foreground shrink-0 pb-1 text-right text-xs">
-            Showing top {seriesOverflow.visibleCount} of{" "}
-            {seriesOverflow.totalCount} series
+            {seriesOverflow.totalCount}개 계열 중 상위{" "}
+            {seriesOverflow.visibleCount}개
           </p>
         )}
       <div className="flex min-h-0 flex-1 flex-col">{renderedContent}</div>
@@ -102,7 +102,7 @@ function ChartStatusState({
   const isTight = layout === "tight";
   const title = (() => {
     if (content.type === "confirmation") return content.title;
-    if (content.type === "error") return "Query needs attention";
+    if (content.type === "error") return "조회를 확인해야 합니다";
     return content.message ?? "자료가 없습니다";
   })();
   const description =
@@ -111,7 +111,7 @@ function ChartStatusState({
     if (content.type === "confirmation")
       return { label: content.actionLabel, onClick: content.onConfirm };
     if (content.type === "error" && content.onRetry)
-      return { label: "Retry", onClick: content.onRetry };
+      return { label: "다시 시도", onClick: content.onRetry };
     return undefined;
   })();
   const descriptionClassName = (() => {
@@ -152,7 +152,7 @@ function ChartStatusState({
               rel="noopener noreferrer"
               className="text-xs leading-5 underline underline-offset-2"
             >
-              Read docs
+              문서 읽기
             </a>
           )}
           {action && (
@@ -200,7 +200,7 @@ function QueryProgressBar({
     <div className="w-full min-w-0">
       <div
         role="progressbar"
-        aria-label="Query progress"
+        aria-label="조회 진행"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={hasProgress ? Math.round(percent) : undefined}
@@ -224,8 +224,8 @@ function QueryProgressBar({
           )}
         >
           {hasProgress
-            ? `Reading ${formatRows(progress.read_rows)} / ~${formatRows(progress.total_rows_to_read)} rows`
-            : "Reading query progress..."}
+            ? `약 ${formatRows(progress.total_rows_to_read)}줄 중 ${formatRows(progress.read_rows)}줄 읽는 중`
+            : "조회 진행을 확인하는 중…"}
         </p>
       ) : null}
     </div>
@@ -301,7 +301,7 @@ function ChartLoadingStateContent({
   skeleton = "chart",
   columns,
   collapse,
-  spinnerLabel = "Loading chart data",
+  spinnerLabel = "그래프 자료를 불러오는 중",
   compactYAxis,
   hideXAxisLabels,
   hintText = SLOW_QUERY_HINT_TEXT,
@@ -396,7 +396,7 @@ function ChartLoadingStateContent({
         <div className={cn("flex flex-col", contentGap)}>
           {!isTight ? (
             <p className="text-foreground text-left text-sm font-bold">
-              Running query
+              조회하는 중
             </p>
           ) : null}
           <QueryProgressBar progress={progress} layout={layout} />

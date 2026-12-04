@@ -70,7 +70,7 @@ export const RULE_FIELD_REGISTRY = fieldRegistryFromColumns(
       },
       isRootObservation: {
         aliases: ["isrootobservation", "is_root_observation", "root"],
-        negatedLabel: "Is not root observation",
+        negatedLabel: "맨 위 Observation이 아님",
       },
       experimentId: { aliases: ["experimentid", "experiment_id"] },
       experimentName: {
@@ -82,7 +82,7 @@ export const RULE_FIELD_REGISTRY = fieldRegistryFromColumns(
           "is_experiment_item_root_span",
           "experimentroot",
         ],
-        negatedLabel: "Is not experiment item root span",
+        negatedLabel: "평가 실행 항목의 맨 위 span이 아님",
       },
       calledToolNames: {
         aliases: [

@@ -65,10 +65,10 @@ export const Dropzone = ({
   const contentText = useMemo(() => {
     if (variant === "compact") {
       if (!src?.length) {
-        return "Attach files";
+        return "파일 붙이기";
       }
 
-      return `${src.length} file${src.length > 1 ? "s" : ""} • ${(
+      return `파일 ${src.length}개 • ${(
         src.reduce((total, file) => total + file.size, 0) /
         (1024 * 1024)
       ).toFixed(2)} MB`;
@@ -79,39 +79,39 @@ export const Dropzone = ({
     }
 
     if (src.length > MAX_LABEL_ITEMS) {
-      return `${new Intl.ListFormat("en").format(
+      return `${new Intl.ListFormat("ko").format(
         src.slice(0, MAX_LABEL_ITEMS).map((file) => file.name),
-      )} and ${src.length - MAX_LABEL_ITEMS} more`;
+      )} 외 ${src.length - MAX_LABEL_ITEMS}개`;
     }
 
-    return new Intl.ListFormat("en").format(src.map((file) => file.name));
+    return new Intl.ListFormat("ko").format(src.map((file) => file.name));
   }, [src, variant]);
 
   const caption = useMemo(() => {
     const acceptedTypes = accept
-      ? `Accepts ${new Intl.ListFormat("en").format(Object.keys(accept))}`
+      ? `받는 형식: ${new Intl.ListFormat("ko").format(Object.keys(accept))}`
       : "";
 
     if (minSize && maxSize) {
-      return `${acceptedTypes} between ${renderBytes(minSize)} and ${renderBytes(maxSize)}`;
+      return `${acceptedTypes} ${renderBytes(minSize)} 이상 ${renderBytes(maxSize)} 이하`;
     }
 
     if (minSize) {
-      return `${acceptedTypes} at least ${renderBytes(minSize)}`;
+      return `${acceptedTypes} ${renderBytes(minSize)} 이상`;
     }
 
     if (maxSize) {
-      return `${acceptedTypes} less than ${renderBytes(maxSize)}`;
+      return `${acceptedTypes} ${renderBytes(maxSize)} 이하`;
     }
 
     return acceptedTypes;
   }, [accept, maxSize, minSize]);
 
-  const emptyStateTitle = `Upload ${maxFiles === 1 ? "a file" : "files"}`;
-  const emptyStateDescription = "Drag and drop or click to upload";
+  const emptyStateTitle = "파일 올리기";
+  const emptyStateDescription = "끌어다 놓거나 눌러서 올리세요";
   const panelTitle = src?.length ? contentText : emptyStateTitle;
   const panelDescription = src?.length
-    ? "Drag and drop or click to replace"
+    ? "끌어다 놓거나 눌러서 바꾸세요"
     : emptyStateDescription;
 
   return (

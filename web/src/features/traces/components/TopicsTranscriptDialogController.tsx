@@ -17,7 +17,7 @@ export function TopicsTranscriptDialogController(
   return (
     <InternalTranscriptDialogController
       {...props}
-      title="Topics transcript"
+      title="주제 분석용 대화 기록"
       renderInspector={(source) => <TopicsTranscriptInspector {...source} />}
     />
   );
@@ -35,13 +35,12 @@ function TopicsTranscriptInspector(source: TranscriptSource) {
       </Alert>
     );
   }
-  if (!query.data) return <p className="text-xs">Loading transcript…</p>;
+  if (!query.data) return <p className="text-xs">대화 기록을 불러오는 중…</p>;
   if (query.data.tooLarge) {
     return (
       <Alert variant="warning" size="sm">
         <Alert.Description>
-          Topics does not process this trace because it exceeds the Topics trace
-          size limit.
+          이 Trace는 크기 한도를 넘어 주제 분석에서 다루지 않습니다.
         </Alert.Description>
       </Alert>
     );
@@ -49,7 +48,7 @@ function TopicsTranscriptInspector(source: TranscriptSource) {
   if (query.data.text === null) {
     return (
       <p className="text-muted-foreground text-xs">
-        No Topics transcript available for this trace.
+        이 Trace에는 주제 분석용 대화 기록이 없습니다.
       </p>
     );
   }
@@ -59,14 +58,13 @@ function TopicsTranscriptInspector(source: TranscriptSource) {
       {!query.data.hasContent && (
         <Alert variant="warning" size="sm">
           <Alert.Description>
-            Topics skips this trace as insufficient input because the transcript
-            has no message content.
+            대화 기록에 메시지 내용이 없어 주제 분석에서 이 Trace를 건너뜁니다.
           </Alert.Description>
         </Alert>
       )}
       <Codeblock
-        label="Topics transcript"
-        language={{ value: "text", label: "Summarizer input" }}
+        label="주제 분석용 대화 기록"
+        language={{ value: "text", label: "요약에 넣는 입력" }}
         value={query.data.text}
       />
     </>

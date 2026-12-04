@@ -15,9 +15,9 @@ describe("formatEvaluatorCostCalculation", () => {
       }),
     ).toEqual({
       calculation:
-        "1,840 matching observations × 40% sampling × $0.001 per evaluation ≈ $0.74 / week",
+        "조건에 맞는 Observation 1,840개 × 표본 40% × 평가 한 번에 $0.001 ≈ $0.74 / 주",
       explanation:
-        "Expected cost on your linked API key (not Langfuse). Matching observations are based on the last 7 days. Per-evaluation cost uses the latest cost-bearing evaluator trace from that period, or a fallback test call.",
+        "연결한 API 키에 드는 예상 비용입니다(Langfuse 비용이 아닙니다). 조건에 맞는 Observation은 최근 7일로 셉니다. 평가 한 번의 비용은 그 기간에 비용이 든 마지막 평가 Trace나 시험 호출로 계산합니다.",
     });
   });
 
@@ -33,7 +33,7 @@ describe("formatEvaluatorCostCalculation", () => {
     ).toEqual({
       calculation: null,
       explanation:
-        "No cost-bearing evaluator trace was available from the last 7 days, and the fallback test call did not return a usable model cost. Expected cost would be charged to your linked API key, not Langfuse.",
+        "최근 7일 동안 비용이 든 평가 Trace가 없고, 대신 해 본 시험 호출에서도 모델 비용을 알 수 없었습니다. 비용은 Langfuse가 아니라 연결한 API 키에 청구됩니다.",
     });
   });
 
@@ -47,9 +47,9 @@ describe("formatEvaluatorCostCalculation", () => {
         evaluatorType: EvalTemplateTypeEnum.LLM_AS_JUDGE,
       }),
     ).toEqual({
-      calculation: "0 matching observations × 100% sampling ≈ $0.00 / week",
+      calculation: "조건에 맞는 Observation 0개 × 표본 100% ≈ $0.00 / 주",
       explanation:
-        "Expected cost on your linked API key (not Langfuse). Matching observations are based on the last 7 days.",
+        "연결한 API 키에 드는 예상 비용입니다(Langfuse 비용이 아닙니다). 조건에 맞는 Observation은 최근 7일로 셉니다.",
     });
   });
 
@@ -64,8 +64,7 @@ describe("formatEvaluatorCostCalculation", () => {
       }),
     ).toEqual({
       calculation: null,
-      explanation:
-        "Code evaluators do not call an LLM, so they do not incur model-provider / LLM costs.",
+      explanation: "코드 평가자는 LLM을 부르지 않아 모델 비용이 들지 않습니다.",
     });
   });
 
@@ -82,7 +81,7 @@ describe("formatEvaluatorCostCalculation", () => {
     ).toEqual({
       calculation: null,
       explanation:
-        "No cost-bearing evaluator trace was available, and the fallback test call did not return a usable model cost. Expected cost would be charged to your linked API key, not Langfuse.",
+        "비용이 든 평가 Trace가 없고, 대신 해 본 시험 호출에서도 모델 비용을 알 수 없었습니다. 비용은 Langfuse가 아니라 연결한 API 키에 청구됩니다.",
     });
   });
 
@@ -98,9 +97,9 @@ describe("formatEvaluatorCostCalculation", () => {
       }),
     ).toEqual({
       calculation:
-        "12 observations × 100% sampling × $0.01 per evaluation ≈ $0.12 for this run",
+        "Observation 12개 × 표본 100% × 평가 한 번에 $0.01 ≈ $0.12 (이번 실행)",
       explanation:
-        "Expected cost on your linked API key (not Langfuse). Per-evaluation cost uses the latest cost-bearing evaluator trace from that period, or a fallback test call.",
+        "연결한 API 키에 드는 예상 비용입니다(Langfuse 비용이 아닙니다). 평가 한 번의 비용은 그 기간에 비용이 든 마지막 평가 Trace나 시험 호출로 계산합니다.",
     });
   });
 });

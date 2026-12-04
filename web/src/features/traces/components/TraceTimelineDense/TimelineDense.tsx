@@ -1347,13 +1347,13 @@ export function TimelineDense({
         data-testid="timeline-dense-toolbar"
       >
         <ToolbarButton
-          label="Zoom out"
+          label="줄이기"
           onClick={() => zoomBy(2 ** -BUTTON_ZOOM_LEVELS, 0.5, 0.5)}
         >
           <Minus size="sm" />
         </ToolbarButton>
         <ToolbarButton
-          label="Zoom in"
+          label="키우기"
           onClick={() =>
             offerShowLabels
               ? showLabels()
@@ -1363,15 +1363,15 @@ export function TimelineDense({
           <Plus size="sm" />
         </ToolbarButton>
         {offerShowLabels ? (
-          <ToolbarButton label="Show labels" onClick={showLabels}>
+          <ToolbarButton label="이름 보기" onClick={showLabels}>
             <UnfoldVertical size="sm" />
             <span className="pr-0.5" style={{ fontSize: "10px" }}>
-              Show labels
+              이름 보기
             </span>
           </ToolbarButton>
         ) : (
           <ToolbarButton
-            label={fitSpent ? "Whole trace already fits" : "Fit whole trace"}
+            label={fitSpent ? "Trace 전체가 이미 보입니다" : "Trace 전체 보기"}
             onClick={() => {
               setLabelsPinned(false);
               setOverride(null);
@@ -1390,7 +1390,7 @@ export function TimelineDense({
         {search ? (
           <span
             className="text-muted-foreground truncate text-xs"
-            title={`${search.label} for “${search.query}”`}
+            title={`「${search.query}」: ${search.label}`}
             data-testid="timeline-dense-search-count"
           >
             {search.label}
@@ -1510,7 +1510,7 @@ export function TimelineDense({
                     className="text-muted-foreground rotate-90 whitespace-nowrap"
                     style={{ fontSize: "9px" }}
                   >
-                    {gap.label} idle
+                    {gap.label} 쉼
                   </span>
                 ) : null}
               </div>
@@ -1591,7 +1591,7 @@ export function TimelineDense({
                         top: `${Math.max((rowHeight - barHeight) / 2, 0)}px`,
                         height: `${barHeight}px`,
                       }}
-                      title={`Outside the time window — starts at ${formatDurationMs(node.startMs)}`}
+                      title={`보이는 시간 밖입니다. ${formatDurationMs(node.startMs)}에 시작합니다`}
                       data-testid="timeline-dense-offscreen"
                     />
                   ) : (

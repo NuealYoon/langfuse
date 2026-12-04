@@ -56,8 +56,8 @@ export function CopyButton({ value, theme, className }: CopyButtonProps) {
         marginLeft: "4px",
         opacity: 0.3,
       }}
-      aria-label={copied ? "Copied!" : "Copy value"}
-      title={copied ? "Copied!" : "Copy value"}
+      aria-label={copied ? "복사했습니다" : "값 복사"}
+      title={copied ? "복사했습니다" : "값 복사"}
     >
       <Icon size="sm" />
     </button>

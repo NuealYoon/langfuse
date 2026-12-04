@@ -78,7 +78,7 @@ export function CommentOverlayHost({
   const close = () => {
     if (
       actions.close(overlay, () =>
-        window.confirm("Discard your unsent comment?"),
+        window.confirm("보내지 않은 의견을 버릴까요?"),
       )
     )
       clearCommentUrl();
@@ -102,7 +102,7 @@ export function CommentOverlayHost({
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DialogHeader>
-          <DialogTitle>Add a comment</DialogTitle>
+          <DialogTitle>의견 추가</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <CommentComposer
@@ -185,9 +185,9 @@ function CommentDrawerContent({
       onCloseAutoFocus={onCloseAutoFocus}
     >
       <DrawerHeader className="flex shrink-0 flex-row items-center justify-between border-b text-left">
-        <DrawerTitle>Comments</DrawerTitle>
+        <DrawerTitle>의견</DrawerTitle>
         <DrawerClose asChild>
-          <Button variant="ghost" size="icon" title="Close comments">
+          <Button variant="ghost" size="icon" title="의견 닫기">
             <X size="base" color="default" />
           </Button>
         </DrawerClose>

@@ -9,7 +9,7 @@ import {
 } from "@/src/features/evals/v2/fns/scoreOutput/getDuplicateScoreOutputCategoryIndexes";
 import type { ScoreOutputSelectorState } from "@/src/features/evals/v2/scoreOutputTypes";
 
-const EMPTY_CATEGORY_NAME_MESSAGE = "Category names cannot be empty.";
+const EMPTY_CATEGORY_NAME_MESSAGE = "분류 이름을 입력하세요.";
 
 export function getScoreOutputValidation(state: ScoreOutputSelectorState) {
   if (state.dataType !== ScoreDataTypeEnum.CATEGORICAL) {

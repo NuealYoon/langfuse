@@ -71,7 +71,7 @@ export type EvalsTemplateRow = {
 } & TemplateValidationInput;
 
 const getMaintainerLabel = (maintainer: string) =>
-  maintainer.replace(/ maintained$/, "");
+  maintainer.replace(/ 관리$/, "");
 
 const getCodeEvalLanguageLabel = (
   sourceCodeLanguage?: EvalTemplate["sourceCodeLanguage"],
@@ -82,7 +82,7 @@ const getCodeEvalLanguageLabel = (
   if (sourceCodeLanguage === EvalTemplateSourceCodeLanguage.TYPESCRIPT) {
     return "TypeScript";
   }
-  return "Code";
+  return "코드";
 };
 
 const TemplateTypeBadge = ({
@@ -156,13 +156,13 @@ const EvalTemplateRowActionsMenu = ({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-xs" aria-label="actions">
-            <span className="sr-only relative">Open menu</span>
+          <Button variant="ghost" size="icon-xs" aria-label="할 일">
+            <span className="sr-only relative">메뉴 열기</span>
             <MoreVertical size="sm" color="default" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>할 일</DropdownMenuLabel>
           {showClone ? (
             <DropdownMenuItem
               aria-label="clone"
@@ -173,13 +173,13 @@ const EvalTemplateRowActionsMenu = ({
               }}
             >
               <Copy size="base" color="default" __rawClassName="mr-2" />
-              Clone
+              복제
             </DropdownMenuItem>
           ) : null}
           {showEditAndDelete ? (
             <>
               <DropdownMenuItem
-                aria-label="edit"
+                aria-label="고치기"
                 disabled={!hasAccess}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -187,10 +187,10 @@ const EvalTemplateRowActionsMenu = ({
                 }}
               >
                 <Pen size="base" color="default" __rawClassName="mr-2" />
-                Edit
+                고치기
               </DropdownMenuItem>
               <DropdownMenuItem
-                aria-label="delete"
+                aria-label="지우기"
                 disabled={!hasTemplateWriteAccess}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -201,7 +201,7 @@ const EvalTemplateRowActionsMenu = ({
                 }}
               >
                 <Trash size="base" color="default" __rawClassName="mr-2" />
-                Delete
+                지우기
               </DropdownMenuItem>
             </>
           ) : null}
@@ -334,11 +334,11 @@ export default function EvalsTemplateTable({
   const columns = [
     createIdTableColumn<EvalsTemplateRow>({
       accessorKey: "name",
-      header: "Name",
+      header: "이름",
     }),
     columnHelper.accessor("type", {
       id: "type",
-      header: "Type",
+      header: "종류",
       size: 120,
       cell: ({ row }) => (
         <TemplateTypeBadge
@@ -349,7 +349,7 @@ export default function EvalsTemplateTable({
     }),
     columnHelper.accessor("resultType", {
       id: "resultType",
-      header: "Score Result Type",
+      header: "점수 결과 종류",
       size: 120,
       cell: (row) => {
         const resultType = row.getValue();
@@ -359,7 +359,7 @@ export default function EvalsTemplateTable({
     }),
     columnHelper.accessor("maintainer", {
       id: "maintainer",
-      header: "Maintainer",
+      header: "관리하는 곳",
       size: 150,
       cell: (row) => {
         return (
@@ -374,12 +374,12 @@ export default function EvalsTemplateTable({
     }),
     createDateTableColumn<EvalsTemplateRow>({
       accessorKey: "latestCreatedAt",
-      header: "Last Edited",
+      header: "마지막으로 고친 때",
       size: 150,
     }),
     createNumberTableColumn<EvalsTemplateRow>({
       accessorKey: "usageCount",
-      header: "Usage Count",
+      header: "쓰는 개수",
       enableHiding: true,
       size: 80,
       formatter: (value) => String(value),
@@ -389,26 +389,26 @@ export default function EvalsTemplateTable({
     }),
     createNumberTableColumn<EvalsTemplateRow>({
       accessorKey: "latestVersion",
-      header: "Latest Version",
+      header: "최신 버전",
       enableHiding: true,
       size: 80,
       formatter: (value) => String(value),
     }),
     createIdTableColumn<EvalsTemplateRow>({
       accessorKey: "id",
-      header: "Id",
+      header: "ID",
       size: 100,
       enableHiding: true,
     }),
     columnHelper.accessor("actions", {
-      header: "Actions",
+      header: "할 일",
       id: "actions",
       size: 100,
       cell: ({ row }) => {
         const id = row.original.id;
         const isInvalid = isTemplateInvalid(row.original);
         const isCodeTemplate = row.original.type === EvalTemplateType.CODE;
-        const isUserMaintained = row.original.maintainer.includes("User");
+        const isUserMaintained = row.original.maintainer.includes("사용자");
         const hasMenuItems = isUserMaintained || !isCodeTemplate;
 
         return (
@@ -420,7 +420,7 @@ export default function EvalsTemplateTable({
               disabled={isInvalid}
               title={
                 isInvalid
-                  ? "Evaluator requires project-level evaluation model. Set it up and start running evaluations."
+                  ? "이 평가자는 프로젝트의 평가 모델이 필요합니다. 모델을 정하고 평가를 시작하세요."
                   : undefined
               }
               hasAccess={hasAccess}
@@ -441,7 +441,7 @@ export default function EvalsTemplateTable({
                 }
               }}
             >
-              Use Evaluator
+              평가자 쓰기
             </ActionButton>
             {hasMenuItems && id ? (
               <EvalTemplateRowActionsMenu
@@ -497,7 +497,7 @@ export default function EvalsTemplateTable({
       name: template.name,
       resultType:
         template.type === EvalTemplateType.CODE
-          ? "Code-defined"
+          ? "코드에서 정함"
           : getTemplateResultType(template.outputDefinition),
       maintainer: getMaintainer(template),
       latestCreatedAt: template.latestCreatedAt,
@@ -520,7 +520,7 @@ export default function EvalsTemplateTable({
           columnVisibility={columnVisibility}
           setColumnVisibility={setColumnVisibility}
           searchConfig={{
-            metadataSearchFields: ["Name"],
+            metadataSearchFields: ["이름"],
             updateQuery: setSearchQuery,
             currentQuery: searchQuery ?? undefined,
             tableAllowsFullTextSearch: false,
@@ -588,7 +588,7 @@ export default function EvalsTemplateTable({
           }
         >
           <DialogHeader>
-            <DialogTitle>Edit evaluator</DialogTitle>
+            <DialogTitle>평가자 고치기</DialogTitle>
           </DialogHeader>
           <EvalTemplateForm
             projectId={projectId}
@@ -601,8 +601,8 @@ export default function EvalsTemplateTable({
               utils.evals.templateNames.invalidate();
               showSuccessToast({
                 operation: "evaluator.update",
-                title: "Evaluator updated successfully",
-                description: "You can now use this evaluator.",
+                title: "평가자를 고쳤습니다",
+                description: "이제 이 평가자를 쓸 수 있습니다.",
               });
             }}
           />
@@ -625,7 +625,7 @@ export default function EvalsTemplateTable({
           }
         >
           <DialogHeader>
-            <DialogTitle>Clone evaluator</DialogTitle>
+            <DialogTitle>평가자 복제</DialogTitle>
           </DialogHeader>
           <EvalTemplateForm
             projectId={projectId}
@@ -655,9 +655,9 @@ export default function EvalsTemplateTable({
               utils.evals.templateNames.invalidate();
               showSuccessToast({
                 operation: "evaluator.clone",
-                title: "Evaluator cloned successfully",
+                title: "평가자를 복제했습니다",
                 description:
-                  "This evaluator is now available and maintained on project level. ",
+                  "이 평가자를 이 프로젝트에서 쓰고 관리할 수 있습니다.",
               });
             }}
           />

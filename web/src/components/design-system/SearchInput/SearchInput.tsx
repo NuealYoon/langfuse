@@ -94,7 +94,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         {mode === "search" ? (
           <button
             type="button"
-            aria-label="Search"
+            aria-label="찾기"
             disabled={disabled}
             onClick={() => onSubmit?.(value)}
             className={edgeActionClassName}
@@ -132,7 +132,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         {value !== "" && (
           <button
             type="button"
-            aria-label="Clear search"
+            aria-label="찾는 글 지우기"
             disabled={disabled}
             // Not a tab stop, matching the native control it replaces.
             tabIndex={-1}

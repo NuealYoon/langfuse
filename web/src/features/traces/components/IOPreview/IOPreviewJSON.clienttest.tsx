@@ -112,7 +112,7 @@ vi.mock("@/src/utils/decodeUnicodeInJson", () => ({
 import { IOPreviewJSON } from "./IOPreviewJSON";
 import { JSON_VIEW_RENDER_ROW_LIMIT } from "./fns/jsonViewSizeGate";
 
-const FALLBACK_TEXT = /too large to render in JSON view/i;
+const FALLBACK_TEXT = /너무 커서 JSON 보기로 보일 수 없습니다/;
 
 // An array of N primitives is N+1 rows (array node + N elements) and is cheap
 // to build — no giant nested object needed to cross the node limit.
@@ -183,7 +183,7 @@ describe("IOPreviewJSON node-count gating", () => {
     // download as a secondary escape hatch — not the old "too large" dead-end.
     expect(screen.getByTestId("lazy-json-viewer")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Download Input/i }),
+      screen.getByRole("button", { name: /Input 내려받기/ }),
     ).toBeInTheDocument();
     expect(screen.queryByText(FALLBACK_TEXT)).not.toBeInTheDocument();
     // Its section still carries NO data, so the EAGER viewer builds no tree for
@@ -229,8 +229,8 @@ describe("IOPreviewJSON node-count gating", () => {
       />,
     );
     // Node-count gate → the download hatch's size note names rows, not chars.
-    expect(screen.getByText(/\brows\b/i)).toBeInTheDocument();
-    expect(screen.queryByText(/\bcharacters\b/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/[\dKMB]줄/)).toBeInTheDocument();
+    expect(screen.queryByText(/[\dKMB]자/)).not.toBeInTheDocument();
   });
 
   it("lets a huge single STRING through (one node) — no fallback, data rendered", () => {
@@ -270,7 +270,7 @@ describe("IOPreviewJSON node-count gating", () => {
 
     // Input fallback shown, input section is gated (no data)...
     expect(
-      screen.getByRole("button", { name: /Download Input/i }),
+      screen.getByRole("button", { name: /Input 내려받기/ }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("section-input__oversized")).toHaveAttribute(
       "data-hide-data",

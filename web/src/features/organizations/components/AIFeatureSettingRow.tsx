@@ -28,7 +28,7 @@ export function AIFeatureSettingRow({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {locked && (
-          <span title="No access">
+          <span title="권한이 없습니다">
             <LockIcon size="base" color="muted" />
           </span>
         )}

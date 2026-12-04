@@ -19,15 +19,15 @@ interface FilteredRunPillsProps {
 function operatorToText(operator: FilterCondition["operator"]): string {
   switch (operator) {
     case "=":
-      return "equals";
+      return "같음";
     case ">=":
-      return "greater than or equal to";
+      return "크거나 같음";
     case "<=":
-      return "less than or equal to";
+      return "작거나 같음";
     case ">":
-      return "greater than";
+      return "보다 큼";
     case "<":
-      return "less than";
+      return "보다 작음";
   }
   return operator;
 }

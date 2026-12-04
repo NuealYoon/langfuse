@@ -84,17 +84,17 @@ export function UpsertScoreConfigDialogContent({
       setFormError(
         error instanceof Error
           ? error.message
-          : "An error occurred while submitting config.",
+          : "설정을 보내다가 오류가 났습니다.",
       );
     }
   }
 
   return (
     <Dialog
-      title={mode === "edit" ? "Update score config" : "Add new score config"}
+      title={mode === "edit" ? "점수 설정 고치기" : "점수 설정 새로 만들기"}
       actions={[
         {
-          label: "Submit",
+          label: "저장",
           type: "submit",
           form: formId,
           loading: isSubmitting,
@@ -113,15 +113,15 @@ export function UpsertScoreConfigDialogContent({
           <Dialog.Body>
             <p className="text-muted-foreground">
               {mode === "edit"
-                ? "This score config is project-wide. Changes affect future scoring wherever it is used, including other queues and API/SDK scores. Data type cannot be changed after creation."
-                : "Create a project-wide score config for annotation and API/SDK scoring."}
+                ? "이 점수 설정은 프로젝트 전체에서 씁니다. 고치면 다른 목록과 API/SDK 점수까지, 쓰는 모든 곳의 다음 점수에 적용됩니다. 자료 종류는 만든 뒤에 바꿀 수 없습니다."
+                : "사람 평가와 API/SDK 점수에 쓸 프로젝트 전체 점수 설정을 만듭니다."}
             </p>
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>이름</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -138,7 +138,7 @@ export function UpsertScoreConfigDialogContent({
               name="dataType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Data type</FormLabel>
+                  <FormLabel>자료 종류</FormLabel>
                   <FormControl>
                     <SelectInput
                       disabled={mode === "edit"}
@@ -166,7 +166,7 @@ export function UpsertScoreConfigDialogContent({
                           }
                         }
                       }}
-                      placeholder="Select a data type"
+                      placeholder="자료 종류 고르기"
                       options={Object.values(ScoreDataTypeEnum)
                         .filter((value) => value !== "CORRECTION")
                         .map((value) => ({ value, label: value }))}
@@ -183,7 +183,7 @@ export function UpsertScoreConfigDialogContent({
                   name="minValue"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Minimum (optional) </FormLabel>
+                      <FormLabel>가장 작은 값(선택) </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
@@ -206,7 +206,7 @@ export function UpsertScoreConfigDialogContent({
                   name="maxValue"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Maximum (optional)</FormLabel>
+                      <FormLabel>가장 큰 값(선택)</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
@@ -236,13 +236,9 @@ export function UpsertScoreConfigDialogContent({
                       {fields.length > 0 && (
                         <div className="mb-2 grid grid-cols-[1fr_3fr] items-center gap-2 text-left sm:grid-cols-[1fr_7fr]">
                           <FormLabel className="grid grid-flow-col">
-                            Value
+                            값
                             <DocPopup
-                              description={`This is how the ${
-                                isCategoricalDataType(dataType)
-                                  ? "category"
-                                  : "boolean"
-                              } label is mapped to an integer value internally.`}
+                              description={`${isCategoricalDataType(dataType) ? "분류" : "참 · 거짓"} 이름표를 안에서 어떤 정수로 바꾸는지 정합니다.`}
                             >
                               {({ getTriggerProps }) => (
                                 <DocPopupTrigger
@@ -251,7 +247,7 @@ export function UpsertScoreConfigDialogContent({
                               )}
                             </DocPopup>
                           </FormLabel>
-                          <FormLabel>Label</FormLabel>
+                          <FormLabel>이름표</FormLabel>
                         </div>
                       )}
                       {fields.map((category, index) => (
@@ -299,7 +295,7 @@ export function UpsertScoreConfigDialogContent({
                             {isCategoricalDataType(dataType) && (
                               <IconButton
                                 icon={Trash}
-                                label={`Remove category ${index + 1}`}
+                                label={`분류 ${index + 1} 빼기`}
                                 onClick={() => remove(index)}
                                 disabled={
                                   index === 0 || index !== fields.length - 1
@@ -313,7 +309,7 @@ export function UpsertScoreConfigDialogContent({
                         <div className="grid">
                           <Button
                             type="button"
-                            text="Add category"
+                            text="분류 추가"
                             variant="secondary"
                             disabled={
                               isBooleanDataType(dataType) && fields.length === 2
@@ -344,11 +340,11 @@ export function UpsertScoreConfigDialogContent({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description (optional)</FormLabel>
+                  <FormLabel>설명(선택)</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
-                      placeholder="Provide an optional description of the score config..."
+                      placeholder="점수 설정의 설명을 적으세요(선택)..."
                       value={field.value ?? undefined}
                     />
                   </FormControl>
@@ -358,7 +354,7 @@ export function UpsertScoreConfigDialogContent({
             />
             {formError && (
               <p role="alert">
-                <span className="font-bold">Error:</span> {formError}
+                <span className="font-bold">오류:</span> {formError}
               </p>
             )}
           </Dialog.Body>

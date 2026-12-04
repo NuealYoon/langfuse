@@ -26,7 +26,7 @@ type EvaluatorPausedCalloutProps = {
 };
 
 const DEFAULT_BLOCK_MESSAGE =
-  "This evaluator is paused until its configuration is fixed and reactivated.";
+  "설정을 고치고 다시 켤 때까지 이 평가자는 멈춰 있습니다.";
 
 function getResolutionActionLabel(params: {
   blockReason: EvaluatorBlockReason;
@@ -38,14 +38,14 @@ function getResolutionActionLabel(params: {
     blockReason === EvaluatorBlockReason.LLM_CONNECTION_AUTH_INVALID ||
     blockReason === EvaluatorBlockReason.LLM_CONNECTION_MISSING
   ) {
-    return "Open LLM connections";
+    return "LLM 연결 열기";
   }
 
   if (templateId) {
-    return "Open evaluator template";
+    return "평가자 틀 열기";
   }
 
-  return "Open evaluators";
+  return "평가자 열기";
 }
 
 export function EvaluatorPausedCallout({
@@ -62,13 +62,13 @@ export function EvaluatorPausedCallout({
       await utils.evals.invalidate();
       showSuccessToast({
         operation: "evaluator.reactivate",
-        title: "Evaluator reactivated",
-        description: "The evaluator is active again.",
+        title: "평가자를 다시 켰습니다",
+        description: "평가자가 다시 켜졌습니다.",
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Reactivation failed",
+        "다시 켜지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "evaluator.reactivate"),
       );
@@ -105,7 +105,7 @@ export function EvaluatorPausedCallout({
 
         <div className="min-w-0 flex-1">
           <h3 className="text-foreground text-base font-bold">
-            Evaluator paused
+            평가자가 멈췄습니다
           </h3>
 
           <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
@@ -116,7 +116,7 @@ export function EvaluatorPausedCallout({
               <Fragment>
                 <span className="bg-border h-1 w-1 rounded-full" />
                 <span title={blockedAtDate.toLocaleString()}>
-                  Paused {blockedAtLabel}
+                  멈춘 때: {blockedAtLabel}
                 </span>
               </Fragment>
             ) : null}
@@ -163,7 +163,7 @@ export function EvaluatorPausedCallout({
                   color="default"
                   __rawClassName="mr-1.5"
                 />
-                Reactivate
+                다시 켜기
               </Button>
             ) : null}
           </div>

@@ -528,7 +528,7 @@ function DropdownMenuNode({
         <div
           key={item.id}
           role="menuitem"
-          aria-label="Loading"
+          aria-label="불러오는 중"
           aria-disabled="true"
           className="flex h-8 items-center px-2 py-1.5"
         >
@@ -703,7 +703,7 @@ function DropdownMenuNode({
         {item.selected ? (
           <Check
             color="default"
-            aria-label="Selected"
+            aria-label="고름"
             __rawClassName="ml-2 shrink-0"
           />
         ) : null}

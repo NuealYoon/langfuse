@@ -69,7 +69,7 @@ const getCodeTemplateLanguageTitle = (
   if (sourceCodeLanguage === EvalTemplateSourceCodeLanguage.TYPESCRIPT) {
     return "TypeScript";
   }
-  return "Code";
+  return "코드";
 };
 
 const TemplatePreviewTooltipContent = ({
@@ -81,7 +81,7 @@ const TemplatePreviewTooltipContent = ({
     return (
       <>
         <p className="mb-1 font-bold">
-          {getCodeTemplateLanguageTitle(template.sourceCodeLanguage)} source
+          {getCodeTemplateLanguageTitle(template.sourceCodeLanguage)} 원본 코드
         </p>
         <pre className="text-muted-foreground text-xs wrap-break-word whitespace-pre-wrap">
           {template.sourceCode}
@@ -92,7 +92,7 @@ const TemplatePreviewTooltipContent = ({
 
   return (
     <>
-      <p className="mb-1 font-bold">Evaluation prompt</p>
+      <p className="mb-1 font-bold">평가 Prompt</p>
       <pre className="text-muted-foreground text-xs wrap-break-word whitespace-pre-wrap">
         {template.prompt}
       </pre>
@@ -155,7 +155,7 @@ export function EvaluatorSelector({
   return (
     <InputCommand className="flex h-full flex-col border-none">
       <InputCommandInput
-        placeholder="Search evaluators..."
+        placeholder="평가자 찾기…"
         className="h-9 px-0"
         value={search}
         onValueChange={setSearch}
@@ -163,12 +163,12 @@ export function EvaluatorSelector({
       />
       <InputCommandList className="max-h-full flex-1 overflow-y-auto">
         {!hasResults && (
-          <InputCommandEmpty>No evaluator found.</InputCommandEmpty>
+          <InputCommandEmpty>평가자가 없습니다.</InputCommandEmpty>
         )}
 
         {filteredTemplates.custom.length > 0 && (
           <>
-            <InputCommandGroup heading="Custom evaluators">
+            <InputCommandGroup heading="직접 만든 평가자">
               {filteredTemplates.custom.map((template) => {
                 const isInvalid = isTemplateInvalid(template);
 
@@ -220,14 +220,14 @@ export function EvaluatorSelector({
                           />
                         </TooltipTrigger>
                         <TooltipContent className="max-h-[50dvh] overflow-y-auto text-sm break-normal whitespace-normal">
-                          <p>Requires project-level evaluation model</p>
+                          <p>프로젝트의 평가 모델이 필요합니다</p>
                           <Link
                             href={`/project/${projectId}/evals/default-model`}
                             className="mt-2 block text-blue-600 hover:underline"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Configure default model
+                            기본 모델 정하기
                           </Link>
                         </TooltipContent>
                       </Tooltip>
@@ -244,7 +244,7 @@ export function EvaluatorSelector({
         )}
 
         {filteredTemplates.langfuse.length > 0 && (
-          <InputCommandGroup heading="Langfuse managed evaluators">
+          <InputCommandGroup heading="Langfuse가 관리하는 평가자">
             {filteredTemplates.langfuse.map((template) => {
               const isInvalid = isTemplateInvalid(template);
 
@@ -297,14 +297,14 @@ export function EvaluatorSelector({
                         />
                       </TooltipTrigger>
                       <TooltipContent className="max-h-[50dvh] overflow-y-auto text-sm break-normal whitespace-normal">
-                        <p>Requires project-level evaluation model</p>
+                        <p>프로젝트의 평가 모델이 필요합니다</p>
                         <Link
                           href={`/project/${projectId}/evals/default-model`}
                           className="mt-2 block text-blue-600 hover:underline"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Configure default model
+                          기본 모델 정하기
                         </Link>
                       </TooltipContent>
                     </Tooltip>

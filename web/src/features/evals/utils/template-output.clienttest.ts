@@ -16,7 +16,7 @@ describe("getTemplateResultType", () => {
           scoreDescription: "How good",
         }),
       ),
-    ).toBe("Numeric");
+    ).toBe("숫자");
   });
 
   it("returns Categorical for categorical output definitions", () => {
@@ -28,7 +28,7 @@ describe("getTemplateResultType", () => {
           categories: ["correct", "incorrect"],
         }),
       ),
-    ).toBe("Categorical");
+    ).toBe("분류");
   });
 
   it("returns Boolean for boolean output definitions", () => {
@@ -39,7 +39,7 @@ describe("getTemplateResultType", () => {
           scoreDescription: "Return true or false",
         }),
       ),
-    ).toBe("Boolean");
+    ).toBe("참 · 거짓");
   });
 
   it("returns Numeric for legacy output definitions", () => {
@@ -48,10 +48,10 @@ describe("getTemplateResultType", () => {
         reasoning: "Why",
         score: "How good",
       }),
-    ).toBe("Numeric");
+    ).toBe("숫자");
   });
 
   it("returns Unknown for invalid output definitions", () => {
-    expect(getTemplateResultType({ foo: "bar" })).toBe("Unknown");
+    expect(getTemplateResultType({ foo: "bar" })).toBe("알 수 없음");
   });
 });

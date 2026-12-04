@@ -87,7 +87,7 @@ function LazyJsonRowImpl({
           ) : (
             <button
               type="button"
-              aria-label={row.expanded ? "Collapse" : "Expand"}
+              aria-label={row.expanded ? "접기" : "펼치기"}
               className="text-muted-foreground hover:text-foreground flex h-4 w-4 items-center justify-center"
               onClick={() => onToggle(row.nodeId, row.expanded)}
             >
@@ -139,8 +139,8 @@ function LazyJsonRowImpl({
       {!isContainer && row.truncatedPreview ? (
         <button
           type="button"
-          aria-label="Copy full value"
-          title="Copy full value"
+          aria-label="값 전체 복사"
+          title="값 전체 복사"
           className="text-muted-foreground hover:text-foreground ml-1 shrink-0 opacity-0 group-hover:opacity-100"
           onClick={() => onCopyValue(row.nodeId)}
         >

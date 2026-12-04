@@ -27,9 +27,9 @@ export function RedactedThinkingBlock({
             expanded && "rotate-90",
           )}
         />
-        <span className="text-xs font-bold">Thinking (redacted)</span>
+        <span className="text-xs font-bold">생각(가려짐)</span>
         {!expanded && (
-          <span className="text-xs italic">[Encrypted thinking data]</span>
+          <span className="text-xs italic">[암호화된 생각 자료]</span>
         )}
       </button>
 

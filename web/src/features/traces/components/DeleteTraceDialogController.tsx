@@ -36,10 +36,10 @@ export function DeleteTraceDialogController({
 
   const disabled = useMemo(() => {
     if (!hasAccess) {
-      return { reason: "You don't have permission to delete this trace." };
+      return { reason: "이 Trace를 지울 권한이 없습니다." };
     }
     if (!hasEntitlement) {
-      return { reason: "Trace deletion is not available on your plan." };
+      return { reason: "지금 요금제에서는 Trace를 지울 수 없습니다." };
     }
     return undefined;
   }, [hasAccess, hasEntitlement]);
@@ -52,10 +52,12 @@ export function DeleteTraceDialogController({
       redirectUrl?: string;
       onAfterDelete?: (deletedTraceId: string) => void;
     }>
-      title={(target) => `Delete trace ${target.traceName || target.traceId}?`}
-      text="This action cannot be undone. It removes all the data associated with this trace. If this is the project default, it will be deleted for all users."
+      title={(target) =>
+        `Trace ${target.traceName || target.traceId}을(를) 지울까요?`
+      }
+      text="되돌릴 수 없습니다. 이 Trace의 자료를 모두 지웁니다. 프로젝트 기본 설정이면 모든 사용자에게서 지워집니다."
       confirmationText={(target) => target.traceName || ""}
-      confirmLabel="Delete trace"
+      confirmLabel="Trace 지우기"
       variant="destructive"
       loading={deleteMutation.isPending || isDeleted}
       error={deleteMutation.error?.message}
@@ -67,9 +69,9 @@ export function DeleteTraceDialogController({
         setIsDeleted(true);
         showSuccessToast({
           operation: "trace.delete",
-          title: "Trace deleted",
+          title: "Trace를 지웠습니다",
           description:
-            "Selected trace will be deleted. Traces are removed asynchronously and may continue to be visible for up to 24 hours.",
+            "고른 Trace를 지웁니다. 뒤에서 따로 지우므로 최대 24시간 동안 보일 수 있습니다.",
         });
         capture("trace:delete", { source: "trace" });
         if (target.redirectUrl) {

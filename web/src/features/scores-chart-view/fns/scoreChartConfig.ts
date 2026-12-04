@@ -130,17 +130,19 @@ export const describeScoreChartConfig = (
   const metric = getScoreMetric(config.metric, config.dataset);
   const metricPart =
     config.metric === "count"
-      ? "Count of scores"
+      ? "점수 개수"
       : `${AGGREGATION_LABELS[config.aggregation]} ${metric.label.toLowerCase()}`;
   const byPart =
     config.breakdown === "none" || config.chartType === "NUMBER"
       ? ""
-      : ` by ${getScoreDimension(
+      : ` · ${getScoreDimension(
           config.breakdown,
           config.dataset,
           isTimeSeriesChartType(config.chartType),
         ).label.toLowerCase()}`;
-  const timePart = isTimeSeriesChartType(config.chartType) ? " over time" : "";
+  const timePart = isTimeSeriesChartType(config.chartType)
+    ? " · 시간에 따라"
+    : "";
   return `${metricPart}${byPart}${timePart}`;
 };
 

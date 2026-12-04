@@ -82,7 +82,7 @@ export default function DocPopup({
               }}
               className="text-muted-foreground hover:text-primary mt-2 inline-flex items-center gap-1 text-xs underline underline-offset-2"
             >
-              Read docs
+              문서 읽기
               <ExternalLink size="sm" />
             </a>
           )}

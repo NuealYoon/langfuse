@@ -51,7 +51,7 @@ export function ConnectedMembershipInvitesSettingsTable({
     if (query.isError) {
       return {
         status: "error",
-        error: query.error?.message ?? "Failed to load membership invites",
+        error: query.error?.message ?? "구성원 초대를 불러오지 못했습니다",
       };
     }
     return {
@@ -72,11 +72,9 @@ export function ConnectedMembershipInvitesSettingsTable({
 
   return (
     <ConfirmationDialogController<MembershipInvitesSettingsTableRow>
-      title="Cancel invitation"
-      text={(invite) =>
-        `Are you sure you want to cancel the invitation for ${invite.email}?`
-      }
-      confirmLabel="Cancel invitation"
+      title="초대 취소"
+      text={(invite) => `${invite.email}의 초대를 취소할까요?`}
+      confirmLabel="초대 취소"
       variant="destructive"
       loading={deleteInvite.isPending}
       error={deleteInvite.error?.message}

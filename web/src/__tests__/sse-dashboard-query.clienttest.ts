@@ -580,7 +580,7 @@ describe("fetchDashboardSSERows degrade paths", () => {
         onProgress: () => undefined,
         stallTimeoutMs: 30,
       }),
-    ).rejects.toThrow(/stalled/);
+    ).rejects.toThrow("조회가 멈춰 그만두었습니다");
   });
 
   it("treats a stream cut before its terminal event as an error, even with rows", async () => {
@@ -614,6 +614,6 @@ describe("fetchDashboardSSERows degrade paths", () => {
         signal: new AbortController().signal,
         onProgress: () => undefined,
       }),
-    ).rejects.toThrow("Stream ended unexpectedly");
+    ).rejects.toThrow("조회가 갑자기 끊겼습니다");
   });
 });

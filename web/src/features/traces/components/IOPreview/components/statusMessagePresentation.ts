@@ -24,28 +24,28 @@ export function parseStructuredStatusMessage(message: string) {
 export function getStatusMessagePresentation(level: ObservationLevelType) {
   if (level === "ERROR") {
     return {
-      title: "Error",
+      title: "오류",
       tone: "danger" as const,
     };
   }
 
   if (level === "WARNING") {
     return {
-      title: "Warning",
+      title: "경고",
       tone: "warning" as const,
     };
   }
 
   if (level === "DEBUG") {
     return {
-      title: "Debug",
+      title: "디버그",
       tone: "muted" as const,
     };
   }
 
   if (level === "DEFAULT") {
     return {
-      title: "Status",
+      title: "상태",
       tone: "neutral" as const,
     };
   }

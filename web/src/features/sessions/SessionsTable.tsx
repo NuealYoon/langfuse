@@ -458,11 +458,11 @@ export default function SessionsTable({
       }
       showSuccessToast({
         operation: "session.add_to_annotation_queue",
-        title: "Sessions added to queue",
-        description: `Selected sessions will be added to queue "${data.queueName}". This may take a minute.`,
+        title: "Session을 목록에 추가했습니다",
+        description: `고른 Session을 목록 「${data.queueName}」에 추가합니다. 1분쯤 걸릴 수 있습니다.`,
         link: {
           href: `/project/${projectId}/annotation-queues/${data.queueId}`,
-          text: `View queue "${data.queueName}"`,
+          text: `목록 「${data.queueName}」 보기`,
         },
       });
     },
@@ -562,9 +562,9 @@ export default function SessionsTable({
     {
       id: ActionId.SessionAddToAnnotationQueue,
       type: BatchActionType.Create,
-      label: "Add to Annotation Queue",
-      description: "Add selected sessions to an annotation queue.",
-      targetLabel: "Annotation Queue",
+      label: "사람 평가 목록에 추가",
+      description: "고른 Session을 사람 평가 목록에 추가합니다.",
+      targetLabel: "사람 평가 목록",
       execute: handleAddToAnnotationQueue,
       accessCheck: {
         scope: "annotationQueues:CUD",
@@ -1013,7 +1013,7 @@ export default function SessionsTable({
               setRowSelection={setSelectedRows}
               help={{
                 description:
-                  "A session is a collection of related traces, such as a conversation or thread. To begin, add a sessionId to the trace.",
+                  "Session은 대화처럼 서로 이어진 Trace를 모은 것입니다. 시작하려면 Trace에 sessionId를 넣으세요.",
                 href: "https://langfuse.com/docs/observability/features/sessions",
               }}
               rowHeight={rowHeight}

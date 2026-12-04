@@ -82,7 +82,7 @@ export const getPromptVariableDiagnostics = (content: string): Diagnostic[] => {
       from: match.index,
       to: match.index + match[0].length,
       severity: "error",
-      message: "Variables cannot span multiple lines",
+      message: "변수는 여러 줄에 걸쳐 쓸 수 없습니다",
     });
   }
 
@@ -92,7 +92,7 @@ export const getPromptVariableDiagnostics = (content: string): Diagnostic[] => {
       from: match.index,
       to: match.index + 2,
       severity: "error",
-      message: "Unclosed variable brackets",
+      message: "변수의 괄호를 닫지 않았습니다",
     });
   }
 
@@ -104,15 +104,14 @@ export const getPromptVariableDiagnostics = (content: string): Diagnostic[] => {
         from: match.index,
         to: match.index + match[0].length,
         severity: "error",
-        message: "Empty variable is not allowed",
+        message: "변수 이름을 비워 둘 수 없습니다",
       });
     } else if (!isValidVariableName(variable)) {
       diagnostics.push({
         from: match.index,
         to: match.index + match[0].length,
         severity: "error",
-        message:
-          "Variable must start with a letter and can only contain letters and underscores",
+        message: "변수는 글자로 시작하고 글자와 밑줄(_)만 쓸 수 있습니다",
       });
     }
   }
@@ -128,7 +127,7 @@ export const getPromptVariableDiagnostics = (content: string): Diagnostic[] => {
           from: match.index,
           to: match.index + match[0].length,
           severity: "warning",
-          message: "Malformed prompt dependency tag",
+          message: "Prompt 참조 태그가 잘못되었습니다",
         });
       }
     } catch {
@@ -136,7 +135,7 @@ export const getPromptVariableDiagnostics = (content: string): Diagnostic[] => {
         from: match.index,
         to: match.index + match[0].length,
         severity: "warning",
-        message: "Invalid prompt dependency tag format",
+        message: "Prompt 참조 태그의 형식이 맞지 않습니다",
       });
     }
   }

@@ -16,7 +16,7 @@ describe("getIdNavigationItem", () => {
       getIdNavigationItem("0123456789abcdef0123456789ABCDEF", "project-1"),
     ).toEqual({
       type: "trace_id",
-      title: "Find trace by ID",
+      title: "ID로 trace 찾기",
       url: "/project/project-1/traces?filter=id%3Bstring%3B%3B%3D%3B0123456789abcdef0123456789ABCDEF",
     });
   });
@@ -30,7 +30,7 @@ describe("getIdNavigationItem", () => {
       ),
     ).toEqual({
       type: "trace_id",
-      title: "Find trace by ID",
+      title: "ID로 trace 찾기",
       url: "/project/project-1/traces?filter=traceId%3Bstring%3B%3Bcontains%3B0123456789abcdef0123456789ABCDEF",
     });
   });
@@ -38,7 +38,7 @@ describe("getIdNavigationItem", () => {
   it("filters the v4 traces table by an exact observation ID", () => {
     expect(getIdNavigationItem("0123456789aBCDef", "project-1", true)).toEqual({
       type: "observation_id",
-      title: "Find observation by ID",
+      title: "ID로 observation 찾기",
       url: "/project/project-1/traces?filter=id%3Bstring%3B%3Bcontains%3B0123456789aBCDef",
     });
   });
@@ -46,7 +46,7 @@ describe("getIdNavigationItem", () => {
   it("filters the v3 observations table by an exact observation ID", () => {
     expect(getIdNavigationItem("0123456789aBCDef", "project-1")).toEqual({
       type: "observation_id",
-      title: "Find observation by ID",
+      title: "ID로 observation 찾기",
       url: "/project/project-1/observations?filter=id%3BstringOptions%3B%3Bany%20of%3B0123456789aBCDef",
     });
   });

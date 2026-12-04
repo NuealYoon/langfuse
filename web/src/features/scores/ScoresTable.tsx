@@ -365,9 +365,9 @@ export default function ScoresTable({
     onSuccess: () => {
       showSuccessToast({
         operation: "score.bulk_delete",
-        title: "Scores deleted",
+        title: "점수를 지웠습니다",
         description:
-          "Selected scores will be deleted. Scores are removed asynchronously and may continue to be visible for up to 15 minutes.",
+          "고른 점수를 지웁니다. 뒤에서 따로 지우므로 최대 15분 동안 보일 수 있습니다.",
       });
     },
     onSettled: () => {
@@ -987,9 +987,9 @@ export default function ScoresTable({
           {
             id: "score-delete",
             type: BatchActionType.Delete,
-            label: "Delete Scores",
+            label: "점수 지우기",
             description:
-              "This action permanently deletes scores and cannot be undone. Score deletion happens asynchronously and may take up to 15 minutes.",
+              "점수를 완전히 지우며 되돌릴 수 없습니다. 뒤에서 따로 지우므로 최대 15분 걸릴 수 있습니다.",
             accessCheck: {
               scope: "traces:delete",
               entitlement: "trace-deletion",
@@ -1160,14 +1160,14 @@ export default function ScoresTable({
   ) {
     return (
       <div className="flex h-full w-full flex-col items-center gap-1 px-8 pt-24 pb-8">
-        <span className="text-muted-foreground text-lg">No scores found</span>
+        <span className="text-muted-foreground text-lg">점수가 없습니다</span>
         <a
           href="https://langfuse.com/faq/all/what-are-scores"
           className="text-primary text-sm underline"
           target="_blank"
           rel="noopener noreferrer"
         >
-          What are scores?
+          점수란?
         </a>
       </div>
     );
@@ -1340,14 +1340,14 @@ export default function ScoresTable({
                 columns={columns}
                 noResultsMessage={
                   <div className="flex flex-col items-center">
-                    <span>No scores found.</span>
+                    <span>점수가 없습니다.</span>
                     <a
                       href="https://langfuse.com/faq/all/what-are-scores"
                       className="text-primary pointer-events-auto italic underline"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      What are scores?
+                      점수란?
                     </a>
                   </div>
                 }

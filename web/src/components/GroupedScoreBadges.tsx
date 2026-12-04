@@ -53,7 +53,7 @@ const ScoreTable = <T extends ChipScore>({ scores }: { scores: T[] }) => {
 
   return (
     <div className="p-2 text-xs">
-      <div className="text-foreground mb-1 font-bold">Scores</div>
+      <div className="text-foreground mb-1 font-bold">점수</div>
       <ul className="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 font-mono">
         {groups.map(([name, groupScores]) => (
           <li key={name} className="contents">
@@ -103,7 +103,7 @@ export const GroupedScoreBadges = <T extends ChipScore>({
       <PopoverTrigger asChild>
         <OverflowCountBadge
           count={hiddenScores.length}
-          aria-label={`Show all ${Object.keys(groupedScores).length} scores`}
+          aria-label={`점수 ${Object.keys(groupedScores).length}개 모두 보기`}
           // Chips render inside clickable rows; opening must not select the row.
           onClick={(event) => event.stopPropagation()}
         />

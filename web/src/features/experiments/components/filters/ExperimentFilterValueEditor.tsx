@@ -22,39 +22,41 @@ export function ExperimentFilterValueEditor({
         : (options?.score_categories?.[draft.key] ?? []);
     return (
       <MultiSelectInput
-        aria-label="Filter values"
+        aria-label="필터 값"
         value={values}
         options={[...new Set([...offered, ...values])].map((value) => ({
           value,
           label: value,
         }))}
         onValueChange={onChange}
-        placeholder="Select values"
+        placeholder="값을 고르세요"
         selectedLabel={values.join(", ")}
-        searchPlaceholder="Search values"
-        emptyMessage={options ? "No values for this score" : "Loading values…"}
+        searchPlaceholder="값 찾기"
+        emptyMessage={
+          options ? "이 점수에는 값이 없습니다" : "값을 불러오는 중…"
+        }
       />
     );
   }
   if (draft.type === "booleanObject" || draft.type === "boolean")
     return (
       <SelectInput
-        aria-label="Filter value"
+        aria-label="필터 값"
         value={String(draft.value)}
         options={[
           { value: "true", label: "true" },
           { value: "false", label: "false" },
         ]}
         onValueChange={onChange}
-        placeholder="Select value"
+        placeholder="값을 고르세요"
       />
     );
   return (
     <Input
-      aria-label="Filter value"
+      aria-label="필터 값"
       value={String(draft.value)}
       onChange={handleTextChange}
-      placeholder="Value"
+      placeholder="값"
       inputMode={draft.type === "numberObject" ? "decimal" : "text"}
     />
   );

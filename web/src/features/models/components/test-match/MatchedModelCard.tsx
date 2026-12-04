@@ -21,7 +21,7 @@ export function MatchedModelCard({ model }: MatchedModelCardProps) {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
-          Matched Model
+          맞는 모델
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -32,9 +32,7 @@ export function MatchedModelCard({ model }: MatchedModelCardProps) {
           {isLangfuseModel && <Badge color="filled" text="Langfuse" />}
         </div>
         <div className="space-y-1">
-          <div className="text-muted-foreground text-xs font-bold">
-            Pattern:
-          </div>
+          <div className="text-muted-foreground text-xs font-bold">패턴:</div>
           <code className="bg-muted/50 block rounded p-2 text-xs break-all">
             {model.matchPattern}
           </code>

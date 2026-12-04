@@ -19,16 +19,14 @@ export const SCORE_LEVEL_LABELS: Record<ScoreLevel, string> = {
   trace: "Trace",
   observation: "Observation",
   session: "Session",
-  experiment: "Experiment",
+  experiment: "평가 실행",
 };
 
 export const SCORE_LEVEL_DESCRIPTIONS: Record<ScoreLevel, string> = {
-  trace: "Trace-level score: the whole trace was the evaluation context",
-  observation:
-    "Observation-level score: a single observation was the evaluation context",
-  session: "Session-level score: a session was the evaluation context",
-  experiment:
-    "Experiment-level score: an experiment run was the evaluation context",
+  trace: "Trace 점수: Trace 전체를 보고 매겼습니다",
+  observation: "Observation 점수: Observation 하나를 보고 매겼습니다",
+  session: "Session 점수: Session 하나를 보고 매겼습니다",
+  experiment: "평가 실행 점수: 평가 실행 하나를 보고 매겼습니다",
 };
 
 /**

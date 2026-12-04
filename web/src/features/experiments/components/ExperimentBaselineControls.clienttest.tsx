@@ -102,7 +102,7 @@ describe("ExperimentBaselineControls analytics", () => {
     expect(h.capture).not.toHaveBeenCalled();
     expect(h.onBaselineChange).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear baseline" }));
+    fireEvent.click(screen.getByRole("button", { name: "기준 풀기" }));
     expect(h.capture).toHaveBeenCalledTimes(1);
     expect(h.capture).toHaveBeenCalledWith("experiment:baseline_changed", {
       isV4: true,

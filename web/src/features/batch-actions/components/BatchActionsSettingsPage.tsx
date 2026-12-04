@@ -11,21 +11,18 @@ export function BatchActionsSettingsPage(props: { projectId: string }) {
 
   return (
     <>
-      <Header title="Batch Actions" />
+      <Header title="묶음 작업" />
       <p className="mb-4 text-sm">
-        Track the status of bulk operations performed on tables, such as adding
-        observations to datasets, deleting traces, and adding items to
-        annotation queues. Actions are processed asynchronously in the
-        background.
+        표에서 한꺼번에 한 작업의 상태를 봅니다. 예: 데이터셋에 Observation
+        넣기, Trace 지우기, 사람 평가 목록에 넣기. 작업은 뒤에서 따로
+        처리합니다.
       </p>
       {hasAccess ? (
         <ConnectedBatchActionsTable projectId={props.projectId} />
       ) : (
         <Alert>
-          <Alert.Title>Access Denied</Alert.Title>
-          <Alert.Description>
-            You do not have permission to view batch actions.
-          </Alert.Description>
+          <Alert.Title>볼 수 없습니다</Alert.Title>
+          <Alert.Description>묶음 작업을 볼 권한이 없습니다.</Alert.Description>
         </Alert>
       )}
     </>

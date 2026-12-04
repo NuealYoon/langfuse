@@ -72,7 +72,7 @@ export const WidgetImporter = ({
         onClick={() => importInputRef.current?.click()}
       >
         <Upload size="base" color="default" __rawClassName="mr-2" />
-        Import
+        가져오기
       </Button>
     </>
   );
@@ -191,14 +191,14 @@ async function runImport(params: {
 
     showSuccessToast({
       operation: "widget.import",
-      title: "Widget uploaded successfully",
-      description: "Widget configuration has been loaded.",
+      title: "위젯을 올렸습니다",
+      description: "위젯 설정을 불러왔습니다.",
     });
 
     if (result.removedValues || result.removedFilters) {
       showErrorToast(
-        "Widget filters were adjusted",
-        "Some imported filters or filter values were removed because they are not available in this project.",
+        "위젯 필터를 고쳤습니다",
+        "이 프로젝트에 없는 필터나 필터 값을 뺐습니다.",
         {
           operation: "widget.import",
           errorOrigin: "frontend",
@@ -209,8 +209,8 @@ async function runImport(params: {
     }
   } catch {
     showErrorToast(
-      "Malformed input",
-      "This operation can't be done due to the malformed input",
+      "입력 형식이 맞지 않습니다",
+      "입력 형식이 맞지 않아 할 수 없습니다",
       {
         operation: "widget.import",
         errorOrigin: "frontend",

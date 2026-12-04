@@ -85,10 +85,10 @@ function BaselineToggle({ runId }: { runId: string }) {
   };
 
   const baselineText =
-    isHovered && !justSetBaselineRef.current ? "Clear baseline" : "Baseline";
-  const comparisonText = isHovered ? "Set as baseline" : "Comparison";
+    isHovered && !justSetBaselineRef.current ? "기준 풀기" : "기준";
+  const comparisonText = isHovered ? "기준으로 삼기" : "견줄 대상";
   const selectedText = isBaseline ? baselineText : comparisonText;
-  const text = hasBaseline ? selectedText : "Set as baseline";
+  const text = hasBaseline ? selectedText : "기준으로 삼기";
 
   return (
     <Toggle
@@ -226,7 +226,7 @@ export const constructDatasetRunAggregateColumns = ({
 
 export const getDatasetRunAggregateColumnProps = (isLoading: boolean) => ({
   accessorKey: "runs",
-  header: "Experiments",
+  header: "평가 실행",
   id: "runs",
   isFixedPosition: true,
   cell: () => {

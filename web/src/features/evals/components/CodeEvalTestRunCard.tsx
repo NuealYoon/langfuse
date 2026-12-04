@@ -114,7 +114,7 @@ export function CodeEvalTestRunCard({
       <Card className="flex min-w-0 flex-col gap-4 p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="text-sm font-bold">Test run</span>
+            <span className="text-sm font-bold">시험 실행</span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {evalTemplate.projectId ? (
@@ -124,7 +124,7 @@ export function CodeEvalTestRunCard({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Source code
+                  원본 코드
                   <ExternalLink
                     size="base"
                     color="default"
@@ -136,9 +136,9 @@ export function CodeEvalTestRunCard({
               <Button
                 variant="outline"
                 disabled
-                title="Only user-managed templates can be edited"
+                title="직접 관리하는 틀만 고칠 수 있습니다"
               >
-                Source code
+                원본 코드
                 <ExternalLink
                   size="base"
                   color="default"
@@ -176,7 +176,7 @@ export function CodeEvalTestRunCard({
               ) : (
                 <Play size="base" color="default" __rawClassName="mr-1.5" />
               )}
-              Test
+              시험하기
             </Button>
           </div>
         </div>
@@ -201,8 +201,8 @@ export function CodeEvalTestRunCard({
         ) : null}
 
         <p className="text-muted-foreground text-xs">
-          Read-only preview. Inputs are sampled from the first matching
-          observation.
+          읽기 전용 미리 보기입니다. 조건에 맞는 첫 Observation의 값을 입력으로
+          씁니다.
         </p>
       </Card>
       {enableExecutionTracePeek ? (
@@ -235,7 +235,7 @@ function CodeEvalTestRunInputPreview({
   if (!previewData) {
     return (
       <div className="text-muted-foreground flex min-h-32 items-center justify-center rounded-md border border-dashed p-4 text-center text-sm">
-        No matching observation
+        조건에 맞는 Observation이 없습니다
       </div>
     );
   }
@@ -287,7 +287,7 @@ function CodeEvalTestRunInputCards({
     <div className="bg-muted/20 min-w-0 rounded-md border">
       <div className="flex items-center justify-between gap-3 border-b px-3 py-2">
         <span className="text-muted-foreground text-xs font-bold">
-          Evaluator input
+          평가자 입력
         </span>
       </div>
       <div className="max-h-[40dvh] overflow-y-auto">
@@ -320,7 +320,7 @@ function CodeEvalTestRunResultView({
       <div className="flex items-center justify-between gap-3">
         <Badge
           color={result.success ? "success" : "error"}
-          text={result.success ? "Success" : "Failed"}
+          text={result.success ? "성공" : "실패"}
         />
         {onShowExecutionTrace ? (
           <Button
@@ -330,7 +330,7 @@ function CodeEvalTestRunResultView({
             onClick={() => onShowExecutionTrace(result.executionTraceId)}
           >
             <ListTree size="base" color="default" __rawClassName="mr-1.5" />
-            Show execution trace
+            실행 Trace 보기
           </Button>
         ) : null}
       </div>

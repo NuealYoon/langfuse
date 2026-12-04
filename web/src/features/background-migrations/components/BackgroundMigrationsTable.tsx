@@ -18,18 +18,18 @@ export default function BackgroundMigrationsTable() {
     createTextTableColumn<BackgroundMigration>({
       accessorKey: "name",
       enableColumnFilter: false,
-      header: "Name",
+      header: "이름",
     }),
     createTextTableColumn<BackgroundMigration>({
       accessorKey: "script",
       enableColumnFilter: false,
-      header: "Script",
+      header: "스크립트",
     }),
     {
       accessorKey: "args",
       id: "args",
       enableColumnFilter: false,
-      header: "Args",
+      header: "인자",
       size: 80,
       cell: (row) => JSON.stringify(row.getValue()),
     },
@@ -44,24 +44,24 @@ export default function BackgroundMigrationsTable() {
 
         return "queued";
       },
-      header: "Status",
+      header: "상태",
       size: 80,
       enableSorting: false,
     }),
     createTextTableColumn<BackgroundMigration>({
       accessorKey: "failedReason",
       enableColumnFilter: false,
-      header: "Failed Reason",
+      header: "실패 이유",
     }),
     createTextTableColumn<BackgroundMigration, BackgroundMigration["state"]>({
       accessorKey: "state",
       enableColumnFilter: false,
-      header: "State",
+      header: "진행 정보",
       mapValue: (value) => JSON.stringify(value),
     }),
     {
       id: "actions",
-      header: "Actions",
+      header: "동작",
       size: 65,
       cell: (row) => {
         const name = row.row.original.name;
@@ -87,7 +87,7 @@ export default function BackgroundMigrationsTable() {
   return (
     <Page
       headerProps={{
-        title: "Background migrations",
+        title: "백그라운드 마이그레이션",
       }}
     >
       <DataTableToolbar columns={columns} tableName="background-migrations" />

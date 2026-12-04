@@ -43,7 +43,7 @@ export function PasswordInput({
       contentLayout="text"
       error={error}
       trailingAction={{
-        label: isPasswordVisible ? "Hide password" : "Show password",
+        label: isPasswordVisible ? "비밀번호 숨기기" : "비밀번호 보기",
         icon: VisibilityIcon,
         disabled,
         pressed: isPasswordVisible,

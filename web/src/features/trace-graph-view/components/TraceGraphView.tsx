@@ -311,8 +311,7 @@ export const TraceGraphView: React.FC<TraceGraphViewProps> = ({
     <div className="@container/graphcanvas relative h-full w-full">
       {limitExceeded ? (
         <div className="text-muted-foreground flex h-full items-center justify-center px-4 text-center text-sm">
-          This trace branches too widely for the expanded graph — use the
-          aggregated view.
+          이 Trace는 갈래가 너무 많아 펼쳐 볼 수 없습니다. 묶어 보기를 쓰세요.
         </div>
       ) : (
         <ElkGraphRenderer

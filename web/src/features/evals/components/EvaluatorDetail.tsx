@@ -60,11 +60,11 @@ export const EvaluatorDetail = () => {
     allTemplates.isLoading ||
     !allTemplates.data
   ) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중…</div>;
   }
 
   if (evaluator.data && evaluator.data.evalTemplate === null) {
-    return <div>Evaluator not found</div>;
+    return <div>평가자를 찾을 수 없습니다</div>;
   }
 
   const existingEvaluator =
@@ -85,11 +85,11 @@ export const EvaluatorDetail = () => {
       headerProps={{
         title: evaluator.data
           ? `${evaluator.data.scoreName}: ${evaluator.data.id}`
-          : "Loading...",
+          : "불러오는 중…",
         itemType: "EVALUATOR",
         breadcrumb: [
           {
-            name: "LLM-as-a-Judge Evaluators",
+            name: "LLM-as-a-Judge 평가자",
             href: `/project/${router.query.projectId as string}/evals/legacy`,
           },
         ],
@@ -127,11 +127,10 @@ export const EvaluatorDetail = () => {
           {filterValidation && !filterValidation.isValid && (
             <div className="mx-3 mt-3">
               <Alert variant="destructive" icon={AlertTriangle}>
-                <Alert.Title>Unsupported filters</Alert.Title>
+                <Alert.Title>지원하지 않는 필터</Alert.Title>
                 <Alert.Description>
-                  This evaluator contains deprecated or unsupported filters. The
-                  filters must be removed. Until the filters are removed, the
-                  evaluator is paused and will not be run.{" "}
+                  이 평가자에 이제 지원하지 않는 필터가 있습니다. 그 필터를 빼기
+                  전까지 평가자는 멈춰 있고 실행되지 않습니다.{" "}
                 </Alert.Description>
               </Alert>
             </div>

@@ -48,7 +48,7 @@ export function OpenAIDecisionModelStateEditor({
         fields={[field]}
         sourceObject={sourceObject}
         questions={previewOpenAIDecisionQuestions(questions)}
-        title="Sent to the model"
+        title="모델에 보내는 자료"
       />
     </div>
   );

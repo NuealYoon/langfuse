@@ -63,8 +63,8 @@ function hasFilterWarnings(
             to: span.to,
             severity: "warning",
             message: negated
-              ? `"${target.field.id}" always has a value — this filter matches nothing`
-              : `"${target.field.id}" always has a value — this filter matches everything`,
+              ? `"${target.field.id}"에는 언제나 값이 있습니다 — 이 필터에 맞는 것이 없습니다`
+              : `"${target.field.id}"에는 언제나 값이 있습니다 — 이 필터에 모두 맞습니다`,
           });
         }
       }
@@ -154,7 +154,7 @@ function incompleteFieldTokenDiagnostics(
       from: node.span.from,
       to: node.span.to,
       severity: "error",
-      message: `Incomplete filter "${node.value}" — add a value (e.g. ${node.value}:value) or quote "${node.value}" to search as text`,
+      message: `필터를 덜 적었습니다: "${node.value}" — 값을 넣거나 (예: ${node.value}:value), 글로 찾으려면 "${node.value}"처럼 따옴표로 감싸세요`,
     });
   }
 }
@@ -191,7 +191,7 @@ function labeledOptionValueDiagnostics(
       from: span.from,
       to: span.to,
       severity: "error",
-      message: `"${value}" is not a valid ${ref.field.label.toLowerCase()}`,
+      message: `"${value}"은(는) 「${ref.field.label}」에 쓸 수 없는 값입니다`,
     });
   }
 }
@@ -316,7 +316,7 @@ export function validateQuery(
       from: 0,
       to: text.length,
       severity: "error",
-      message: `Query is too long (${text.length} chars, max ${MAX_QUERY_LENGTH})`,
+      message: `찾을 글이 너무 깁니다 (${text.length}자, 최대 ${MAX_QUERY_LENGTH}자)`,
     });
   }
   return {

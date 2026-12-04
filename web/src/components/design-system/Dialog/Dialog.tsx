@@ -47,7 +47,7 @@ type DialogAction = {
 type DialogProps = {
   /** Blocks the portaled dialog's text and attributes from session replay. */
   noCapture?: boolean;
-  /** Defaults to "Cancel". Without `actions`, the close button is the only, primary button. */
+  /** Defaults to "취소". Without `actions`, the close button is the only, primary button. */
   closeLabel?: string;
   closeOnInteractionOutside?: boolean;
   /** Only the footer close button closes the dialog: Escape and the header close button are disabled. */
@@ -177,7 +177,7 @@ function DialogRoot({
                   tabIndex={-1}
                 >
                   <X size="base" />
-                  <span className="sr-only">Close</span>
+                  <span className="sr-only">닫기</span>
                 </DialogPrimitive.Close>
               )}
             </div>
@@ -198,7 +198,7 @@ function DialogRoot({
                   <Button
                     ref={closeButtonRef}
                     variant="secondary"
-                    text={closeLabel ?? "Cancel"}
+                    text={closeLabel ?? "취소"}
                   />
                 )}
               </DialogPrimitive.Close>

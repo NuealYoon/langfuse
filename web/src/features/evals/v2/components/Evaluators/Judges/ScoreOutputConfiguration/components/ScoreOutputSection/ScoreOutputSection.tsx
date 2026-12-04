@@ -36,9 +36,9 @@ import {
 } from "@/src/features/evals/v2/scoreOutputTypes";
 
 const DATA_TYPE_OPTIONS: { value: ScoreOutputDataType; label: string }[] = [
-  { value: ScoreDataTypeEnum.NUMERIC, label: "numeric" },
-  { value: ScoreDataTypeEnum.CATEGORICAL, label: "categorical" },
-  { value: ScoreDataTypeEnum.BOOLEAN, label: "boolean" },
+  { value: ScoreDataTypeEnum.NUMERIC, label: "숫자" },
+  { value: ScoreDataTypeEnum.CATEGORICAL, label: "분류" },
+  { value: ScoreDataTypeEnum.BOOLEAN, label: "참 · 거짓" },
 ];
 
 // Two empty rows — the minimum a categorical score needs, ready for labels.
@@ -121,21 +121,21 @@ export function ScoreOutputSection({
   const maximum = state.maxValue.trim();
   const numericBoundsLabel = (() => {
     if (minimum && maximum) {
-      return `between ${minimum} and ${maximum}`;
+      return `${minimum} ~ ${maximum}`;
     }
     if (minimum) {
-      return `of at least ${minimum}`;
+      return `${minimum} 이상`;
     }
     if (maximum) {
-      return `of at most ${maximum}`;
+      return `${maximum} 이하`;
     }
-    return "without limits";
+    return "제한 없음";
   })();
 
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span>Return</span>
+        <span>돌려줄 값</span>
         {state.dataType === ScoreDataTypeEnum.CATEGORICAL &&
         allowMultipleMatches ? (
           <Select
@@ -150,17 +150,17 @@ export function ScoreOutputSection({
           >
             <SelectTrigger
               className="w-auto min-w-24"
-              aria-label="Number of categories"
+              aria-label="고를 분류 개수"
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="one">one</SelectItem>
-              <SelectItem value="multiple">multiple</SelectItem>
+              <SelectItem value="one">하나의</SelectItem>
+              <SelectItem value="multiple">여러</SelectItem>
             </SelectContent>
           </Select>
         ) : (
-          <span>{allowMultipleMatches ? "a" : "one"}</span>
+          <span>하나의</span>
         )}
         <Select
           value={state.dataType}
@@ -169,7 +169,7 @@ export function ScoreOutputSection({
             handleDataTypeChange(value as ScoreOutputDataType)
           }
         >
-          <SelectTrigger className="w-auto min-w-24" aria-label="Score type">
+          <SelectTrigger className="w-auto min-w-24" aria-label="점수 종류">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -180,16 +180,11 @@ export function ScoreOutputSection({
             ))}
           </SelectContent>
         </Select>
-        <span>
-          {state.dataType === ScoreDataTypeEnum.CATEGORICAL &&
-          state.shouldAllowMultipleMatches
-            ? "scores"
-            : "score"}
-        </span>
+        <span>점수</span>
 
         {state.dataType === ScoreDataTypeEnum.NUMERIC && (
           <>
-            {minimum || maximum ? <span>with values</span> : null}
+            {minimum || maximum ? <span>값 범위</span> : null}
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -205,14 +200,14 @@ export function ScoreOutputSection({
               <PopoverContent align="start" className="w-72">
                 <div className="flex flex-col gap-4">
                   <div>
-                    <p className="text-sm font-bold">Number limits</p>
+                    <p className="text-sm font-bold">숫자 범위</p>
                     <p className="text-muted-foreground text-sm">
-                      Set the minimum and maximum values for the score.
+                      점수의 최솟값과 최댓값을 정하세요.
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor={`${boundsId}-minimum`}>Minimum</Label>
+                      <Label htmlFor={`${boundsId}-minimum`}>최솟값</Label>
                       <Input
                         id={`${boundsId}-minimum`}
                         type="number"
@@ -226,7 +221,7 @@ export function ScoreOutputSection({
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor={`${boundsId}-maximum`}>Maximum</Label>
+                      <Label htmlFor={`${boundsId}-maximum`}>최댓값</Label>
                       <Input
                         id={`${boundsId}-maximum`}
                         type="number"
@@ -248,11 +243,11 @@ export function ScoreOutputSection({
 
         {state.dataType === ScoreDataTypeEnum.CATEGORICAL && (
           <>
-            <span>from</span>
+            <span>고를 분류:</span>
             {state.choices.map((choice, index) => (
               <CategoryEditorPopover
                 key={index}
-                title="Edit category"
+                title="분류 고치기"
                 idSuffix={String(index)}
                 choice={choice}
                 open={editingChoiceIndex === index}
@@ -276,15 +271,13 @@ export function ScoreOutputSection({
                     className={cn(selectTriggerClassName, "w-auto")}
                     disabled={readOnly}
                   >
-                    <span>
-                      {choice.label.trim() || `Category ${index + 1}`}
-                    </span>
+                    <span>{choice.label.trim() || `분류 ${index + 1}`}</span>
                     {categoryWarnings[index] ? (
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <span
                             className="text-dark-yellow inline-flex shrink-0"
-                            aria-label={`Warning: ${categoryWarnings[index]}`}
+                            aria-label={`주의: ${categoryWarnings[index]}`}
                           >
                             <TriangleAlert
                               size="base"
@@ -305,7 +298,7 @@ export function ScoreOutputSection({
             ))}
             {!readOnly ? (
               <CategoryEditorPopover
-                title="Add category"
+                title="분류 추가"
                 idSuffix="new"
                 choice={newChoice}
                 onChange={(next) =>
@@ -324,8 +317,8 @@ export function ScoreOutputSection({
                     type="button"
                     variant="outline"
                     size="icon"
-                    aria-label="Add category"
-                    title="Add category"
+                    aria-label="분류 추가"
+                    title="분류 추가"
                   >
                     <Plus size="base" color="default" />
                   </Button>
@@ -337,13 +330,13 @@ export function ScoreOutputSection({
 
         {state.dataType === ScoreDataTypeEnum.BOOLEAN && (
           <>
-            <span>as</span>
+            <span>값:</span>
             <span className="bg-muted/50 text-foreground inline-flex h-8 items-center rounded-md border px-3 opacity-50">
-              true
+              참
             </span>
-            <span>or</span>
+            <span>또는</span>
             <span className="bg-muted/50 text-foreground inline-flex h-8 items-center rounded-md border px-3 opacity-50">
-              false
+              거짓
             </span>
           </>
         )}

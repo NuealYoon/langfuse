@@ -43,7 +43,7 @@ export function CreateScoreConfigDialogController({
   });
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to create score configs." };
+    : { reason: "점수 설정을 만들 권한이 없습니다." };
 
   return (
     <DialogController
@@ -102,7 +102,7 @@ export function EditScoreConfigDialogController({
   });
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to edit score configs." };
+    : { reason: "점수 설정을 고칠 권한이 없습니다." };
 
   return (
     <DialogController<UpdateConfig>

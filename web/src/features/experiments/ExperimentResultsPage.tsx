@@ -112,7 +112,7 @@ export default function ExperimentResultsPage() {
   // Show spinner while session loads or while redirecting when beta is off
   if (!isExperimentsBetaActive) {
     return (
-      <Page headerProps={{ title: "Experiments" }}>
+      <Page headerProps={{ title: "평가 실행" }}>
         <div className="flex h-full items-center justify-center">
           <Spinner size="xl" variant="muted" />
         </div>
@@ -126,7 +126,7 @@ export default function ExperimentResultsPage() {
         title: "",
         itemType: "EXPERIMENT",
         breadcrumb: [
-          { name: "Experiments", href: `/project/${projectId}/experiments` },
+          { name: "평가 실행", href: `/project/${projectId}/experiments` },
         ],
         actionButtonsLeft: (
           <ExperimentSelectionControls

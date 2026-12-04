@@ -19,7 +19,8 @@ export function ConnectedWidgetChartCard({
       return {
         type: "error" as const,
         layout: query.layoutHint,
-        message: chartLoadingState.hintText ?? "Unable to load chart data",
+        message:
+          chartLoadingState.hintText ?? "차트 자료를 불러오지 못했습니다",
         onRetry,
       };
     }

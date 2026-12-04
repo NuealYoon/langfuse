@@ -30,7 +30,7 @@ export const UploadDatasetCsvButton = (props: {
           trackingEventName="dataset_item:upload_csv_button_click"
           icon={<UploadIcon size="base" aria-hidden="true" />}
         >
-          Upload CSV
+          CSV 올리기
         </ActionButton>
       </DialogTrigger>
     </CsvUploadDialog>

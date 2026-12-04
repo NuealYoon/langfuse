@@ -36,9 +36,9 @@ export const DeleteDatasetRunDialogController = ({
 
   return (
     <ConfirmationDialogController
-      title="Please confirm"
-      text="This action cannot be undone. Traces linked to this run must be deleted manually."
-      confirmLabel="Delete Dataset Run"
+      title="확인하세요"
+      text="되돌릴 수 없습니다. 이 평가 실행에 이어진 trace는 따로 지워야 합니다."
+      confirmLabel="평가 실행 지우기"
       variant="destructive"
       disabled={!hasAccess}
       loading={mutDelete.isPending}

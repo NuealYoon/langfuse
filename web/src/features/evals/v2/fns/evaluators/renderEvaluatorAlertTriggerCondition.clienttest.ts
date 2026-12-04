@@ -12,7 +12,7 @@ describe("renderEvaluatorAlertTriggerCondition", () => {
         thresholdOperator: "GT",
         alertThreshold: 5,
       }),
-    ).toBe("Count > 5");
+    ).toBe("개수 > 5");
   });
 
   it("renders an aggregated measure threshold", () => {
@@ -22,6 +22,6 @@ describe("renderEvaluatorAlertTriggerCondition", () => {
         thresholdOperator: "LTE",
         alertThreshold: 0.5,
       }),
-    ).toBe("Avg value ≤ 0.5");
+    ).toBe("평균 value ≤ 0.5");
   });
 });

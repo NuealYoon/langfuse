@@ -40,15 +40,16 @@ export function CopyWidgetDialog({
     >
       <DialogContent className="sm:max-w-[480px]">
         <DialogHeader>
-          <DialogTitle>Edit your copy of this widget</DialogTitle>
+          <DialogTitle>이 위젯의 복사본 고치기</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <p className="text-muted-foreground py-4 text-sm">
-            Editing creates your own copy of{" "}
+            고치면{" "}
             <span className="text-foreground font-bold">
               &ldquo;{widgetName}&rdquo;
-            </span>
-            . Your copy won&rsquo;t receive future updates from Langfuse.
+            </span>{" "}
+            위젯의 복사본을 만듭니다. 복사본에는 Langfuse가 앞으로 고치는 내용이
+            들어오지 않습니다.
           </p>
         </DialogBody>
         <DialogFooter>
@@ -59,10 +60,10 @@ export function CopyWidgetDialog({
               type="button"
               disabled={isPending}
             >
-              Cancel
+              취소
             </Button>
             <Button onClick={onConfirm} type="button" loading={isPending}>
-              Create my copy
+              복사본 만들기
             </Button>
           </div>
         </DialogFooter>

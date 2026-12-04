@@ -31,7 +31,7 @@ export function DeleteProjectDialog(props: DeleteProjectDialogProps) {
   const formId = useId();
   const formSchema = z.object({
     name: z.string().includes(props.confirmMessage, {
-      message: `Please confirm with "${props.confirmMessage}"`,
+      message: `"${props.confirmMessage}"을(를) 적으세요`,
     }),
   });
 
@@ -44,10 +44,10 @@ export function DeleteProjectDialog(props: DeleteProjectDialogProps) {
 
   return (
     <Dialog
-      title="Delete Project"
+      title="프로젝트 지우기"
       actions={[
         {
-          label: "Delete project",
+          label: "프로젝트 지우기",
           type: "submit",
           form: formId,
           variant: "destructive",
@@ -60,18 +60,17 @@ export function DeleteProjectDialog(props: DeleteProjectDialogProps) {
           <Dialog.Body>
             {props.gatewayOrganizationName ? (
               <Alert variant="warning" icon={AlertTriangle}>
-                <Alert.Title>This turns off the AI Gateway</Alert.Title>
+                <Alert.Title>AI Gateway가 꺼집니다</Alert.Title>
                 <Alert.Description>
-                  {`This project receives the AI Gateway traces of ${props.gatewayOrganizationName}. Deleting it turns off the AI Gateway for the organization until you select a new ingestion project.`}
+                  {`${props.gatewayOrganizationName}의 AI Gateway Trace를 받는 프로젝트입니다. 지우면 Trace를 받을 새 프로젝트를 고를 때까지 조직의 AI Gateway가 꺼집니다.`}
                 </Alert.Description>
               </Alert>
             ) : null}
             <p>
-              Deletion takes time and scales with project size. For very large
-              projects, it can take multiple days. If deletion is slower than
-              you expect, please reach out to support.
+              프로젝트가 클수록 지우는 데 오래 걸리고, 아주 크면 며칠이 걸릴 수
+              있습니다. 생각보다 오래 걸리면 지원팀에 문의하세요.
             </p>
-            <p>{`To confirm, type "${props.confirmMessage}" in the input box`}</p>
+            <p>{`지우려면 입력 칸에 "${props.confirmMessage}"을(를) 적으세요`}</p>
             <FormField
               control={form.control}
               name="name"

@@ -13,7 +13,7 @@ export const LEGACY_EVALUATORS_FIELD_REGISTRY = fieldRegistryFromColumns(
   {
     id: "legacyEvaluators",
     allowFreeText: true,
-    freeTextScopeLabel: "score and rule names",
+    freeTextScopeLabel: "점수 · 규칙 이름",
     searchExamples: ["quality", "status:ACTIVE", "target:EVENT"],
     recentSearches: true,
   },

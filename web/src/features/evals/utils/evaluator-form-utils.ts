@@ -91,13 +91,13 @@ export const RETIRED_TRACE_FILTER_COLUMNS = ["bookmarked", "⭐️"] as const;
 export const getTargetDisplayName = (target: string): string => {
   switch (target) {
     case "trace":
-      return "traces";
+      return "Trace";
     case "event":
-      return "observations";
+      return "Observation";
     case "dataset":
-      return "dataset run items";
+      return "평가 실행 항목";
     case "experiment":
-      return "experiments";
+      return "평가 실행";
     default:
       return target;
   }

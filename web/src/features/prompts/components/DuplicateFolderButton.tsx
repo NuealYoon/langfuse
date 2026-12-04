@@ -38,7 +38,7 @@ enum CopySettings {
 }
 
 const formSchema = z.object({
-  targetPath: z.string().min(1, "Target folder path is required"),
+  targetPath: z.string().min(1, "복제할 폴더 경로를 적으세요"),
   copySettings: z.enum(CopySettings),
   rewritePromptReferences: z.boolean(),
 });
@@ -112,7 +112,7 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
           variant="ghost"
           size="xs"
           disabled={!hasAccess}
-          title="Duplicate folder including prompts"
+          title="Prompt까지 폴더 복제"
           onClick={() => capture("prompt_detail:duplicate_button_click")}
         >
           <Copy size="sm" color="default" />
@@ -121,11 +121,11 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
       <DialogContent className="max-h-[90vh] min-h-0 sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="break-all">
-            Duplicate Folder &quot;
+            폴더 &quot;
             <i className="font-normal">
               {folderPath.split("/").pop() ?? folderPath}
             </i>
-            &quot;
+            &quot; 복제
           </DialogTitle>
         </DialogHeader>
         <Form {...form}>
@@ -135,18 +135,17 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
           >
             <DialogBody>
               <p className="text-muted-foreground text-sm">
-                Copy all prompts from{" "}
+                모든 Prompt를 새 폴더 경로로 복사합니다. 원본 폴더:{" "}
                 <code className="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-bold break-all">
                   {folderPath}/
-                </code>{" "}
-                to a new folder path.
+                </code>
               </p>
               <FormField
                 control={form.control}
                 name="targetPath"
                 render={({ field }) => (
                   <FormItem className="flex flex-col gap-2">
-                    <FormLabel>Target folder path</FormLabel>
+                    <FormLabel>복제할 폴더 경로</FormLabel>
                     <FormControl>
                       <Input {...field} type="text" />
                     </FormControl>
@@ -159,7 +158,7 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
                 name="copySettings"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Version settings</FormLabel>
+                    <FormLabel>버전 설정</FormLabel>
                     <FormControl>
                       <RadioGroup
                         value={field.value}
@@ -171,7 +170,7 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
                             <RadioGroup.Item value={CopySettings.LATEST_ONLY} />
                           </FormControl>
                           <FormLabel className="font-normal">
-                            Copy only the latest version of each prompt
+                            Prompt마다 최신 버전만 복사
                           </FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-y-0 space-x-3">
@@ -181,7 +180,7 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
                             />
                           </FormControl>
                           <FormLabel className="font-normal">
-                            Copy all versions and labels
+                            모든 버전과 이름표 복사
                           </FormLabel>
                         </FormItem>
                       </RadioGroup>
@@ -202,19 +201,17 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel>
-                        Rewrite prompt references in this folder
-                      </FormLabel>
+                      <FormLabel>이 폴더 안의 Prompt 참조 바꾸기</FormLabel>
                       <FormDescription>
-                        Update references like{" "}
+                        참조된 Prompt도 함께 복사할 때,{" "}
                         <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">
                           {folderPath}/...
                         </code>{" "}
-                        to point at{" "}
+                        같은 참조가{" "}
                         <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">
                           {form.watch("targetPath") || `${folderPath}-copy`}/...
-                        </code>{" "}
-                        when the referenced prompt is also copied.
+                        </code>
+                        을(를) 가리키게 바꿉니다.
                       </FormDescription>
                     </div>
                   </FormItem>
@@ -223,14 +220,13 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
               {form.watch("copySettings") === CopySettings.LATEST_ONLY &&
                 form.watch("rewritePromptReferences") && (
                   <p className="text-muted-foreground text-sm">
-                    When copying latest only, labels referenced within the
-                    folder may be added to copied prompts so rewritten
-                    references continue to work.
+                    최신 버전만 복사하면, 바꾼 참조가 계속 이어지도록 폴더
+                    안에서 참조하는 이름표를 복사한 Prompt에 붙일 수 있습니다.
                   </p>
                 )}
               {error && (
                 <div className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                  <p className="font-bold">Error:</p>
+                  <p className="font-bold">오류:</p>
                   <p className="whitespace-pre-wrap">{error}</p>
                 </div>
               )}
@@ -248,7 +244,7 @@ export function DuplicateFolderButton({ folderPath }: { folderPath: string }) {
                 }
                 className="mt-auto w-full"
               >
-                Duplicate
+                복제
               </Button>
             </DialogFooter>
           </form>

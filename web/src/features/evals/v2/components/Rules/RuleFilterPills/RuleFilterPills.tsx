@@ -58,7 +58,7 @@ export function RuleFilterPills({
           className="ph-no-capture border-input bg-muted/30 min-h-8 w-full rounded-md border px-2 py-0.75 font-mono text-xs leading-6 break-words whitespace-pre-wrap"
         >
           {filter.length === 0 ? (
-            <span className="text-muted-foreground">No filters</span>
+            <span className="text-muted-foreground">필터 없음</span>
           ) : (
             filter.map((condition, index) => {
               const query = filterStateToQueryText(
@@ -126,14 +126,14 @@ export function RuleFilterPills({
         ) : null}
         <InlineFilterState filterState={query.skippedFilters} className="m-0" />
         {!hasFilters ? (
-          <span className="text-muted-foreground">No filters</span>
+          <span className="text-muted-foreground">필터 없음</span>
         ) : null}
       </div>
     );
   }
 
   if (filter.length === 0) {
-    return <span className="text-muted-foreground text-sm">No filters</span>;
+    return <span className="text-muted-foreground text-sm">필터 없음</span>;
   }
 
   const items = filter.map((condition, index) => ({

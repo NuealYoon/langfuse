@@ -135,7 +135,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
       },
     );
 
-    if (!projectId) throw Error("Project ID is not defined.");
+    if (!projectId) throw Error("프로젝트 ID가 없습니다.");
 
     const { type, textPrompt, chatPrompt } = values;
 
@@ -234,21 +234,20 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
               return (
                 <div>
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>이름</FormLabel>
                     <FormDescription>
-                      Use slashes &apos;/&apos; in prompt names to organize them
-                      into{" "}
+                      Prompt 이름에 빗금(&apos;/&apos;)을 넣으면{" "}
                       <a
                         target="_blank"
                         rel="noopener noreferrer"
                         href="https://langfuse.com/docs/prompt-management/get-started#prompt-folders-for-organization"
                       >
-                        <i>folders</i>
+                        <i>폴더</i>
                       </a>
-                      .
+                      로 묶입니다.
                     </FormDescription>
                     <FormControl>
-                      <Input placeholder="Name your prompt" {...field} />
+                      <Input placeholder="Prompt 이름을 적으세요" {...field} />
                     </FormControl>
                     {/* Custom form message to include a link to the already existing prompt */}
                     {form.getFieldState("name").error ? (
@@ -256,7 +255,8 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
                         <p className="text-destructive text-sm font-bold">
                           {errorMessage}
                         </p>
-                        {errorMessage?.includes("already exist") &&
+                        {(errorMessage?.includes("already exist") ||
+                          errorMessage?.includes("이미 있습니다")) &&
                         projectId ? (
                           <Link
                             href={getPromptDetailHref(
@@ -265,7 +265,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
                             )}
                             className="flex flex-row items-center"
                           >
-                            Create a new version for it here.
+                            여기서 새 버전을 만드세요.
                             <SquareArrowOutUpRight
                               size="sm"
                               __rawClassName="ml-1"
@@ -285,12 +285,11 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
         <FormItem>
           <FormLabel>Prompt</FormLabel>
           <FormDescription>
-            Define your prompt template. You can use{" "}
-            <code className="text-xs">{"{{variable}}"}</code> to insert
-            variables into your prompt.
-            <b className="font-bold"> Note:</b> Variables must be alphabetical
-            characters or underscores. You can also link other text prompts
-            using the plus button.
+            Prompt 틀을 적으세요.{" "}
+            <code className="text-xs">{"{{variable}}"}</code>
+            처럼 적으면 Prompt에 변수를 넣을 수 있습니다.
+            <b className="font-bold"> 참고:</b> 변수 이름에는 영문자와 밑줄만 쓸
+            수 있습니다. 더하기 단추로 다른 글 Prompt를 이을 수도 있습니다.
           </FormDescription>
           <Tabs
             value={form.watch("type")}
@@ -326,7 +325,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
               <p
                 className={`text-muted-foreground mb-1 text-right text-xs ${initialPrompt ? "-mt-2" : "mt-1"}`}
               >
-                Draft restored.{" "}
+                쓰던 글을 되살렸습니다.{" "}
                 <button
                   type="button"
                   className="hover:text-foreground underline"
@@ -340,7 +339,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
                     );
                   }}
                 >
-                  Discard
+                  버리기
                 </button>
               </p>
             )}
@@ -395,11 +394,10 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
           name="config"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Config</FormLabel>
+              <FormLabel>설정</FormLabel>
               <FormDescription>
-                Arbitrary JSON configuration that is available on the prompt.
-                Use this to track LLM parameters, function definitions, or any
-                other metadata.
+                Prompt에 딸린 JSON 설정입니다. 형식은 자유입니다. LLM 값, 함수
+                정의 같은 정보를 적어 두세요.
               </FormDescription>
               <CodeMirrorEditor
                 value={field.value}
@@ -427,7 +425,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
                   />
                 </FormControl>
                 <div className="space-y-1 leading-none">
-                  <FormLabel>Set the &quot;production&quot; label</FormLabel>
+                  <FormLabel>&quot;production&quot; 이름표 붙이기</FormLabel>
                 </div>
               </div>
             </FormItem>
@@ -439,14 +437,14 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
           name="commitMessage"
           render={({ field }) => (
             <FormItem className="relative">
-              <FormLabel>Commit message</FormLabel>
+              <FormLabel>바꾼 내용 설명</FormLabel>
               <FormDescription>
-                Provide information about the changes made in this version.
-                Helps maintain a clear history of prompt iterations.
+                이 버전에서 바꾼 내용을 적으세요. Prompt가 어떻게 바뀌어 왔는지
+                알아보기 쉬워집니다.
               </FormDescription>
               <FormControl>
                 <Textarea
-                  placeholder="Add commit message..."
+                  placeholder="바꾼 내용 설명 추가..."
                   {...field}
                   className="rounded-md border text-sm focus:ring-0 focus:outline-hidden focus-visible:ring-0 focus-visible:ring-offset-0 active:ring-0"
                 />
@@ -472,7 +470,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
                   className="w-full"
                   onClick={openDialog}
                 >
-                  Review changes
+                  바뀐 내용 확인
                 </Button>
               )}
             </ReviewPromptDialogController>
@@ -483,7 +481,7 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
               className="w-full"
               disabled={!form.formState.isValid}
             >
-              Save new prompt version
+              새 Prompt 버전 저장
             </Button>
           </div>
         ) : (
@@ -495,13 +493,13 @@ export const NewPromptForm: React.FC<NewPromptFormProps> = (props) => {
               !initialPrompt && form.formState.errors.name?.message,
             )} // Disable button if prompt name already exists. Check is dynamic and not part of zod schema
           >
-            Create prompt
+            Prompt 만들기
           </Button>
         )}
       </form>
       {formError && (
         <p className="text-center">
-          <span className="font-bold">Error:</span> {formError}
+          <span className="font-bold">오류:</span> {formError}
         </p>
       )}
     </Form>

@@ -112,8 +112,8 @@ export function JsonRowFixed({
             }}
             title={
               row.isExpandable
-                ? `${matchCount} match${matchCount === 1 ? "" : "es"} in this section`
-                : `${matchCount} match${matchCount === 1 ? "" : "es"} in this value`
+                ? `이 부분에서 ${matchCount}개 찾음`
+                : `이 값에서 ${matchCount}개 찾음`
             }
           >
             {currentMatchIndexInRow !== undefined

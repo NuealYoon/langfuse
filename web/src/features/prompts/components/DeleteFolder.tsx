@@ -73,30 +73,30 @@ export function DeleteFolder({ folderPath }: { folderPath: string }) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="break-all">
-            Delete All Prompts in Folder &quot;
-            <i className="font-normal">{folderName}</i>&quot;
+            폴더 &quot;
+            <i className="font-normal">{folderName}</i>&quot;의 Prompt 모두
+            지우기
           </DialogTitle>
         </DialogHeader>
         <DialogBody>
           <p className="text-muted-foreground text-sm">
-            This action permanently deletes the folder{" "}
+            영구히 지울 폴더:{" "}
             <code className="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-bold break-all">
               {folderPath}
             </code>{" "}
-            and <b>all prompts inside it recursively</b>. This cannot be undone.
-            If a prompt is still used in your application, your application will
-            break.
+            <b>폴더 안의 모든 Prompt(하위 폴더 포함)도 함께 지웁니다.</b> 되돌릴
+            수 없습니다. 앱에서 아직 쓰는 Prompt가 있으면 앱이 멈출 수 있습니다.
           </p>
 
           <div className="bg-muted/50 rounded-md border p-4">
-            <h4 className="mb-2 text-sm font-bold">Prompts to delete:</h4>
+            <h4 className="mb-2 text-sm font-bold">지울 Prompt:</h4>
             {prompts.isLoading ? (
               <div className="flex items-center justify-center py-4">
                 <Spinner size="sm" variant="muted" />
               </div>
             ) : prompts.isError ? (
               <div className="py-2 text-xs text-red-500">
-                Failed to load prompts: {prompts.error.message}
+                Prompt를 불러오지 못했습니다: {prompts.error.message}
               </div>
             ) : (
               <ul className="max-h-32 space-y-1 overflow-y-auto text-xs">
@@ -117,12 +117,12 @@ export function DeleteFolder({ folderPath }: { folderPath: string }) {
                 ))}
                 {(prompts.data?.totalCount ?? 0) > 100 && (
                   <li className="text-muted-foreground pt-1 italic">
-                    And {(prompts.data?.totalCount ?? 0) - 100} more prompts...
+                    그 밖에 {(prompts.data?.totalCount ?? 0) - 100}개 더...
                   </li>
                 )}
                 {prompts.data?.prompts.length === 0 && (
                   <li className="text-muted-foreground italic">
-                    No prompts found in this folder.
+                    이 폴더에는 Prompt가 없습니다.
                   </li>
                 )}
               </ul>
@@ -131,19 +131,19 @@ export function DeleteFolder({ folderPath }: { folderPath: string }) {
 
           <div className="space-y-2">
             <label className="text-sm font-bold">
-              To confirm, type the full path of the folder to delete:
+              확인하려면 지울 폴더의 전체 경로를 적으세요:
             </label>
             <Input
               value={confirmName}
               onChange={(e) => setConfirmName(e.target.value)}
-              placeholder="folder to delete (full path)"
+              placeholder="지울 폴더 (전체 경로)"
               className="h-9"
             />
           </div>
 
           {error && (
             <div className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              <p className="font-bold">Error:</p>
+              <p className="font-bold">오류:</p>
               <p className="whitespace-pre-wrap">{error}</p>
             </div>
           )}
@@ -154,7 +154,7 @@ export function DeleteFolder({ folderPath }: { folderPath: string }) {
             variant="ghost"
             onClick={() => setIsOpen(false)}
           >
-            Cancel
+            취소
           </Button>
           <Button
             type="button"
@@ -169,7 +169,7 @@ export function DeleteFolder({ folderPath }: { folderPath: string }) {
               });
             }}
           >
-            Delete Folder
+            폴더 지우기
           </Button>
         </DialogFooter>
       </DialogContent>

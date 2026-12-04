@@ -30,11 +30,11 @@ export function ExternalMediaStorageIntegrationCard({
         isLoading={isLoading}
         hasAccess={hasAccess}
       >
-        <span className="font-bold">External Media Storage</span>
+        <span className="font-bold">외부 미디어 저장소</span>
       </IntegrationCardHeader>
       <p className="text-primary mb-4 text-sm">
-        Resolve media referenced by s3:// URIs from your own Amazon S3 or
-        S3-compatible bucket.
+        s3:// URI로 가리킨 미디어를 내 Amazon S3 버킷이나 S3 호환 버킷에서
+        불러옵니다.
       </p>
       <div className="flex items-center gap-2">
         <ActionButton
@@ -43,14 +43,14 @@ export function ExternalMediaStorageIntegrationCard({
           hasEntitlement={hasEntitlement}
           href={`/project/${projectId}/settings/integrations/external-media-storage`}
         >
-          Configure
+          설정하기
         </ActionButton>
         <Button asChild variant="ghost">
           <Link
             href="https://langfuse.com/docs/observability/features/multi-modality#external-s3-media"
             target="_blank"
           >
-            Integration Docs ↗
+            연동 문서 ↗
           </Link>
         </Button>
       </div>

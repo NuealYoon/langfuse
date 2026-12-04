@@ -187,7 +187,7 @@ export function IOSection({
           type="button"
           className="ph-no-capture focus-visible:ring-ring flex h-full min-w-0 shrink cursor-pointer items-center gap-2 rounded-sm text-left capitalize focus-visible:ring-2 focus-visible:outline-hidden"
           aria-expanded={!isCollapsed}
-          aria-label={`${isCollapsed ? "Expand" : "Collapse"} ${title}`}
+          aria-label={`${title} ${isCollapsed ? "펼치기" : "접기"}`}
           onClick={toggleCollapsed}
         >
           {TitleIcon ? (
@@ -307,7 +307,7 @@ function IOSectionControls({
       ) : null}
       {onCopy ? (
         <Button
-          title="Copy to clipboard"
+          title="복사"
           variant="ghost"
           size="icon-xs"
           type="button"
@@ -356,16 +356,14 @@ function IOSectionInfoButton({ info }: { info: IOSectionInfo }) {
             {info.docsHref ? (
               <>
                 {" "}
-                Learn more in the{" "}
                 <Link
                   href={info.docsHref}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-foreground underline"
                 >
-                  documentation
+                  문서에서 더 알아보기
                 </Link>
-                .
               </>
             ) : null}
           </p>

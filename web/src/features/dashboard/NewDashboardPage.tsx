@@ -16,7 +16,7 @@ export default function NewDashboardPage() {
   const { projectId } = router.query as { projectId: string };
 
   // State for new dashboard
-  const [dashboardName, setDashboardName] = useState("New Dashboard");
+  const [dashboardName, setDashboardName] = useState("새 대시보드");
   const [dashboardDescription, setDashboardDescription] = useState("");
 
   // Check project access
@@ -30,15 +30,15 @@ export default function NewDashboardPage() {
     onSuccess: (data) => {
       showSuccessToast({
         operation: "dashboard.create",
-        title: "Dashboard created",
-        description: "Your new dashboard has been created successfully",
+        title: "대시보드를 만들었습니다",
+        description: "새 대시보드를 만들어 저장했습니다",
       });
       // Navigate to the newly created dashboard
       router.push(`/project/${projectId}/dashboards/${data.id}`);
     },
     onError: (error) => {
       showErrorToast(
-        "Error creating dashboard",
+        "대시보드를 만들지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "dashboard.create"),
       );
@@ -54,7 +54,7 @@ export default function NewDashboardPage() {
         description: dashboardDescription,
       });
     } else {
-      showErrorToast("Validation error", "Dashboard name is required", {
+      showErrorToast("입력을 확인하세요", "대시보드 이름을 넣으세요", {
         operation: "dashboard.create",
         errorOrigin: "frontend",
         errorCategory: "user_input",
@@ -66,9 +66,9 @@ export default function NewDashboardPage() {
     <Page
       withPadding
       headerProps={{
-        title: "Create Dashboard",
+        title: "대시보드 새로 만들기",
         help: {
-          description: "Create a new dashboard for your project",
+          description: "프로젝트에 새 대시보드를 만듭니다",
         },
         actionButtonsRight: (
           <>
@@ -76,7 +76,7 @@ export default function NewDashboardPage() {
               variant="outline"
               onClick={() => router.push(`/project/${projectId}/dashboards`)}
             >
-              Cancel
+              취소
             </Button>
             <Button
               onClick={handleCreateDashboard}
@@ -87,7 +87,7 @@ export default function NewDashboardPage() {
               }
               loading={createDashboard.isPending}
             >
-              Create
+              만들기
             </Button>
           </>
         ),
@@ -95,36 +95,33 @@ export default function NewDashboardPage() {
     >
       <div className="mx-auto my-8 max-w-xl space-y-6">
         <div className="space-y-2">
-          <Label htmlFor="dashboard-name">Dashboard Name</Label>
+          <Label htmlFor="dashboard-name">대시보드 이름</Label>
           <Input
             id="dashboard-name"
             value={dashboardName}
             onChange={(e) => {
               setDashboardName(e.target.value);
             }}
-            placeholder="Enter dashboard name"
+            placeholder="대시보드 이름을 넣으세요"
             required
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="dashboard-description">Description</Label>
+          <Label htmlFor="dashboard-description">설명</Label>
           <Textarea
             id="dashboard-description"
             value={dashboardDescription}
             onChange={(e) => {
               setDashboardDescription(e.target.value);
             }}
-            placeholder="Describe the purpose of this dashboard. Optional, but very helpful."
+            placeholder="이 대시보드를 어디에 쓰는지 적으세요. 안 적어도 되지만 적으면 좋습니다."
             rows={4}
           />
         </div>
 
         <div className="text-muted-foreground text-sm">
-          <p>
-            After creating the dashboard, you can add widgets to visualize your
-            data.
-          </p>
+          <p>대시보드를 만든 뒤에 위젯을 추가해 자료를 볼 수 있습니다.</p>
         </div>
       </div>
     </Page>

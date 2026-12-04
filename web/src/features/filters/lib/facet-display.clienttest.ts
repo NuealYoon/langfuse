@@ -40,7 +40,7 @@ describe("getFacetSummary", () => {
   it("reads 'All' for an inactive checkbox facet with options (all-checked = no filter)", () => {
     expect(
       getFacetSummary(categorical({ options: ["a", "b"], value: ["a", "b"] })),
-    ).toBe("All");
+    ).toBe("모두");
   });
 
   it("stays quiet for an inactive facet without options", () => {
@@ -63,7 +63,7 @@ describe("getFacetSummary", () => {
           value: ["default", "dev"],
         }),
       ),
-    ).toBe("2 selected");
+    ).toBe("2개 고름");
   });
 
   it("names a single selected value, honoring display labels", () => {
@@ -88,7 +88,7 @@ describe("getFacetSummary", () => {
           value: ["a", "b"],
         }),
       ),
-    ).toBe("2 selected");
+    ).toBe("2개 고름");
   });
 
   it("describes none-of filters by their exclusions, not the kept complement", () => {
@@ -101,7 +101,7 @@ describe("getFacetSummary", () => {
           value: ["a", "b"],
         }),
       ),
-    ).toBe("not c");
+    ).toBe("c 빼고");
     expect(
       getFacetSummary(
         categorical({
@@ -111,7 +111,7 @@ describe("getFacetSummary", () => {
           value: ["a"],
         }),
       ),
-    ).toBe("not 2 values");
+    ).toBe("2개 빼고");
   });
 
   it("stays quiet on single-option facets instead of a meaningless 'All'", () => {
@@ -133,7 +133,7 @@ describe("getFacetSummary", () => {
           textFilters: [{ operator: "does not contain", value: "x" }],
         }),
       ),
-    ).toBe('a · not "x"');
+    ).toBe('a · "x" 빼고');
   });
 
   it("counts carried exclusions outside the option list via excludedValues (LFE-10717)", () => {
@@ -149,7 +149,7 @@ describe("getFacetSummary", () => {
           excludedValues: ["c", "legacy"],
         }),
       ),
-    ).toBe("not 2 values");
+    ).toBe("2개 빼고");
     // Every exclusion out-of-list: previously the generic "filtered".
     expect(
       getFacetSummary(
@@ -161,7 +161,7 @@ describe("getFacetSummary", () => {
           excludedValues: ["legacy"],
         }),
       ),
-    ).toBe("not legacy");
+    ).toBe("legacy 빼고");
   });
 
   it("reads an explicit keep-everything filter as an active 'All' (managed env override)", () => {
@@ -174,7 +174,7 @@ describe("getFacetSummary", () => {
           value: ["default", "dev"],
         }),
       ),
-    ).toBe("All");
+    ).toBe("모두");
   });
 
   it("says 'filtered' for a live none-of whose exclusions fell out of the option list", () => {
@@ -187,7 +187,7 @@ describe("getFacetSummary", () => {
           value: ["a", "b"],
         }),
       ),
-    ).toBe("filtered");
+    ).toBe("필터 걸림");
   });
 
   it("describes text filters", () => {
@@ -198,7 +198,7 @@ describe("getFacetSummary", () => {
           textFilters: [{ operator: "contains", value: "chat" }],
         }),
       ),
-    ).toBe('contains "chat"');
+    ).toBe('"chat" 포함');
     expect(
       getFacetSummary(
         categorical({
@@ -209,7 +209,7 @@ describe("getFacetSummary", () => {
           ],
         }),
       ),
-    ).toBe("2 text filters");
+    ).toBe("글 필터 2개");
   });
 
   it("formats numeric ranges with their unit", () => {
@@ -260,7 +260,7 @@ describe("getFacetSummary", () => {
           { key: "region", operator: "contains", value: "eu" },
         ],
       }),
-    ).toBe("2 conditions");
+    ).toBe("조건 2개");
   });
 });
 

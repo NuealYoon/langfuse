@@ -68,7 +68,7 @@ const BreadcrumbComponent = ({
                 {...getTriggerProps()}
               >
                 <span className="ph-no-capture font-medium">
-                  {organization?.name ?? "Organization"}
+                  {organization?.name ?? "조직"}
                 </span>
                 {isCloudPlan(organization.plan) &&
                   organization.id !== env.NEXT_PUBLIC_DEMO_ORG_ID && (

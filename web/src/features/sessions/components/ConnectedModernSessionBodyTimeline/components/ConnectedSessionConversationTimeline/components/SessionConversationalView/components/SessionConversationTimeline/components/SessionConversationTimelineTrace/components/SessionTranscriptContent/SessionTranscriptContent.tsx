@@ -53,7 +53,7 @@ export function SessionTranscriptContent({
   return (
     <div className="ph-no-capture space-y-4">
       {rows.length === 0 && (
-        <p className="text-muted-foreground text-sm">No messages.</p>
+        <p className="text-muted-foreground text-sm">메시지가 없습니다.</p>
       )}
       {visibleThreads
         .filter(
@@ -193,7 +193,7 @@ function SessionTranscriptRow({
             className="hover:text-foreground hover:underline"
             onClick={() => onOpenObservation(row.message.observationId!)}
           >
-            Open observation
+            Observation 열기
           </button>
         )}
         {isTool && timing && timing.endTime !== null && (
@@ -278,7 +278,7 @@ function SessionTranscriptToolGroup({
   const warnings: typeof errors = [];
   for (const { row } of rows) {
     if (row.type !== "tool") continue;
-    const name = row.call?.toolName ?? row.result?.toolName ?? "Tool";
+    const name = row.call?.toolName ?? row.result?.toolName ?? "도구";
     const status = getSessionToolStatus({
       level: row.message.level,
       statusMessage: row.message.statusMessage,
@@ -287,12 +287,12 @@ function SessionTranscriptToolGroup({
     if (status.level === "ERROR") {
       errors.push({
         name,
-        message: status.statusMessage || "Tool failed",
+        message: status.statusMessage || "도구가 실패했습니다",
       });
     } else if (status.level === "WARNING") {
       warnings.push({
         name,
-        message: status.statusMessage || "Tool reported a warning",
+        message: status.statusMessage || "도구가 경고를 냈습니다",
       });
     }
   }
@@ -301,7 +301,7 @@ function SessionTranscriptToolGroup({
       label={summary}
       labelTitle={title}
       showHoverDivider={false}
-      labelActionName={`${isOpen ? "Hide" : "Show"} tools: ${title}`}
+      labelActionName={`도구 ${isOpen ? "숨기기" : "보이기"}: ${title}`}
       icon={<Wrench size="base" __rawClassName="text-observation-tool" />}
       isExpanded={isOpen}
       onExpandedChange={(isExpanded) =>
@@ -321,7 +321,7 @@ function SessionTranscriptToolGroup({
         },
       ].map(({ tools, label }) => {
         if (tools.length === 0) return null;
-        const summary = `${tools.length} ${label}${tools.length === 1 ? "" : "s"}`;
+        const summary = `${label === "error" ? "오류" : "경고"} ${tools.length}개`;
         return (
           <SessionToolTooltip
             key={label}
@@ -337,7 +337,7 @@ function SessionTranscriptToolGroup({
               <SessionToolStatusCountBadge
                 {...getTriggerProps()}
                 tabIndex={0}
-                aria-label={`Tool group: ${summary}`}
+                aria-label={`도구 묶음: ${summary}`}
                 count={tools.length}
                 severity={label}
                 variant="timeline"
@@ -374,7 +374,7 @@ function SessionTranscriptTool({
   });
   return (
     <SessionTimelineToolRow
-      name={row.call?.toolName ?? row.result?.toolName ?? "Tool"}
+      name={row.call?.toolName ?? row.result?.toolName ?? "도구"}
       input={row.call?.input}
       output={preview?.value}
       outputContent={
@@ -399,11 +399,7 @@ function SessionTranscriptTool({
               })();
               return (
                 <div key={index} className="flex max-h-96 min-w-0 flex-col">
-                  <Codeblock
-                    label="Tool output"
-                    value={value}
-                    allowFormatting
-                  />
+                  <Codeblock label="도구 출력" value={value} allowFormatting />
                 </div>
               );
             })

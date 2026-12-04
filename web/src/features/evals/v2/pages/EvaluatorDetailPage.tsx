@@ -57,7 +57,7 @@ export default function EvaluatorDetailPage() {
     return <EvaluatorSetupLoadingPage mode="edit" projectId={projectId} />;
   }
   if (!evaluator.data?.versions[0] || evaluator.data.type === "FACET") {
-    return <div className="p-6">Evaluator not found</div>;
+    return <div className="p-6">평가자를 찾을 수 없습니다</div>;
   }
 
   const latest = evaluator.data.versions[0];

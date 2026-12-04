@@ -35,18 +35,18 @@ const NOTIFIED_EVENT_COPY: Record<
   { title: string; description: string }
 > = {
   "blob-export-failed": {
-    title: "Blob storage export failed",
-    description: "Sent when a scheduled blob storage export fails.",
+    title: "Blob 저장소 내보내기 실패",
+    description: "예약된 Blob 저장소 내보내기가 실패하면 보냅니다.",
   },
   "posthog-export-failed": {
-    title: "PostHog export failed",
+    title: "PostHog 내보내기 실패",
     description:
-      "Sent when a PostHog export is disabled after a configuration error, such as an unreachable host.",
+      "주소에 연결할 수 없는 것처럼 설정이 잘못되어 PostHog 내보내기가 꺼지면 보냅니다.",
   },
   "evaluator-blocked": {
-    title: "Evaluator deactivated",
+    title: "평가자가 꺼짐",
     description:
-      "Sent when an evaluator is deactivated due to an unrecoverable error, such as a deleted model or LLM connection.",
+      "모델이나 LLM 연결이 지워진 것처럼 되돌릴 수 없는 오류로 평가자가 꺼지면 보냅니다.",
   },
 };
 
@@ -81,10 +81,9 @@ export function ProjectNotificationChannels({
 
   return (
     <div>
-      <Header title="Project Notifications" />
+      <Header title="프로젝트 알림" />
       <p className="text-muted-foreground mb-4 text-sm">
-        Manage project notifications. Channel notifications are sent in addition
-        to the admin emails.
+        프로젝트 알림을 정합니다. 채널 알림은 관리자 이메일과 함께 보냅니다.
       </p>
 
       {mode === "list" ? (
@@ -102,11 +101,11 @@ export function ProjectNotificationChannels({
 
           <div className="flex flex-col gap-4">
             <div>
-              <h3 className="text-lg font-bold">Events</h3>
+              <h3 className="text-lg font-bold">이벤트</h3>
               <p className="text-muted-foreground text-sm">
                 {hasChannels
-                  ? "Choose which events are delivered to your channels."
-                  : "Configure a channel above to enable project notifications."}
+                  ? "어떤 이벤트를 채널로 보낼지 고르세요."
+                  : "프로젝트 알림을 받으려면 위에서 채널을 추가하세요."}
               </p>
             </div>
             {NOTIFIED_EVENTS.map((event) => (
@@ -158,9 +157,9 @@ export function ProjectNotificationChannels({
       >
         <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle>Webhook Secret Created</DialogTitle>
+            <DialogTitle>Webhook 비밀 키를 만들었습니다</DialogTitle>
             <DialogDescription>
-              Copy the webhook secret below — it will only be shown once.
+              아래 Webhook 비밀 키를 복사해 두세요. 한 번만 보입니다.
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -170,7 +169,7 @@ export function ProjectNotificationChannels({
           </DialogBody>
           <DialogFooter>
             <Button onClick={actions.dismissWebhookSecret}>
-              {"I've saved the secret"}
+              {"비밀 키를 저장했습니다"}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -20,7 +20,7 @@ import { extractTransferFiles } from "@/src/components/editor/fileDropPaste";
  * string value, or a bare blob in an empty field, produce invalid JSON — and the
  * data is private, so an external escape tool isn't an option. This extension
  * transforms the paste client-side so the JSON stays valid, and shows a passive,
- * dismissible "Paste raw" affordance at the paste site (the transform is a single
+ * dismissible "원래 글로 붙이기" affordance at the paste site (the transform is a single
  * transaction, so Cmd/Ctrl+Z also reverts it in one step).
  *
  * Two high-confidence, lossless transforms — both fully reversible, so they apply
@@ -126,7 +126,7 @@ export type MagicPastePlan = {
   to: number;
   /** The transformed text to insert in place of [from, to]. */
   insert: string;
-  /** The original pasted text, kept for the "Paste raw" affordance. */
+  /** The original pasted text, kept for the "원래 글로 붙이기" affordance. */
   raw: string;
 };
 
@@ -182,13 +182,13 @@ export function planMagicPaste(
   return null;
 }
 
-// --- the "Paste raw" affordance -------------------------------------------
+// --- the "원래 글로 붙이기" affordance -------------------------------------------
 
 type ActiveTip = {
   /** Range of the just-inserted transformed text. */
   from: number;
   to: number;
-  /** Original text, re-inserted when the user chooses "Paste raw". */
+  /** Original text, re-inserted when the user chooses "원래 글로 붙이기". */
   raw: string;
   message: string;
 };
@@ -260,16 +260,16 @@ function buildTooltip(tip: ActiveTip): Tooltip {
       label.setAttribute("aria-live", "polite");
       label.textContent = tip.message;
 
-      // "Paste raw" is also reachable from the keyboard via PASTE_RAW_KEY (the
+      // "원래 글로 붙이기" is also reachable from the keyboard via PASTE_RAW_KEY (the
       // tooltip itself isn't in the editor's tab order), advertised here.
       const button = document.createElement("button");
       button.type = "button";
       button.className = "cm-json-magic-paste-action";
-      button.textContent = "Paste raw";
-      button.title = `Insert the original text, unescaped (${PASTE_RAW_KEY_LABEL})`;
+      button.textContent = "원래 글로 붙이기";
+      button.title = `바꾸지 않은 원래 글 넣기 (${PASTE_RAW_KEY_LABEL})`;
       button.setAttribute(
         "aria-label",
-        `Paste raw — insert the original text, unescaped`,
+        `원래 글로 붙이기 - 바꾸지 않은 원래 글 넣기`,
       );
       button.setAttribute("aria-keyshortcuts", PASTE_RAW_ARIA_KEYS);
       // Keep editor focus so the replace doesn't blur the editor first.
@@ -335,7 +335,7 @@ export function createJsonMagicPasteExtension(): Extension {
   return [
     magicPasteTipField,
     magicPasteTheme,
-    // Keyboard path for "Paste raw" (the tooltip button isn't in the tab order).
+    // Keyboard path for "원래 글로 붙이기" (the tooltip button isn't in the tab order).
     keymap.of([
       {
         key: PASTE_RAW_KEY,
@@ -382,8 +382,8 @@ export function createJsonMagicPasteExtension(): Extension {
             raw: plan.raw,
             message:
               plan.kind === "wrap"
-                ? "Wrapped as a JSON string"
-                : "Escaped to keep JSON valid",
+                ? "JSON 문자열로 감쌌습니다"
+                : "JSON 형식에 맞게 특수 문자를 바꿨습니다",
           }),
           userEvent: "input.paste",
           scrollIntoView: true,

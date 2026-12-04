@@ -188,7 +188,7 @@ function TreeRow({
               ? undefined
               : expandable
                 ? preview
-                : `Pull ${variableLabel} from here`
+                : `${variableLabel} 값을 여기서 가져오기`
           }
         >
           {expandable ? (
@@ -222,9 +222,9 @@ function TreeRow({
         {partial ? (
           <span
             className="text-dark-yellow shrink-0 self-center rounded border px-1 py-px text-[10px]"
-            title="Not present in every entry of this list"
+            title="이 목록의 모든 항목에 있지는 않습니다"
           >
-            not in every entry
+            일부 항목에만 있음
           </span>
         ) : null}
         <span className="text-muted-foreground shrink-0 self-center rounded border px-1 py-px text-[10px] group-focus-within/row:hidden group-hover/row:hidden">
@@ -233,19 +233,19 @@ function TreeRow({
         {isCurrent ? (
           <span
             className="text-primary-accent bg-primary-accent/10 shrink-0 self-center rounded border border-transparent px-1.5 py-px text-[10px] font-bold"
-            title={`${variableLabel} currently maps to here`}
+            title={`지금 ${variableLabel}이(가) 여기에 연결되어 있습니다`}
           >
-            current
+            현재
           </span>
         ) : null}
         <button
           type="button"
           data-tree-row-action=""
           className="bg-primary text-primary-foreground hover:bg-primary/90 hidden shrink-0 self-center rounded px-2 py-0.5 text-xs font-bold shadow-sm group-focus-within/row:inline-flex group-hover/row:inline-flex"
-          title={`Pull ${variableLabel} from here`}
+          title={`${variableLabel} 값을 여기서 가져오기`}
           onClick={() => onSelect(columnId, segments)}
         >
-          Use
+          쓰기
         </button>
       </div>
 
@@ -261,7 +261,7 @@ function TreeRow({
                     segments={[...segments, WILDCARD]}
                     label="[*]"
                     value={representative.value}
-                    badge="every entry"
+                    badge="모든 항목"
                     partialChildKeys={representative.partialKeys}
                     depth={depth + 1}
                     expanded={expanded}
@@ -275,7 +275,7 @@ function TreeRow({
                     segments={[...segments, LAST]}
                     label="last"
                     value={value[value.length - 1]}
-                    badge="last entry"
+                    badge="마지막 항목"
                     depth={depth + 1}
                     expanded={expanded}
                     onToggleExpand={onToggleExpand}
@@ -302,7 +302,7 @@ function TreeRow({
                       className="text-muted-foreground px-2 py-1 text-xs"
                       style={{ paddingLeft: `${(depth + 1) * 16 + 8}px` }}
                     >
-                      {`+${value.length - MAX_CONCRETE_ENTRIES} more entries — [*] covers all of them; use the path editor for a specific one.`}
+                      {`항목 ${value.length - MAX_CONCRETE_ENTRIES}개가 더 있습니다. [*]는 모든 항목을 뜻하며, 하나만 고르려면 경로를 직접 입력하세요.`}
                     </p>
                   ) : null}
                 </>
@@ -335,7 +335,7 @@ function TreeRow({
                       className="text-muted-foreground px-2 py-1 text-xs"
                       style={{ paddingLeft: `${(depth + 1) * 16 + 8}px` }}
                     >
-                      +{remaining} more properties
+                      속성 {remaining}개 더 있음
                     </p>
                   ) : null}
                 </>

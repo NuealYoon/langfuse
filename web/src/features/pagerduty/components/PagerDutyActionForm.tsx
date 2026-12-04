@@ -7,8 +7,8 @@ import { SelectInput } from "@/src/components/design-system/SelectInput/SelectIn
 import { PagerDutyTestEventButtons } from "./PagerDutyTestEventButtons";
 
 const regionOptions: { value: PagerDutyRegion; label: string }[] = [
-  { value: "US", label: "US (events.pagerduty.com)" },
-  { value: "EU", label: "EU (events.eu.pagerduty.com)" },
+  { value: "US", label: "미국(events.pagerduty.com)" },
+  { value: "EU", label: "유럽(events.eu.pagerduty.com)" },
 ];
 
 /** PagerDutyActionForm collects the routing key and region an automation sends to and can send them a test event. */
@@ -32,7 +32,7 @@ export function PagerDutyActionForm({
       <Form.Field
         control={form.control}
         name="pagerDuty.routingKey"
-        label="Routing key"
+        label="라우팅 키"
         description={routingKeyDescription(displayRoutingKey)}
       >
         {(field) => (
@@ -45,7 +45,7 @@ export function PagerDutyActionForm({
               onBlur={field.onBlur}
               ref={field.ref}
               disabled={disabled}
-              placeholder={displayRoutingKey ?? "32 characters"}
+              placeholder={displayRoutingKey ?? "32자"}
               aria-describedby={field.inputDescribedById}
               aria-invalid={!!field.error}
               error={!!field.error}
@@ -56,8 +56,8 @@ export function PagerDutyActionForm({
       <Form.Field
         control={form.control}
         name="pagerDuty.region"
-        label="Region"
-        description="The service region of your PagerDuty account."
+        label="리전"
+        description="PagerDuty 계정의 서비스 리전입니다."
       >
         {(field) => (
           <div className="max-w-md">
@@ -67,7 +67,7 @@ export function PagerDutyActionForm({
               onValueChange={field.onChange}
               disabled={disabled}
               options={regionOptions}
-              placeholder="Select a region"
+              placeholder="리전 고르기"
               aria-describedby={field.inputDescribedById}
             />
           </div>
@@ -87,9 +87,9 @@ export function PagerDutyActionForm({
 /** routingKeyDescription explains where the key comes from, and that an empty field keeps the stored key. */
 function routingKeyDescription(displayRoutingKey: string | undefined): string {
   const source =
-    "The integration key of an Events API v2 integration on a PagerDuty service, or an Event Orchestration routing key. Monitor alerts and project notifications trigger incidents; a recovered monitor resolves its incident. Prompt changes are sent as change events, which never page anyone.";
+    "PagerDuty 서비스의 Events API v2 연동 키나 Event Orchestration 라우팅 키입니다. 모니터 알림과 프로젝트 알림은 인시던트를 만들고, 모니터가 회복되면 그 인시던트를 해결합니다. Prompt 변경은 변경 이벤트로 보내며 아무도 호출하지 않습니다.";
   if (!displayRoutingKey) return source;
-  return `${source} Leave empty to keep ${displayRoutingKey}.`;
+  return `${source} 비워 두면 ${displayRoutingKey}을(를) 그대로 씁니다.`;
 }
 
 /** storedKeyActionId is the action whose stored key a test event may use, if it has one. */

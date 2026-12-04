@@ -196,7 +196,7 @@ export const IOTableCell = memo(function IOTableCell({
           <JSONView
             json={decodeUnicodeEscapesOnly(
               stringifiedJson.slice(0, IO_TABLE_CHAR_LIMIT) +
-                `...[truncated ${stringifiedJson.length - IO_TABLE_CHAR_LIMIT} characters]`,
+                `...[${stringifiedJson.length - IO_TABLE_CHAR_LIMIT}글자 줄임]`,
               true,
             )}
             className={cn(
@@ -211,7 +211,7 @@ export const IOTableCell = memo(function IOTableCell({
             borderless
           />
           <div className="text-muted-foreground text-xs">
-            Content was truncated.
+            내용을 줄였습니다.
           </div>
         </div>
       );

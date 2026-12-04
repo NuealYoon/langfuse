@@ -36,7 +36,7 @@ export function ActivationConfirmationDialog({
       confirmVariant="default"
       size={hasOnlyUnavailableEstimates ? "default" : "lg"}
       loading={confirmation.isConfirming}
-      loadingText="Validating rule..."
+      loadingText="규칙을 확인하는 중…"
       onConfirm={onConfirm}
     >
       {hasCostDetails ? (

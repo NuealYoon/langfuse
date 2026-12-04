@@ -119,8 +119,8 @@ describe("trpcErrorToast", () => {
     );
 
     expect(showErrorToastMock).toHaveBeenCalledWith(
-      "Unexpected Response",
-      "The request could not be completed. Please try again or contact support if this persists.",
+      "예상하지 못한 답",
+      "요청을 마치지 못했습니다. 다시 시도하고, 계속되면 지원팀에 알려 주세요.",
       {
         operation: "prompts.create",
         errorOrigin: "network",
@@ -145,7 +145,7 @@ describe("trpcErrorToast", () => {
     );
 
     expect(showErrorToastMock).toHaveBeenCalledWith(
-      "Invalid input",
+      "입력이 잘못되었습니다",
       "name: Too small: expected string to have >=1 characters",
       {
         errorOrigin: "backend",
@@ -173,7 +173,7 @@ describe("trpcErrorToast", () => {
     );
 
     expect(showErrorToastMock).toHaveBeenCalledWith(
-      "Bad Request",
+      "잘못된 요청",
       "Invalid input, projectId is required",
       {
         errorOrigin: "frontend",
@@ -202,7 +202,7 @@ describe("trpcErrorToast", () => {
     );
 
     expect(showErrorToastMock).toHaveBeenCalledWith(
-      "Internal Server Error",
+      "서버 오류",
       "Something went wrong",
       {
         errorId: "abc123def456",

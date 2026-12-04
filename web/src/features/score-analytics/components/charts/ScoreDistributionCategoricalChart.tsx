@@ -94,7 +94,7 @@ export function ScoreDistributionCategoricalChart({
       data={[...distribution1]
         .sort((a, b) => a.binIndex - b.binIndex)
         .map((item) => ({
-          label: categories[item.binIndex] ?? `Category ${item.binIndex}`,
+          label: categories[item.binIndex] ?? `분류 ${item.binIndex}`,
           value: item.count,
         }))}
       color={firstColor}

@@ -53,7 +53,7 @@ function DateRangeInput<V extends string>({
   const displayValue =
     value === customValue && range
       ? `${format(range.from, "LLL d, yy HH:mm")} – ${format(range.to, "LLL d, yy HH:mm")}`
-      : (label ?? "Select date range");
+      : (label ?? "기간 고르기");
 
   const selectDay = (day: Date) => {
     if (
@@ -128,7 +128,7 @@ function DateRangeInput<V extends string>({
         <Popover.Trigger
           id={id}
           disabled={disabled}
-          aria-label="Date range"
+          aria-label="기간"
           aria-describedby={ariaDescribedBy}
         >
           <span
@@ -211,12 +211,12 @@ function DateRangeInput<V extends string>({
             <div className="flex flex-wrap gap-3 border-t p-3 text-sm">
               {(["from", "to"] as const).map((boundary) => (
                 <label key={boundary} className="flex items-center gap-2">
-                  {boundary === "from" ? "Start" : "End"}
+                  {boundary === "from" ? "시작" : "끝"}
                   <span className="w-32">
                     <Input
                       type="time"
                       name={boundary}
-                      aria-label={`${boundary === "from" ? "Start" : "End"} time`}
+                      aria-label={`${boundary === "from" ? "시작" : "끝"} 시간`}
                       disabled={!draft?.from || !draft.to}
                       value={
                         draft?.from && draft.to

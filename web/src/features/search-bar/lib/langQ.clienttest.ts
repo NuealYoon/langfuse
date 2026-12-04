@@ -513,12 +513,12 @@ describe("validateQuery", () => {
       (d) => d.severity === "error",
     );
     expect(errors).toHaveLength(1);
-    expect(errors[0]!.message).toMatch(/uppercase OR or AND/);
+    expect(errors[0]!.message).toMatch(/대문자 OR 또는 AND/);
   });
 
   it("emits a single Unclosed-paren diagnostic for `level:(`", () => {
     const unclosed = validateQuery("level:(").diagnostics.filter((d) =>
-      d.message.includes("Unclosed"),
+      d.message.includes("닫히지 않았습니다"),
     );
     expect(unclosed).toHaveLength(1);
   });
@@ -528,9 +528,9 @@ describe("validateQuery", () => {
       validateQuery(q)
         .diagnostics.map((d) => d.message)
         .join(" | ");
-    expect(msgOf("not level:ERROR")).toMatch(/not.*not supported yet/i);
-    expect(msgOf("!level:ERROR")).toMatch(/not supported yet/i);
-    expect(msgOf("level:ERROR or env:dev")).toMatch(/not supported yet/i);
+    expect(msgOf("not level:ERROR")).toMatch(/not.*아직 지원하지 않습니다/);
+    expect(msgOf("!level:ERROR")).toMatch(/아직 지원하지 않습니다/);
+    expect(msgOf("level:ERROR or env:dev")).toMatch(/아직 지원하지 않습니다/);
     // quoting escapes the reserved word back into free text
     expect(validateQuery('"not" level:ERROR').valid).toBe(true);
   });

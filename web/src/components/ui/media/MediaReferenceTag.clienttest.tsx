@@ -25,7 +25,7 @@ describe("MediaReferenceTag", () => {
       wrapper: LayerProvider,
     });
 
-    const trigger = screen.getByRole("button", { name: "PNG media" });
+    const trigger = screen.getByRole("button", { name: "PNG 미디어" });
     trigger.focus();
     fireEvent.click(trigger);
 
@@ -43,18 +43,16 @@ describe("MediaReferenceTag", () => {
     });
 
     const attachment = screen.getByRole("button", {
-      name: "Full value attached media",
+      name: "전체 값 첨부 미디어",
     });
     fireEvent.click(attachment);
 
     expect(
       screen.getByText(
-        "This field was too large to process inline, so Langfuse saved the complete original value as an attachment at ingestion.",
+        "값이 너무 커서 이 자리에서 다룰 수 없습니다. Langfuse가 자료를 받을 때 원래 값 전체를 첨부 파일로 저장했습니다.",
       ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Open original" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "원본 열기" })).toBeInTheDocument();
     expect(screen.getByText("2.50 MB")).toBeInTheDocument();
   });
 });

@@ -79,30 +79,28 @@ export function ExperimentScoreHover({
           <div className="flex flex-col gap-3">
             <span className="font-bold">{name}</span>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              <dt className="text-muted-foreground">Value</dt>
+              <dt className="text-muted-foreground">값</dt>
               <dd className="min-w-0">
                 {displayValue}
                 {diff?.type === "CATEGORICAL" && (
                   <span className="text-muted-foreground ml-2 whitespace-normal">
-                    {diff.from
-                      ? `← Baseline: ${diff.from}`
-                      : "Varies from baseline"}
+                    {diff.from ? `← 기준: ${diff.from}` : "기준과 다름"}
                   </span>
                 )}
               </dd>
-              <dt className="text-muted-foreground">Source</dt>
+              <dt className="text-muted-foreground">출처</dt>
               <dd className="capitalize">{source.toLowerCase()}</dd>
-              <dt className="text-muted-foreground">Type</dt>
+              <dt className="text-muted-foreground">종류</dt>
               <dd className="capitalize">{dataType.toLowerCase()}</dd>
             </dl>
             {aggregate?.comment && (
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Comment</span>
+                  <span className="text-muted-foreground">의견</span>
                   <Button
                     variant="ghost"
                     size="sm"
-                    text={copied ? "Copied" : "Copy comment"}
+                    text={copied ? "복사했습니다" : "의견 복사"}
                     icon={copied ? Check : Copy}
                     onClick={async () => {
                       await copyTextToClipboard(aggregate.comment!);
@@ -116,8 +114,8 @@ export function ExperimentScoreHover({
             )}
             {aggregate?.hasMetadata && aggregate.id && (
               <div className="flex flex-col gap-1">
-                <span className="text-muted-foreground">Metadata</span>
-                {isError && <p>Could not load metadata.</p>}
+                <span className="text-muted-foreground">덧붙인 정보</span>
+                {isError && <p>덧붙인 정보를 불러오지 못했습니다.</p>}
                 {!isError && metadata !== undefined && (
                   <JSONView json={metadata} />
                 )}
@@ -134,7 +132,7 @@ export function ExperimentScoreHover({
                 className="flex items-center gap-1 hover:underline"
               >
                 <ExternalLink size="sm" />
-                View execution trace
+                실행 trace 보기
               </Link>
             )}
           </div>

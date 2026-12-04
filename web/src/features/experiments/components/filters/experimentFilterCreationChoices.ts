@@ -71,7 +71,7 @@ function describeDefault(
   options: ExperimentFilterOptions | undefined,
   optionsError: string | null,
 ): string {
-  if (draft.type === "stringObject") return "Choose a key · is set";
+  if (draft.type === "stringObject") return "키를 고르세요 · 있음";
   if (draft.column === "level") return "DEFAULT";
   if (completeExperimentFilter(draft)) {
     const value = Array.isArray(draft.value)
@@ -79,8 +79,8 @@ function describeDefault(
       : draft.value;
     return `${draft.key} ${draft.operator} ${value}`;
   }
-  if (optionsError) return "Score options unavailable";
-  return options ? "No scores of this type" : "Loading scores…";
+  if (optionsError) return "점수 목록을 불러올 수 없습니다";
+  return options ? "이 종류의 점수가 없습니다" : "점수를 불러오는 중…";
 }
 
 function defaultScoreLevels(

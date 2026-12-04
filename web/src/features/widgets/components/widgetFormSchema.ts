@@ -208,7 +208,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
         ctx.addIssue({
           code: "custom",
           path: ["dimensions"],
-          message: "This chart type does not support a breakdown dimension.",
+          message: "이 그래프 종류에는 나누는 기준을 쓸 수 없습니다.",
         });
       }
 
@@ -221,21 +221,21 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
           ctx.addIssue({
             code: "custom",
             path: ["metrics"],
-            message: "At least one metric is required for pivot tables.",
+            message: "피벗 표에는 지표가 하나는 있어야 합니다.",
           });
         }
         if (values.metrics.length > MAX_PIVOT_TABLE_METRICS) {
           ctx.addIssue({
             code: "custom",
             path: ["metrics"],
-            message: `A pivot table supports at most ${MAX_PIVOT_TABLE_METRICS} metrics.`,
+            message: `피벗 표에는 지표를 ${MAX_PIVOT_TABLE_METRICS}개까지 쓸 수 있습니다.`,
           });
         }
         if (values.dimensions.length > MAX_PIVOT_TABLE_DIMENSIONS) {
           ctx.addIssue({
             code: "custom",
             path: ["dimensions"],
-            message: `A pivot table supports at most ${MAX_PIVOT_TABLE_DIMENSIONS} dimensions.`,
+            message: `피벗 표에는 기준을 ${MAX_PIVOT_TABLE_DIMENSIONS}개까지 쓸 수 있습니다.`,
           });
         }
       } else {
@@ -243,13 +243,13 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
           ctx.addIssue({
             code: "custom",
             path: ["metrics"],
-            message: "This chart type requires exactly one metric.",
+            message: "이 그래프 종류에는 지표가 하나만 있어야 합니다.",
           });
         } else if (!values.metrics[0].measure) {
           ctx.addIssue({
             code: "custom",
             path: ["metrics", 0, "measure"],
-            message: "Select a measure.",
+            message: "지표를 고르세요.",
           });
         }
         if (values.dimensions.length > 1) {
@@ -257,7 +257,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
             code: "custom",
             path: ["dimensions"],
             message:
-              "This chart type supports at most one breakdown dimension.",
+              "이 그래프 종류에는 나누는 기준을 하나까지 쓸 수 있습니다.",
           });
         }
       }
@@ -270,7 +270,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
           ctx.addIssue({
             code: "custom",
             path: ["chart", "type"],
-            message: "A histogram uses a single metric.",
+            message: "히스토그램에는 지표를 하나만 씁니다.",
           });
         } else {
           const metric = values.metrics[0];
@@ -278,7 +278,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
             ctx.addIssue({
               code: "custom",
               path: ["metrics", 0, "aggregation"],
-              message: "A histogram requires the histogram aggregation.",
+              message: "히스토그램은 모으는 방법이 histogram이어야 합니다.",
             });
           }
           const measureType =
@@ -293,7 +293,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
             ctx.addIssue({
               code: "custom",
               path: ["chart", "type"],
-              message: "This measure cannot be shown as a histogram.",
+              message: "이 지표는 히스토그램으로 보일 수 없습니다.",
             });
           }
         }
@@ -303,8 +303,7 @@ export function makeWidgetFormSchema(viewVersion: ViewVersion) {
         ctx.addIssue({
           code: "custom",
           path: ["metrics", 0, "aggregation"],
-          message:
-            "The histogram aggregation is only valid for histogram charts.",
+          message: "모으는 방법 histogram은 히스토그램에서만 쓸 수 있습니다.",
         });
       }
     });

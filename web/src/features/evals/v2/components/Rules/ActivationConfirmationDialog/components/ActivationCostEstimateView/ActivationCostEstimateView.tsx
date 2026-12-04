@@ -50,13 +50,13 @@ export function ActivationCostEstimateView({
             <p className="font-mono font-bold whitespace-nowrap tabular-nums">
               ≈ {usdFormatter(totalCostUsd, 2, 2)}
             </p>
-            <InfoTooltip label="About total estimated LLM costs">
-              Sum of the available weekly LLM cost estimates for attached
-              evaluators.
+            <InfoTooltip label="LLM 예상 총비용 설명">
+              붙은 평가자 중 예상 비용을 알 수 있는 것의 주간 LLM 비용을 더한
+              값입니다.
             </InfoTooltip>
           </div>
           <p className="text-muted-foreground text-xs whitespace-nowrap">
-            estimated LLM costs / week
+            주마다 드는 LLM 예상 비용
           </p>
         </div>
       </div>

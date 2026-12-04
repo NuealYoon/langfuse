@@ -217,8 +217,8 @@ export function useJumpToPlayground(
   );
 
   const tooltipMessage = isAvailable
-    ? "Test in LLM playground"
-    : "Test in LLM playground is not available since messages are not in valid ChatML format or tool calls have been used. If you think this is not correct, please open a GitHub issue.";
+    ? "시험해 보기에서 열기"
+    : "메시지가 올바른 ChatML 형식이 아니거나 도구 호출이 쓰여 시험해 보기에서 열 수 없습니다. 잘못된 안내라면 GitHub 이슈로 알려 주세요.";
 
   const menu =
     props.source === "prompt" ? (

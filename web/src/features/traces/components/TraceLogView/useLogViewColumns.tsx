@@ -48,7 +48,7 @@ export function useLogViewColumns({
       },
       {
         key: "depth",
-        header: "Depth",
+        header: "깊이",
         width: "w-12",
         align: "right" as const,
         render: (item) => (
@@ -59,7 +59,7 @@ export function useLogViewColumns({
       },
       {
         key: "start",
-        header: "Start",
+        header: "시작",
         width: showMilliseconds ? "w-20" : "w-12",
         align: "right" as const,
         render: (item) => (
@@ -73,7 +73,7 @@ export function useLogViewColumns({
       },
       {
         key: "duration",
-        header: "Duration",
+        header: "걸린 시간",
         width: "w-16",
         align: "right" as const,
         render: (item) => (

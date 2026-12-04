@@ -26,7 +26,7 @@ export function ScoreDistributionBooleanChart({
     return [...distribution1]
       .sort((a, b) => a.binIndex - b.binIndex)
       .map((item) => ({
-        key: categories[item.binIndex] ?? `Value ${item.binIndex}`,
+        key: categories[item.binIndex] ?? `값 ${item.binIndex}`,
         values: {
           score1: item.count,
           ...(comparison ? { score2: second.get(item.binIndex) ?? 0 } : {}),
@@ -57,7 +57,7 @@ export function ScoreDistributionBooleanChart({
       ? [
           {
             id: "score2",
-            label: score2Name ?? "Score 2",
+            label: score2Name ?? "점수 2",
             color: secondColor ?? "hsl(var(--chart-2))",
           },
         ]

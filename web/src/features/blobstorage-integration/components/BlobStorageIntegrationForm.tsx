@@ -78,7 +78,7 @@ export const BlobStorageIntegrationForm = ({
             code: "custom",
             path: ["exportSource"],
             message:
-              "This export source is not available on this deployment. Select an available export source to save.",
+              "이 서버에서는 쓸 수 없는 내보낼 데이터입니다. 저장하려면 쓸 수 있는 것을 고르세요.",
           });
         }
       }),
@@ -136,7 +136,7 @@ export const BlobStorageIntegrationForm = ({
             name="compressed"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Gzip Compression</FormLabel>
+                <FormLabel>Gzip 압축</FormLabel>
                 <FormControl>
                   <div className="mt-1 ml-4">
                     <Switch
@@ -146,7 +146,7 @@ export const BlobStorageIntegrationForm = ({
                   </div>
                 </FormControl>
                 <FormDescription>
-                  Compress exported files with gzip (.csv.gz, .json.gz,
+                  내보낸 파일을 gzip으로 압축합니다(.csv.gz, .json.gz,
                   .jsonl.gz)
                 </FormDescription>
                 <FormMessage />
@@ -159,7 +159,7 @@ export const BlobStorageIntegrationForm = ({
           name="enabled"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Export enabled</FormLabel>
+              <FormLabel>내보내기 켜기</FormLabel>
               <FormControl>
                 <div className="mt-1 ml-4">
                   <Switch
@@ -175,7 +175,7 @@ export const BlobStorageIntegrationForm = ({
       </form>
       <div className="mt-8 flex gap-2">
         <Button loading={isSaving} onClick={submit}>
-          Save
+          저장
         </Button>
         {children?.({ isDirty })}
       </div>

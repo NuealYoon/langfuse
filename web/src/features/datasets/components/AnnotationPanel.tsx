@@ -98,7 +98,7 @@ function ActiveAnnotationPanel({
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label="Close annotation panel"
+                  aria-label="사람 평가 화면 닫기"
                   onClick={clearActiveCell}
                 >
                   <ChevronRight size="base" color="default" />
@@ -107,8 +107,8 @@ function ActiveAnnotationPanel({
             />
             {hasNonAnnotationScores && (
               <div className="text-muted-foreground mt-4 text-xs">
-                API and eval scores visible on left. Add manual annotations
-                above.
+                API와 평가 점수는 왼쪽에 보입니다. 사람 평가는 위에서
+                추가하세요.
               </div>
             )}
           </>

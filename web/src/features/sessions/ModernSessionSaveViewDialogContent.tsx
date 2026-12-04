@@ -18,10 +18,10 @@ export function ModernSessionSaveViewDialogContent({
 
   return (
     <Dialog
-      title="Save as new view"
+      title="새 보기로 저장"
       actions={[
         {
-          label: "Save view",
+          label: "보기 저장",
           loading: isSaving,
           disabled: !viewName.trim() || isSaving,
           onClick: saveView,
@@ -34,13 +34,13 @@ export function ModernSessionSaveViewDialogContent({
             htmlFor="modern-session-view-name"
             className="mb-2 block text-sm font-bold"
           >
-            View name
+            보기 이름
           </label>
           <Input
             id="modern-session-view-name"
             value={viewName}
             onChange={(event) => setViewName(event.target.value)}
-            placeholder="Name this view"
+            placeholder="보기의 이름을 적으세요"
             autoFocus
             onKeyDown={(event) => {
               if (event.key === "Enter" && viewName.trim() && !isSaving) {

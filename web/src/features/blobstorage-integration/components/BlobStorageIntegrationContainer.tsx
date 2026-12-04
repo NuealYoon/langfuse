@@ -89,7 +89,7 @@ export const BlobStorageIntegrationContainer = ({
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to save integration",
+        "연동을 저장하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "blob_storage.save"),
       );
@@ -110,13 +110,13 @@ export const BlobStorageIntegrationContainer = ({
     onSuccess: (data) => {
       showSuccessToast({
         operation: "blob_storage.validate",
-        title: data.message,
-        description: `Test file: ${data.testFileName}`,
+        title: "확인했습니다. 시험 파일을 올렸습니다",
+        description: `시험 파일: ${data.testFileName}`,
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Validation failed",
+        "확인하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "blob_storage.validate"),
       );
@@ -182,14 +182,14 @@ export const BlobStorageIntegrationContainer = ({
             disabled={!config || isDirty}
             title={
               isDirty
-                ? "Please save latest changes before validate"
-                : "Test your saved configuration by uploading a small test file to your storage"
+                ? "확인하기 전에 바꾼 내용을 저장하세요"
+                : "작은 시험 파일을 저장소에 올려 저장된 설정이 맞는지 봅니다"
             }
             onClick={() => {
               mutValidate.mutate({ projectId });
             }}
           >
-            Validate
+            확인
           </Button>
           <Button
             variant="secondary"
@@ -197,34 +197,30 @@ export const BlobStorageIntegrationContainer = ({
             disabled={!config?.enabled || isDirty}
             title={
               isDirty
-                ? "Please save latest changes before running an export"
-                : "Trigger an immediate export of all data since the last sync"
+                ? "내보내기 전에 바꾼 내용을 저장하세요"
+                : "마지막으로 내보낸 뒤의 모든 데이터를 바로 내보냅니다"
             }
             onClick={() => {
               if (
                 confirm(
-                  "Are you sure you want to run the blob storage export now? This will export all data since the last sync.",
+                  "지금 Blob 저장소로 내보낼까요? 마지막으로 내보낸 뒤의 모든 데이터를 내보냅니다.",
                 )
               )
                 mutRunNow.mutate({ projectId });
             }}
           >
-            Run Now
+            지금 실행
           </Button>
           <Button
             variant="ghost"
             loading={mutDelete.isPending}
             disabled={!config}
             onClick={() => {
-              if (
-                confirm(
-                  "Are you sure you want to reset the Blob Storage integration for this project?",
-                )
-              )
+              if (confirm("이 프로젝트의 Blob 저장소 연동을 초기화할까요?"))
                 mutDelete.mutate({ projectId });
             }}
           >
-            Reset
+            초기화
           </Button>
         </>
       )}

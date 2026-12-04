@@ -66,16 +66,16 @@ export const CorrectedOutputDiffDialog: React.FC<
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent size="xl">
         <DialogHeader>
-          <DialogTitle>Output Correction Diff</DialogTitle>
+          <DialogTitle>고친 출력 비교</DialogTitle>
           <DialogDescription>
-            Compare the original output with the corrected version
+            원래 출력과 고친 출력을 견줍니다
           </DialogDescription>
         </DialogHeader>
 
         <CorrectedOutputDiffBody {...bodyProps} />
 
         <DialogFooter>
-          <Button onClick={() => setIsOpen(false)}>Close</Button>
+          <Button onClick={() => setIsOpen(false)}>닫기</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -111,16 +111,15 @@ const CorrectedOutputDiffBody = ({
         <div className="space-y-4">
           <div className="text-muted-foreground rounded-md border border-dashed p-4 text-sm">
             <p className="text-foreground font-bold">
-              Original output too large to diff
+              원래 출력이 너무 커서 견줄 수 없습니다
             </p>
             <p className="mt-1">
-              The original output is too large to load here, so it cannot be
-              compared side by side. Your correction is shown below and will be
-              saved as-is.
+              원래 출력이 너무 커서 여기서 나란히 견줄 수 없습니다. 고친 출력은
+              아래에 보이며 그대로 저장됩니다.
             </p>
           </div>
           <div>
-            <p className="mb-1 text-sm font-bold">Corrected Output</p>
+            <p className="mb-1 text-sm font-bold">고친 출력</p>
             <pre className="ph-no-capture bg-muted/30 max-h-[50vh] overflow-auto rounded-md border p-3 text-xs break-words whitespace-pre-wrap">
               {formattedCorrectedOutput}
             </pre>
@@ -129,9 +128,9 @@ const CorrectedOutputDiffBody = ({
       ) : hasNoOriginalOutput ? (
         <div className="flex flex-col items-center justify-center p-8 text-center">
           <div className="text-muted-foreground">
-            <p className="text-lg font-bold">No original output</p>
+            <p className="text-lg font-bold">원래 출력이 없습니다</p>
             <p className="mt-2 text-sm">
-              There is no original output to compare with the correction.
+              고친 출력과 견줄 원래 출력이 없습니다.
             </p>
           </div>
         </div>
@@ -140,8 +139,8 @@ const CorrectedOutputDiffBody = ({
           <DiffViewer
             oldString={formattedActualOutput}
             newString={formattedCorrectedOutput}
-            oldLabel="Original Output"
-            newLabel="Corrected Output"
+            oldLabel="원래 출력"
+            newLabel="고친 출력"
           />
         </div>
       )}

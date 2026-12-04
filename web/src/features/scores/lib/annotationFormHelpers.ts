@@ -27,7 +27,7 @@ export const validateNumericScore = ({
   badInput?: boolean;
 }): string | null => {
   if (badInput || (isPresent(value) && !Number.isFinite(value))) {
-    return "Enter a number";
+    return "숫자를 적으세요";
   }
   if (!isPresent(value)) return null;
   if (
@@ -35,11 +35,11 @@ export const validateNumericScore = ({
     (isPresent(minValue) && value < minValue)
   ) {
     if (isPresent(minValue) && isPresent(maxValue)) {
-      return `Enter a value between ${minValue} and ${maxValue}`;
+      return `${minValue}부터 ${maxValue}까지의 값을 적으세요`;
     }
     return isPresent(minValue)
-      ? `Enter a value of at least ${minValue}`
-      : `Enter a value of at most ${maxValue}`;
+      ? `${minValue} 이상의 값을 적으세요`
+      : `${maxValue} 이하의 값을 적으세요`;
   }
   return null;
 };
@@ -100,9 +100,9 @@ export const validateNewCategoryLabel = (
   categories: Pick<ScoreConfigCategoryDomain, "label">[],
 ): string | null => {
   const trimmed = label.trim();
-  if (!trimmed) return "Category name is required";
+  if (!trimmed) return "분류 이름을 적으세요";
   if (categories.some((category) => category.label === trimmed)) {
-    return "A category with this name already exists";
+    return "이름이 같은 분류가 이미 있습니다";
   }
   return null;
 };
@@ -113,9 +113,9 @@ export const getAddCategoryActionLabel = (
 ): string => {
   const trimmed = search.trim();
   if (trimmed && !existingLabels.includes(trimmed)) {
-    return `Add "${trimmed}"`;
+    return `「${trimmed}」 추가`;
   }
-  return "Add new category";
+  return "분류 새로 추가";
 };
 
 export const appendCategoryToExisting = (

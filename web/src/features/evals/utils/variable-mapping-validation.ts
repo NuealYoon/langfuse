@@ -51,7 +51,7 @@ export function validateAndTransformVariableMapping(
   if (incompleteMappings.length > 0) {
     return {
       success: false,
-      error: "Please complete all variable mappings",
+      error: "변수 연결을 모두 채우세요",
     };
   }
 
@@ -67,7 +67,7 @@ export function validateAndTransformVariableMapping(
     if (missingObjectName.length > 0) {
       return {
         success: false,
-        error: "Please complete all variable mappings",
+        error: "변수 연결을 모두 채우세요",
       };
     }
   }
@@ -109,7 +109,7 @@ export function validateAndTransformVariableMapping(
   if (!validatedVarMapping.success) {
     return {
       success: false,
-      error: "Please complete all variable mappings",
+      error: "변수 연결을 모두 채우세요",
     };
   }
 

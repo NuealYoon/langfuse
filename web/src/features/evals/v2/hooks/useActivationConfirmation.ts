@@ -34,10 +34,9 @@ export function useActivationConfirmation({
     {
       open: false,
       isConfirming: false,
-      title: "Activate evaluation rule?",
-      description:
-        "Review the estimated cost before activating this evaluation rule.",
-      confirmLabel: "Activate rule",
+      title: "평가 규칙을 켤까요?",
+      description: "평가 규칙을 켜기 전에 예상 비용을 확인하세요.",
+      confirmLabel: "규칙 켜기",
       pendingAction: null,
     },
   );

@@ -172,7 +172,7 @@ export const VariableMappingCard = ({
     <div className="flex items-center gap-2">
       {shouldShowPreviewControls && (
         <>
-          <span className="text-muted-foreground text-xs">Preview</span>
+          <span className="text-muted-foreground text-xs">미리 보기</span>
           <Switch
             checked={showPreview}
             onCheckedChange={setShowPreview}
@@ -221,7 +221,7 @@ export const VariableMappingCard = ({
   return (
     <Card className="max-w-full min-w-0 p-4">
       <div className="mb-2 flex items-center gap-2">
-        <span className="text-lg font-bold">Variable mapping</span>
+        <span className="text-lg font-bold">변수 연결</span>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {evalTemplate.projectId ? (
             <Button asChild variant="outline" size="sm">
@@ -230,7 +230,7 @@ export const VariableMappingCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Edit prompt
+                Prompt 고치기
                 <ExternalLink
                   size="base"
                   color="default"
@@ -243,9 +243,9 @@ export const VariableMappingCard = ({
               variant="outline"
               size="sm"
               disabled
-              title="Only user-managed templates can be edited"
+              title="직접 관리하는 틀만 고칠 수 있습니다"
             >
-              Edit prompt
+              Prompt 고치기
               <ExternalLink size="base" color="default" __rawClassName="ml-1" />
             </Button>
           )}
@@ -254,8 +254,8 @@ export const VariableMappingCard = ({
       {shouldShowLegacyTracePreview(form.watch("target"), isV4) &&
         !disabled && (
           <FormDescription>
-            Preview of the evaluation prompt with the variables replaced with
-            the first matched trace data subject to the filters.
+            필터에 맞는 첫 Trace의 데이터를 변수에 넣은 평가 Prompt 미리
+            보기입니다.
           </FormDescription>
         )}
       <div className="flex max-w-full flex-col gap-4">
@@ -292,7 +292,7 @@ export const VariableMappingCard = ({
                   <div className="bg-muted/50 flex max-h-full min-h-48 w-full flex-col gap-1 lg:w-2/3">
                     <div className="flex flex-row items-center justify-between py-0 text-sm font-bold capitalize">
                       <div className="flex flex-row items-center gap-2">
-                        Evaluation Prompt Preview
+                        평가 Prompt 미리 보기
                         <Skeleton className="h-[25px] w-[63px]" />
                       </div>
                       <div className="flex justify-end">
@@ -301,15 +301,15 @@ export const VariableMappingCard = ({
                     </div>
                     <div className="flex h-full w-full flex-1 items-center justify-center rounded border">
                       <p className="text-muted-foreground text-center text-sm">
-                        No trace data found, please adjust filters or switch to
-                        not show preview.
+                        Trace 데이터가 없습니다. 필터를 바꾸거나 미리 보기를
+                        끄세요.
                       </p>
                     </div>
                   </div>
                 )}
                 {!(showPreview && shouldShowPreviewControls) && (
                   <JSONView
-                    title="Evaluation Prompt"
+                    title="평가 Prompt"
                     json={evalTemplate.prompt ?? null}
                     className={cn(
                       "bg-muted/50 min-h-48",
@@ -328,11 +328,11 @@ export const VariableMappingCard = ({
                 >
                   {disabled && !syncStatus.inSync && (
                     <Alert variant="destructive" icon={AlertCircle}>
-                      <Alert.Title>Variable mapping is out of sync</Alert.Title>
+                      <Alert.Title>변수 연결이 틀과 맞지 않습니다</Alert.Title>
                       <Alert.Description>
-                        The template has {syncStatus.added.length} new
-                        variable(s) and {syncStatus.removed.length} removed
-                        variable(s). Toggle Edit Mode to update the mapping.
+                        틀에 새 변수 {syncStatus.added.length}개가 생기고{" "}
+                        {syncStatus.removed.length}개가 빠졌습니다. 고치기
+                        모드를 켜서 연결을 고치세요.
                       </Alert.Description>
                     </Alert>
                   )}
@@ -349,7 +349,7 @@ export const VariableMappingCard = ({
                             {mappingField.templateVariable}
                             {"}}"}
                             <DocPopup
-                              description="Variable in the template to be replaced with the mapped data."
+                              description="연결한 데이터로 바뀔 틀 속 변수입니다."
                               href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                             >
                               {({ getTriggerProps }) => (
@@ -366,8 +366,8 @@ export const VariableMappingCard = ({
                             render={({ field }) => (
                               <div className="flex min-w-0 items-start gap-2">
                                 <VariableMappingDescription
-                                  title="Object"
-                                  description="Langfuse object to retrieve the data from."
+                                  title="대상"
+                                  description="데이터를 가져올 Langfuse 대상입니다."
                                   href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                 />
                                 <FormItem className="min-w-0 flex-1">
@@ -427,8 +427,8 @@ export const VariableMappingCard = ({
                                 return (
                                   <div className="flex min-w-0 items-start gap-2">
                                     <VariableMappingDescription
-                                      title="Object Name"
-                                      description="Name of the Langfuse object to retrieve the data from."
+                                      title="대상 이름"
+                                      description="데이터를 가져올 Langfuse 대상의 이름입니다."
                                       href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                     />
                                     <FormItem className="min-w-0 flex-1">
@@ -446,7 +446,7 @@ export const VariableMappingCard = ({
                                             >
                                               <SelectTrigger>
                                                 <SelectValue>
-                                                  Enter name...
+                                                  이름 입력…
                                                 </SelectValue>
                                               </SelectTrigger>
                                               <SelectContent>
@@ -462,7 +462,7 @@ export const VariableMappingCard = ({
                                                   key="custom"
                                                   value="custom"
                                                 >
-                                                  Enter name...
+                                                  이름 입력…
                                                 </SelectItem>
                                               </SelectContent>
                                             </Select>
@@ -475,7 +475,7 @@ export const VariableMappingCard = ({
                                               onChange={(e) =>
                                                 field.onChange(e.target.value)
                                               }
-                                              placeholder="Enter langfuse object name"
+                                              placeholder="Langfuse 대상 이름 입력"
                                               disabled={disabled}
                                             />
                                           </div>
@@ -502,7 +502,7 @@ export const VariableMappingCard = ({
                                                 key="custom"
                                                 value="custom"
                                               >
-                                                Enter name...
+                                                이름 입력…
                                               </SelectItem>
                                             </SelectContent>
                                           </Select>
@@ -523,8 +523,8 @@ export const VariableMappingCard = ({
                             render={({ field }) => (
                               <div className="flex min-w-0 items-start gap-2">
                                 <VariableMappingDescription
-                                  title="Object Field"
-                                  description="Field on the Langfuse object to insert into the template."
+                                  title="대상의 항목"
+                                  description="틀에 넣을 Langfuse 대상의 항목입니다."
                                   href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                 />
                                 <FormItem className="min-w-0 flex-1">
@@ -550,7 +550,7 @@ export const VariableMappingCard = ({
                                       }}
                                     >
                                       <SelectTrigger>
-                                        <SelectValue placeholder="Object type" />
+                                        <SelectValue placeholder="대상 종류" />
                                       </SelectTrigger>
                                       <SelectContent>
                                         {availableVariables
@@ -592,7 +592,7 @@ export const VariableMappingCard = ({
                                   <div className="flex min-w-0 items-start gap-2">
                                     <VariableMappingDescription
                                       title="JsonPath"
-                                      description="Optional selection: Use JsonPath syntax to select from a JSON object stored on a trace. If not selected, we will pass the entire object into the prompt."
+                                      description="선택 사항: Trace에 저장된 JSON에서 고를 부분을 JsonPath로 적습니다. 비워 두면 JSON 전체를 Prompt에 넣습니다."
                                       href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                     />
                                     <FormItem className="min-w-0 flex-1">
@@ -601,7 +601,7 @@ export const VariableMappingCard = ({
                                           {...field}
                                           value={field.value ?? ""}
                                           disabled={disabled}
-                                          placeholder="Optional"
+                                          placeholder="선택"
                                         />
                                       </FormControl>
                                       <FormMessage>
@@ -628,7 +628,7 @@ export const VariableMappingCard = ({
                             {mappingField.templateVariable}
                             {"}}"}
                             <DocPopup
-                              description="Variable in the template to be replaced with the mapped data."
+                              description="연결한 데이터로 바뀔 틀 속 변수입니다."
                               href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                             >
                               {({ getTriggerProps }) => (
@@ -641,8 +641,8 @@ export const VariableMappingCard = ({
                           {hideAdvancedSettings && (
                             <div className="flex min-w-0 items-start gap-2">
                               <VariableMappingDescription
-                                title="Object"
-                                description="Type of object to retrieve the data from."
+                                title="대상"
+                                description="데이터를 가져올 대상의 종류입니다."
                                 href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                               />
                               <div className="min-w-0 flex-1">
@@ -650,7 +650,7 @@ export const VariableMappingCard = ({
                                   value={
                                     isEventTarget(form.watch("target"))
                                       ? "Observation"
-                                      : "Experiment item"
+                                      : "평가 실행 항목"
                                   }
                                   disabled
                                 />
@@ -672,8 +672,8 @@ export const VariableMappingCard = ({
                               return (
                                 <div className="flex min-w-0 items-start gap-2">
                                   <VariableMappingDescription
-                                    title="Object Field"
-                                    description="Observation field to insert into the template."
+                                    title="대상의 항목"
+                                    description="틀에 넣을 Observation의 항목입니다."
                                     href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                   />
                                   <FormItem className="min-w-0 flex-1">
@@ -684,7 +684,7 @@ export const VariableMappingCard = ({
                                         onValueChange={field.onChange}
                                       >
                                         <SelectTrigger>
-                                          <SelectValue placeholder="Select field" />
+                                          <SelectValue placeholder="항목 고르기" />
                                         </SelectTrigger>
                                         <SelectContent>
                                           {availableColumns.map((column) => (
@@ -719,7 +719,7 @@ export const VariableMappingCard = ({
                                   <div className="flex min-w-0 items-start gap-2">
                                     <VariableMappingDescription
                                       title="JsonPath"
-                                      description="Optional selection: Use JsonPath syntax to select from a JSON object. If not selected, we will pass the entire object into the prompt."
+                                      description="선택 사항: JSON에서 고를 부분을 JsonPath로 적습니다. 비워 두면 JSON 전체를 Prompt에 넣습니다."
                                       href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                     />
                                     <FormItem className="min-w-0 flex-1">
@@ -728,7 +728,7 @@ export const VariableMappingCard = ({
                                           {...field}
                                           value={field.value ?? ""}
                                           disabled={disabled}
-                                          placeholder="Optional"
+                                          placeholder="선택"
                                         />
                                       </FormControl>
                                       <FormMessage>

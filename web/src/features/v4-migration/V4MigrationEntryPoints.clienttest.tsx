@@ -105,8 +105,8 @@ describe("v4 migration entry points", () => {
     const secondaryTitles = ROUTES.filter(
       (route) => route.section === RouteSection.Secondary,
     ).map((route) => route.title);
-    const updateIndex = secondaryTitles.indexOf("Update");
-    const upgradeIndex = secondaryTitles.indexOf("Upgrade plan");
+    const updateIndex = secondaryTitles.indexOf("업데이트");
+    const upgradeIndex = secondaryTitles.indexOf("요금제 올리기");
 
     expect(updateIndex).toBeGreaterThanOrEqual(0);
     expect(upgradeIndex).toBeGreaterThan(updateIndex);

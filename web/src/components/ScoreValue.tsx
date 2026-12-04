@@ -56,7 +56,7 @@ export const ScoreValue = ({
                       target="_blank"
                     >
                       <ExternalLinkIcon size="sm" />
-                      View execution trace
+                      실행한 Trace 보기
                     </Link>
                   </div>
                 )}
@@ -66,7 +66,7 @@ export const ScoreValue = ({
           {({ getTriggerProps }) => (
             <button
               type="button"
-              aria-label={`View comment for ${name}: ${value}`}
+              aria-label={`의견 보기 - ${name}: ${value}`}
               className="inline-block shrink-0"
               {...getTriggerProps()}
             >
@@ -90,7 +90,7 @@ export const ScoreValue = ({
           {({ getTriggerProps }) => (
             <button
               type="button"
-              aria-label={`View metadata for ${name}: ${value}`}
+              aria-label={`덧붙인 정보 보기 - ${name}: ${value}`}
               className="inline-block shrink-0"
               {...getTriggerProps()}
             >

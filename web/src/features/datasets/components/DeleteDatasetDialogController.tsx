@@ -27,7 +27,7 @@ export function DeleteDatasetDialogController({
 
   const disabled = hasAccess
     ? undefined
-    : { reason: "You don't have permission to delete this dataset." };
+    : { reason: "이 데이터셋을 지울 권한이 없습니다." };
 
   return (
     <DeleteDatasetDialog {...props}>

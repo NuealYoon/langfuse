@@ -105,9 +105,7 @@ it("guards every cell switch and close while preserving the current draft on rer
   expect(screen.getByTestId("active-cell")).toHaveTextContent("first");
   fireEvent.click(screen.getByRole("button", { name: "Close side panel" }));
   expect(screen.getByTestId("active-cell")).toHaveTextContent("first");
-  fireEvent.click(
-    screen.getByRole("button", { name: "Close annotation panel" }),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "사람 평가 화면 닫기" }));
   expect(screen.getByTestId("active-cell")).toHaveTextContent("first");
   fireEvent.click(screen.getByRole("button", { name: "Review first" }));
   rerender(

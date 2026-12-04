@@ -10,7 +10,7 @@ export const ObjectNotFoundCard = ({
     <div className="text-center">
       <SearchXIcon size="xl" color="muted" __rawClassName="mx-auto mb-2" />
       <p className="text-muted-foreground text-sm capitalize">
-        {type.toLowerCase()} not found. Likely deleted.
+        {type.toLowerCase()}을(를) 찾을 수 없습니다. 지워진 것 같습니다.
       </p>
     </div>
   </Card>

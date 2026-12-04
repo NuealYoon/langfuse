@@ -72,13 +72,11 @@ export function RuleSampleObservationSelector({
       leadingColumns={[]}
       resolveSelection={resolveSelection}
       getRowClassName={undefined}
-      filterDescription="Define which incoming observations match this rule."
-      filterTooltip="Only new observations matching these filters are evaluated by this rule."
-      matchingDescription="The first match is used to preview attached evaluator mappings."
-      matchingTooltip="Observations matching the rule filters over the last seven days."
-      formatCount={(count) =>
-        `(${compactNumberFormatter(count)} ${count === 1 ? "match" : "matches"})`
-      }
+      filterDescription="들어오는 Observation 중 이 규칙을 적용할 것을 정합니다."
+      filterTooltip="이 규칙은 필터에 맞는 새 Observation만 평가합니다."
+      matchingDescription="첫 번째 Observation으로 붙은 평가자의 연결을 미리 봅니다."
+      matchingTooltip="최근 7일 동안 규칙 필터에 맞은 Observation입니다."
+      formatCount={(count) => `(${compactNumberFormatter(count)}개)`}
       mapObservedOptions={addRuleTagAlias}
     />
   );

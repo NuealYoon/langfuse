@@ -68,11 +68,11 @@ function JudgeModelConfigurationDialogContent({
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Model configuration</DialogTitle>
+        <DialogTitle>모델 설정</DialogTitle>
       </DialogHeader>
       <DialogBody>
         <div className="flex items-center gap-4 border-b pb-4 text-sm">
-          <span className="text-muted-foreground w-24 shrink-0">Model</span>
+          <span className="text-muted-foreground w-24 shrink-0">모델</span>
           <span className="font-mono">
             {initialModel.provider} / {initialModel.model}
           </span>
@@ -87,7 +87,7 @@ function JudgeModelConfigurationDialogContent({
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel}>
-          Cancel
+          취소
         </Button>
         <Button
           type="button"
@@ -97,7 +97,7 @@ function JudgeModelConfigurationDialogContent({
             onSave({ provider, adapter, model, modelParams: modelConfig });
           }}
         >
-          Save
+          저장
         </Button>
       </DialogFooter>
     </DialogContent>

@@ -130,7 +130,7 @@ const getOrganizationSettingsPages = ({
   showFeaturePreviews: boolean;
 }): OrganizationSettingsPage[] => [
   {
-    title: "General",
+    title: "일반",
     slug: "index",
     section: "Organization",
     cmdKKeywords: ["name", "id", "delete"],
@@ -138,10 +138,10 @@ const getOrganizationSettingsPages = ({
       <div className="flex flex-col gap-6">
         <RenameOrganization />
         <div>
-          <Header title="Debug Information" />
+          <Header title="디버그 정보" />
           <Card className="mb-4 p-3">
             <JSONView
-              title="Metadata"
+              title="덧붙인 정보"
               json={{
                 name: organization.name,
                 id: organization.id,
@@ -162,9 +162,8 @@ const getOrganizationSettingsPages = ({
         <SettingsDangerZone
           items={[
             {
-              title: "Delete this organization",
-              description:
-                "Once you delete an organization, there is no going back. Please be certain.",
+              title: "이 조직 지우기",
+              description: "조직을 지우면 되돌릴 수 없습니다. 신중히 정하세요.",
               button: (
                 <DeleteOrganizationDialogController>
                   {({ disabled, openDialog }) => (
@@ -173,7 +172,7 @@ const getOrganizationSettingsPages = ({
                       disabled={disabled !== undefined}
                       onClick={openDialog}
                     >
-                      Delete Organization
+                      조직 지우기
                     </Button>
                   )}
                 </DeleteOrganizationDialogController>
@@ -186,7 +185,7 @@ const getOrganizationSettingsPages = ({
     show: showGeneralSettings,
   },
   {
-    title: "Feature Previews",
+    title: "미리 써 보기",
     slug: "feature-previews",
     section: "Organization",
     cmdKKeywords: ["feature", "preview", "flags", "beta"],
@@ -194,7 +193,7 @@ const getOrganizationSettingsPages = ({
     show: showFeaturePreviews,
   },
   {
-    title: "API Keys",
+    title: "API 키",
     slug: "api-keys",
     section: "Organization",
     content: (
@@ -205,7 +204,7 @@ const getOrganizationSettingsPages = ({
     show: showOrgApiKeySettings,
   },
   {
-    title: "LLM Connections",
+    title: "LLM 연결",
     slug: "llm-connections",
     section: "Organization",
     cmdKKeywords: ["llm", "models", "providers", "credentials"],
@@ -218,18 +217,18 @@ const getOrganizationSettingsPages = ({
           }}
           toolbarContent={
             <div className="flex items-center gap-1">
-              <Header title="Organization LLM Connections" className="mb-0!" />
-              <InfoTooltip label="About organization connections">
-                Connections are available to all current and future projects.
-                Project connections with the same provider take precedence.
+              <Header title="조직 LLM 연결" className="mb-0!" />
+              <InfoTooltip label="조직 연결 안내">
+                지금 있는 프로젝트와 앞으로 만들 프로젝트가 모두 쓸 수 있습니다.
+                같은 제공 업체의 프로젝트 연결이 있으면 그것을 먼저 씁니다.
               </InfoTooltip>
             </div>
           }
           emptyState={
             <LlmConnectionEmptyState
               icon={Building2}
-              title="No organization connections"
-              description={`Organization connections are shared with every project in ${organization.name}.`}
+              title="조직 연결이 없습니다"
+              description={`조직 연결은 ${organization.name}의 모든 프로젝트가 함께 씁니다.`}
             />
           }
         />
@@ -238,7 +237,7 @@ const getOrganizationSettingsPages = ({
     show: showOrganizationLlmConnections,
   },
   {
-    title: "Members",
+    title: "구성원",
     slug: "members",
     section: "Organization",
     cmdKKeywords: ["invite", "user", "rbac"],
@@ -246,7 +245,7 @@ const getOrganizationSettingsPages = ({
     show: showMembers,
   },
   {
-    title: "Audit Logs",
+    title: "감사 기록",
     slug: "audit-logs",
     section: "Organization",
     cmdKKeywords: ["audit", "logs", "history", "changes"],
@@ -254,20 +253,20 @@ const getOrganizationSettingsPages = ({
     show: showAuditLogs,
   },
   {
-    title: "Usage",
+    title: "사용량",
     slug: "usage",
     section: "Organization",
     cmdKKeywords: ["usage", "units", "traces", "observations", "scores"],
     content: (
       <div>
-        <Header title="Usage" />
+        <Header title="사용량" />
         <OrganizationUsageBreakdown orgId={organization.id} />
       </div>
     ),
     show: showUsageSettings,
   },
   {
-    title: "Billing",
+    title: "결제",
     slug: "billing",
     section: "Organization",
     cmdKKeywords: ["payment", "subscription", "plan", "invoice"],
@@ -294,14 +293,14 @@ const getOrganizationSettingsPages = ({
     show: showSsoSettings,
   },
   {
-    title: "Projects",
+    title: "프로젝트",
     slug: "projects",
     section: "Organization",
     href: `/organization/${organization.id}`,
     show: showProjects,
   },
   {
-    title: "V4 migration",
+    title: "V4 이전",
     slug: "v4-migration",
     section: "Organization",
     href: "/v4-migration",
@@ -332,7 +331,7 @@ function OrganizationMembersSettings({ orgId }: { orgId: string }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Header title="Organization Members" />
+        <Header title="조직 구성원" />
         <ConnectedMembersSettingsTable orgId={orgId} />
       </div>
       {hasViewAccess && (
@@ -341,7 +340,7 @@ function OrganizationMembersSettings({ orgId }: { orgId: string }) {
             membershipInvites.data?.totalCount === 0 ? "hidden" : undefined
           }
         >
-          <Header title="Membership Invites" />
+          <Header title="구성원 초대" />
           <ConnectedMembershipInvitesSettingsTable
             orgId={orgId}
             query={membershipInvites}

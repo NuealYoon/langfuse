@@ -27,13 +27,13 @@ describe("observation status display name", () => {
     expect(
       observationFilterConfig.facets.find((facet) => facet.column === "level")
         ?.label,
-    ).toBe("Status");
+    ).toBe("상태");
     expect(tracesTableCols.find((column) => column.id === "level")?.name).toBe(
       "Status",
     );
     expect(
       traceFilterConfig.facets.find((facet) => facet.column === "level")?.label,
-    ).toBe("Status");
+    ).toBe("상태");
   });
 
   it("still resolves saved filters that address the column as Level", () => {

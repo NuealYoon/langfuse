@@ -38,9 +38,7 @@ describe("EvaluatorSavedDialog", () => {
     const { onModeChange } = renderDialog();
 
     fireEvent.click(
-      screen.getByText(
-        "Attach to a rule you already have, or create a new one.",
-      ),
+      screen.getByText("있는 규칙에 붙이거나 새 규칙을 만듭니다."),
     );
 
     expect(onModeChange).toHaveBeenCalledWith("different-scope");
@@ -49,7 +47,7 @@ describe("EvaluatorSavedDialog", () => {
   it("treats the close button as a passive dismissal", () => {
     const { onDismiss, onSecondaryAction } = renderDialog();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "닫기" })[0]);
 
     expect(onDismiss).toHaveBeenCalledOnce();
     expect(onSecondaryAction).not.toHaveBeenCalled();
@@ -58,7 +56,7 @@ describe("EvaluatorSavedDialog", () => {
   it("treats Skip execution as an explicit secondary action", () => {
     const { onDismiss, onSecondaryAction } = renderDialog();
 
-    fireEvent.click(screen.getByRole("button", { name: "Skip execution" }));
+    fireEvent.click(screen.getByRole("button", { name: "실행하지 않기" }));
 
     expect(onSecondaryAction).toHaveBeenCalledOnce();
     expect(onDismiss).not.toHaveBeenCalled();

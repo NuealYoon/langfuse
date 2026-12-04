@@ -32,7 +32,7 @@ const allRoles = Object.keys(orderedRoles) as Role[];
 
 const allProjectRoles = allRoles.filter((role) => role !== "AI_GATEWAY");
 
-const ownerLockedLabel = "Requires owner access";
+const ownerLockedLabel = "소유자 권한이 필요합니다";
 
 const roleFilterOptions = allRoles
   .toSorted((a, b) => orderedRoles[b] - orderedRoles[a])
@@ -109,25 +109,25 @@ export function MembersSettingsTable({
     () => [
       createUserTableColumn<MembersSettingsTableRow>({
         accessorKey: "user",
-        header: "Name",
+        header: "이름",
         variant: "avatar",
       }),
       createTextTableColumn<MembersSettingsTableRow>({
         accessorKey: "email",
-        header: "Email",
+        header: "이메일",
         nullValue: "-",
       }),
       createBadgeListTableColumn<MembersSettingsTableRow>({
         accessorKey: "providers",
-        header: "SSO Provider",
+        header: "SSO 제공 업체",
         enableHiding: true,
       }),
       {
         accessorKey: "orgRole",
-        header: "Organization Role",
+        header: "조직 역할",
         headerTooltip: {
           description:
-            "The organization role is the default role for this user across the organization and its projects.",
+            "이 사용자가 조직과 그 프로젝트에서 갖는 기본 역할입니다.",
           href: "https://langfuse.com/docs/administration/rbac",
         },
         size: 160,
@@ -176,14 +176,14 @@ export function MembersSettingsTable({
               content={
                 <div className="w-64 p-3">
                   <p className="text-xs">
-                    The organization-level role can be edited in the{" "}
+                    조직 역할은{" "}
                     <Link
                       href={`/organization/${orgId}/settings/members`}
                       className="underline"
                     >
-                      organization settings
+                      조직 설정
                     </Link>
-                    .
+                    에서 고칠 수 있습니다.
                   </p>
                 </div>
               }
@@ -201,15 +201,15 @@ export function MembersSettingsTable({
         ? ([
             {
               accessorKey: "projectRole",
-              header: "Project Role",
+              header: "프로젝트 역할",
               headerTooltip: {
                 description:
-                  "The project role applies to this project and overrides the default organization role.",
+                  "이 프로젝트에서는 기본 조직 역할 대신 이 역할을 씁니다.",
                 href: "https://langfuse.com/docs/administration/rbac",
               },
               size: 160,
               cell: ({ row }) => {
-                if (!projectRolesEntitlement) return "N/A on plan";
+                if (!projectRolesEntitlement) return "요금제에 없음";
                 const hasRoleAccess = hasOrgCudAccess || hasProjectCudAccess;
                 const isOwnerLocked =
                   (row.original.projectRole === "OWNER" &&
@@ -252,7 +252,7 @@ export function MembersSettingsTable({
         ? ([
             {
               accessorKey: "featurePreviews",
-              header: "Feature Previews",
+              header: "미리 써 보기",
               enableHiding: true,
               size: 140,
               cell: ({ row }) => {
@@ -286,7 +286,7 @@ export function MembersSettingsTable({
         : []),
       createDateTableColumn<MembersSettingsTableRow>({
         accessorKey: "createdAt",
-        header: "Member Since",
+        header: "들어온 시간",
         enableHiding: true,
         defaultHidden: true,
         mode: "relative",
@@ -317,14 +317,14 @@ export function MembersSettingsTable({
         type: "item",
         title:
           member.meta.userId === currentUserId
-            ? "Leave organization"
-            : "Remove member",
+            ? "조직에서 나가기"
+            : "구성원 빼기",
         icon: Trash,
         variant: "destructive",
         disabled:
           hasOrgCudAccess || member.meta.userId === currentUserId
             ? undefined
-            : { reason: "You do not have permission to remove this member" },
+            : { reason: "이 구성원을 뺄 권한이 없습니다" },
         onClick: () => onDelete(member),
       },
     ],
@@ -333,7 +333,7 @@ export function MembersSettingsTable({
 
   return (
     <SettingsTable
-      tableName={project ? "project members" : "organization members"}
+      tableName={project ? "프로젝트 구성원" : "조직 구성원"}
       columns={columns}
       actions={actions}
       columnVisibilityKey={
@@ -346,14 +346,14 @@ export function MembersSettingsTable({
       }
       search={{
         value: search.value,
-        placeholder: "Search name or email",
+        placeholder: "이름이나 이메일 찾기",
         onChange: search.onChange,
       }}
       filters={[
         {
           id: "roles",
-          label: project ? "Project role" : "Role",
-          placeholder: "All roles",
+          label: project ? "프로젝트 역할" : "역할",
+          placeholder: "모든 역할",
           options: roleFilterOptions,
           value: roleFilter.value,
           onChange: (values) =>

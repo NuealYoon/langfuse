@@ -40,7 +40,7 @@ export function EditDialogDashboardContent({
     },
     onError: (e) => {
       showErrorToast(
-        "Failed to update dashboard",
+        "대시보드를 고치지 못했습니다",
         e.message,
         classifyTrpcToastError(e, "dashboard.update"),
       );
@@ -49,7 +49,7 @@ export function EditDialogDashboardContent({
 
   const handleSave = () => {
     if (!name.trim()) {
-      showErrorToast("Validation error", "Dashboard name is required", {
+      showErrorToast("입력을 확인하세요", "대시보드 이름을 넣으세요", {
         operation: "dashboard.update",
         errorOrigin: "frontend",
         errorCategory: "user_input",
@@ -68,26 +68,26 @@ export function EditDialogDashboardContent({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Edit Dashboard</DialogTitle>
+        <DialogTitle>대시보드 고치기</DialogTitle>
       </DialogHeader>
       <DialogBody>
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">이름</Label>
             <Input
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Dashboard name"
+              placeholder="대시보드 이름"
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">설명</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Dashboard description"
+              placeholder="대시보드 설명"
               rows={3}
             />
           </div>
@@ -96,14 +96,14 @@ export function EditDialogDashboardContent({
       <DialogFooter>
         <div className="flex gap-2">
           <Button onClick={closeDialog} variant="outline" type="button">
-            Cancel
+            취소
           </Button>
           <Button
             onClick={handleSave}
             type="button"
             loading={updateDashboard.isPending}
           >
-            Save Changes
+            저장
           </Button>
         </div>
       </DialogFooter>

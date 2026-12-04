@@ -38,9 +38,9 @@ export function TraceTruncationNotice() {
       return null;
     }
     if (detachedObservationIsMisplaced) {
-      return " The one you opened is loaded separately, and appears at the top level because its parent is missing too.";
+      return " 연 것은 따로 불러왔고, 위 단계도 빠져서 맨 위에 보입니다.";
     }
-    return " The one you opened is loaded separately.";
+    return " 연 것은 따로 불러왔습니다.";
   })();
 
   // Ranked by how much the message says. Dismissing hides that message and
@@ -65,16 +65,15 @@ export function TraceTruncationNotice() {
         {/* No total: the server stops counting at the cap, so we know "more than
             this", never how many. */}
         <span className="font-bold">
-          Showing the first {truncatedAtObservations.toLocaleString()}{" "}
-          observations
-        </span>{" "}
-        by start time. Later ones are missing here — find them in the
-        observations table.
+          처음 Observation {truncatedAtObservations.toLocaleString()}개
+        </span>
+        를 시작 시각 순으로 보입니다. 뒤쪽은 여기에 없으니 Observation 표에서
+        찾으세요.
         {detachedNote}
       </p>
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label="닫기"
         onClick={() => setDismissedRank(rank)}
         className="hover:bg-muted-foreground/10 hover:text-foreground shrink-0 rounded p-0.5"
       >

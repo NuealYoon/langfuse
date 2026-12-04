@@ -38,8 +38,8 @@ export function MediaFileCard({
       onClick={onClick}
       aria-label={
         isPreviewable
-          ? `Show ${fileName} inline`
-          : `Open ${fileName} in new tab`
+          ? `${fileName} 이 자리에서 보기`
+          : `${fileName} 새 탭에서 열기`
       }
       aria-expanded={isPreviewable ? false : undefined}
       title={fileName}

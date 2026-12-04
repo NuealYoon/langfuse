@@ -18,12 +18,12 @@ export const AutomationFailureBanner = ({
           <div className="flex items-center justify-between">
             <div className="flex-1">
               <strong>
-                This automation was automatically disabled due to at least{" "}
-                {failureCount} consecutive webhook failures.
+                Webhook이 {failureCount}번 이상 잇달아 실패해서 이 자동 실행이
+                꺼졌습니다.
               </strong>
               <div className="mt-2 text-sm">
-                Check the execution history below, fix any issues with your
-                webhook endpoint, then reactivate the automation.
+                아래 실행 기록을 보고 Webhook 엔드포인트의 문제를 고친 다음 자동
+                실행을 다시 켜세요.
               </div>
             </div>
             <Button

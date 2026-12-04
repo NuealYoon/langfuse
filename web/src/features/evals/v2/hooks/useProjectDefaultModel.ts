@@ -79,8 +79,8 @@ export function useProjectDefaultModel({
           });
           showSuccessToast({
             operation: "project_default_model.update",
-            title: "Project default model updated",
-            description: `${model.provider} / ${model.model} is now the project default.`,
+            title: "프로젝트 기본 모델을 바꿨습니다",
+            description: `이제 ${model.provider} / ${model.model}이(가) 프로젝트 기본 모델입니다.`,
           });
           setPendingModel(null);
         },

@@ -41,30 +41,30 @@ export function MembershipInvitesSettingsTable({
     () => [
       createTextTableColumn<MembershipInvitesSettingsTableRow>({
         accessorKey: "email",
-        header: "Email",
+        header: "이메일",
       }),
       createBadgeTableColumn<MembershipInvitesSettingsTableRow>({
         accessorKey: "orgRole",
-        header: "Organization Role",
+        header: "조직 역할",
       }),
       ...(showProjectRole
         ? [
             createBadgeTableColumn<MembershipInvitesSettingsTableRow>({
               accessorKey: "projectRole",
-              header: "Project Role",
+              header: "프로젝트 역할",
               nullValue: "-",
             }),
           ]
         : []),
       createUserTableColumn<MembershipInvitesSettingsTableRow>({
         accessorKey: "invitedByUser",
-        header: "Invited By",
+        header: "초대한 사람",
         variant: "avatar",
         nullValue: "-",
       }),
       createDateTableColumn<MembershipInvitesSettingsTableRow>({
         accessorKey: "createdAt",
-        header: "Invited On",
+        header: "초대한 시간",
         mode: "relative",
       }),
     ],
@@ -77,12 +77,12 @@ export function MembershipInvitesSettingsTable({
       {
         id: "delete",
         type: "item",
-        title: "Cancel invitation",
+        title: "초대 취소",
         icon: Trash,
         variant: "destructive",
         disabled: hasCudAccess
           ? undefined
-          : { reason: "You do not have permission to cancel this invitation" },
+          : { reason: "이 초대를 취소할 권한이 없습니다" },
         onClick: () => onDelete(invite),
       },
     ],
@@ -91,7 +91,7 @@ export function MembershipInvitesSettingsTable({
 
   return (
     <SettingsTable
-      tableName="membership invites"
+      tableName="구성원 초대"
       columns={columns}
       actions={actions}
       pagination={pagination}

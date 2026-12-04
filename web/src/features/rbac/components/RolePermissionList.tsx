@@ -10,8 +10,8 @@ import { Badge } from "@/src/components/design-system/Badge/Badge";
 import { cn } from "@/src/utils/tailwind";
 
 const resourceKindLabels: Record<ResourceKind, string> = {
-  organization: "Organization",
-  project: "Project",
+  organization: "조직",
+  project: "프로젝트",
 };
 
 const resourceKindOrder: ResourceKind[] = ["organization", "project"];
@@ -27,44 +27,44 @@ const actionOrder = [
 ];
 
 const entityLabels: Record<string, string> = {
-  projects: "Project management",
-  organization: "Organization",
-  organizationMembers: "Organization members",
-  langfuseCloudBilling: "Billing",
-  orgAuditLogs: "Organization audit logs",
-  projectAuditLogs: "Project audit logs",
-  projectMembers: "Project members",
-  apiKeys: "API keys",
-  objects: "Objects",
+  projects: "프로젝트 관리",
+  organization: "조직",
+  organizationMembers: "조직 구성원",
+  langfuseCloudBilling: "결제",
+  orgAuditLogs: "조직 감사 기록",
+  projectAuditLogs: "프로젝트 감사 기록",
+  projectMembers: "프로젝트 구성원",
+  apiKeys: "API 키",
+  objects: "객체",
   traces: "Traces",
   media: "Media",
-  scores: "Scores",
-  scoreConfigs: "Score configs",
-  annotationQueues: "Annotation queues",
-  annotationQueueAssignments: "Annotation queue assignments",
-  project: "Project",
+  scores: "점수",
+  scoreConfigs: "점수 설정",
+  annotationQueues: "사람 평가 목록",
+  annotationQueueAssignments: "사람 평가 목록 배정",
+  project: "프로젝트",
   integrations: "Integrations",
   datasets: "Datasets",
-  prompts: "Prompts",
-  promptProtectedLabels: "Prompt protected labels",
-  dashboards: "Dashboards",
-  models: "Models",
-  batchExports: "Batch exports",
-  evaluator: "Evaluators",
-  evaluationRule: "Evaluation rules",
-  evalJobExecution: "Eval job execution",
-  evalDefaultModel: "Eval default model",
-  llmApiKeys: "LLM API keys",
-  llmSchemas: "LLM schemas",
-  llmTools: "LLM tools",
+  prompts: "Prompt",
+  promptProtectedLabels: "Prompt의 보호된 이름표",
+  dashboards: "대시보드",
+  models: "모델",
+  batchExports: "묶어 내보내기",
+  evaluator: "평가자",
+  evaluationRule: "평가 규칙",
+  evalJobExecution: "평가 작업 실행",
+  evalDefaultModel: "평가 기본 모델",
+  llmApiKeys: "LLM API 키",
+  llmSchemas: "LLM 스키마",
+  llmTools: "LLM 도구",
   playground: "Playground",
-  comments: "Comments",
-  promptExperiments: "Prompt experiments",
-  TableViewPresets: "Table view presets",
-  automations: "Automations",
-  alerts: "Alerts",
+  comments: "의견",
+  promptExperiments: "Prompt 평가 실행",
+  TableViewPresets: "저장한 보기",
+  automations: "자동 실행",
+  alerts: "알림",
   gateway: "AI Gateway",
-  experiments: "Experiments",
+  experiments: "평가 실행",
   sessions: "Sessions",
   metrics: "Metrics",
   feedback: "Feedback",
@@ -77,7 +77,7 @@ export const RolePermissionList = ({ role }: { role: SystemRole }) => {
   if (policies.length === 0)
     return (
       <p className="text-muted-foreground text-xs italic">
-        No permissions granted.
+        받은 권한이 없습니다.
       </p>
     );
 

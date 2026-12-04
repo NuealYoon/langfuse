@@ -338,11 +338,11 @@ export function SeriesChartCore(
             const hidden = hiddenSeriesIds.has(item.id);
             const focused = highlightedSeriesId === item.id;
             const toggleLabel = hidden
-              ? `Show ${item.label}`
-              : `Hide ${item.label}`;
+              ? `${item.label} 보기`
+              : `${item.label} 숨기기`;
             const highlightLabel = focused
-              ? "Show all series"
-              : `Show only ${item.label}`;
+              ? "모든 계열 보기"
+              : `${item.label}만 보기`;
             const label =
               legend.interaction === "toggle" ? toggleLabel : highlightLabel;
             return {
@@ -354,7 +354,7 @@ export function SeriesChartCore(
               value:
                 legend.summary === "sum" && summaries.get(item.id) !== null
                   ? {
-                      label: "Sum",
+                      label: "합",
                       value: valueFormatter(summaries.get(item.id) ?? 0),
                     }
                   : undefined,
@@ -410,7 +410,7 @@ function LineChartContent(
     areaVariant,
     areaStacked = false,
     thresholds = [],
-    ariaLabel = areaVariant ? "Area chart" : "Line chart",
+    ariaLabel = areaVariant ? "영역그래프" : "꺾은선그래프",
     sync,
     onActiveSeriesChange,
     width,

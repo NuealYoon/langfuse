@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-import { PriceUnit } from "@/src/features/models/validation";
+import { PriceUnit, priceUnitLabels } from "@/src/features/models/validation";
 import { usePriceUnitMultiplier } from "@/src/features/models/hooks/usePriceUnitMultiplier";
 
 export const PriceUnitSelector = () => {
@@ -33,12 +33,12 @@ export const PriceUnitSelector = () => {
           onValueChange={(value: PriceUnit) => setPriceUnit(value)}
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Select unit" />
+            <SelectValue placeholder="단위 고르기" />
           </SelectTrigger>
           <SelectContent>
             {Object.values(PriceUnit).map((unit) => (
               <SelectItem key={unit} value={unit}>
-                {unit}
+                {priceUnitLabels[unit]}
               </SelectItem>
             ))}
           </SelectContent>

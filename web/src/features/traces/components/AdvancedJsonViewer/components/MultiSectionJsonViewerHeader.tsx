@@ -64,7 +64,7 @@ export function MultiSectionJsonViewerHeader({
           fontSize: "0.65rem",
         }}
       >
-        {context.rowCount.toLocaleString()} keys
+        키 {context.rowCount.toLocaleString()}개
       </span>
       {commentCount !== undefined && commentCount > 0 && (
         <span

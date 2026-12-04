@@ -16,7 +16,7 @@ import { areDestinationUrlsEquivalent } from "@/src/features/automations/destina
 // Define the form schema for webhook actions
 const WebhookActionFormSchema = z.object({
   webhook: z.object({
-    url: z.url("Invalid URL"),
+    url: z.url("올바른 URL이 아닙니다"),
     headers: z
       .array(
         z.object({
@@ -116,7 +116,7 @@ export class WebhookActionHandler implements BaseActionHandler<WebhookActionForm
     const errors: string[] = [];
 
     if (!formData.webhook?.url) {
-      errors.push("Webhook URL is required");
+      errors.push("Webhook URL을 적으세요");
     }
 
     const originalUrl = formData.webhook?.originalUrl;
@@ -134,21 +134,21 @@ export class WebhookActionHandler implements BaseActionHandler<WebhookActionForm
           !header.value.trim()
         ) {
           errors.push(
-            `Header ${index + 1}: Re-enter the secret value when changing the webhook URL`,
+            `헤더 ${index + 1}: Webhook URL을 바꿀 때는 비밀 값을 다시 적으세요`,
           );
         }
 
         // Only validate non-empty headers
         if (header.name.trim() || header.value.trim()) {
           if (!header.name.trim()) {
-            errors.push(`Header ${index + 1}: Name cannot be empty`);
+            errors.push(`헤더 ${index + 1}: 이름을 적으세요`);
           }
           if (!header.value.trim() && !header.isSecret) {
-            errors.push(`Header ${index + 1}: Value cannot be empty`);
+            errors.push(`헤더 ${index + 1}: 값을 적으세요`);
           }
           if (header.wasSecret !== header.isSecret && !header.value.trim()) {
             errors.push(
-              `Header ${index + 1}: A value must be provided when making a header ${header.wasSecret ? "public" : "secret"}`,
+              `헤더 ${index + 1}: 헤더를 ${header.wasSecret ? "공개" : "비밀"}로 바꿀 때는 값을 적어야 합니다`,
             );
           }
 
@@ -158,7 +158,7 @@ export class WebhookActionHandler implements BaseActionHandler<WebhookActionForm
             WebhookProtectedHeaders.includes(header.name.trim().toLowerCase())
           ) {
             errors.push(
-              `Header ${index + 1}: "${header.name}" is automatically added by Langfuse and cannot be customized`,
+              `헤더 ${index + 1}: "${header.name}"은(는) Langfuse가 자동으로 넣는 헤더라서 바꿀 수 없습니다`,
             );
           }
         }
@@ -172,9 +172,7 @@ export class WebhookActionHandler implements BaseActionHandler<WebhookActionForm
 
       const uniqueHeaderNames = new Set(headerNames);
       if (uniqueHeaderNames.size < headerNames.length) {
-        errors.push(
-          "Duplicate header names are not allowed (case-insensitive)",
-        );
+        errors.push("헤더 이름이 겹칩니다(대소문자를 구분하지 않습니다)");
       }
     }
 

@@ -62,11 +62,11 @@ function EmptyVariableMapping({ mode }: Pick<VariableMappingProps, "mode">) {
         <Braces size="base" aria-hidden />
       </div>
       <div className="space-y-1">
-        <p className="text-sm font-bold">No variables to map</p>
+        <p className="text-sm font-bold">연결할 변수가 없습니다</p>
         <p className="text-muted-foreground text-xs">
           {mode === "editable"
-            ? "Add a {{variable}} to the prompt to map evaluation data."
-            : "This prompt does not contain any variables."}
+            ? "Prompt에 {{variable}}을 넣으면 평가할 데이터를 연결할 수 있습니다."
+            : "이 Prompt에는 변수가 없습니다."}
         </p>
       </div>
     </div>

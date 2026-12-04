@@ -40,7 +40,7 @@ export function AnnotationSaveStatus({
           <div
             key={itemStatus}
             role={active ? "status" : undefined}
-            aria-label={active ? "Score save status" : undefined}
+            aria-label={active ? "점수 저장 상태" : undefined}
             aria-hidden={!active}
             className={cn(
               "col-start-1 row-start-1 flex items-center justify-end gap-1 text-xs transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none",
@@ -58,9 +58,9 @@ export function AnnotationSaveStatus({
             <span className="text-muted-foreground">
               {
                 {
-                  saving: "Saving…",
-                  saved: "Saved",
-                  error: "Could not save",
+                  saving: "저장하는 중…",
+                  saved: "저장함",
+                  error: "저장하지 못했습니다",
                 }[itemStatus]
               }
             </span>

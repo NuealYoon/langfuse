@@ -134,10 +134,10 @@ function ConnectedCloneDashboardDialog({
       });
       showSuccessToast({
         operation: "dashboard.clone",
-        title: "Editable copy created",
+        title: "고칠 수 있는 복사본을 만들었습니다",
         description: setAsHome
-          ? "The copy is now this project's Home dashboard"
-          : "You are now working on your own copy",
+          ? "복사본이 이 프로젝트의 홈 대시보드가 되었습니다"
+          : "이제 복사본에서 일합니다",
         duration: 3000,
       });
       closeDialog();
@@ -150,7 +150,7 @@ function ConnectedCloneDashboardDialog({
     onError: (e) => {
       onPendingChange(false);
       showErrorToast(
-        "Failed to create copy",
+        "복사본을 만들지 못했습니다",
         e.message,
         classifyTrpcToastError(e, "dashboard.clone"),
       );

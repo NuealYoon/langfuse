@@ -37,7 +37,7 @@ function DatasetActionDropdown({
       {
         type: "item",
         id: "edit",
-        title: "Edit",
+        title: "고치기",
         icon: updateControl.disabled ? LockIcon : Edit,
         disabled: updateControl.disabled,
         onClick: updateControl.openDialog,
@@ -45,7 +45,7 @@ function DatasetActionDropdown({
       {
         type: "item",
         id: "duplicate",
-        title: "Duplicate",
+        title: "복제",
         icon: duplicateControl.disabled ? LockIcon : Copy,
         disabled: duplicateControl.disabled,
         onClick: duplicateControl.openDialog,
@@ -53,7 +53,7 @@ function DatasetActionDropdown({
       {
         type: "item",
         id: "delete",
-        title: "Delete",
+        title: "지우기",
         icon: deleteControl.disabled ? LockIcon : Trash,
         disabled: deleteControl.disabled,
         onClick: deleteControl.openDialog,
@@ -63,7 +63,7 @@ function DatasetActionDropdown({
             {
               type: "item" as const,
               id: "manage-evaluators",
-              title: "Manage Evaluators",
+              title: "평가자 관리",
               icon: Bot,
               href: manageEvaluatorsHref,
             },

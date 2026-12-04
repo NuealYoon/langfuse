@@ -241,12 +241,12 @@ describe("DataTableControls numeric conditions", () => {
     });
 
     expect(
-      screen.getByRole("button", { name: "Remove Latency > 10" }),
+      screen.getByRole("button", { name: "Latency > 10 빼기" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Remove Latency < 80" }),
+      screen.getByRole("button", { name: "Latency < 80 빼기" }),
     ).toBeInTheDocument();
-    expect(screen.queryByLabelText("Min.")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("최소")).not.toBeInTheDocument();
   });
 });
 
@@ -295,14 +295,14 @@ describe("mobile searchable filter layout", () => {
       screen.getByRole("textbox", { name: "Mobile grammar search" }),
       { target: { value: "level:ERROR" } },
     );
-    fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 닫기" }));
     fireEvent.click(screen.getByRole("button", { name: "필터" }));
 
     expect(
       screen.getByRole("textbox", { name: "Mobile grammar search" }),
     ).toHaveValue("level:ERROR");
 
-    fireEvent.click(screen.getByRole("button", { name: "Close filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "필터 닫기" }));
     rerender(layout("new-search-scope"));
     fireEvent.click(screen.getByRole("button", { name: "필터" }));
 
@@ -397,7 +397,7 @@ describe("CategoricalFacet", () => {
     );
 
     expect(screen.getByText("AGENT")).toBeInTheDocument();
-    expect(screen.queryByText("No options found")).not.toBeInTheDocument();
+    expect(screen.queryByText("고를 것이 없습니다")).not.toBeInTheDocument();
   });
 
   it("shows Clear for active selected values even when the backend returns no options", () => {
@@ -422,7 +422,7 @@ describe("CategoricalFacet", () => {
       { wrapper: TooltipProvider },
     );
 
-    expect(screen.getByLabelText("Clear Type filter")).toBeInTheDocument();
+    expect(screen.getByLabelText("Type 필터 지우기")).toBeInTheDocument();
   });
 
   it("pins a selected option to the top of a long list so it is visible without 'Show more'", () => {
@@ -1034,7 +1034,7 @@ describe("DataTableControls facet ordering", () => {
       </TooltipProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Alpha All" }));
+    fireEvent.click(screen.getByRole("button", { name: "Alpha 모두" }));
     const toggled = captureSpy.mock.calls.filter(
       ([event]) => event === "filters:facet_toggled",
     );
@@ -1074,7 +1074,7 @@ describe("DataTableControls facet ordering", () => {
       expect(screen.getByText("Beta")).toBeInTheDocument();
       expect(screen.queryByText("Alpha")).not.toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: /Add filter/ }),
+        screen.getByRole("button", { name: /필터 추가/ }),
       ).toBeInTheDocument();
     } finally {
       localStorage.removeItem("data-table-controls-active-only");
@@ -1116,13 +1116,13 @@ describe("DataTableControls facet ordering", () => {
           </TooltipProvider>,
         );
         expect(
-          screen.getByRole("button", { name: "Add condition" }),
+          screen.getByRole("button", { name: "조건 추가" }),
         ).toBeInTheDocument();
         expect(
-          screen.queryAllByRole("button", { name: "Add filter" }),
+          screen.queryAllByRole("button", { name: "필터 추가" }),
         ).toHaveLength(activeOnly ? 1 : 0);
-        fireEvent.click(screen.getByRole("button", { name: "Add condition" }));
-        expect(screen.getAllByPlaceholderText("Key")).toHaveLength(2);
+        fireEvent.click(screen.getByRole("button", { name: "조건 추가" }));
+        expect(screen.getAllByPlaceholderText("키")).toHaveLength(2);
       } finally {
         localStorage.removeItem("data-table-controls-active-only");
       }
@@ -1172,9 +1172,9 @@ describe("DataTableControls facet ordering", () => {
       </TooltipProvider>,
     );
 
-    expect(screen.getByText("2 selected")).toBeInTheDocument();
+    expect(screen.getByText("2개 고름")).toBeInTheDocument();
     // Inactive checkbox facet reads "All" — all-checked means no filter.
-    expect(screen.getByText("All")).toBeInTheDocument();
+    expect(screen.getByText("모두")).toBeInTheDocument();
   });
 });
 
@@ -1255,7 +1255,7 @@ describe("DataTableControls blocked facets (LFE-11040)", () => {
   });
 
   it("makes a blocked column non-addable in the Add-filter picker, carrying the reason as its title", () => {
-    // Active-only mode surfaces the rest of the catalog behind "Add filter".
+    // Active-only mode surfaces the rest of the catalog behind "필터 추가".
     localStorage.setItem("data-table-controls-active-only", "true");
     try {
       render(
@@ -1275,7 +1275,7 @@ describe("DataTableControls blocked facets (LFE-11040)", () => {
         </TooltipProvider>,
       );
 
-      fireEvent.click(screen.getByRole("button", { name: /Add filter/ }));
+      fireEvent.click(screen.getByRole("button", { name: /필터 추가/ }));
 
       const blockedItem = screen.getByRole("option", { name: "Blocked" });
       const forwardableItem = screen.getByRole("option", {
@@ -1481,7 +1481,9 @@ describe("DataTableControls facet-name search", () => {
     searchFor("zzz");
     expect(screen.getByText("User ID")).not.toBeVisible();
     expect(screen.getByText("Environment")).not.toBeVisible();
-    expect(screen.getByText('No filters match "zzz"')).toBeInTheDocument();
+    expect(
+      screen.getByText('"zzz"에 맞는 필터가 없습니다'),
+    ).toBeInTheDocument();
     expect(mutations).toEqual([]);
 
     fireEvent.click(screen.getByRole("button", { name: "찾는 글 지우기" }));
@@ -1568,7 +1570,7 @@ describe("DataTableControls facet-name search", () => {
       // Active-only mode hands the catalog to the picker, so the list's own
       // search box steps aside.
       expect(screen.queryByLabelText("필터 찾기")).not.toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: /Add filter/ }));
+      fireEvent.click(screen.getByRole("button", { name: /필터 추가/ }));
 
       const pickerSearch = screen.getByPlaceholderText("필터 찾기");
       fireEvent.change(pickerSearch, { target: { value: "token" } });
@@ -1580,7 +1582,9 @@ describe("DataTableControls facet-name search", () => {
       ).not.toBeInTheDocument();
 
       fireEvent.change(pickerSearch, { target: { value: "zzz" } });
-      expect(screen.getByText(/No filters match "zzz"/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/"zzz"에 맞는 필터가 없습니다/),
+      ).toBeInTheDocument();
     } finally {
       localStorage.removeItem("data-table-controls-active-only");
     }

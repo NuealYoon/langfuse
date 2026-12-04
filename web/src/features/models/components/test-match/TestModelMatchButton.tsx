@@ -25,7 +25,7 @@ export function TestModelMatchButton({
         onClick={() => setOpen(true)}
         data-testid="test-model-match-button"
       >
-        Test Model Match
+        모델 맞춤 시험
       </ActionButton>
 
       <TestModelMatchDialog

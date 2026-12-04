@@ -140,7 +140,7 @@ describe("CommentDrawerController", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open comments" }));
     expect(
-      await screen.findByRole("dialog", { name: "Add a comment" }),
+      await screen.findByRole("dialog", { name: "의견 추가" }),
     ).toBeVisible();
     expect(screen.queryByText("Existing discussion")).not.toBeInTheDocument();
     fireEvent.keyDown(document, { key: "Escape" });
@@ -151,7 +151,7 @@ describe("CommentDrawerController", () => {
     rerender(controller(12));
     fireEvent.click(screen.getByRole("button", { name: "Open comments" }));
     expect(
-      await screen.findByRole("dialog", { name: "Add a comment" }),
+      await screen.findByRole("dialog", { name: "의견 추가" }),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Post comment" }));
     await waitFor(() =>
@@ -166,9 +166,7 @@ describe("CommentDrawerController", () => {
 
     rerender(controller(0));
     fireEvent.click(screen.getByRole("button", { name: "Open comments" }));
-    expect(
-      await screen.findByRole("dialog", { name: "Comments" }),
-    ).toBeVisible();
+    expect(await screen.findByRole("dialog", { name: "의견" })).toBeVisible();
     expect(screen.getByText("Existing discussion")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: "Post comment" }),
@@ -199,12 +197,10 @@ describe("CommentDrawerController", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open comments" }));
     expect(renderView).toHaveBeenCalledTimes(initialRenders);
     await act(async () => resolveComments([{ id: "existing" }]));
-    expect(
-      await screen.findByRole("dialog", { name: "Comments" }),
-    ).toBeVisible();
+    expect(await screen.findByRole("dialog", { name: "의견" })).toBeVisible();
     expect(renderView).toHaveBeenCalledTimes(initialRenders);
-    fireEvent.click(screen.getByRole("button", { name: "Close comments" }));
-    expect(screen.getByRole("dialog", { name: "Comments" })).toHaveAttribute(
+    fireEvent.click(screen.getByRole("button", { name: "의견 닫기" }));
+    expect(screen.getByRole("dialog", { name: "의견" })).toHaveAttribute(
       "data-state",
       "closed",
     );
@@ -224,9 +220,9 @@ describe("CommentDrawerController", () => {
     const trigger = screen.getByRole("button", { name: "More actions" });
     trigger.focus();
     fireEvent.click(trigger);
-    const dialog = await screen.findByRole("dialog", { name: "Comments" });
+    const dialog = await screen.findByRole("dialog", { name: "의견" });
     dialog.style.animationName = "none";
-    screen.getByRole("button", { name: "Close comments" }).focus();
+    screen.getByRole("button", { name: "의견 닫기" }).focus();
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() => expect(trigger).toHaveFocus());
   });
@@ -261,17 +257,15 @@ describe("CommentDrawerController", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "First" }));
     fireEvent.click(screen.getByRole("button", { name: "Second" }));
-    expect(
-      await screen.findByRole("dialog", { name: "Comments" }),
-    ).toBeVisible();
+    expect(await screen.findByRole("dialog", { name: "의견" })).toBeVisible();
     await act(async () => resolveFirst([]));
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(screen.getByRole("dialog", { name: "Comments" })).toHaveAttribute(
+    expect(screen.getByRole("dialog", { name: "의견" })).toHaveAttribute(
       "data-state",
       "open",
     );
     expect(
-      screen.queryByRole("dialog", { name: "Add a comment" }),
+      screen.queryByRole("dialog", { name: "의견 추가" }),
     ).not.toBeInTheDocument();
   });
 
@@ -291,24 +285,22 @@ describe("CommentDrawerController", () => {
     );
     const { rerender } = render(view(), { wrapper: LayerProvider });
 
-    expect(
-      await screen.findByRole("dialog", { name: "Comments" }),
-    ).toBeVisible();
+    expect(await screen.findByRole("dialog", { name: "의견" })).toBeVisible();
     expect(screen.getByText("Existing discussion")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: "Post comment" }),
     ).not.toBeInTheDocument();
-    const openDialog = screen.getByRole("dialog", { name: "Comments" });
+    const openDialog = screen.getByRole("dialog", { name: "의견" });
     rerender(view());
-    expect(screen.getByRole("dialog", { name: "Comments" })).toBe(openDialog);
-    fireEvent.click(screen.getByRole("button", { name: "Close comments" }));
+    expect(screen.getByRole("dialog", { name: "의견" })).toBe(openDialog);
+    fireEvent.click(screen.getByRole("button", { name: "의견 닫기" }));
     expect(openDialog).toHaveAttribute("data-state", "closed");
     router.isReady = false;
     rerender(view());
     router.isReady = true;
     rerender(view());
     expect(
-      screen.queryByRole("dialog", { name: "Comments" }),
+      screen.queryByRole("dialog", { name: "의견" }),
     ).not.toBeInTheDocument();
   });
 });

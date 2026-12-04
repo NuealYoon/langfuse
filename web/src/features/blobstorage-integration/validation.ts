@@ -18,7 +18,7 @@ export function exportStartDateNotInFuture(d: Date | null | undefined) {
 }
 
 export const EXPORT_START_DATE_FUTURE_ERROR =
-  "Export start date must not be in the future (27 h tolerance for timezone differences)";
+  "내보내기 시작 날짜는 앞으로 올 날짜일 수 없습니다(시간대 차이로 27시간까지는 됩니다)";
 
 export function validateExportFieldGroups(
   data: { exportFieldGroups: unknown[] },
@@ -29,7 +29,7 @@ export function validateExportFieldGroups(
   if (!data.exportFieldGroups.includes("core")) {
     ctx.addIssue({
       code: "custom",
-      message: "The Core field group is required",
+      message: "Core 항목 묶음은 꼭 골라야 합니다",
       path: ["exportFieldGroups"],
     });
   }
@@ -49,14 +49,14 @@ export function validateRoleAuth(
   if (data.type !== BlobStorageIntegrationType.S3) {
     ctx.addIssue({
       code: "custom",
-      message: "IAM role auth is only available for Amazon S3",
+      message: "IAM 역할 인증은 Amazon S3에서만 쓸 수 있습니다",
       path: ["authType"],
     });
   }
   if (data.region.trim().toLowerCase() === "auto") {
     ctx.addIssue({
       code: "custom",
-      message: "IAM role auth requires the bucket's AWS region",
+      message: "IAM 역할 인증에는 버킷의 AWS 리전이 필요합니다",
       path: ["region"],
     });
   }
@@ -87,7 +87,7 @@ export const AZURE_CONTAINER_NAME_REGEX =
   /^[a-z0-9](?!.*--)[a-z0-9-]{1,61}[a-z0-9]$/;
 
 const AZURE_CONTAINER_NAME_ERROR =
-  "Azure container names must be 3-63 characters, lowercase letters, numbers, and hyphens only. Must start and end with a letter or number, no consecutive hyphens.";
+  "Azure 컨테이너 이름은 3~63자이고 영어 소문자 · 숫자 · 하이픈만 쓸 수 있습니다. 글자나 숫자로 시작하고 끝나야 하며 하이픈을 잇달아 쓸 수 없습니다.";
 
 export function validateAzureContainerName(
   data: { type: string; bucketName: string },

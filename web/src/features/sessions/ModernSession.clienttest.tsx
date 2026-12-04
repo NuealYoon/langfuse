@@ -119,11 +119,9 @@ describe("ModernSession", () => {
     );
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "No pinned views" }),
+      screen.getByRole("heading", { name: "고정한 보기가 없습니다" }),
     ).toBeInTheDocument();
-    fireEvent.click(
-      screen.getAllByRole("button", { name: "Manage views" })[1]!,
-    );
+    fireEvent.click(screen.getAllByRole("button", { name: "보기 관리" })[1]!);
     expect(defaultProps.viewTabs.onManageViews).toHaveBeenCalledOnce();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
@@ -147,16 +145,15 @@ describe("ModernSession", () => {
         onSaveView={onSave}
       />,
     );
-    expect(screen.getByRole("tab", { name: "Unsaved view" })).toHaveAttribute(
-      "data-state",
-      "active",
-    );
+    expect(
+      screen.getByRole("tab", { name: "저장하지 않은 보기" }),
+    ).toHaveAttribute("data-state", "active");
     expect(
       screen.queryByText(
-        "Filters are active. Some session data may be hidden.",
+        "필터가 걸려 있습니다. Session 자료 일부가 안 보일 수 있습니다.",
       ),
     ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Save view" }));
+    fireEvent.click(screen.getByRole("button", { name: "보기 저장" }));
     expect(onSave).toHaveBeenCalled();
   });
 
@@ -180,23 +177,25 @@ describe("ModernSession", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Edit filters" }),
+        screen.getByRole("button", { name: "필터 고치기" }),
       ).toBeInTheDocument();
       if (value === "unsaved") {
         expect(screen.getByRole("status")).toHaveTextContent(
-          "Filters are active.",
+          "필터가 걸려 있습니다.",
         );
-        fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+        fireEvent.click(
+          screen.getByRole("button", { name: "필터 모두 지우기" }),
+        );
         expect(onClearFilters).toHaveBeenCalledOnce();
       } else {
         expect(screen.getByRole("status")).toHaveTextContent(
-          "A custom view is active.",
+          "직접 만든 보기를 쓰고 있습니다.",
         );
         expect(screen.getByRole("status")).not.toHaveTextContent(
-          "Filters are active.",
+          "필터가 걸려 있습니다.",
         );
         expect(
-          screen.queryByRole("button", { name: "Clear filters" }),
+          screen.queryByRole("button", { name: "필터 모두 지우기" }),
         ).not.toBeInTheDocument();
       }
     },
@@ -226,7 +225,7 @@ describe("ModernSession", () => {
     expect(screen.queryByText("Timeline body")).not.toBeInTheDocument();
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "No pinned views" }),
+      screen.queryByRole("heading", { name: "고정한 보기가 없습니다" }),
     ).not.toBeInTheDocument();
   });
 

@@ -86,7 +86,7 @@ export function useCsvImport(options: UseCsvImportOptions) {
 
     if (!csvFile) return false;
     if (csvFile.size > MAX_FILE_SIZE_BYTES) {
-      showErrorToast("File too large", "Maximum file size is 10MB", {
+      showErrorToast("파일이 너무 큽니다", "파일은 10MB까지 올릴 수 있습니다", {
         operation: "dataset_items.import",
         errorOrigin: "frontend",
         errorCategory: "resource_limit",
@@ -249,7 +249,7 @@ export function useCsvImport(options: UseCsvImportOptions) {
       });
       if (error instanceof Error && processedCount === 0) {
         showErrorToast(
-          "Failed to import all dataset items",
+          "데이터셋 문항을 모두 가져오지는 못했습니다",
           error.message,
           hasStartedUpload
             ? classifyTrpcToastError(error, "dataset_items.import")
@@ -261,8 +261,8 @@ export function useCsvImport(options: UseCsvImportOptions) {
         );
       } else {
         showErrorToast(
-          "Failed to import all dataset items",
-          `Please try again starting from row ${processedCount + 1}.`,
+          "데이터셋 문항을 모두 가져오지는 못했습니다",
+          `${processedCount + 1}번째 줄부터 다시 시도하세요.`,
           classifyTrpcToastError(error, "dataset_items.import"),
         );
       }

@@ -195,7 +195,7 @@ export function ConnectedWidgetPreview(props: ConnectedWidgetPreviewProps) {
                               type: "error",
                               message:
                                 chartLoadingState.hintText ??
-                                "Unable to load chart data",
+                                "차트 자료를 불러오지 못했습니다",
                             }
                       }
                     />
@@ -210,7 +210,7 @@ export function ConnectedWidgetPreview(props: ConnectedWidgetPreviewProps) {
             <CardContent>
               <div className="flex h-[300px] items-center justify-center">
                 <VisualizationFrame
-                  content={{ type: "empty", message: "Waiting for input" }}
+                  content={{ type: "empty", message: "입력을 기다립니다" }}
                 />
               </div>
             </CardContent>

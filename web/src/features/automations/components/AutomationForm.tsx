@@ -64,15 +64,15 @@ import { useVersionFilterOptions } from "../hooks/useVersionFilterOptions";
 
 // Define Slack action schema
 const slackSchema = z.object({
-  channelId: z.string().min(1, "Channel is required"),
-  channelName: z.string().min(1, "Channel name is required"),
+  channelId: z.string().min(1, "채널을 고르세요"),
+  channelName: z.string().min(1, "채널 이름을 적으세요"),
   messageTemplate: z.string().optional(),
 });
 
 // Define GitHub Dispatch action schema
 const githubDispatchSchema = z.object({
-  url: z.url("Invalid URL"),
-  eventType: z.string().min(1, "Event type is required").max(100),
+  url: z.url("올바른 URL이 아닙니다"),
+  eventType: z.string().min(1, "이벤트 종류를 적으세요").max(100),
   githubToken: z.string(),
   displayGitHubToken: z.string().optional(),
   originalUrl: z.string().optional(),
@@ -130,7 +130,7 @@ const isSameOriginRedirect = (url: string): boolean => {
 
 /** safeRedirectPath defends against open-redirect by requiring the URL to resolve back to the current origin. */
 const safeRedirectPath = z.string().refine(isSameOriginRedirect, {
-  message: "redirectUrl must resolve to the same origin",
+  message: "redirectUrl은 같은 사이트의 주소여야 합니다",
 });
 
 /** createAutomationPrefillSchema validates a decoded prefill payload. */
@@ -161,8 +161,8 @@ export const parseCreateAutomationPrefill = (
 
 // Define schemas for form validation
 const baseFormSchema = z.object({
-  name: z.string().min(1, "Name is required").max(100),
-  eventSource: z.string().min(1, "Event source is required"),
+  name: z.string().min(1, "이름을 적으세요").max(100),
+  eventSource: z.string().min(1, "이벤트가 생기는 곳을 고르세요"),
   eventAction: z.array(z.string()),
   status: z.enum(["ACTIVE", "INACTIVE"]),
   filter: z.array(z.any()).optional(),
@@ -199,7 +199,7 @@ const formSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["eventAction"],
-        message: "At least one event action is required",
+        message: "이벤트 동작을 하나 이상 고르세요",
       });
     }
   });
@@ -223,7 +223,7 @@ const EventSourceField = ({
       name="eventSource"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Event Source</FormLabel>
+          <FormLabel>이벤트가 생기는 곳</FormLabel>
           <Select
             onValueChange={(value) =>
               onSourceChange(value as TriggerEventSource)
@@ -233,7 +233,7 @@ const EventSourceField = ({
           >
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder="Select an event source" />
+                <SelectValue placeholder="이벤트가 생기는 곳 고르기" />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
@@ -241,17 +241,15 @@ const EventSourceField = ({
               <SelectItem value={TriggerEventSource.Skill}>Skill</SelectItem>
               {(isLangfuseCloud ||
                 field.value === TriggerEventSource.Monitor) && (
-                <SelectItem value={TriggerEventSource.Monitor}>
-                  Alert
-                </SelectItem>
+                <SelectItem value={TriggerEventSource.Monitor}>알림</SelectItem>
               )}
               <SelectItem disabled={true} value="planned">
-                More coming soon...
+                더 나올 예정입니다…
               </SelectItem>
             </SelectContent>
           </Select>
           <FormDescription>
-            The event that triggers this automation.
+            이 자동 실행을 시작하게 하는 이벤트입니다.
           </FormDescription>
           <FormMessage />
         </FormItem>
@@ -274,7 +272,7 @@ const VersionTriggerFields = ({
 }) => {
   const [optionsOpened, setOptionsOpened] = React.useState(false);
   const isSkill = eventSource === TriggerEventSource.Skill;
-  const resource = isSkill ? "skill" : "prompt";
+  const resource = isSkill ? "Skill" : "Prompt";
   const { filterOptions, isFetching: optionsLoading } = useVersionFilterOptions(
     {
       projectId,
@@ -290,25 +288,25 @@ const VersionTriggerFields = ({
         name="eventAction"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Event Action</FormLabel>
+            <FormLabel>이벤트 동작</FormLabel>
             <FormControl>
               <MultiSelect
-                title="Event Actions"
-                label="Actions"
+                title="이벤트 동작"
+                label="동작"
                 values={field.value}
                 onValueChange={field.onChange}
                 options={[
                   {
                     value: "created",
-                    description: `Whenever a new ${resource} version is created`,
+                    description: `${resource}의 새 버전을 만들 때마다`,
                   },
                   {
                     value: "updated",
-                    description: `Whenever tags or labels on a ${resource} version are updated`,
+                    description: `${resource} 버전의 태그나 이름표를 고칠 때마다`,
                   },
                   {
                     value: "deleted",
-                    description: `Whenever a ${resource} version is deleted`,
+                    description: `${resource} 버전을 지울 때마다`,
                   },
                 ]}
                 className="my-0 w-auto overflow-hidden"
@@ -317,7 +315,7 @@ const VersionTriggerFields = ({
               />
             </FormControl>
             <FormDescription>
-              The actions on the event source that trigger this automation.
+              이 자동 실행을 시작하게 하는 동작입니다.
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -328,7 +326,7 @@ const VersionTriggerFields = ({
         name="filter"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Filter</FormLabel>
+            <FormLabel>필터</FormLabel>
             <FormControl>
               <InlineFilterBuilder
                 columns={webhookActionFilterOptions(filterOptions)}
@@ -345,7 +343,7 @@ const VersionTriggerFields = ({
               />
             </FormControl>
             <FormDescription>
-              Add conditions to narrow down when this trigger fires.
+              조건을 추가해 언제 시작할지 좁히세요.
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -358,16 +356,16 @@ const VersionTriggerFields = ({
 /** MonitorTriggerFields renders an info card explaining that monitors connect to this automation via the create-monitor page. */
 const MonitorTriggerFields = ({ projectId }: { projectId: string }) => (
   <Alert icon={Info}>
-    <Alert.Title>How Alerts Connect</Alert.Title>
+    <Alert.Title>알림과 잇는 방법</Alert.Title>
     <Alert.Description>
-      Add this automation to an alert from the{" "}
+      이 자동 실행을 알림에 붙이려면{" "}
       <Link
         href={`/project/${projectId}/alerts/new`}
         className="text-primary underline underline-offset-2"
       >
-        create alerts page
+        알림 만들기 화면
       </Link>
-      .
+      을 이용하세요.
     </Alert.Description>
   </Alert>
 );
@@ -544,15 +542,11 @@ export const AutomationForm = ({
   // Handle form submission
   const onSubmit = async (data: FormValues) => {
     if (!hasAccess) {
-      showErrorToast(
-        "Permission Denied",
-        "You don't have permission to modify automations.",
-        {
-          operation: isEditing ? "automation.update" : "automation.create",
-          errorOrigin: "frontend",
-          errorCategory: "permission",
-        },
-      );
+      showErrorToast("권한이 없습니다", "자동 실행을 고칠 권한이 없습니다.", {
+        operation: isEditing ? "automation.update" : "automation.create",
+        errorOrigin: "frontend",
+        errorCategory: "permission",
+      });
       return;
     }
 
@@ -562,8 +556,8 @@ export const AutomationForm = ({
 
     if (!validation.isValid) {
       showErrorToast(
-        "Validation Error",
-        validation.errors?.join(", ") || "Please fill in all required fields",
+        "입력한 내용을 확인하세요",
+        validation.errors?.join(", ") || "꼭 필요한 칸을 모두 채우세요",
         {
           operation: isEditing ? "automation.update" : "automation.create",
           errorOrigin: "frontend",
@@ -602,8 +596,8 @@ export const AutomationForm = ({
 
       showSuccessToast({
         operation: "automation.update",
-        title: "Automation Updated",
-        description: `Successfully updated automation "${resolvedName}".`,
+        title: "자동 실행을 고쳤습니다",
+        description: `자동 실행 "${resolvedName}"을(를) 고쳤습니다.`,
       });
 
       onSuccess?.(automation.id);
@@ -622,8 +616,8 @@ export const AutomationForm = ({
 
       showSuccessToast({
         operation: "automation.create",
-        title: "Automation Created",
-        description: `Successfully created automation "${resolvedName}".`,
+        title: "자동 실행을 만들었습니다",
+        description: `자동 실행 "${resolvedName}"을(를) 만들었습니다.`,
       });
 
       onSuccess?.(
@@ -636,7 +630,7 @@ export const AutomationForm = ({
 
   // Update button text based on if we're editing an existing automation
   const submitButtonText =
-    isEditing && automation ? "Update Automation" : "Save Automation";
+    isEditing && automation ? "자동 실행 고치기" : "자동 실행 저장";
 
   // Update required fields based on action type
   const handleActionTypeChange = (value: ActionTypes) => {
@@ -718,12 +712,12 @@ export const AutomationForm = ({
               <FormField
                 control={form.control}
                 name="name"
-                rules={{ required: "Name is required" }}
+                rules={{ required: "이름을 적으세요" }}
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
                       <Input
-                        placeholder="Automation name"
+                        placeholder="자동 실행 이름"
                         {...field}
                         autoFocus={!automation}
                         disabled={!hasAccess || !isEditing}
@@ -740,7 +734,7 @@ export const AutomationForm = ({
               name="status"
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center gap-2">
-                  <FormLabel className="text-sm font-bold">Active</FormLabel>
+                  <FormLabel className="text-sm font-bold">켜기</FormLabel>
                   <FormControl>
                     <Switch
                       checked={field.value === "ACTIVE"}
@@ -760,9 +754,9 @@ export const AutomationForm = ({
         {!hideTriggerCard && (
           <Card>
             <CardHeader>
-              <CardTitle>Trigger</CardTitle>
+              <CardTitle>시작 조건</CardTitle>
               <CardDescription>
-                Configure when this automation should run.
+                이 자동 실행이 언제 돌지 정합니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -790,9 +784,9 @@ export const AutomationForm = ({
 
         <Card>
           <CardHeader>
-            <CardTitle>Action</CardTitle>
+            <CardTitle>동작</CardTitle>
             <CardDescription>
-              Configure what happens when the trigger fires.
+              시작 조건에 맞을 때 무엇을 할지 정합니다.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -801,7 +795,7 @@ export const AutomationForm = ({
               name="actionType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Action Type</FormLabel>
+                  <FormLabel>동작 종류</FormLabel>
                   <Select
                     onValueChange={handleActionTypeChange}
                     value={field.value}
@@ -809,7 +803,7 @@ export const AutomationForm = ({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select an action type" />
+                        <SelectValue placeholder="동작 종류 고르기" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -819,12 +813,12 @@ export const AutomationForm = ({
                         </SelectItem>
                       ))}
                       <SelectItem disabled={true} value="planned">
-                        More coming soon...
+                        더 나올 예정입니다…
                       </SelectItem>
                     </SelectContent>
                   </Select>
                   <FormDescription>
-                    The type of action to perform when the trigger fires.
+                    시작 조건에 맞을 때 할 동작의 종류입니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -866,7 +860,7 @@ export const AutomationForm = ({
                         disabled={disabled !== undefined}
                         onClick={openDialog}
                       >
-                        <span className="text-dark-red">Delete</span>
+                        <span className="text-dark-red">지우기</span>
                       </Button>
                     )}
                   </DeleteAutomationDialogController>
@@ -875,7 +869,7 @@ export const AutomationForm = ({
             <div className="grow"></div>
             <div className="flex gap-3">
               <Button type="button" variant="outline" onClick={handleCancel}>
-                Cancel
+                취소
               </Button>
               <Button
                 type="submit"

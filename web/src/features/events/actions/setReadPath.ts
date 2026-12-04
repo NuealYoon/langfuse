@@ -51,15 +51,13 @@ export async function setReadPath(
     setV4BetaEnabledSentryTag(v4BetaEnabled);
     const updatedSession = await deps.updateSession();
     if (!updatedSession) {
-      throw new Error(
-        "The setting was saved but the session could not be refreshed",
-      );
+      throw new Error("설정은 저장했지만 로그인 정보를 새로 고치지 못했습니다");
     }
   } catch (error) {
     actions.settle();
     showErrorToast(
-      target === "v4" ? "Could not switch to V4" : "Could not switch to V3",
-      error instanceof Error ? error.message : "Please try again.",
+      target === "v4" ? "V4로 바꾸지 못했습니다" : "V3으로 바꾸지 못했습니다",
+      error instanceof Error ? error.message : "다시 시도하세요.",
       classifyTrpcToastError(error, "read_path.switch"),
     );
     return;

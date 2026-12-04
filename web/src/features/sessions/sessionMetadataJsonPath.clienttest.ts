@@ -54,7 +54,7 @@ describe("session metadata JSONPaths", () => {
     });
     expect(resolveMetadataJsonPath({}, "email")).toEqual({
       state: "invalid",
-      message: "JSONPath must start with $.",
+      message: "JSONPath는 $로 시작해야 합니다.",
     });
     expect(resolveMetadataJsonPath({}, "$.email")).toEqual({
       state: "no-match",

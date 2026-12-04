@@ -80,7 +80,7 @@ it("does not restore focus after the composer becomes inactive during comment re
   fireEvent.change(screen.getByRole("textbox", { name: "New comment" }), {
     target: { value: "Review note" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+  fireEvent.click(screen.getByRole("button", { name: "의견" }));
   await waitFor(() => expect(onCommentCreated).toHaveBeenCalledOnce());
   rerender(composer(false));
   await act(async () => resolveRefresh());

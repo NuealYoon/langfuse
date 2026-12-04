@@ -9,11 +9,11 @@ import {
 import { type ObjectType } from "@/src/features/score-analytics/lib/analytics-url-state";
 
 const OBJECT_TYPE_OPTIONS: Array<{ value: ObjectType; label: string }> = [
-  { value: "all", label: "All Objects" },
-  { value: "trace", label: "Traces" },
-  { value: "session", label: "Sessions" },
-  { value: "observation", label: "Observations" },
-  { value: "dataset_run", label: "Dataset Runs" },
+  { value: "all", label: "모든 대상" },
+  { value: "trace", label: "Trace" },
+  { value: "session", label: "Session" },
+  { value: "observation", label: "Observation" },
+  { value: "dataset_run", label: "평가 실행" },
 ];
 
 interface ObjectTypeFilterProps {
@@ -29,8 +29,8 @@ export function ObjectTypeFilter({
 }: ObjectTypeFilterProps) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className={className} aria-label="Object type">
-        <SelectValue placeholder="Object type" />
+      <SelectTrigger className={className} aria-label="대상 종류">
+        <SelectValue placeholder="대상 종류" />
       </SelectTrigger>
       <SelectContent>
         {OBJECT_TYPE_OPTIONS.map((option) => (

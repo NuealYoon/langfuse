@@ -224,9 +224,9 @@ export function IOPreviewJSONSimple({
       )}
       {showInput &&
         (inputTooLarge ? (
-          <IOSection title="Input">
+          <IOSection title="입력">
             <LargeJsonFieldFallback
-              title="Input"
+              title="입력"
               hideTitle
               serialized={inputProbe.serialized}
               isString={inputProbe.isString}
@@ -251,17 +251,17 @@ export function IOPreviewJSONSimple({
             }
           >
             {(state) => (
-              <IOSection title="Input" onCopy={state.copy}>
-                <PrettyJsonViewContent state={state} title="Input" borderless />
+              <IOSection title="입력" onCopy={state.copy}>
+                <PrettyJsonViewContent state={state} title="입력" borderless />
               </IOSection>
             )}
           </JsonViewController>
         ))}
       {showOutput &&
         (outputTooLarge ? (
-          <IOSection title="Output" actions={outputActions}>
+          <IOSection title="출력" actions={outputActions}>
             <LargeJsonFieldFallback
-              title="Output"
+              title="출력"
               hideTitle
               serialized={outputProbe.serialized}
               isString={outputProbe.isString}
@@ -286,15 +286,11 @@ export function IOPreviewJSONSimple({
           >
             {(state) => (
               <IOSection
-                title="Output"
+                title="출력"
                 onCopy={state.copy}
                 actions={outputActions}
               >
-                <PrettyJsonViewContent
-                  state={state}
-                  title="Output"
-                  borderless
-                />
+                <PrettyJsonViewContent state={state} title="출력" borderless />
               </IOSection>
             )}
           </JsonViewController>
@@ -323,9 +319,9 @@ export function IOPreviewJSONSimple({
       )}
       {showMetadata &&
         (metadataTooLarge ? (
-          <IOSection title="Metadata">
+          <IOSection title="덧붙인 정보">
             <LargeJsonFieldFallback
-              title="Metadata"
+              title="덧붙인 정보"
               hideTitle
               serialized={metadataProbe.serialized}
               isString={metadataProbe.isString}
@@ -349,10 +345,10 @@ export function IOPreviewJSONSimple({
             }
           >
             {(state) => (
-              <IOSection title="Metadata" onCopy={state.copy}>
+              <IOSection title="덧붙인 정보" onCopy={state.copy}>
                 <PrettyJsonViewContent
                   state={state}
-                  title="Metadata"
+                  title="덧붙인 정보"
                   borderless
                 />
               </IOSection>

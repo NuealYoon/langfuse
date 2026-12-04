@@ -293,7 +293,7 @@ const AddMessageButton: React.FC<AddMessageButtonProps> = ({
           onClick={addRegularMessage}
         >
           <PlusCircleIcon size="base" color="default" __rawClassName="mr-2" />
-          <p>Message</p>
+          <p>메시지</p>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -324,27 +324,27 @@ const AddMessageButton: React.FC<AddMessageButtonProps> = ({
             <DropdownMenuItem
               onClick={() => addMessageWithRole(ChatMessageRole.User)}
             >
-              User Message
+              사용자 메시지
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => addMessageWithRole(ChatMessageRole.Assistant)}
             >
-              Assistant Message
+              어시스턴트 메시지
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => addMessageWithRole(ChatMessageRole.System)}
             >
-              System Message
+              시스템 메시지
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => addMessageWithRole(ChatMessageRole.Developer)}
             >
-              Developer Message
+              개발자 메시지
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => addMessageWithRole(ChatMessageRole.Tool)}
             >
-              Tool Message
+              도구 메시지
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -363,14 +363,14 @@ const AddMessageButton: React.FC<AddMessageButtonProps> = ({
                 color="default"
                 __rawClassName="mr-2"
               />
-              <p>Placeholder</p>
+              <p>자리 표시</p>
             </Button>
           </TooltipTrigger>
           <TooltipContent>
             <p className="text-xs">
-              Adds a placeholder to inject message pairs, e.g. a message history
-              (with &quot;role&quot;, &quot;content&quot; pairs) when compiling
-              the message in the SDK.
+              SDK에서 메시지를 만들 때 메시지 묶음을 끼워 넣을 자리를
+              추가합니다. 예: 지난 대화(&quot;role&quot;과 &quot;content&quot;의
+              짝).
             </p>
           </TooltipContent>
         </Tooltip>

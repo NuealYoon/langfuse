@@ -193,11 +193,11 @@ export default function ScoresAnalyticsPage() {
   return (
     <Page
       headerProps={{
-        title: "Scores",
-        breadcrumb: [{ name: "Scores", href: `/project/${projectId}/scores` }],
+        title: "점수",
+        breadcrumb: [{ name: "점수", href: `/project/${projectId}/scores` }],
         help: {
           description:
-            "A score is an evaluation of a trace or observation. It can be created from user feedback, model-based evaluations, or manual review. See docs to learn more.",
+            "점수는 Trace나 Observation을 평가한 것입니다. 사용자 의견, 모델 평가, 사람 평가로 만듭니다. 자세한 것은 문서를 보세요.",
           href: "https://langfuse.com/docs/evaluation/overview",
         },
         tabsProps: {
@@ -223,9 +223,11 @@ export default function ScoresAnalyticsPage() {
             <div className="bg-destructive/10 flex flex-col items-center justify-center gap-4 rounded-lg border p-12">
               <BarChart3 color="destructive" __rawClassName="h-12 w-12" />
               <div className="text-center">
-                <h3 className="text-lg font-bold">Error Loading Scores</h3>
+                <h3 className="text-lg font-bold">
+                  점수를 불러오지 못했습니다
+                </h3>
                 <p className="text-muted-foreground mt-2 text-sm">
-                  Failed to load score data. Please try refreshing the page.
+                  점수 자료를 불러오지 못했습니다. 화면을 새로 고쳐 보세요.
                 </p>
               </div>
             </div>
@@ -233,10 +235,9 @@ export default function ScoresAnalyticsPage() {
             <div className="bg-muted/20 flex flex-col items-center justify-center gap-4 rounded-lg border p-12">
               <BarChart3 color="muted" __rawClassName="h-12 w-12" />
               <div className="text-center">
-                <h3 className="text-lg font-bold">No Scores Available</h3>
+                <h3 className="text-lg font-bold">점수가 없습니다</h3>
                 <p className="text-muted-foreground mt-2 text-sm">
-                  Create scores by adding evaluations to your traces and
-                  observations.
+                  Trace와 Observation을 평가하면 점수가 만들어집니다.
                 </p>
               </div>
             </div>
@@ -244,26 +245,22 @@ export default function ScoresAnalyticsPage() {
             <div className="bg-muted/20 flex flex-col items-center justify-center gap-6 rounded-lg border p-12">
               <BarChart3 color="muted" __rawClassName="h-16 w-16" />
               <div className="max-w-2xl text-center">
-                <h3 className="text-2xl font-bold">Select a Score</h3>
+                <h3 className="text-2xl font-bold">점수 고르기</h3>
                 <p className="text-muted-foreground mt-3 text-base">
-                  Choose one or two scores from the dropdowns above to view
-                  analytics
+                  위 목록에서 점수를 하나나 둘 고르면 분석을 볼 수 있습니다
                 </p>
                 <div className="text-muted-foreground mt-6 space-y-3 text-sm">
                   <div className="bg-background/50 rounded-lg p-4">
                     <p className="text-foreground mb-1 font-bold">
-                      Single score selected:
+                      점수를 하나 고르면:
                     </p>
-                    <p>View distribution and trends over time</p>
+                    <p>값의 분포와 시간에 따른 변화를 봅니다</p>
                   </div>
                   <div className="bg-background/50 rounded-lg p-4">
                     <p className="text-foreground mb-1 font-bold">
-                      Two scores selected:
+                      점수를 둘 고르면:
                     </p>
-                    <p>
-                      Compare scores with heatmaps, correlation analysis, and
-                      statistical metrics
-                    </p>
+                    <p>히트맵, 상관 분석, 통계 값으로 두 점수를 견줍니다</p>
                   </div>
                 </div>
               </div>
@@ -276,7 +273,7 @@ export default function ScoresAnalyticsPage() {
             <div className="flex flex-col items-center justify-center gap-4 rounded-lg border p-12">
               <Spinner size="xxl" variant="muted" />
               <p className="text-muted-foreground text-sm">
-                Loading analytics data...
+                분석 자료를 불러오는 중...
               </p>
             </div>
           )}

@@ -1379,7 +1379,7 @@ export function useSidebarFilterPresentation(
       if (staticDisabled) {
         return {
           isDisabled: true,
-          reason: facet.disabledReason ?? "This filter is currently disabled.",
+          reason: facet.disabledReason ?? "이 필터는 지금 꺼져 있습니다.",
         };
       }
 
@@ -1389,8 +1389,7 @@ export function useSidebarFilterPresentation(
       ) {
         return {
           isDisabled: true,
-          reason:
-            "Edit filters for different targets individually in the filter bar.",
+          reason: "대상이 다른 필터는 필터 줄에서 하나씩 고치세요.",
         };
       }
 
@@ -1760,6 +1759,10 @@ export function useSidebarFilterPresentation(
           const falseLabel = facet.falseLabel ?? "False";
           const invert = facet.invertValue ?? false;
           const availableOptions = [trueLabel, falseLabel];
+          const displayByValue = new Map([
+            [trueLabel, facet.trueLabel ?? "참"],
+            [falseLabel, facet.falseLabel ?? "거짓"],
+          ]);
           const booleanFilters = filterState.filter(
             (filter) =>
               filter.column === facet.column && filter.type === "boolean",
@@ -1807,6 +1810,7 @@ export function useSidebarFilterPresentation(
             value: selectedOptions,
             options: availableOptions,
             counts,
+            displayByValue,
             loading: shouldShowLoading(facet.column),
             expanded: expandedSet.has(facet.column),
             isActive,

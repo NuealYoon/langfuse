@@ -13,10 +13,20 @@ const operatorSymbol: Record<MonitorThresholdOperator, string> = {
   NEQ: "≠",
 };
 
+const AGGREGATION_LABELS: Record<string, string> = {
+  avg: "평균",
+  sum: "합계",
+  min: "최소",
+  max: "최대",
+  count: "개수",
+};
+
 const aggregationLabel = (
   aggregation: z.infer<typeof metricAggregations>,
 ): string =>
-  /^p\d+$/.test(aggregation) ? aggregation : startCase(aggregation);
+  /^p\d+$/.test(aggregation)
+    ? aggregation
+    : (AGGREGATION_LABELS[aggregation] ?? startCase(aggregation));
 
 /** Renders an evaluator alert boundary, e.g. "Count > 5". */
 export function renderEvaluatorAlertTriggerCondition({
@@ -30,7 +40,7 @@ export function renderEvaluatorAlertTriggerCondition({
 }): string {
   const metricLabel =
     metric.measure === "count"
-      ? "Count"
+      ? "개수"
       : `${aggregationLabel(metric.aggregation)} ${startCase(metric.measure).toLowerCase()}`;
 
   return `${metricLabel} ${operatorSymbol[thresholdOperator]} ${alertThreshold}`;

@@ -36,7 +36,7 @@ export const GitHubDispatchActionForm: React.FC<
       <FormField
         control={form.control}
         name="githubDispatch.url"
-        rules={{ required: "Repository Dispatch URL is required" }}
+        rules={{ required: "Repository Dispatch URL을 적으세요" }}
         render={({ field }) => (
           <FormItem>
             <FormLabel className="flex items-center">
@@ -51,14 +51,14 @@ export const GitHubDispatchActionForm: React.FC<
               />
             </FormControl>
             <FormDescription>
-              GitHub API endpoint for repository dispatch.{" "}
+              repository dispatch를 보낼 GitHub API 주소입니다.{" "}
               <Link
                 href="https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary inline-flex items-center hover:underline"
               >
-                Learn more <ExternalLink size="sm" __rawClassName="ml-1" />
+                더 알아보기 <ExternalLink size="sm" __rawClassName="ml-1" />
               </Link>
             </FormDescription>
             <FormMessage />
@@ -69,11 +69,11 @@ export const GitHubDispatchActionForm: React.FC<
       <FormField
         control={form.control}
         name="githubDispatch.eventType"
-        rules={{ required: "Event type is required" }}
+        rules={{ required: "이벤트 종류를 적으세요" }}
         render={({ field }) => (
           <FormItem>
             <FormLabel className="flex items-center">
-              Event Type <span className="text-destructive ml-1">*</span>
+              이벤트 종류 <span className="text-destructive ml-1">*</span>
             </FormLabel>
             <FormControl>
               <Input
@@ -83,10 +83,10 @@ export const GitHubDispatchActionForm: React.FC<
               />
             </FormControl>
             <FormDescription>
-              Event type for GitHub Actions workflow triggers. This will be used
-              in the{" "}
+              GitHub Actions 워크플로를 시작할 이벤트 종류입니다. 워크플로
+              파일의{" "}
               <code className="text-xs">on.repository_dispatch.types</code>{" "}
-              filter in your workflow file.
+              필터에 씁니다.
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -99,7 +99,7 @@ export const GitHubDispatchActionForm: React.FC<
         render={({ field }) => (
           <FormItem>
             <FormLabel className="flex items-center">
-              GitHub Personal Access Token
+              GitHub 개인 접근 Token
               {(!displayGitHubToken || isUrlChanged) && (
                 <span className="text-destructive ml-1">*</span>
               )}
@@ -113,12 +113,12 @@ export const GitHubDispatchActionForm: React.FC<
               />
             </FormControl>
             <FormDescription>
-              GitHub PAT with <code className="text-xs">repo</code> scope for
-              repository dispatch.
+              repository dispatch에 쓸 GitHub PAT입니다.{" "}
+              <code className="text-xs">repo</code> 권한이 있어야 합니다.
               {isUrlChanged
-                ? " Enter a new token when changing the dispatch URL."
+                ? " 주소를 바꿀 때는 새 Token을 적으세요."
                 : displayGitHubToken
-                  ? " Leave empty to keep existing token."
+                  ? " 비워 두면 지금 Token을 그대로 씁니다."
                   : ""}{" "}
               <Link
                 href="https://github.com/settings/tokens/new?scopes=repo&description=Langfuse%20Automation"
@@ -126,7 +126,7 @@ export const GitHubDispatchActionForm: React.FC<
                 rel="noopener noreferrer"
                 className="text-primary inline-flex items-center hover:underline"
               >
-                Create token <ExternalLink size="sm" __rawClassName="ml-1" />
+                Token 만들기 <ExternalLink size="sm" __rawClassName="ml-1" />
               </Link>
             </FormDescription>
             <FormMessage />

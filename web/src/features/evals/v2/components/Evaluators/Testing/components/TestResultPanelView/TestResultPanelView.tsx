@@ -35,6 +35,12 @@ export type TestResultPanelTitle =
   | "Code Output"
   | "Decision Model Output";
 
+const TITLE_LABELS: Record<TestResultPanelTitle, string> = {
+  "LLM Output": "LLM 출력",
+  "Code Output": "코드 출력",
+  "Decision Model Output": "판정 모델 출력",
+};
+
 /** One measurement of the test call in the header strip. */
 function ResultStat({
   icon: Icon,
@@ -74,16 +80,16 @@ function TestResultHeader({
   return (
     <div className="bg-secondary text-secondary-foreground flex flex-wrap items-center gap-2 border-b px-3 py-2">
       <div className="flex flex-wrap items-baseline gap-2">
-        <p className="text-sm leading-none font-bold">{title}</p>
+        <p className="text-sm leading-none font-bold">{TITLE_LABELS[title]}</p>
         {durationMs !== null ? (
-          <ResultStat icon={Clock} title="Duration of the test call">
-            {(durationMs / 1000).toFixed(2)}s
+          <ResultStat icon={Clock} title="시험 호출에 걸린 시간">
+            {(durationMs / 1000).toFixed(2)}초
           </ResultStat>
         ) : null}
         {estimatedCostUsd !== null ? (
           <ResultStat
             icon={Coins}
-            title="Estimated cost of the test call — also feeds the daily projection when saving"
+            title="시험 호출의 예상 비용입니다. 저장할 때 하루 예상 비용을 계산하는 데도 씁니다"
           >
             {usdFormatter(estimatedCostUsd)}
           </ResultStat>
@@ -96,7 +102,7 @@ function TestResultHeader({
             checked={rawOpen}
             onCheckedChange={onRawOpenChange}
           />
-          Raw output
+          원본 출력
         </label>
         {traceActions}
       </span>
@@ -108,7 +114,7 @@ function RawOutputView({ rawOutput }: { rawOutput: unknown | null }) {
   if (rawOutput === null) {
     return (
       <p className="text-muted-foreground text-sm">
-        No raw output available for this run.
+        이 실행의 원본 출력이 없습니다.
       </p>
     );
   }
@@ -163,9 +169,9 @@ function LlmResultView({
 }: Omit<Extract<TestResultPanelState, { status: "llm-success" }>, "status">) {
   return (
     <ResultCard>
-      <ScoreValue label="Score" value={score} />
+      <ScoreValue label="점수" value={score} />
       {reasoning ? (
-        <ScoreNote label="Model reasoning">{reasoning}</ScoreNote>
+        <ScoreNote label="모델이 적은 이유">{reasoning}</ScoreNote>
       ) : null}
     </ResultCard>
   );
@@ -183,7 +189,7 @@ function CodeResultView({
         >
           <ScoreValue label={score.name} value={score.value} />
           {score.comment ? (
-            <ScoreNote label="Comment">{score.comment}</ScoreNote>
+            <ScoreNote label="의견">{score.comment}</ScoreNote>
           ) : null}
         </div>
       ))}
@@ -194,7 +200,9 @@ function CodeResultView({
 function RunErrorView({ message }: { message: string }) {
   return (
     <div className="border-destructive/40 bg-destructive/5 flex flex-col gap-1 rounded-md border p-3">
-      <p className="text-destructive text-sm font-bold">Test run failed</p>
+      <p className="text-destructive text-sm font-bold">
+        시험 실행에 실패했습니다
+      </p>
       <p className="text-sm">{message}</p>
     </div>
   );
@@ -207,7 +215,7 @@ const RESULT_VIEWS: {
   ) => ReactNode;
 } = {
   empty: () => (
-    <p className="text-muted-foreground text-sm">No test run yet.</p>
+    <p className="text-muted-foreground text-sm">아직 시험하지 않았습니다.</p>
   ),
   // The rerun button carries the pending state on its own.
   running: () => null,

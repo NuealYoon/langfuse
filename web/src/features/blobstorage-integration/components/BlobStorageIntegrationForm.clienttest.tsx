@@ -75,7 +75,7 @@ const ui = (
 const dirtyState = () => screen.getByTestId("dirty-state").textContent;
 
 const bucketInput = () =>
-  screen.getByLabelText("Bucket Name") as HTMLInputElement;
+  screen.getByLabelText("버킷 이름") as HTMLInputElement;
 
 describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
   beforeAll(() => {
@@ -108,7 +108,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     );
 
     expect(bucketInput()).toHaveValue("");
-    expect(screen.getByLabelText("Region")).toHaveValue("auto");
+    expect(screen.getByLabelText("리전")).toHaveValue("auto");
   });
 
   it("project switch: key change discards unsaved input from the previous project", () => {
@@ -118,7 +118,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     fireEvent.change(bucketInput(), {
       target: { value: "project-a-secret-bucket" },
     });
-    fireEvent.change(screen.getByLabelText(/Access Key ID/), {
+    fireEvent.change(screen.getByLabelText(/접근 키 ID/), {
       target: { value: "AKIA-PROJECT-A" },
     });
 
@@ -127,7 +127,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     );
 
     expect(bucketInput()).toHaveValue("");
-    expect(screen.getByLabelText(/Access Key ID/)).toHaveValue("");
+    expect(screen.getByLabelText(/접근 키 ID/)).toHaveValue("");
   });
 
   it("post-create: key flip to 'configured' initializes from the saved config", () => {
@@ -144,7 +144,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     );
 
     expect(bucketInput()).toHaveValue("seed-bucket");
-    expect(screen.getByLabelText("Region")).toHaveValue("us-east-1");
+    expect(screen.getByLabelText("리전")).toHaveValue("us-east-1");
   });
 
   it("same key: rerender with new initialValues does NOT touch the mounted draft", () => {
@@ -181,14 +181,14 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
         ),
       ),
     );
-    fireEvent.change(screen.getByLabelText("GCP Service Account Key (JSON)"), {
+    fireEvent.change(screen.getByLabelText("GCP 서비스 계정 키(JSON)"), {
       target: { value: '{"type":"service_account"}' },
     });
 
-    fireEvent.click(screen.getByRole("combobox", { name: "Storage Provider" }));
+    fireEvent.click(screen.getByRole("combobox", { name: "저장소 제공 업체" }));
     fireEvent.click(await screen.findByRole("option", { name: "Amazon S3" }));
 
-    expect(await screen.findByLabelText(/Secret Access Key/)).toHaveValue("");
+    expect(await screen.findByLabelText(/비밀 접근 키/)).toHaveValue("");
   });
 
   it("a plan without IAM role auth sees the option disabled", async () => {
@@ -201,12 +201,12 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
       ),
     );
 
-    fireEvent.click(screen.getByRole("combobox", { name: "Authentication" }));
-    const roleOption = await screen.findByRole("option", { name: /IAM role/ });
+    fireEvent.click(screen.getByRole("combobox", { name: "인증" }));
+    const roleOption = await screen.findByRole("option", { name: /IAM 역할/ });
 
     expect(roleOption).toHaveAttribute("aria-disabled", "true");
     expect(
-      screen.getAllByText(/IAM role auth is not part of your plan/).length,
+      screen.getAllByText(/지금 요금제에는 IAM 역할 인증이 없습니다/).length,
     ).toBeGreaterThan(0);
   });
 
@@ -220,7 +220,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
       ),
     );
     fireEvent.change(bucketInput(), { target: { value: "my-new-bucket" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit).toHaveBeenCalledWith(
@@ -253,12 +253,12 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     await waitFor(() => expect(dirtyState()).toBe("dirty"));
 
     // Failed save: the container never calls onSaved.
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(dirtyState()).toBe("dirty");
 
     // Successful save: the submitted values become the clean baseline.
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
     act(() => onSubmit.mock.calls[1][1]({ enabled: true }));
     await waitFor(() => expect(dirtyState()).toBe("clean"));
@@ -285,7 +285,7 @@ describe("BlobStorageIntegrationForm draft lifetime (keyed remount)", () => {
     expect(exportSwitch).toBeChecked();
 
     fireEvent.change(bucketInput(), { target: { value: "edited-bucket" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     act(() => onSubmit.mock.calls[0][1]({ enabled: false }));
 

@@ -139,7 +139,7 @@ const Slider = React.forwardRef<
                     : 100
                   : props.max
               }
-              aria-label="Slider value"
+              aria-label="슬라이더 값"
             />
             {displayAsPercentage && (
               <span className="text-muted-foreground text-sm">%</span>

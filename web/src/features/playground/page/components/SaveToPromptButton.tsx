@@ -105,11 +105,11 @@ export const SaveToPromptButton: React.FC<SaveToPromptButtonProps> = ({
                 )}
               >
                 <Save size="base" color="default" />
-                <span className="sr-only">Save as prompt</span>
+                <span className="sr-only">Prompt로 저장</span>
               </Button>
             </PopoverTrigger>
           </TooltipTrigger>
-          <TooltipContent className="text-xs">Save as prompt</TooltipContent>
+          <TooltipContent className="text-xs">Prompt로 저장</TooltipContent>
         </Tooltip>
         <PopoverTrigger asChild>
           <Button
@@ -120,22 +120,22 @@ export const SaveToPromptButton: React.FC<SaveToPromptButtonProps> = ({
             )}
           >
             <Save size="base" color="default" />
-            <span>Save as prompt</span>
+            <span>Prompt로 저장</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent>
           <Button className="mt-2 w-full" onClick={handleNewPrompt}>
-            Save as new prompt
+            새 Prompt로 저장
           </Button>
           <Divider />
           <InputCommand className="min-h-32">
             <InputCommandInput
-              placeholder="Search chat prompts..."
+              placeholder="대화 Prompt 찾기..."
               variant="bottom"
             />
             <InputCommandEmpty>
-              No chat prompt found
-              <DocPopup description="Prompts from the playground can only be saved to 'chat' prompts as they include multiple system/user messages.">
+              찾은 대화 Prompt가 없습니다
+              <DocPopup description="시험해 보기의 Prompt에는 system · user 메시지가 여럿 들어 있어 대화 Prompt로만 저장할 수 있습니다.">
                 {({ getTriggerProps }) => (
                   <DocPopupTrigger triggerProps={getTriggerProps()} />
                 )}
@@ -181,7 +181,7 @@ export const SaveToPromptButton: React.FC<SaveToPromptButtonProps> = ({
             disabled={!Boolean(selectedPromptId)}
             onClick={handleNewPromptVersion}
           >
-            Save as new prompt version
+            Prompt 새 버전으로 저장
           </Button>
         </PopoverContent>
       </Popover>
@@ -196,7 +196,7 @@ function Divider() {
         <div className="flex-1 border-b-2 border-gray-200" />
         <div className="flex-1" />
       </div>
-      <p className="mx-2 text-sm text-gray-400">or</p>
+      <p className="mx-2 text-sm text-gray-400">또는</p>
       <div className="flex flex-1 flex-col">
         <div className="flex-1 border-b-2 border-gray-200" />
         <div className="flex-1" />

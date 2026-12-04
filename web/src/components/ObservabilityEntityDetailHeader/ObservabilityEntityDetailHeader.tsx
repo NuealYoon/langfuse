@@ -203,7 +203,7 @@ export function ObservabilityEntityDetailHeader({
       )}
       inert={!isLoading && stale.inert}
       role="group"
-      aria-label="Entity metrics"
+      aria-label="지표"
       aria-busy={isLoading || undefined}
     >
       {isLoading ? (
@@ -440,7 +440,7 @@ function EntityDetailHeaderChrome({
           },
         ];
       const disabled = action.disabled
-        ? { reason: "Action unavailable" }
+        ? { reason: "지금은 쓸 수 없습니다" }
         : undefined;
       if (action.type === "dropdown") {
         if (action.placement === "trailing" && !action.disabled)
@@ -481,7 +481,7 @@ function EntityDetailHeaderChrome({
   return (
     <header
       className={cn("shrink-0", children != null && "border-b")}
-      aria-label={`${variant === "peek" ? "Peek" : "Entity"} details`}
+      aria-label={variant === "peek" ? "미리 보기 상세" : "상세"}
     >
       <div
         ref={headerRef}
@@ -545,7 +545,7 @@ function EntityDetailHeaderChrome({
               {({ getTriggerProps }) => (
                 <HeaderActionButton
                   {...getTriggerProps()}
-                  label="More actions"
+                  label="다른 작업"
                   icon={<MoreVertical size="base" />}
                 />
               )}
@@ -604,15 +604,15 @@ function MetricContent({ metric }: { metric: HeaderMetric }) {
     return (
       <UsageCostWarningBadge
         projectId={metric.projectId}
-        label="usage not submitted"
-        description="No token usage was submitted for this generation. Send token usage and a model name, or submit costs directly."
+        label="사용량 오지 않음"
+        description="이 generation에는 Token 사용량이 오지 않았습니다. Token 사용량과 모델 이름을 보내거나, 비용을 직접 보내세요."
       />
     );
   if (metric.type === "model")
     return (
       <button
         type="button"
-        title="Create model definition"
+        title="모델 정보 새로 만들기"
         className="inline-flex cursor-pointer font-mono"
         onClick={metric.onCreate}
       >
@@ -800,7 +800,7 @@ function EntityMetrics({ metrics }: { metrics: readonly HeaderMetric[] }) {
               <div
                 {...floatingProps}
                 className="ph-no-capture bg-popover text-popover-foreground w-80 rounded-md border shadow-md outline-hidden"
-                aria-label="All entity details"
+                aria-label="모든 상세 정보"
               >
                 <div className="relative border-b p-2">
                   <Search
@@ -814,14 +814,14 @@ function EntityMetrics({ metrics }: { metrics: readonly HeaderMetric[] }) {
                       setSearch(event.target.value);
                       setVisibleCount(PAGE_SIZE);
                     }}
-                    placeholder="Search details"
-                    aria-label="Search details"
+                    placeholder="상세 정보 찾기"
+                    aria-label="상세 정보 찾기"
                     className="h-8 pl-8 text-xs"
                   />
                 </div>
                 <div
                   role="region"
-                  aria-label="Detail results"
+                  aria-label="찾은 상세 정보"
                   className="flex max-h-72 flex-col items-start gap-2 overflow-y-auto p-2"
                   onScroll={(event) => {
                     const element = event.currentTarget;
@@ -847,7 +847,7 @@ function EntityMetrics({ metrics }: { metrics: readonly HeaderMetric[] }) {
                   ))}
                   {filteredMetrics.length === 0 && (
                     <p className="text-muted-foreground px-2 py-4 text-xs">
-                      No details found.
+                      찾는 정보가 없습니다.
                     </p>
                   )}
                 </div>
@@ -858,7 +858,7 @@ function EntityMetrics({ metrics }: { metrics: readonly HeaderMetric[] }) {
               <OverflowCountBadge
                 {...getTriggerProps()}
                 count={overflowItemCount}
-                aria-label={`Show ${overflowItemCount} more details`}
+                aria-label={`정보 ${overflowItemCount}개 더 보기`}
               />
             )}
           </FloatingController>

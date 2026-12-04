@@ -7,7 +7,7 @@ import { filterRank } from "@/src/features/search-bar/lib/rank";
 const displayValue = (
   value: string,
   displayByValue?: Map<string, string>,
-): string => displayByValue?.get(value) ?? (value === "" ? "(empty)" : value);
+): string => displayByValue?.get(value) ?? (value === "" ? "(빈 값)" : value);
 
 /**
  * One-line header summary answering "what is selected?" for a facet.
@@ -41,9 +41,9 @@ export function getFacetSummary(filter: UIFilter): string | null {
       ) {
         return filter.value.length === 1
           ? displayValue(filter.value[0], filter.displayByValue)
-          : `${filter.value.length} selected`;
+          : `${filter.value.length}개 고름`;
       }
-      return filter.options.length > 1 ? "All" : null;
+      return filter.options.length > 1 ? "모두" : null;
     }
 
     // A column can carry BOTH a checkbox filter and text filters (authorable
@@ -63,9 +63,9 @@ export function getFacetSummary(filter: UIFilter): string | null {
         filter.excludedValues ??
         filter.options.filter((option) => !kept.has(option));
       if (excluded.length === 1) {
-        parts.push(`not ${displayValue(excluded[0], filter.displayByValue)}`);
+        parts.push(`${displayValue(excluded[0], filter.displayByValue)} 빼고`);
       } else if (excluded.length > 1) {
-        parts.push(`not ${excluded.length} values`);
+        parts.push(`${excluded.length}개 빼고`);
       }
     } else if (
       filter.value.length === 1 &&
@@ -83,13 +83,13 @@ export function getFacetSummary(filter: UIFilter): string | null {
       // An explicit keep-everything filter (the managed-env column persists
       // an all-selected override): an ACTIVE "All" chip reads truer than
       // "N selected".
-      parts.push("All");
+      parts.push("모두");
     } else if (
       filter.value.length > 1 &&
       (filter.value.length < filter.options.length ||
         filter.operator === "all of")
     ) {
-      parts.push(`${filter.value.length} selected`);
+      parts.push(`${filter.value.length}개 고름`);
     }
 
     if (filter.textFilters && filter.textFilters.length > 0) {
@@ -97,15 +97,15 @@ export function getFacetSummary(filter: UIFilter): string | null {
         const entry = filter.textFilters[0];
         parts.push(
           entry.operator === "contains"
-            ? `contains "${entry.value}"`
-            : `not "${entry.value}"`,
+            ? `"${entry.value}" 포함`
+            : `"${entry.value}" 빼고`,
         );
       } else {
-        parts.push(`${filter.textFilters.length} text filters`);
+        parts.push(`글 필터 ${filter.textFilters.length}개`);
       }
     }
 
-    return parts.length > 0 ? parts.join(" · ") : "filtered";
+    return parts.length > 0 ? parts.join(" · ") : "필터 걸림";
   }
 
   if (filter.type === "numeric") {
@@ -128,7 +128,7 @@ export function getFacetSummary(filter: UIFilter): string | null {
   // name the key; several → count them.
   if (!filter.isActive) return null;
   if (filter.value.length === 1) return filter.value[0].key;
-  return `${filter.value.length} conditions`;
+  return `조건 ${filter.value.length}개`;
 }
 
 /**

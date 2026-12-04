@@ -297,15 +297,15 @@ it.each(["refresh", "advance", "navigation"])(
     expect(await screen.findByText("first-observation")).toBeVisible();
     if (phase === "navigation")
       router.push.mockRejectedValueOnce(new Error("Navigation failed"));
-    fireEvent.click(screen.getByRole("button", { name: /Mark Completed/ }));
+    fireEvent.click(screen.getByRole("button", { name: /끝냄으로 표시/ }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Item completed",
+      "항목을 끝냈지만",
     );
-    expect(screen.getByText("Completed", { exact: true })).toBeVisible();
+    expect(screen.getByText("끝남", { exact: true })).toBeVisible();
     expect(
-      screen.queryByRole("button", { name: /Mark Completed/ }),
+      screen.queryByRole("button", { name: /끝냄으로 표시/ }),
     ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    fireEvent.click(screen.getByRole("button", { name: "다시 시도" }));
     expect(await screen.findByText("second-observation")).toBeVisible();
     expect(complete).toHaveBeenCalledTimes(1);
     expect(fetchNext).toHaveBeenCalledTimes(phase === "advance" ? 3 : 2);
@@ -338,17 +338,17 @@ it("serializes skip and completion transitions and keeps back navigation in the 
     <AnnotationQueuesItem projectId="project" annotationQueueId="first" />,
   );
   expect(await screen.findByText("first-observation")).toBeVisible();
-  const next = screen.getByRole("button", { name: "Skip to next item" });
+  const next = screen.getByRole("button", { name: "다음 항목으로 건너뛰기" });
   fireEvent.click(next);
   fireEvent.click(next);
   expect(fetchNext).toHaveBeenCalledTimes(2);
   resolveNext(nextItem);
   expect(await screen.findByText("second-observation")).toBeVisible();
   expect(router.query.itemId).toBe("second-item");
-  fireEvent.click(screen.getByRole("button", { name: "Previous item" }));
+  fireEvent.click(screen.getByRole("button", { name: "이전 항목" }));
   expect(await screen.findByText("first-observation")).toBeVisible();
   expect(router.query.itemId).toBe("first-item");
-  fireEvent.click(screen.getByRole("button", { name: /Mark Completed/ }));
+  fireEvent.click(screen.getByRole("button", { name: /끝냄으로 표시/ }));
   expect(await screen.findByText("second-observation")).toBeVisible();
   expect(complete).toHaveBeenCalledWith({
     itemId: "first-item",
@@ -386,14 +386,16 @@ it("preserves the current draft during a failed next-item transition", async () 
   fireEvent.change(screen.getByRole("textbox", { name: "Comment draft" }), {
     target: { value: "Unsent review" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Skip to next item" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "다음 항목으로 건너뛰기" }),
+  );
   expect(screen.getByRole("textbox", { name: "Comment draft" })).toHaveValue(
     "Unsent review",
   );
   expect(
-    screen.getByRole("button", { name: "Skip to next item" }),
+    screen.getByRole("button", { name: "다음 항목으로 건너뛰기" }),
   ).toBeDisabled();
-  expect(screen.getByRole("button", { name: /Mark Completed/ })).toBeDisabled();
+  expect(screen.getByRole("button", { name: /끝냄으로 표시/ })).toBeDisabled();
   await act(async () => {
     rejectNext(new Error("Queue unavailable"));
   });
@@ -401,7 +403,7 @@ it("preserves the current draft during a failed next-item transition", async () 
     "Unsent review",
   );
   expect(
-    screen.getByRole("button", { name: "Skip to next item" }),
+    screen.getByRole("button", { name: "다음 항목으로 건너뛰기" }),
   ).toBeEnabled();
 });
 
@@ -419,7 +421,9 @@ it("ignores a next-item response after leaving its queue", async () => {
     <AnnotationQueuesItem projectId="project" annotationQueueId="first" />,
   );
   expect(await screen.findByText("first-observation")).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: "Skip to next item" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "다음 항목으로 건너뛰기" }),
+  );
   rerender(
     <AnnotationQueuesItem projectId="project" annotationQueueId="second" />,
   );

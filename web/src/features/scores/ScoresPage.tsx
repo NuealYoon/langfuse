@@ -37,7 +37,7 @@ export default function ScoresPage() {
         title: "점수",
         help: {
           description:
-            "A scores is an evaluation of a traces or observations. It can be created from user feedback, model-based evaluations, or manual review. See docs to learn more.",
+            "점수는 Trace나 Observation을 평가한 것입니다. 사용자 의견, 모델 평가, 사람 평가로 만듭니다. 자세한 것은 문서를 보세요.",
           href: "https://langfuse.com/docs/evaluation/overview",
         },
         tabsProps: {

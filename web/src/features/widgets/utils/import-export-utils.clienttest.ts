@@ -321,7 +321,7 @@ describe("parsePastedWidget", () => {
 
     expect(result.status).toBe("invalid");
     if (result.status === "invalid") {
-      expect(result.reason).toContain("format version");
+      expect(result.reason).toContain("형식 버전");
     }
   });
 

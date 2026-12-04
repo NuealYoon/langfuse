@@ -394,10 +394,10 @@ export function UsersTable({
     createLinkTableColumn<RowData>({
       accessorKey: "userId",
       enableColumnFilter: true,
-      header: "User ID",
+      header: "사용자 ID",
       headerTooltip: {
         description:
-          "The unique identifier for the user that was logged in Langfuse. See docs for more details on how to set this up.",
+          "Langfuse에 남은 사용자의 ID입니다. 설정하는 법은 문서를 보세요.",
         href: "https://langfuse.com/docs/observability/features/users",
       },
       size: 150,
@@ -415,15 +415,15 @@ export function UsersTable({
     }),
     createTagTableColumn<RowData>({
       accessorKey: "environment",
-      header: "Environment",
+      header: "환경",
       size: 150,
       enableHiding: true,
     }),
     createTextTableColumn<RowData>({
       accessorKey: "firstEvent",
-      header: "First Event",
+      header: "첫 이벤트",
       headerTooltip: {
-        description: "The earliest trace recorded for this user.",
+        description: "이 사용자의 가장 이른 Trace입니다.",
       },
       size: 150,
       mapValue: (value) =>
@@ -431,9 +431,9 @@ export function UsersTable({
     }),
     createTextTableColumn<RowData>({
       accessorKey: "lastEvent",
-      header: "Last Event",
+      header: "마지막 이벤트",
       headerTooltip: {
-        description: "The latest trace recorded for this user.",
+        description: "이 사용자의 가장 늦은 Trace입니다.",
       },
       size: 150,
       mapValue: (value) =>
@@ -441,17 +441,17 @@ export function UsersTable({
     }),
     createTextTableColumn<RowData>({
       accessorKey: "totalTraces",
-      header: "Trace Count",
+      header: "Trace 수",
       size: 120,
       mapValue: (value) =>
         users.isSuccess ? (value ?? undefined) : { type: "loading" },
     }),
     createTextTableColumn<RowData>({
       accessorKey: "totalEvents",
-      header: "Total Events",
+      header: "전체 이벤트",
       headerTooltip: {
         description:
-          "Total number of events for the user, includes traces and observations. See data model for more details.",
+          "이 사용자의 이벤트 수로, Trace와 Observation을 더한 값입니다. 자세한 것은 자료 구조 문서를 보세요.",
         href: "https://langfuse.com/docs/observability/data-model",
       },
       size: 120,
@@ -460,10 +460,9 @@ export function UsersTable({
     }),
     createTextTableColumn<RowData>({
       accessorKey: "totalTokens",
-      header: "Total Tokens",
+      header: "전체 Token",
       headerTooltip: {
-        description:
-          "Total number of tokens used for the user across all generations.",
+        description: "모든 generation에서 이 사용자가 쓴 Token 수입니다.",
         href: "https://langfuse.com/docs/model-usage-and-cost",
       },
       size: 120,
@@ -472,9 +471,9 @@ export function UsersTable({
     }),
     createTextTableColumn<RowData>({
       accessorKey: "totalCost",
-      header: "Total Cost",
+      header: "전체 비용",
       headerTooltip: {
-        description: "Total cost for the user across all generations.",
+        description: "모든 generation에서 이 사용자가 쓴 비용입니다.",
         href: "https://langfuse.com/docs/model-usage-and-cost",
       },
       size: 120,
@@ -553,8 +552,8 @@ export function UsersTable({
         userId: t.id,
         environment: t.environment ?? undefined,
         totalTraces: compactNumberFormatter(Number(t.traceCount)),
-        firstEvent: t.firstTrace?.toLocaleString() ?? "No event yet",
-        lastEvent: t.lastTrace?.toLocaleString() ?? "No event yet",
+        firstEvent: t.firstTrace?.toLocaleString() ?? "아직 이벤트가 없습니다",
+        lastEvent: t.lastTrace?.toLocaleString() ?? "아직 이벤트가 없습니다",
         totalEvents: compactNumberFormatter(
           isV4
             ? Number(t.totalObservations ?? 0)

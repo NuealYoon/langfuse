@@ -26,7 +26,7 @@ import {
 } from "@/src/ee/features/external-media-storage/types";
 
 const ROLE_AUTH_UPGRADE_MESSAGE =
-  "IAM role auth is not part of your plan. Upgrade to Enterprise to use it.";
+  "지금 요금제에는 IAM 역할 인증이 없습니다. 쓰려면 Enterprise로 올리세요.";
 
 export function ExternalMediaStorageForm({
   formId,
@@ -83,7 +83,7 @@ export function ExternalMediaStorageForm({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Storage Provider</FormLabel>
+                  <FormLabel>저장소 제공 업체</FormLabel>
                   <FormControl>
                     <SelectInput
                       value={field.value}
@@ -96,7 +96,7 @@ export function ExternalMediaStorageForm({
                           form.setValue("authType", "ACCESS_KEYS");
                         }
                       }}
-                      placeholder="Select a storage provider"
+                      placeholder="저장소 제공 업체 고르기"
                       options={[
                         {
                           value: "S3",
@@ -104,7 +104,7 @@ export function ExternalMediaStorageForm({
                         },
                         {
                           value: "S3_COMPATIBLE",
-                          label: "S3 Compatible Storage",
+                          label: "S3 호환 저장소",
                         },
                       ]}
                     />
@@ -120,32 +120,32 @@ export function ExternalMediaStorageForm({
                 name="authType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Authentication</FormLabel>
+                    <FormLabel>인증</FormLabel>
                     <FormControl>
                       <SelectInput
                         value={field.value}
                         onValueChange={field.onChange}
-                        placeholder="Select an authentication method"
+                        placeholder="인증 방법 고르기"
                         options={[
-                          { value: "ACCESS_KEYS", label: "Access keys" },
+                          { value: "ACCESS_KEYS", label: "접근 키" },
                           isRoleOptionLocked
                             ? {
                                 value: "ROLE_ARN",
-                                label: "IAM role",
+                                label: "IAM 역할",
                                 disabled: true,
                                 disabledReason: ROLE_AUTH_UPGRADE_MESSAGE,
                                 badges: [
                                   { text: "Enterprise", color: "outline" },
                                 ],
                               }
-                            : { value: "ROLE_ARN", label: "IAM role" },
+                            : { value: "ROLE_ARN", label: "IAM 역할" },
                         ]}
                       />
                     </FormControl>
                     <FormDescription>
                       {isRoleOptionLocked
                         ? ROLE_AUTH_UPGRADE_MESSAGE
-                        : "With an IAM role, Langfuse assumes a role in your AWS account instead of storing access keys."}
+                        : "IAM 역할을 쓰면 Langfuse가 접근 키를 저장하지 않고 내 AWS 계정의 역할을 맡습니다."}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -158,12 +158,12 @@ export function ExternalMediaStorageForm({
               name="bucketName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Bucket Name</FormLabel>
+                  <FormLabel>버킷 이름</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
                   <FormDescription>
-                    The S3 bucket containing media.
+                    미디어가 들어 있는 S3 버킷입니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -177,12 +177,12 @@ export function ExternalMediaStorageForm({
                   name="endpoint"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Endpoint URL</FormLabel>
+                      <FormLabel>엔드포인트 URL</FormLabel>
                       <FormControl>
                         <Input {...field} value={field.value ?? ""} />
                       </FormControl>
                       <FormDescription>
-                        The endpoint for your S3-compatible storage.
+                        S3 호환 저장소의 엔드포인트입니다.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -193,7 +193,7 @@ export function ExternalMediaStorageForm({
                   name="forcePathStyle"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Force Path Style</FormLabel>
+                      <FormLabel>경로 방식 강제</FormLabel>
                       <FormControl>
                         <Switch
                           checked={field.value}
@@ -201,8 +201,7 @@ export function ExternalMediaStorageForm({
                         />
                       </FormControl>
                       <FormDescription>
-                        Enable for MinIO and providers requiring path-style
-                        URLs.
+                        MinIO처럼 경로 방식 URL이 필요한 저장소에서 켜세요.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -216,12 +215,12 @@ export function ExternalMediaStorageForm({
               name="region"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Region</FormLabel>
+                  <FormLabel>리전</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
                   <FormDescription>
-                    AWS or S3-compatible storage region.
+                    AWS 또는 S3 호환 저장소의 리전입니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -234,7 +233,7 @@ export function ExternalMediaStorageForm({
                 name="roleArn"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Role ARN</FormLabel>
+                    <FormLabel>역할 ARN</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -243,7 +242,7 @@ export function ExternalMediaStorageForm({
                       />
                     </FormControl>
                     <FormDescription>
-                      The role in your AWS account that can read media objects.
+                      내 AWS 계정에서 미디어를 읽을 수 있는 역할입니다.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -260,7 +259,7 @@ export function ExternalMediaStorageForm({
                     bucketName={bucketName.trim()}
                     prefix={prefix?.trim()}
                     actions={STORAGE_ROLE_READ_ACTIONS}
-                    description="Let the Langfuse cross-account role assume your role with this external ID, then grant the role read access to the bucket. If the bucket uses SSE-KMS, also allow the role to use kms:Decrypt on the key."
+                    description="Langfuse의 교차 계정 역할이 이 외부 ID로 내 역할을 맡을 수 있게 하고, 그 역할에 버킷 읽기 권한을 주세요. 버킷이 SSE-KMS를 쓰면 키에 대한 kms:Decrypt 권한도 주세요."
                   />
                 </RoleAuthSetupSection>
               </div>
@@ -272,12 +271,12 @@ export function ExternalMediaStorageForm({
                   name="accessKeyId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Access Key ID</FormLabel>
+                      <FormLabel>접근 키 ID</FormLabel>
                       <FormControl>
                         <Input {...field} value={field.value ?? ""} />
                       </FormControl>
                       <FormDescription>
-                        Access key used to read media objects.
+                        미디어를 읽는 데 쓰는 접근 키입니다.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -289,7 +288,7 @@ export function ExternalMediaStorageForm({
                   name="secretAccessKey"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Secret Access Key</FormLabel>
+                      <FormLabel>비밀 접근 키</FormLabel>
                       <FormControl>
                         <PasswordInput
                           {...field}
@@ -300,9 +299,9 @@ export function ExternalMediaStorageForm({
                         />
                       </FormControl>
                       <FormDescription>
-                        Leave empty to keep the saved secret, unless you change
-                        the storage provider, bucket, endpoint, or Access Key
-                        ID.
+                        비워 두면 저장된 비밀 키를 그대로 씁니다. 저장소 제공
+                        업체, 버킷, 엔드포인트, 접근 키 ID를 바꿀 때는 다시
+                        적어야 합니다.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -317,15 +316,15 @@ export function ExternalMediaStorageForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Media Prefix{" "}
-                    <span className="text-muted-foreground">(optional)</span>
+                    미디어 경로 앞부분{" "}
+                    <span className="text-muted-foreground">(선택)</span>
                   </FormLabel>
                   <FormControl>
                     <Input {...field} value={field.value ?? ""} />
                   </FormControl>
                   <FormDescription>
-                    Restrict media access to this path, for example
-                    &quot;langfuse-media/&quot;.
+                    이 경로 안의 미디어만 불러옵니다. 예:
+                    &quot;langfuse-media/&quot;
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

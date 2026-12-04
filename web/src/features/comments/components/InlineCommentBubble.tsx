@@ -38,7 +38,7 @@ export function InlineCommentBubble({
         className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground border px-3 py-2.5 shadow-md"
       >
         <MessageSquarePlus size="sm" />
-        <span className="ml-1">Comment</span>
+        <span className="ml-1">의견</span>
       </Button>
     </div>
   );

@@ -34,8 +34,8 @@ export const PromptVariableComponent: React.FC<{
     <Circle size="base" __rawStyle={{ color: "grey" }} />
   );
   const isUsedTooltip = isUsed
-    ? "Variable is in use"
-    : "Variable is not in use";
+    ? "쓰고 있는 변수입니다"
+    : "쓰지 않는 변수입니다";
 
   return (
     <div className="p-1">
@@ -52,7 +52,7 @@ export const PromptVariableComponent: React.FC<{
         <Button
           variant="ghost"
           size="icon"
-          title="Delete variable"
+          title="변수 지우기"
           disabled={isUsed}
           onClick={handleDeleteVariable}
           className="p-0"
@@ -74,7 +74,7 @@ export const PromptVariableComponent: React.FC<{
 
       {hasConflict && (
         <p className="mt-1 text-xs text-red-500">
-          Variable name conflicts with placeholder. Names must be unique.
+          변수 이름이 자리 표시 이름과 겹칩니다. 서로 다른 이름을 쓰세요.
         </p>
       )}
     </div>

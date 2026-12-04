@@ -128,7 +128,7 @@ export const DatasetItemDetailPage = ({
     if (!hasAccess || mutDelete.isPending) return;
     if (
       window.confirm(
-        "Are you sure you want to delete this item? This will also delete all run items that belong to this item.",
+        "이 항목을 지울까요? 이 항목으로 평가 실행한 결과도 모두 지워집니다.",
       )
     ) {
       capture("dataset_item:delete");
@@ -158,13 +158,13 @@ export const DatasetItemDetailPage = ({
         title: itemId,
         itemType: "DATASET_ITEM",
         breadcrumb: [
-          { name: "Datasets", href: `/project/${projectId}/datasets` },
+          { name: "데이터셋", href: `/project/${projectId}/datasets` },
           {
             name: dataset.data?.name ?? datasetId,
             href: `/project/${projectId}/datasets/${datasetId}`,
           },
           {
-            name: "Items",
+            name: "항목",
             href: `/project/${projectId}/datasets/${datasetId}/items`,
           },
         ],
@@ -189,13 +189,13 @@ export const DatasetItemDetailPage = ({
                     <div className="space-y-2">
                       <h4 className="leading-none font-bold">
                         {item.data.status === DatasetStatus.ACTIVE
-                          ? "Archive this item?"
-                          : "Unarchive this item?"}
+                          ? "이 항목을 보관할까요?"
+                          : "이 항목의 보관을 풀까요?"}
                       </h4>
                       <p className="text-muted-foreground text-sm">
                         {item.data.status === DatasetStatus.ACTIVE
-                          ? "Archiving an item will exclude it from new dataset runs."
-                          : "Unarchiving an item will include it back in new dataset runs."}
+                          ? "보관한 항목은 새 평가 실행에서 빠집니다."
+                          : "보관을 풀면 항목이 새 평가 실행에 다시 들어갑니다."}
                       </p>
                     </div>
                     <Button
@@ -209,10 +209,10 @@ export const DatasetItemDetailPage = ({
                       size="sm"
                     >
                       {mutUpdate.isPending
-                        ? "Processing..."
+                        ? "처리하는 중..."
                         : item.data.status === DatasetStatus.ACTIVE
-                          ? "Archive"
-                          : "Unarchive"}
+                          ? "보관"
+                          : "보관 풀기"}
                     </Button>
                   </div>
                 </PopoverContent>
@@ -222,7 +222,7 @@ export const DatasetItemDetailPage = ({
               <Button variant="ghost" size="icon-xs" asChild>
                 <Link
                   href={`/project/${projectId}/traces/${item.data.sourceTraceId}`}
-                  title={`View source ${item.data.sourceObservationId ? "observation" : "trace"}`}
+                  title={`원본 ${item.data.sourceObservationId ? "observation" : "trace"} 보기`}
                 >
                   <ListTree size="sm" color="default" />
                 </Link>
@@ -248,8 +248,8 @@ export const DatasetItemDetailPage = ({
                     variant="outline"
                     size="icon"
                     hasAccess={hasAccess}
-                    title="Copy item"
-                    aria-label="Copy item"
+                    title="항목 복사"
+                    aria-label="항목 복사"
                     onClick={() => openDialog(datasetItemDialogPayload)}
                   >
                     <CopyIcon size="sm" color="default" />
@@ -273,7 +273,7 @@ export const DatasetItemDetailPage = ({
                   disabled={!hasAccess || isViewingOldVersion || !item.data}
                 >
                   <Pencil size="base" color="default" __rawClassName="mr-2" />
-                  Edit
+                  고치기
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={handleDelete}
@@ -286,7 +286,7 @@ export const DatasetItemDetailPage = ({
                   className="text-destructive"
                 >
                   <Trash2 size="base" color="default" __rawClassName="mr-2" />
-                  {mutDelete.isPending ? "Deleting..." : "Delete"}
+                  {mutDelete.isPending ? "지우는 중..." : "지우기"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

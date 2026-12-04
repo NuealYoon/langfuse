@@ -52,7 +52,7 @@ describe("CSV dataset parsing", () => {
 
     await expect(
       parseCsvClient(file, { isPreview: true, collectSamples: true }),
-    ).rejects.toThrow(/single dataset items are too large/);
+    ).rejects.toThrow(/데이터셋 문항 하나가 너무 큽니다/);
   });
 
   it("keeps the raw parser error for genuinely malformed small files", async () => {

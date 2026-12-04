@@ -70,19 +70,19 @@ const ROLES: ChatMessageRole[] = [
 const getRoleNamePlaceholder = (role: string) => {
   switch (role) {
     case ChatMessageRole.System:
-      return "a system message";
+      return "시스템 메시지";
     case ChatMessageRole.Developer:
-      return "a developer message";
+      return "개발자 메시지";
     case ChatMessageRole.Assistant:
-      return "an assistant message";
+      return "어시스턴트 메시지";
     case ChatMessageRole.User:
-      return "a user message";
+      return "사용자 메시지";
     case ChatMessageRole.Tool:
-      return "a tool response message";
+      return "도구 답 메시지";
     case "placeholder":
-      return "placeholder name (e.g. chat_history)";
+      return "자리 표시 이름(예: chat_history)";
     default:
-      return `a ${role}`;
+      return `${role} 메시지`;
   }
 };
 
@@ -331,10 +331,10 @@ export const ChatMessageComponent: React.FC<ChatMessageProps> = ({
                   }
                 >
                   <SelectTrigger
-                    title="Select Tool Call ID"
+                    title="도구 호출 ID 고르기"
                     className="bg-muted h-[25px] w-[96px] border-0 text-[9px]"
                   >
-                    <SelectValue placeholder="Select Call ID" />
+                    <SelectValue placeholder="호출 ID 고르기" />
                   </SelectTrigger>
                   <SelectContent>
                     {toolCallIds?.map((id) => (
@@ -376,7 +376,7 @@ export const ChatMessageComponent: React.FC<ChatMessageProps> = ({
             size="icon"
             onClick={() => deleteMessage(message.id)}
             className="h-5 w-5 shrink-0 rounded-full p-0 opacity-60 transition-all hover:opacity-100"
-            aria-label="Delete message"
+            aria-label="메시지 지우기"
           >
             <MinusCircleIcon size="base" color="default" />
           </Button>
@@ -402,7 +402,7 @@ const MemoizedEditor = memo(function MemoizedEditor(props: {
     onEditorMount,
     enableSearchKeymap,
   } = props;
-  const placeholder = `Enter ${getRoleNamePlaceholder(role)} here.`;
+  const placeholder = `여기에 넣으세요: ${getRoleNamePlaceholder(role)}`;
 
   return (
     <CodeMirrorEditor

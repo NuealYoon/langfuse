@@ -32,7 +32,7 @@ describe("LangfuseMediaView", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Full value attached media" }),
+      screen.getByRole("button", { name: "전체 값 첨부 미디어" }),
     ).toBeInTheDocument();
   });
 });

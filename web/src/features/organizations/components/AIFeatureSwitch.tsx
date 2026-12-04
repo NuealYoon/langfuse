@@ -116,29 +116,29 @@ export default function AIFeatureSwitch() {
 
   return (
     <div>
-      <Header title="AI Features" />
+      <Header title="AI 기능" />
       <Card className="mb-4 p-3">
         <AIFeatureSettingRow
-          title="Enable AI powered features for your organization"
+          title="조직에서 AI 기능 쓰기"
           description={
             isLangfuseCloud ? (
               <>
-                This setting applies to all users and projects. Any data{" "}
-                <i>can</i> be sent to AWS Bedrock within the Langfuse data
-                region. Your data will not be used to train models. Applicable
-                HIPAA, SOC2, GDPR, and ISO 27001 compliance remains intact.{" "}
+                모든 사용자와 프로젝트에 적용됩니다. 어떤 데이터든 Langfuse
+                데이터 리전 안의 AWS Bedrock으로 보내질 <i>수 있습니다</i>. 보낸
+                데이터는 모델 훈련에 쓰지 않습니다. HIPAA, SOC2, GDPR, ISO 27001
+                준수는 그대로 유지됩니다.{" "}
                 <a
                   href="https://langfuse.com/security/ai-features"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary inline-flex items-center gap-1 hover:underline"
                 >
-                  More details in the docs here.
+                  자세한 내용은 문서를 보세요.
                   <ExternalLink size="sm" />
                 </a>
               </>
             ) : (
-              "This setting applies to all users and projects. When enabled, Halo can send relevant project data to the model provider configured by your instance administrator."
+              "모든 사용자와 프로젝트에 적용됩니다. 켜면 Halo가 관련된 프로젝트 데이터를 서버 관리자가 정한 모델 제공 업체로 보낼 수 있습니다."
             )
           }
           checked={isAIFeatureSwitchEnabled}
@@ -151,8 +151,8 @@ export default function AIFeatureSwitch() {
           aiFeaturesTracingConfigured && (
             <div className="mt-4 border-t pt-4">
               <AIFeatureSettingRow
-                title="AI Data Use for Product/Service Improvement"
-                description="Share data about your use of AI with Langfuse for product and service improvement."
+                title="제품 · 서비스 개선을 위한 AI 데이터 사용"
+                description="제품과 서비스를 개선하도록 AI 사용 데이터를 Langfuse와 나눕니다."
                 checked={isAITelemetrySwitchEnabled}
                 onCheckedChange={handleTelemetrySwitchChange}
                 disabled={!hasAccess || updateAITelemetry.isPending}
@@ -172,20 +172,17 @@ export default function AIFeatureSwitch() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Confirm AI Features Change</DialogTitle>
+            <DialogTitle>AI 기능 변경 확인</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <span className="text-sm">
-              You are about to{" "}
-              <strong>
-                {isAIFeatureSwitchEnabled ? "enable " : "disable"}
-              </strong>{" "}
-              AI features for your organization. When enabled, relevant data can
-              be sent{" "}
+              조직의 AI 기능을{" "}
+              <strong>{isAIFeatureSwitchEnabled ? "켭니다" : "끕니다"}</strong>.
+              켜면 처리에 필요한 데이터를{" "}
               {isLangfuseCloud
-                ? "to AWS Bedrock in your data region"
-                : "to the model provider configured by your instance administrator"}{" "}
-              for processing.
+                ? "내 데이터 리전의 AWS Bedrock"
+                : "서버 관리자가 정한 모델 제공 업체"}
+              (으)로 보낼 수 있습니다.
               {isLangfuseCloud && (
                 <>
                   <br />
@@ -196,15 +193,13 @@ export default function AIFeatureSwitch() {
                     rel="noopener noreferrer"
                     className="text-primary inline-flex items-center gap-1 hover:underline"
                   >
-                    Learn more in the docs.
+                    문서에서 더 알아보기
                     <ExternalLink size="sm" />
                   </a>
                 </>
               )}
             </span>
-            <p className="text-muted-foreground mt-3 text-sm">
-              Are you sure you want to proceed?
-            </p>
+            <p className="text-muted-foreground mt-3 text-sm">계속할까요?</p>
           </DialogBody>
           <DialogFooter>
             <div className="flex justify-end space-x-2">
@@ -214,14 +209,14 @@ export default function AIFeatureSwitch() {
                 disabled={updateAIFeatures.isPending}
                 onClick={handleCancel}
               >
-                Cancel
+                취소
               </Button>
               <Button
                 type="submit"
                 onClick={handleConfirm}
                 loading={updateAIFeatures.isPending}
               >
-                Confirm
+                확인
               </Button>
             </div>
           </DialogFooter>

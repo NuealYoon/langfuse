@@ -706,6 +706,6 @@ function stringifyJsonNode(node: unknown) {
     );
   } catch (error) {
     console.error("JSON stringify error", error);
-    return "Error: JSON.stringify failed";
+    return "오류: JSON으로 바꾸지 못했습니다";
   }
 }

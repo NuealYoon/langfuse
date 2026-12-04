@@ -23,7 +23,7 @@ export type TableActor =
 export function createActorTableColumn<TData extends RowData>({
   variant,
   emptyValue = "—",
-  unknownUserValue = "Unknown user",
+  unknownUserValue = "알 수 없는 사용자",
   ...options
 }: TableColumnOptions<TData, TableActor> & {
   variant: "avatar" | "text";
@@ -41,7 +41,7 @@ export function createActorTableColumn<TData extends RowData>({
         return (
           <span
             className="flex min-w-0 items-center gap-2"
-            title={`API key ${label}`}
+            title={`API 키 ${label}`}
           >
             <KeyRound size="base" color="muted" aria-hidden="true" />
             <span className="truncate font-mono" title={label}>

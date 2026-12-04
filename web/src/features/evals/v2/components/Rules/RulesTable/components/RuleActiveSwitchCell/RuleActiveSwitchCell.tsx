@@ -38,7 +38,7 @@ export function RuleActiveSwitchCell({
   const isLegacy = isLegacyEvalTarget(rule.targetObject);
   const legacyDisabledReason =
     isLegacy && !rule.enabled
-      ? "Legacy rules cannot be re-enabled because trace- and dataset-level evaluations are deprecated. Create an observation-based rule instead."
+      ? "Trace · 데이터셋 단위 평가가 없어질 예정이라 옛 규칙은 다시 켤 수 없습니다. Observation 규칙을 새로 만드세요."
       : null;
 
   const switchControl = (
@@ -48,7 +48,7 @@ export function RuleActiveSwitchCell({
       disabled={
         !hasWriteAccess || Boolean(legacyDisabledReason) || setEnabled.isPending
       }
-      aria-label={`${rule.enabled ? "Disable" : "Enable"} ${rule.name}`}
+      aria-label={`${rule.name} ${rule.enabled ? "끄기" : "켜기"}`}
       onCheckedChange={(enabled) => {
         if (!hasWriteAccess) return;
         onStatusChange(enabled).catch(() => undefined);

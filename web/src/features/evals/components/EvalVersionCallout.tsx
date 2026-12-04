@@ -28,19 +28,18 @@ export const getEvalVersionCalloutContent = (
     }
 
     return {
-      title: "Please verify your SDK version",
+      title: "SDK 버전을 확인하세요",
       description: (
         <>
-          This evaluator targets observations, which require JS SDK v4+ or
-          Python SDK v3+. You can still configure this evaluator now—it will
-          start running once you upgrade.{" "}
+          이 평가자는 Observation을 평가하며 JS SDK v4+ 또는 Python SDK v3+가
+          필요합니다. 지금 설정해 두면 SDK를 올린 뒤부터 실행됩니다.{" "}
           <a
             href="https://langfuse.com/docs/observability/sdk/upgrade-path"
             target="_blank"
             rel="noopener noreferrer"
             className="text-dark-blue font-bold hover:opacity-80"
           >
-            Learn more
+            더 알아보기
           </a>
           .
         </>
@@ -52,19 +51,18 @@ export const getEvalVersionCalloutContent = (
   if (isExperimentTarget(targetObject)) {
     if (!evalCapabilities.isNewCompatible) {
       return {
-        title: "Please verify you are using the Experiment Runner SDK",
+        title: "Experiment Runner SDK를 쓰는지 확인하세요",
         description: (
           <>
-            The Experiment Runner SDK requires JS SDK v4.4+ or Python SDK v3.9+.
-            You can still configure this evaluator now—it will start running
-            once you upgrade.{" "}
+            Experiment Runner SDK는 JS SDK v4.4+ 또는 Python SDK v3.9+가
+            필요합니다. 지금 설정해 두면 SDK를 올린 뒤부터 실행됩니다.{" "}
             <a
               href="https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#experiment-runner-sdk"
               target="_blank"
               rel="noopener noreferrer"
               className="text-dark-blue font-bold hover:opacity-80"
             >
-              Learn more about the Experiment Runner SDK.
+              Experiment Runner SDK 더 알아보기
             </a>
             .
           </>
@@ -84,20 +82,19 @@ export const getEvalVersionCalloutContent = (
     }
 
     return {
-      title: "Legacy low-level SDK methods",
+      title: "옛 방식의 저수준 SDK 함수",
       description: (
         <>
-          This evaluator targets traces from legacy low-level SDK methods for
-          dataset runs that manually linked dataset items to traces. Consider
-          upgrading to the Experiment Runner SDK for improved performance and
-          features.{" "}
+          이 평가자는 옛 저수준 SDK 함수로 데이터셋 문항과 Trace를 직접 이은
+          평가 실행의 Trace를 평가합니다. 더 빠르고 기능이 많은 Experiment
+          Runner SDK로 바꿔 보세요.{" "}
           <a
             href="https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#experiment-runner-sdk"
             target="_blank"
             rel="noopener noreferrer"
             className="text-dark-blue font-bold hover:opacity-80"
           >
-            Learn more
+            더 알아보기
           </a>
           .
         </>
@@ -114,18 +111,18 @@ export const getEvalVersionCalloutContent = (
     }
 
     return {
-      title: "Consider upgrading to observation evaluators",
+      title: "Observation 평가자로 바꿔 보세요",
       description: (
         <>
-          Observation evaluators provide more granular control and an easier
-          workflow. We strongly recommend upgrading to observation evaluators.{" "}
+          Observation 평가자는 더 세밀하게 다룰 수 있고 쓰기 쉽습니다.
+          Observation 평가자로 바꾸기를 권합니다.{" "}
           <a
             href="https://langfuse.com/faq/all/llm-as-a-judge-migration"
             target="_blank"
             rel="noopener noreferrer"
             className="text-dark-blue font-bold hover:opacity-80"
           >
-            Learn more
+            더 알아보기
           </a>
           .
         </>

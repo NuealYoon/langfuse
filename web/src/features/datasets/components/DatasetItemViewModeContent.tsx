@@ -24,16 +24,16 @@ export const DatasetItemViewModeContent = ({
   renderMode,
 }: DatasetItemViewModeContentProps) => {
   if (isLoading) {
-    return <div className="text-muted-foreground text-sm">Loading...</div>;
+    return <div className="text-muted-foreground text-sm">불러오는 중...</div>;
   }
 
   if (item === null) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-center">
         <div className="text-muted-foreground">
-          <p className="text-lg font-bold">Dataset item not found</p>
+          <p className="text-lg font-bold">데이터셋 문항을 찾을 수 없습니다</p>
           <p className="mt-2 text-sm">
-            This dataset item does not exist or has been deleted.
+            이 데이터셋 문항은 없거나 지워졌습니다.
           </p>
         </div>
       </div>

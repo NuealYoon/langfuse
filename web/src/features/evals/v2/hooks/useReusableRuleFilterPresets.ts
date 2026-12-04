@@ -9,7 +9,7 @@ import type { QueryPresetSection } from "@/src/features/search-bar/lib/completio
 import { validateQuery } from "@/src/features/search-bar/lib/validate";
 import { api, type RouterOutputs } from "@/src/utils/api";
 
-const SECTION_TITLE = "Reuse rule filters";
+const SECTION_TITLE = "규칙의 필터 다시 쓰기";
 
 type ReusableFilter =
   RouterOutputs["evalsV2"]["rules"]["reusableFilters"][number];
@@ -66,7 +66,7 @@ export function prepareReusableRuleFilterPresets(
       {
         id,
         label: query.text,
-        detail: `Used by ${reusableFilter.evaluatorCount} ${reusableFilter.evaluatorCount === 1 ? "evaluator" : "evaluators"}`,
+        detail: `평가자 ${reusableFilter.evaluatorCount}개가 쓰는 중`,
         query: query.text,
       },
     ];

@@ -27,25 +27,25 @@ export function WebCalloutSettingsTable({
     () => [
       createTextTableColumn<WebCalloutEndpoint>({
         accessorKey: "name",
-        header: "Name",
+        header: "이름",
       }),
       createTextTableColumn<WebCalloutEndpoint>({
         accessorKey: "url",
-        header: "Endpoint",
+        header: "엔드포인트",
         size: 576,
       }),
       createTextTableColumn<WebCalloutEndpoint>({
         accessorKey: "toastMessage",
-        header: "Toast Message",
+        header: "알림 글",
       }),
       createTextTableColumn<WebCalloutEndpoint, string[]>({
         accessorKey: "requestHeaderKeys",
-        header: "Headers",
-        mapValue: (headers) => (headers?.length ? headers.join(", ") : "None"),
+        header: "헤더",
+        mapValue: (headers) => (headers?.length ? headers.join(", ") : "없음"),
       }),
       createStatusTableColumn<WebCalloutEndpoint, boolean>({
         accessorKey: "enabled",
-        header: "Status",
+        header: "상태",
         getStatus: (enabled) => (enabled ? "active" : "disabled"),
       }),
     ],
@@ -59,14 +59,14 @@ export function WebCalloutSettingsTable({
       {
         id: "edit",
         type: "item",
-        title: "Edit endpoint",
+        title: "엔드포인트 고치기",
         icon: Pencil,
         onClick: () => onEdit(endpoint),
       },
       {
         id: "delete",
         type: "item",
-        title: "Delete endpoint",
+        title: "엔드포인트 지우기",
         icon: Trash2,
         variant: "destructive",
         onClick: () => onDelete(endpoint),
@@ -79,7 +79,7 @@ export function WebCalloutSettingsTable({
     [
       {
         id: "add-endpoint",
-        label: "Add endpoint",
+        label: "엔드포인트 추가",
         variant: "secondary",
         icon: <Plus size="base" aria-hidden="true" />,
         disabled: Boolean(createAction.disabledReason),
@@ -90,7 +90,7 @@ export function WebCalloutSettingsTable({
 
   return (
     <SettingsTable
-      tableName="Web callout endpoints"
+      tableName="외부 호출 엔드포인트"
       columns={columns}
       actions={actions}
       toolbarActions={toolbarActions}

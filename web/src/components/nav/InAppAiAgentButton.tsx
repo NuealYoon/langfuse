@@ -58,9 +58,7 @@ export const InAppAiAgentButton = ({
   }, [toggleAssistant]);
 
   const attentionSuffix =
-    attentionCount > 0
-      ? ` (${attentionCount} ${attentionCount === 1 ? "needs" : "need"} attention)`
-      : "";
+    attentionCount > 0 ? ` (확인할 것 ${attentionCount}개)` : "";
 
   return (
     <Button
@@ -68,7 +66,7 @@ export const InAppAiAgentButton = ({
       variant="outline"
       // Count lives on the button name — a nested badge aria-label is ignored
       // once the parent already has aria-label.
-      aria-label={`${open ? "Close" : "Open"} Halo${attentionSuffix}`}
+      aria-label={`Halo ${open ? "닫기" : "열기"}${attentionSuffix}`}
       aria-pressed={open}
       data-ignore-outside-interaction
       onClick={() => toggleAssistant("top_nav")}

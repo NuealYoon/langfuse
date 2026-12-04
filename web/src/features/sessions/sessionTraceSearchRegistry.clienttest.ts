@@ -147,9 +147,9 @@ describe("session trace search registry", () => {
   });
 
   it.each([
-    ["name:agent*", "does not support starts-with"],
-    ["type:GENERATION", "does not support ="],
-    ["-type:=GENERATION", "does not support negated exact"],
+    ["name:agent*", "「이 글자로 시작 (term*)」을(를) 지원하지 않습니다"],
+    ["type:GENERATION", "「=」을(를) 지원하지 않습니다"],
+    ["-type:=GENERATION", "「정확히 같음 (=)」의 부정을 지원하지 않습니다"],
   ])("explains the unsupported operator in %s", (input, message) => {
     expect(
       validateQuery(input, undefined, SESSION_TRACE_FIELD_REGISTRY).diagnostics,

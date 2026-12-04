@@ -89,7 +89,7 @@ function RuleEvaluatorsCell({
   assignments,
 }: Pick<RuleTableRow, "assignments">) {
   if (assignments.length === 0) {
-    return <span className="text-muted-foreground">No evaluators</span>;
+    return <span className="text-muted-foreground">평가자 없음</span>;
   }
 
   return (
@@ -249,7 +249,7 @@ export function RulesTable({
       {
         accessorKey: "name",
         id: "name",
-        header: "Name",
+        header: "이름",
         size: 220,
         isFixedPosition: true,
         enableSorting: true,
@@ -288,7 +288,7 @@ export function RulesTable({
       {
         accessorKey: "enabled",
         id: "enabled",
-        header: "Enabled",
+        header: "켜짐",
         size: 90,
         enableHiding: true,
         enableSorting: true,
@@ -303,7 +303,7 @@ export function RulesTable({
       createNumberTableColumn<RuleTableRow>({
         accessorFn: (row) => costs.data?.[row.id],
         id: "totalCost",
-        header: "Cost (7d)",
+        header: "비용 (7일)",
         size: 110,
         enableHiding: true,
         formatter: (value) => usdFormatter(value, 2, 4),
@@ -317,7 +317,7 @@ export function RulesTable({
       {
         accessorKey: "assignments",
         id: "assignments",
-        header: "Evaluators",
+        header: "평가자",
         size: 240,
         enableHiding: true,
         cell: ({ row }) => (
@@ -327,19 +327,19 @@ export function RulesTable({
       {
         accessorKey: "filter",
         id: "filter",
-        header: "Filters",
+        header: "필터",
         size: 300,
         enableHiding: true,
         cell: ({ row }) =>
           isLegacyEvalTarget(row.original.targetObject) ? (
-            <span className="text-muted-foreground">Not available</span>
+            <span className="text-muted-foreground">해당 없음</span>
           ) : (
             <RuleFilterPills filter={row.original.filter} />
           ),
       },
       createNumberTableColumn<RuleTableRow>({
         accessorKey: "sampling",
-        header: "Sampling",
+        header: "표본 뽑기",
         size: 100,
         enableHiding: true,
         enableSorting: true,
@@ -347,7 +347,7 @@ export function RulesTable({
       }),
       createUserTableColumn<RuleTableRow>({
         accessorKey: "createdByUser",
-        header: "Created by",
+        header: "만든 사람",
         size: 180,
         enableHiding: true,
         variant: "text",
@@ -356,7 +356,7 @@ export function RulesTable({
       {
         accessorKey: "createdAt",
         id: "createdAt",
-        header: "Created at",
+        header: "만든 때",
         size: 180,
         enableHiding: true,
         defaultHidden: true,
@@ -366,7 +366,7 @@ export function RulesTable({
       {
         accessorKey: "updatedAt",
         id: "updatedAt",
-        header: "Updated at",
+        header: "고친 때",
         size: 180,
         enableHiding: true,
         enableSorting: true,
@@ -375,7 +375,7 @@ export function RulesTable({
       {
         accessorKey: "id",
         id: "actions",
-        header: "Actions",
+        header: "할 일",
         size: 180,
         isFixedPosition: true,
         enableSorting: false,
@@ -397,7 +397,7 @@ export function RulesTable({
                   router.push(ruleExecutionsUrl(projectId, row.original.id));
                 }}
               >
-                View traces <ExternalLink size="base" __rawClassName="ml-1" />
+                Trace 보기 <ExternalLink size="base" __rawClassName="ml-1" />
               </Button>
               <DropdownMenu
                 placement="bottom-end"
@@ -407,7 +407,7 @@ export function RulesTable({
                         {
                           type: "item" as const,
                           id: "edit",
-                          title: "Edit",
+                          title: "고치기",
                           icon: Pencil,
                           onClick: () => setEditRuleId(row.original.id),
                         },
@@ -416,22 +416,22 @@ export function RulesTable({
                   {
                     type: "item",
                     id: "clone",
-                    title: "Clone",
+                    title: "복제",
                     icon: Copy,
                     disabled:
                       hasWriteAccess && navigationAction === "edit"
                         ? undefined
-                        : { reason: "This rule cannot be cloned" },
+                        : { reason: "이 규칙은 복제할 수 없습니다" },
                     onClick: () => setCloneRule(row.original),
                   },
                   {
                     type: "item",
                     id: "delete",
-                    title: "Delete",
+                    title: "지우기",
                     icon: Trash2,
                     disabled: hasWriteAccess
                       ? undefined
-                      : { reason: "Missing permission to delete rules" },
+                      : { reason: "규칙을 지울 권한이 없습니다" },
                     onClick: () => setDeleteIds([row.original.id]),
                   },
                 ]}
@@ -441,7 +441,7 @@ export function RulesTable({
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    aria-label={`Actions for ${row.original.name}`}
+                    aria-label={`${row.original.name} 할 일`}
                     {...getTriggerProps()}
                   >
                     <MoreVertical size="sm" color="default" />
@@ -637,7 +637,7 @@ export function RulesTable({
                   });
                 },
               }}
-              noResultsMessage="No evaluation rules found."
+              noResultsMessage="평가 규칙이 없습니다."
               onRowClick={(rule) => {
                 const navigationAction = getRuleNavigationAction(rule);
                 if (navigationAction === "remap") {
@@ -681,9 +681,9 @@ export function RulesTable({
           onOpenChange={(open) => {
             if (!open) setDeleteIds([]);
           }}
-          title="Delete evaluation rules?"
-          description={`This permanently deletes ${deleteIds.length} rule${deleteIds.length === 1 ? "" : "s"} and its evaluator assignments.`}
-          confirmLabel="Delete"
+          title="평가 규칙을 지울까요?"
+          description={`규칙 ${deleteIds.length}개와 평가자 연결을 완전히 지웁니다.`}
+          confirmLabel="지우기"
           loading={deleteMany.isPending}
           onConfirm={() => deleteMany.mutate({ projectId, ruleIds: deleteIds })}
         />

@@ -16,7 +16,7 @@ export function SessionTimelineSystemMessage({
   return (
     <div className="ph-no-capture flex w-full">
       <SessionTimelineCollapsibleRow
-        label={senderName ?? "System prompt"}
+        label={senderName ?? "시스템 Prompt"}
         isExpanded={isExpanded}
         onExpandedChange={setIsExpanded}
         trailingContent={trailingContent}

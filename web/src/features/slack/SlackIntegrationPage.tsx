@@ -42,7 +42,7 @@ export default function SlackIntegrationPage() {
         window.opener.postMessage(
           {
             type: "slack-oauth-success",
-            teamName: teamName || "your Slack workspace",
+            teamName: teamName || "Slack 워크스페이스",
           },
           window.location.origin,
         );
@@ -84,10 +84,8 @@ export default function SlackIntegrationPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Slack Integration",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "Slack 연동",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
         actionButtonsRight: <AutomationButton projectId={projectId} />,
       }}
@@ -101,16 +99,16 @@ export default function SlackIntegrationPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                Test Integration
+                연동 시험
               </CardTitle>
               <CardDescription>
-                Test your Slack integration by sending a message to a channel.
+                채널에 메시지를 보내 Slack 연동을 시험합니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <div className="mb-2 flex items-center gap-1.5">
-                  <h4 className="text-sm font-bold">Select Test Channel</h4>
+                  <h4 className="text-sm font-bold">시험할 채널 고르기</h4>
                   <PrivateChannelsInfoTooltip />
                 </div>
                 <div className="max-w-md">
@@ -119,7 +117,7 @@ export default function SlackIntegrationPage() {
                     selectedChannelId={selectedChannel?.id}
                     selectedChannel={selectedChannel}
                     onChannelSelect={setSelectedChannel}
-                    placeholder="Choose a channel to test"
+                    placeholder="시험할 채널 고르기"
                     showRefreshButton={true}
                   />
                 </div>
@@ -128,36 +126,32 @@ export default function SlackIntegrationPage() {
               {selectedChannel && (
                 <div className="space-y-4 border-t pt-4">
                   <div>
-                    <h4 className="mb-3 text-sm font-bold">
-                      Channel Information
-                    </h4>
+                    <h4 className="mb-3 text-sm font-bold">채널 정보</h4>
                     <div className="grid gap-4 md:grid-cols-2">
                       <div>
-                        <p className="text-sm font-bold">Channel Name</p>
+                        <p className="text-sm font-bold">채널 이름</p>
                         <p className="text-muted-foreground text-sm">
                           #{selectedChannel.name}
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm font-bold">Channel Type</p>
+                        <p className="text-sm font-bold">채널 종류</p>
                         {isManualEntry ? (
                           <span className="text-muted-foreground text-xs">
-                            Available after sending a test message
+                            시험 메시지를 보내면 나옵니다
                           </span>
                         ) : (
                           <Badge
                             color="outline"
-                            text={
-                              selectedChannel.isPrivate ? "Private" : "Public"
-                            }
+                            text={selectedChannel.isPrivate ? "비공개" : "공개"}
                           />
                         )}
                       </div>
                       <div>
-                        <p className="text-sm font-bold">Channel ID</p>
+                        <p className="text-sm font-bold">채널 ID</p>
                         {isManualEntry ? (
                           <span className="text-muted-foreground text-xs">
-                            Available after sending a test message
+                            시험 메시지를 보내면 나옵니다
                           </span>
                         ) : (
                           <p className="text-muted-foreground font-mono text-sm">
@@ -194,14 +188,12 @@ export default function SlackIntegrationPage() {
 
               {!selectedChannel && (
                 <div className="text-muted-foreground text-sm">
-                  Select a channel above to view its details and test message
-                  delivery. Private channels appear only for the person who
-                  connected Slack, and only if both they and the app are
-                  members. Invite the app with{" "}
+                  위에서 채널을 고르면 채널 정보를 보고 메시지를 시험해 볼 수
+                  있습니다. 비공개 채널은 Slack을 연결한 사람에게만, 그 사람과
+                  앱이 모두 채널에 들어 있을 때만 보입니다. 앱을 초대하는 명령:{" "}
                   <code className="bg-muted rounded px-1 py-0.5">
                     /invite @Langfuse
                   </code>
-                  .
                 </div>
               )}
             </CardContent>

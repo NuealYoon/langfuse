@@ -36,7 +36,7 @@ export function SessionConversationTimeline({
   return (
     <div
       ref={feedRef}
-      aria-label="Session conversation timeline"
+      aria-label="Session 대화 흐름"
       className={`${styles.timeline} h-full min-h-0 overflow-y-auto [overflow-anchor:none]`}
     >
       <div
@@ -83,7 +83,7 @@ export function SessionConversationTimeline({
                     className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring flex w-full items-center justify-center gap-2 rounded-md border border-dashed px-4 py-3 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                   >
                     <ArrowUp size="base" />
-                    Previous trace in session ({navigation.previousTrace.count})
+                    Session의 앞 Trace ({navigation.previousTrace.count})
                   </Link>
                 </div>
               )}
@@ -104,7 +104,7 @@ export function SessionConversationTimeline({
                       className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring flex w-full items-center justify-center gap-2 rounded-md border border-dashed px-4 py-3 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
                       <ArrowDown size="base" />
-                      Next trace in session ({navigation.nextTrace.count})
+                      Session의 다음 Trace ({navigation.nextTrace.count})
                     </Link>
                   </div>
                 )}

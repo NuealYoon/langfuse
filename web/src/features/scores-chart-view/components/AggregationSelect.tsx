@@ -35,7 +35,7 @@ export const AggregationSelect = React.memo(function AggregationSelect({
       onValueChange={(v) => onChange(v as AggregationFn)}
       disabled={options.length <= 1}
     >
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Aggregation">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="집계">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

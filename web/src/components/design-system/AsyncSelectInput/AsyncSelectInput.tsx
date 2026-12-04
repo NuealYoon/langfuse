@@ -33,7 +33,7 @@ export function AsyncSelectInput<V extends string>({
   loading,
   callToActionOption,
   virtualized = false,
-  emptyMessage = "No options available.",
+  emptyMessage = "고를 것이 없습니다.",
   error,
   muted,
   ref,

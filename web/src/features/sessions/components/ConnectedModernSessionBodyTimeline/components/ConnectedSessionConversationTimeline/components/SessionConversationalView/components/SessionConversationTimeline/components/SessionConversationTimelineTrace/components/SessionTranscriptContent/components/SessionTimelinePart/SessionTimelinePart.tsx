@@ -50,7 +50,7 @@ export function SessionTimelinePart({
           role="alert"
           className="bg-foreground/10 dark:bg-muted flex flex-col gap-0.5 rounded-md px-3 py-2"
         >
-          <h5 className="text-sm font-bold">Refusal</h5>
+          <h5 className="text-sm font-bold">거절</h5>
           <div className="text-xs">
             <div data-session-search-content>
               <MarkdownView
@@ -87,7 +87,7 @@ export function SessionTimelinePart({
     const isCall = part.type === "tool-call";
     return (
       <SessionTimelineCollapsiblePart
-        label={`${part.toolName ?? "Tool"} · ${isCall ? "Call" : "Result"}`}
+        label={`${part.toolName ?? "도구"} · ${isCall ? "호출" : "결과"}`}
         icon={Wrench}
         status={
           part.type === "tool-result" && part.isError ? "error" : undefined
@@ -116,8 +116,8 @@ export function SessionTimelinePart({
             ? FoldVertical
             : UnfoldVertical;
           const expansionLabel = state.allRowsExpanded
-            ? "Collapse all rows"
-            : "Expand all rows";
+            ? "줄 모두 접기"
+            : "줄 모두 펼치기";
 
           return (
             <div className="group/custom-part flex flex-col overflow-clip">
@@ -126,7 +126,7 @@ export function SessionTimelinePart({
                   type="button"
                   className="ph-no-capture focus-visible:ring-ring flex h-full min-w-0 flex-1 items-center gap-2 rounded-sm text-left text-sm font-bold capitalize focus-visible:ring-2 focus-visible:outline-hidden"
                   aria-expanded={!customCollapsed}
-                  aria-label={`${customCollapsed ? "Expand" : "Collapse"} ${part.kind}`}
+                  aria-label={`${part.kind} ${customCollapsed ? "펼치기" : "접기"}`}
                   onClick={() => setCustomCollapsed((current) => !current)}
                 >
                   <Caret size="base" color="default" aria-hidden />
@@ -152,8 +152,8 @@ export function SessionTimelinePart({
                       type="button"
                       variant="ghost"
                       size="icon-xs"
-                      title="Copy to clipboard"
-                      aria-label="Copy to clipboard"
+                      title="복사"
+                      aria-label="복사"
                       onClick={() => {
                         state.copy();
                         setIsCopied(true);
@@ -209,7 +209,7 @@ function SessionTimelineReasoning({
   if (content.kind === "encrypted") {
     return (
       <SessionTimelineCollapsibleRow
-        label="Encrypted reasoning"
+        label="암호화된 추론"
         trailingContent={trailingContent}
       />
     );
@@ -219,7 +219,7 @@ function SessionTimelineReasoning({
     if (content.text.trim().length === 0) {
       return (
         <SessionTimelineCollapsibleRow
-          label="Reasoning"
+          label="추론"
           trailingContent={trailingContent}
         />
       );
@@ -227,7 +227,7 @@ function SessionTimelineReasoning({
 
     return (
       <SessionTimelineCollapsibleRow
-        label="Reasoning"
+        label="추론"
         isExpanded={isExpanded}
         onExpandedChange={setIsExpanded}
         trailingContent={trailingContent}
@@ -243,7 +243,7 @@ function SessionTimelineReasoning({
   if (content.kind === "data") {
     return (
       <SessionTimelineCollapsibleRow
-        label="Reasoning data"
+        label="추론 자료"
         isExpanded={isExpanded}
         onExpandedChange={setIsExpanded}
         trailingContent={trailingContent}
@@ -257,7 +257,7 @@ function SessionTimelineReasoning({
     if (content.data.trim().length === 0) {
       return (
         <SessionTimelineCollapsibleRow
-          label="Redacted reasoning"
+          label="가려진 추론"
           trailingContent={trailingContent}
         />
       );
@@ -265,7 +265,7 @@ function SessionTimelineReasoning({
 
     return (
       <SessionTimelineCollapsibleRow
-        label="Redacted reasoning"
+        label="가려진 추론"
         isExpanded={isExpanded}
         onExpandedChange={setIsExpanded}
         trailingContent={trailingContent}
@@ -291,7 +291,7 @@ function SessionTimelineFile({
   const body = (
     <SessionTimelineFileBody
       content={content}
-      filename={part.filename ?? "Embedded image"}
+      filename={part.filename ?? "안에 든 이미지"}
     />
   );
 
@@ -312,7 +312,7 @@ function SessionTimelineFile({
         )}
       >
         <FileIcon size="base" />
-        {part.filename ?? part.mediaType ?? "File"}
+        {part.filename ?? part.mediaType ?? "파일"}
       </div>
       {variant === "tool-output" ? (
         <div className="min-w-0 p-3">{body}</div>

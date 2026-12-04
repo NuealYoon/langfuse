@@ -164,7 +164,7 @@ export const ExperimentGridView = ({
               </span>
               {useExperimentColors && (
                 <ExperimentRunBadge colorClass={colorStyles?.badgeClass} strong>
-                  {isBaseline ? "Baseline" : "Comp"}
+                  {isBaseline ? "기준" : "비교"}
                 </ExperimentRunBadge>
               )}
             </div>
@@ -303,7 +303,7 @@ export const ExperimentGridView = ({
         : []),
       {
         accessorKey: "input",
-        header: "Input",
+        header: "입력",
         headerClassName: "align-top pt-3",
         cellPadding: "none",
         size: 200,
@@ -329,7 +329,7 @@ export const ExperimentGridView = ({
         ? [
             createIOTableColumn<ExperimentItemsTableRow>({
               accessorKey: "expectedOutput",
-              header: "Expected Output",
+              header: "기대 답",
               headerClassName: "align-top pt-3",
               size: 200,
               getCell: (value) =>

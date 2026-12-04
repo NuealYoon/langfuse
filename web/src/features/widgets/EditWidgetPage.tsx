@@ -53,8 +53,8 @@ export default function EditWidgetPage() {
       });
       showSuccessToast({
         operation: "widget.update",
-        title: "Widget updated successfully",
-        description: "Your widget has been updated.",
+        title: "위젯을 고쳤습니다",
+        description: "위젯을 고쳐 저장했습니다.",
       });
       // Navigate back to dashboard if provided else widgets list
       if (dashboardId) {
@@ -67,7 +67,7 @@ export default function EditWidgetPage() {
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to update widget",
+        "위젯을 고치지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "widget.update"),
       );
@@ -99,9 +99,9 @@ export default function EditWidgetPage() {
     <Page
       withPadding
       headerProps={{
-        title: "Edit Widget",
+        title: "위젯 고치기",
         help: {
-          description: "Edit an existing widget",
+          description: "있는 위젯을 고칩니다",
         },
       }}
     >
@@ -135,7 +135,7 @@ export default function EditWidgetPage() {
         />
       ) : (
         <div className="flex h-[300px] items-center justify-center">
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">불러오는 중...</p>
         </div>
       )}
     </Page>

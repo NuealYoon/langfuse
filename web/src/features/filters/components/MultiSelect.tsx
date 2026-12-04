@@ -153,7 +153,7 @@ export function MultiSelect({
 
   const selectedBadges =
     selectedValues.size > labelTruncateCutOff ? (
-      <Tag text={`${selectedValues.size} selected`} />
+      <Tag text={`${selectedValues.size}개 고름`} />
     ) : (
       getSelectedOptions().map((option) => {
         const displayValue =
@@ -192,7 +192,7 @@ export function MultiSelect({
             </>
           ) : (
             <>
-              {label ?? "Select"}
+              {label ?? "고르기"}
               <DropdownIndicator />
               {selectedValues.size > 0 && (
                 <>
@@ -227,12 +227,12 @@ export function MultiSelect({
                   __rawClassName="animate-spin"
                   aria-hidden="true"
                 />
-                Loading…
+                불러오는 중…
               </div>
             )}
             {/* if isCustomSelectEnabled we always show custom select hence never empty */}
             {!isCustomSelectEnabled && !isLoading && (
-              <InputCommandEmpty>No results found.</InputCommandEmpty>
+              <InputCommandEmpty>결과가 없습니다.</InputCommandEmpty>
             )}
             <InputCommandGroup className={groupClassName}>
               {showSelectAll && (
@@ -254,7 +254,7 @@ export function MultiSelect({
                       <Check size="base" />
                     </div>
                     <div className="font-bold">
-                      {allSelectedState ? "Deselect All" : "Select All"}
+                      {allSelectedState ? "모두 빼기" : "모두 고르기"}
                     </div>
                   </InputCommandItem>
                   <InputCommandSeparator className="mx-0" />
@@ -381,7 +381,7 @@ export function MultiSelect({
                     onClick={(e) => {
                       e.stopPropagation();
                     }}
-                    placeholder="Enter custom value"
+                    placeholder="값 직접 넣기"
                     className="h-5 w-full rounded-none border-t-0 border-r-0 border-b-2 border-l-0 border-dotted p-0 text-sm"
                   />
                 </InputCommandItem>
@@ -396,7 +396,7 @@ export function MultiSelect({
                     onSelect={() => onValueChange([])}
                     className={cn(itemClassName, "justify-center text-center")}
                   >
-                    Clear filters
+                    필터 지우기
                   </InputCommandItem>
                 </InputCommandGroup>
               </>

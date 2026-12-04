@@ -131,7 +131,7 @@ export function JSONView(props: {
               collapseStringMode="word"
               customizeCollapseStringUI={(fullSTring, truncated) =>
                 truncated ? (
-                  <div className="opacity-50">{`\n...expand (${Math.max(fullSTring.length - collapseStringsAfterLength, 0)} more characters)`}</div>
+                  <div className="opacity-50">{`\n...펼치기 (${Math.max(fullSTring.length - collapseStringsAfterLength, 0)}글자 더)`}</div>
                 ) : (
                   ""
                 )
@@ -158,7 +158,7 @@ export function JSONView(props: {
       {props.media && props.media.length > 0 && (
         <>
           <div className="text-muted-foreground my-1 px-0 py-1 text-xs">
-            Media
+            미디어
           </div>
           <div className="ph-no-capture flex flex-wrap gap-2 pt-1 pb-4">
             {props.media.map((m) => (
@@ -195,7 +195,7 @@ export function JSONView(props: {
                 size="icon-xs"
                 onClick={handleToggleCollapse}
                 className="hover:bg-border -mr-2"
-                title={isFullyCollapsed ? "Expand all" : "Collapse all"}
+                title={isFullyCollapsed ? "모두 펼치기" : "모두 접기"}
               >
                 {isFullyCollapsed ? (
                   <UnfoldVertical size="sm" color="default" />
@@ -282,6 +282,6 @@ export function stringifyJsonNode(node: unknown) {
     );
   } catch (error) {
     console.error("JSON stringify error", error);
-    return "Error: JSON.stringify failed";
+    return "오류: JSON으로 바꾸지 못했습니다";
   }
 }

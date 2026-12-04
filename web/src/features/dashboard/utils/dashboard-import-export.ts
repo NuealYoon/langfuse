@@ -73,7 +73,7 @@ export function parsePastedPreset(text: string): PastedPresetParseResult {
   ) {
     return {
       status: "invalid",
-      reason: `This card uses format version ${payload.version}; this Langfuse version supports up to ${PRESET_FILE_FORMAT_VERSION}.`,
+      reason: `이 카드의 형식 버전은 ${payload.version}입니다. 이 Langfuse는 ${PRESET_FILE_FORMAT_VERSION}까지 지원합니다.`,
     };
   }
 
@@ -83,7 +83,7 @@ export function parsePastedPreset(text: string): PastedPresetParseResult {
   ) {
     return {
       status: "invalid",
-      reason: "This preset card is not available in this Langfuse version.",
+      reason: "이 카드는 이 Langfuse 버전에 없습니다.",
     };
   }
 
@@ -257,7 +257,7 @@ export function parseDashboardImport(
   ) {
     return {
       status: "invalid",
-      reason: `This dashboard uses format version ${declaredVersion}; this Langfuse version supports up to ${DASHBOARD_FILE_FORMAT_VERSION}.`,
+      reason: `이 대시보드의 형식 버전은 ${declaredVersion}입니다. 이 Langfuse는 ${DASHBOARD_FILE_FORMAT_VERSION}까지 지원합니다.`,
     };
   }
 
@@ -265,7 +265,7 @@ export function parseDashboardImport(
   if (!parsed.success) {
     return {
       status: "invalid",
-      reason: "The dashboard configuration is malformed or not supported.",
+      reason: "대시보드 설정의 형식이 맞지 않거나 지원하지 않는 것입니다.",
     };
   }
 
@@ -315,7 +315,7 @@ export function parseDashboardImport(
           : `#${index + 1}`;
       return {
         status: "invalid",
-        reason: `Widget ${widgetName} in the dashboard file is malformed or not supported.`,
+        reason: `대시보드 파일의 위젯 ${widgetName}의 형식이 맞지 않거나 지원하지 않는 것입니다.`,
       };
     }
   }
@@ -325,8 +325,8 @@ export function parseDashboardImport(
       status: "invalid",
       reason:
         skippedPresetCount > 0
-          ? "The dashboard file only contains preset cards that are not available in this Langfuse version."
-          : "The dashboard file contains no importable widgets.",
+          ? "대시보드 파일에 이 Langfuse 버전에 없는 카드만 있습니다."
+          : "대시보드 파일에 가져올 수 있는 위젯이 없습니다.",
     };
   }
 

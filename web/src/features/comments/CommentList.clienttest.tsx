@@ -141,7 +141,7 @@ describe("CommentList draft lifecycle", () => {
     fireEvent.change(composer, { target: { value: "Unsent review" } });
 
     const renderCount = composerRenders.mock.calls.length;
-    fireEvent.change(screen.getByRole("textbox", { name: "Search comments" }), {
+    fireEvent.change(screen.getByRole("textbox", { name: "의견 찾기" }), {
       target: { value: "discussion" },
     });
     expect(composerRenders).toHaveBeenCalledTimes(renderCount);

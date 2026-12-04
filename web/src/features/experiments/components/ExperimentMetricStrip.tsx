@@ -26,7 +26,7 @@ import { cn } from "@/src/utils/tailwind";
 import { type ExperimentChartSlot } from "@/src/features/experiments/hooks/useExperimentCharts";
 
 const EMPTY_PLOT = (
-  <MetricStripMessage message="No values for these experiments" />
+  <MetricStripMessage message="이 평가 실행에는 값이 없습니다" />
 );
 export function ExperimentMetricStrip({
   projectId,
@@ -139,13 +139,13 @@ export function ExperimentMetricStrip({
   return (
     <section
       className="group/chart flex h-full min-h-[130px] min-w-0 flex-col"
-      aria-label={`Chart: ${label}`}
+      aria-label={`그래프: ${label}`}
     >
       <div className="flex min-h-8 min-w-0 items-center gap-1.5 pl-2">
         <div className="min-w-0 flex-1">
           <Select value={slot.metricId} onValueChange={onMetricChange}>
             <SelectTrigger
-              aria-label="Chart metric"
+              aria-label="그래프 지표"
               className={cn(
                 METRIC_STRIP_TRIGGER_CLASS,
                 metricStripTriggerClasses.metric,
@@ -166,13 +166,13 @@ export function ExperimentMetricStrip({
             <SelectContent>
               {!selectedOption && (
                 <SelectItem value={slot.metricId} disabled>
-                  {label} (unavailable)
+                  {label} (쓸 수 없음)
                 </SelectItem>
               )}
               {(["Scores", "Base Metrics"] as const).map((group) => (
                 <SelectGroup key={group}>
                   <SelectLabel className="text-xs font-bold">
-                    {group}
+                    {group === "Scores" ? "점수" : "기본 지표"}
                   </SelectLabel>
                   {availableMetricOptions
                     .filter((option) => option.group === group)
@@ -198,14 +198,14 @@ export function ExperimentMetricStrip({
         {!isCategorical && (
           <Select value={slot.chartType} onValueChange={handleChartTypeChange}>
             <SelectTrigger
-              aria-label="Chart type"
+              aria-label="그래프 종류"
               className="h-6 w-auto gap-1 border-0 px-1 text-xs opacity-0 shadow-none group-focus-within/chart:opacity-100 group-hover/chart:opacity-100 data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100"
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="line">Line</SelectItem>
-              <SelectItem value="bar">Bar</SelectItem>
+              <SelectItem value="bar">막대</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -213,7 +213,7 @@ export function ExperimentMetricStrip({
           <div className="opacity-0 group-focus-within/chart:opacity-100 group-hover/chart:opacity-100 [@media(hover:none)]:opacity-100">
             <IconButton
               icon={X}
-              label={`Remove ${label} chart`}
+              label={`${label} 그래프 빼기`}
               size="sm"
               onClick={onRemove}
             />
@@ -247,8 +247,8 @@ export function ExperimentMetricStrip({
           <MetricStripMessage
             message={
               experiments.length === 0
-                ? "No experiments in view"
-                : "No values for these experiments"
+                ? "보이는 평가 실행이 없습니다"
+                : "이 평가 실행에는 값이 없습니다"
             }
           />
         )}

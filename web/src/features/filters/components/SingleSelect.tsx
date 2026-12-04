@@ -154,7 +154,7 @@ export function SingleSelect({
               )}
               title={selectedTitle}
             >
-              {label ?? title ?? "Select"}
+              {label ?? title ?? "고르기"}
             </span>
             {shouldShowOptionValue(selectedOption) && selectedOption ? (
               <span
@@ -185,9 +185,7 @@ export function SingleSelect({
           <InputCommandList>
             {filteredOptions.length === 0 && !showCustomValue && (
               <div className="text-muted-foreground py-6 text-center text-sm">
-                {isCustomSelectEnabled
-                  ? "Enter custom value"
-                  : "No results found."}
+                {isCustomSelectEnabled ? "값 직접 넣기" : "결과가 없습니다."}
               </div>
             )}
             <InputCommandGroup>
@@ -276,7 +274,7 @@ export function SingleSelect({
                 >
                   <Plus size="base" __rawClassName="mr-2 opacity-50" />
                   <div className="overflow-x-hidden text-ellipsis whitespace-nowrap">
-                    Use &ldquo;{search.trim()}&rdquo;
+                    &ldquo;{search.trim()}&rdquo; 쓰기
                   </div>
                 </InputCommandItem>
               </InputCommandGroup>

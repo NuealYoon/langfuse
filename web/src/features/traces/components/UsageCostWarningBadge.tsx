@@ -9,7 +9,7 @@ export function UsageCostWarningBadge({
   description,
 }: {
   projectId: string;
-  label: "no cost" | "usage not submitted";
+  label: "비용 없음" | "사용량 오지 않음";
   description: string;
 }) {
   return (
@@ -20,12 +20,12 @@ export function UsageCostWarningBadge({
           <div className="flex items-center gap-1.5">
             <TextLink
               path={`/project/${encodeURIComponent(projectId)}/settings/models`}
-              value="Model settings"
+              value="모델 설정"
             />
             <span className="text-muted-foreground text-xs">·</span>
             <TextLink
               path="https://langfuse.com/docs/observability/features/token-and-cost-tracking#ingest-usage-and-cost-manually"
-              value="Docs"
+              value="문서"
               external
             />
           </div>

@@ -48,7 +48,7 @@ export function StateKeyNameInput({
             onCancel();
           }
         }}
-        aria-label="Field name"
+        aria-label="항목 이름"
         aria-invalid={Boolean(error)}
         placeholder="field_name"
         className={cn(
@@ -62,7 +62,7 @@ export function StateKeyNameInput({
         </span>
       ) : (
         <span className="text-muted-foreground shrink-0 text-xs">
-          Enter to save, Esc to cancel
+          저장은 Enter, 취소는 Esc
         </span>
       )}
     </span>

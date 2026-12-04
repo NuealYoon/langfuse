@@ -50,7 +50,7 @@ function TestEventButton({
     return (
       <Button
         type="button"
-        text="Resolve test event"
+        text="시험 이벤트 해결"
         variant="secondary"
         size="sm"
         icon={CircleCheck}
@@ -62,7 +62,7 @@ function TestEventButton({
   return (
     <Button
       type="button"
-      text="Send test event"
+      text="시험 이벤트 보내기"
       variant="secondary"
       size="sm"
       icon={Send}

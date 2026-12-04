@@ -17,21 +17,21 @@ export const DatasetItemDiffView = ({
       <div className="w-full">
         <Accordion type="multiple" defaultValue={["input", "output"]}>
           <Accordion.Item value="input">
-            <Accordion.Trigger>Input</Accordion.Trigger>
+            <Accordion.Trigger>입력</Accordion.Trigger>
             <Accordion.Content>
               <div className="pb-4">
                 <DiffViewer
                   oldString={stringifyDatasetItemData(selectedVersion.input)}
                   newString={stringifyDatasetItemData(latestVersion.input)}
-                  oldLabel="Selected Version"
-                  newLabel="Latest Version"
+                  oldLabel="고른 버전"
+                  newLabel="최신 버전"
                 />
               </div>
             </Accordion.Content>
           </Accordion.Item>
 
           <Accordion.Item value="output">
-            <Accordion.Trigger>Expected Output</Accordion.Trigger>
+            <Accordion.Trigger>기대 답</Accordion.Trigger>
             <Accordion.Content>
               <div className="pb-4">
                 <DiffViewer
@@ -41,22 +41,22 @@ export const DatasetItemDiffView = ({
                   newString={stringifyDatasetItemData(
                     latestVersion.expectedOutput,
                   )}
-                  oldLabel="Selected Version"
-                  newLabel="Latest Version"
+                  oldLabel="고른 버전"
+                  newLabel="최신 버전"
                 />
               </div>
             </Accordion.Content>
           </Accordion.Item>
 
           <Accordion.Item value="metadata">
-            <Accordion.Trigger>Metadata</Accordion.Trigger>
+            <Accordion.Trigger>덧붙인 정보</Accordion.Trigger>
             <Accordion.Content>
               <div className="pb-4">
                 <DiffViewer
                   oldString={stringifyDatasetItemData(selectedVersion.metadata)}
                   newString={stringifyDatasetItemData(latestVersion.metadata)}
-                  oldLabel="Selected Version"
-                  newLabel="Latest Version"
+                  oldLabel="고른 버전"
+                  newLabel="최신 버전"
                 />
               </div>
             </Accordion.Content>

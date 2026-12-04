@@ -9,9 +9,9 @@ type BlobStorageIntegrationConfig = NonNullable<
 >;
 
 const EXPORT_MODE_LABELS: Record<BlobStorageExportMode, string> = {
-  [BlobStorageExportMode.FULL_HISTORY]: "Full history",
-  [BlobStorageExportMode.FROM_TODAY]: "From setup date",
-  [BlobStorageExportMode.FROM_CUSTOM_DATE]: "From custom date",
+  [BlobStorageExportMode.FULL_HISTORY]: "전체 기록",
+  [BlobStorageExportMode.FROM_TODAY]: "설정한 날부터",
+  [BlobStorageExportMode.FROM_CUSTOM_DATE]: "정한 날짜부터",
 };
 
 export const BlobStorageStatusSection = ({
@@ -21,11 +21,11 @@ export const BlobStorageStatusSection = ({
 }) => {
   return (
     <>
-      <Header title="Status" />
+      <Header title="상태" />
       {config.lastError && (
         <div className="mb-4">
           <Alert variant="destructive">
-            <Alert.Title>Last export failed</Alert.Title>
+            <Alert.Title>마지막 내보내기에 실패했습니다</Alert.Title>
             <Alert.Description>
               {config.lastError}
               {config.lastErrorAt && (
@@ -42,27 +42,27 @@ export const BlobStorageStatusSection = ({
       )}
       <Card className="p-3">
         <div className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-sm">
-          <span className="text-muted-foreground">Data exported up to</span>
+          <span className="text-muted-foreground">어디까지 내보냈나</span>
           <span>
             {config.lastSyncAt
               ? new Date(config.lastSyncAt).toLocaleString()
-              : "Never (pending)"}
+              : "아직 없음(대기 중)"}
           </span>
           {config.nextSyncAt && (
             <>
-              <span className="text-muted-foreground">
-                Next export scheduled
-              </span>
+              <span className="text-muted-foreground">다음 내보내기 예정</span>
               <span>{new Date(config.nextSyncAt).toLocaleString()}</span>
             </>
           )}
-          <span className="text-muted-foreground">Export mode</span>
-          <span>{EXPORT_MODE_LABELS[config.exportMode] ?? "Unknown"}</span>
+          <span className="text-muted-foreground">내보내는 범위</span>
+          <span>{EXPORT_MODE_LABELS[config.exportMode] ?? "알 수 없음"}</span>
           {(config.exportMode === BlobStorageExportMode.FROM_CUSTOM_DATE ||
             config.exportMode === BlobStorageExportMode.FROM_TODAY) &&
             config.exportStartDate && (
               <>
-                <span className="text-muted-foreground">Export start date</span>
+                <span className="text-muted-foreground">
+                  내보내기 시작 날짜
+                </span>
                 <span>
                   {new Date(config.exportStartDate).toLocaleDateString()}
                 </span>

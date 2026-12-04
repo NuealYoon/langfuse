@@ -74,31 +74,31 @@ type KeyedFilterEntry =
 
 // Map operators to human-readable labels
 const NUMERIC_OPERATOR_LABELS = {
-  "=": "equals",
-  ">": "greater than",
-  "<": "less than",
-  ">=": "greater than or equals",
-  "<=": "less than or equals",
+  "=": "같음",
+  ">": "보다 큼",
+  "<": "보다 작음",
+  ">=": "크거나 같음",
+  "<=": "작거나 같음",
 } as const;
 
 const STRING_OPERATOR_LABELS = {
-  "=": "equals",
-  contains: "contains",
-  "does not contain": "does not contain",
-  "is set": "is set",
-  "is not set": "is not set",
+  "=": "같음",
+  contains: "들어 있음",
+  "does not contain": "들어 있지 않음",
+  "is set": "값이 있음",
+  "is not set": "값이 없음",
 } as const;
 
 type StringOperator = keyof typeof STRING_OPERATOR_LABELS;
 
 const BOOLEAN_OPERATOR_LABELS = {
-  "=": "equals",
-  "<>": "does not equal",
+  "=": "같음",
+  "<>": "같지 않음",
 } as const;
 
 const CATEGORICAL_OPERATOR_OPTIONS = [
-  { value: "any of", label: "any of" },
-  { value: "none of", label: "none of" },
+  { value: "any of", label: "하나라도" },
+  { value: "none of", label: "빼기" },
 ];
 
 const NUMERIC_OPERATOR_OPTIONS = Object.entries(NUMERIC_OPERATOR_LABELS).map(
@@ -139,7 +139,7 @@ export const stringRowOperatorOptions = (
   return filter.valueType === "number" && filter.operator === "="
     ? [
         ...STRING_AND_NUMERIC_OPERATOR_OPTIONS,
-        { value: `${NUMERIC_OPTION_PREFIX}=`, label: "equals (number)" },
+        { value: `${NUMERIC_OPTION_PREFIX}=`, label: "같음 (숫자)" },
       ]
     : STRING_AND_NUMERIC_OPERATOR_OPTIONS;
 };
@@ -339,7 +339,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
     keyOptions,
     keyLevels,
     activeFilters,
-    keyPlaceholder = "Key",
+    keyPlaceholder = "키",
   } = props;
   const availableValues = mode === "categorical" ? props.availableValues : {};
   const keyDetails = mode === "string" ? props.keyDetails : undefined;
@@ -459,14 +459,14 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                   <SelectInput
                     value={filter.key}
                     placeholder={keyPlaceholder}
-                    search={{ placeholder: "Search keys..." }}
-                    emptyMessage="No keys found."
+                    search={{ placeholder: "키 찾기..." }}
+                    emptyMessage="찾는 키가 없습니다."
                     options={mergedKeyOptions.map((option) => ({
                       value: option,
                       label: option,
                       badges: keyLevels?.[option]?.map((level) => ({
                         text: level === "trace" ? "Trace" : "Observation",
-                        title: `${level === "trace" ? "Trace" : "Observation"}-level score`,
+                        title: `${level === "trace" ? "Trace" : "Observation"} 점수`,
                         color:
                           level === "trace"
                             ? ("violet" as const)
@@ -507,7 +507,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                 <SelectInput
                   value={filter.operator}
                   options={CATEGORICAL_OPERATOR_OPTIONS}
-                  placeholder="Operator"
+                  placeholder="조건"
                   onValueChange={(value) =>
                     handleFilterChange(index, {
                       operator: value as "any of" | "none of",
@@ -517,11 +517,11 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
 
                 {/* Values multi-select */}
                 <MultiSelectInput
-                  placeholder="Select"
-                  selectedLabel={`${(filter.value as string[]).length} selected`}
-                  searchPlaceholder="Values"
-                  emptyMessage="No results found."
-                  selectAllLabel="Select All"
+                  placeholder="고르기"
+                  selectedLabel={`${(filter.value as string[]).length}개 고름`}
+                  searchPlaceholder="값"
+                  emptyMessage="결과가 없습니다."
+                  selectAllLabel="모두 고르기"
                   options={Array.from(
                     new Set([
                       ...availableValuesForKey,
@@ -543,7 +543,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                 <SelectInput
                   value={filter.operator}
                   options={NUMERIC_OPERATOR_OPTIONS}
-                  placeholder="Operator"
+                  placeholder="조건"
                   onValueChange={(value) =>
                     handleFilterChange(index, {
                       operator: value as "=" | ">" | "<" | ">=" | "<=",
@@ -554,7 +554,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                 {/* Numeric value input */}
                 <Input
                   type="number"
-                  placeholder="Value"
+                  placeholder="값"
                   value={(filter as NumericKeyValueFilterEntry).value}
                   onChange={(e) =>
                     handleFilterChange(index, {
@@ -570,7 +570,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                 <SelectInput
                   value={filter.operator}
                   options={BOOLEAN_OPERATOR_OPTIONS}
-                  placeholder="Operator"
+                  placeholder="조건"
                   onValueChange={(value) =>
                     handleFilterChange(index, {
                       operator: value as "=" | "<>",
@@ -585,7 +585,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                       : ""
                   }
                   options={BOOLEAN_VALUE_OPTIONS}
-                  placeholder="Value"
+                  placeholder="값"
                   onValueChange={(value) =>
                     handleFilterChange(index, {
                       value: value === "true",
@@ -605,7 +605,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                     filter as StringKeyValueFilterEntry,
                     numericValues,
                   )}
-                  placeholder="Operator"
+                  placeholder="조건"
                   onValueChange={(value) =>
                     handleFilterChange(index, stringRowOperatorUpdate(value))
                   }
@@ -631,7 +631,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
                     suggestions={
                       filter.key ? (valueOptions?.[filter.key] ?? []) : []
                     }
-                    placeholder={isNumericRow ? "Number" : "Value"}
+                    placeholder={isNumericRow ? "숫자" : "값"}
                     disabled={!filter.key}
                   />
                 )}
@@ -649,7 +649,7 @@ export function KeyValueFilterBuilder(props: KeyValueFilterBuilderProps) {
         className="w-full"
       >
         <Plus size="base" color="default" __rawClassName="mr-2" />
-        Add condition
+        조건 추가
       </Button>
     </div>
   );

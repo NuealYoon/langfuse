@@ -42,16 +42,16 @@ export function MappingStep({
         )}
       </div>
       <SelectInput
-        aria-label={`${field.label} mapping`}
+        aria-label={`${field.label} 연결`}
         value={config.mode}
         onValueChange={changeMode}
-        placeholder="Choose source"
+        placeholder="가져올 곳 고르기"
         options={[
-          { value: "full", label: `Use observation ${field.sourceField}` },
-          { value: "custom", label: "Custom mapping" },
+          { value: "full", label: `Observation의 ${field.sourceField} 쓰기` },
+          { value: "custom", label: "직접 연결" },
           ...(field.key === "input"
             ? []
-            : [{ value: "none" as const, label: "Leave empty" }]),
+            : [{ value: "none" as const, label: "비워 두기" }]),
         ]}
         error={field.errors.length > 0}
       />

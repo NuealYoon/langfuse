@@ -80,14 +80,14 @@ describe("filter builder change notifications", () => {
       );
       if (kind === "popover")
         fireEvent.click(screen.getByRole("button", { name: /필터/ }));
-      else fireEvent.click(screen.getByRole("button", { name: /Add filter/ }));
+      else fireEvent.click(screen.getByRole("button", { name: /필터 추가/ }));
       fireEvent.click(screen.getAllByRole("combobox")[0]);
-      fireEvent.click(screen.getByRole("option", { name: "User ID" }));
+      fireEvent.click(screen.getByRole("option", { name: "사용자 ID" }));
       onChange.mockClear();
-      fireEvent.change(screen.getByPlaceholderText("string"), {
+      fireEvent.change(screen.getByPlaceholderText("글"), {
         target: { value: "second" },
       });
-      fireEvent.change(screen.getByPlaceholderText("string"), {
+      fireEvent.change(screen.getByPlaceholderText("글"), {
         target: { value: "third" },
       });
 

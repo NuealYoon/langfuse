@@ -21,7 +21,7 @@ export const NewPrompt = () => {
   );
 
   if (isLoading) {
-    return <div className="p-3">Loading...</div>;
+    return <div className="p-3">불러오는 중...</div>;
   }
 
   const breadcrumb: { name: string; href?: string }[] = [
@@ -30,7 +30,7 @@ export const NewPrompt = () => {
       href: `/project/${projectId}/prompts/`,
     },
     {
-      name: "New prompt",
+      name: "새 Prompt",
     },
   ];
 
@@ -41,7 +41,7 @@ export const NewPrompt = () => {
         name: initialPrompt.name,
         href: `/project/${projectId}/prompts/${encodeURIComponent(initialPrompt.name)}`,
       },
-      { name: "New version" },
+      { name: "새 버전" },
     );
   }
 
@@ -51,11 +51,11 @@ export const NewPrompt = () => {
       scrollable
       headerProps={{
         title: initialPrompt
-          ? `${initialPrompt.name} \u2014 New version`
-          : "Create new prompt",
+          ? `${initialPrompt.name} — 새 버전`
+          : "새 Prompt 만들기",
         help: {
           description:
-            "Manage and version your prompts in Langfuse. Edit and update them via the UI and SDK. Retrieve the production version via the SDKs. Learn more in the docs.",
+            "Langfuse에서 Prompt를 관리하고 버전을 매깁니다. 화면과 SDK로 고치고, production 버전은 SDK로 가져옵니다. 자세한 내용은 문서를 보세요.",
           href: "https://langfuse.com/docs/prompts",
         },
         breadcrumb: breadcrumb,
@@ -63,8 +63,8 @@ export const NewPrompt = () => {
     >
       {initialPrompt ? (
         <p className="text-muted-foreground text-sm">
-          Prompts are immutable in Langfuse. To update a prompt, create a new
-          version.
+          Langfuse의 Prompt는 만든 뒤 바꿀 수 없습니다. Prompt를 고치려면 새
+          버전을 만드세요.
         </p>
       ) : null}
       <div className="my-8">

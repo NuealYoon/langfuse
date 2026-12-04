@@ -56,7 +56,7 @@ import { quoteIfNeeded } from "./quoting";
  * fragments (LFE-10781 `filters:search_error` → reason `unsupported_or`).
  */
 export const OR_NOT_SUPPORTED_MESSAGE =
-  "OR is not supported yet, filters combine with AND. Use field:(a OR b) for any-of values";
+  "OR는 아직 지원하지 않습니다. 필터는 AND로 묶입니다. 여러 값 가운데 하나를 찾으려면 field:(a OR b)를 쓰세요";
 
 type SingleEventsFilter = FilterState[number];
 
@@ -193,7 +193,7 @@ export function astToFilterState(
     (ctx.searchTerms.length > 0 || ctx.compatibilitySearchType)
   ) {
     ctx.errors.push(
-      "Only one search phrase is supported — use either bare text or one scoped search",
+      "찾을 말은 하나만 넣으세요 — 그냥 글이나 범위를 정한 찾기 가운데 하나만 쓰세요",
     );
   }
   if (
@@ -201,7 +201,7 @@ export function astToFilterState(
     ctx.searchTerms.length === 0 &&
     !ctx.scopedSearch
   ) {
-    ctx.errors.push("Add search text after in:");
+    ctx.errors.push("in: 뒤에 찾을 말을 넣으세요");
   }
   ctx.errors.push(...(registry.filterStateErrors?.(ctx.filters) ?? []));
 
@@ -302,7 +302,7 @@ function lowerTopLevel(
     case "text":
       if (negated) {
         ctx.errors.push(
-          `Free text "${node.value}" cannot be negated — search text is global`,
+          `찾을 말 "${node.value}"은(는) 부정할 수 없습니다 — 찾을 말은 전체에 걸립니다`,
         );
         return;
       }
@@ -314,7 +314,7 @@ function lowerTopLevel(
       // be the wrong message. Quoted text is an explicit literal and is allowed.
       if (!node.quoted && isDanglingDotPrefix(node.value, ctx.registry)) {
         ctx.errors.push(
-          `Incomplete field "${node.value}" — add a key after the dot (e.g. metadata.region:eu)`,
+          `덜 적은 필드입니다: "${node.value}" — 점 뒤에 키를 넣으세요 (예: metadata.region:eu)`,
         );
         return;
       }
@@ -322,7 +322,7 @@ function lowerTopLevel(
         !ctx.registry.allowFreeText &&
         ctx.registry.defaultTextField === null
       ) {
-        ctx.errors.push("Free-text search is not supported by this view");
+        ctx.errors.push("이 화면은 글로 찾기를 지원하지 않습니다");
         return;
       }
       // Collected, not lowered: on a `defaultTextField` view a multi-word run is
@@ -337,7 +337,7 @@ function lowerTopLevel(
       if (negated) {
         // NOT(a AND b) would need OR — not representable in the flat contract.
         ctx.errors.push(
-          "Negated groups are not supported — negate individual filters instead (e.g. -env:dev)",
+          "묶음의 부정은 지원하지 않습니다 — 필터를 하나씩 부정하세요 (예: -env:dev)",
         );
         return;
       }
@@ -375,7 +375,7 @@ function lowerFilterNode(
     (ref?.type === "pseudo" && ref.id === "in")
   ) {
     if (node.target) {
-      ctx.errors.push("Search scopes do not support a target");
+      ctx.errors.push("찾기 범위에는 대상을 지원하지 않습니다");
       return;
     }
     if (node.values.length === 0) return;
@@ -389,16 +389,16 @@ function lowerFilterNode(
     if (ref.type === "searchScope") {
       if (node.values.length !== 1) {
         ctx.errors.push(
-          `${ref.id}: accepts one search phrase, not grouped values`,
+          `${ref.id}: 뒤에는 묶음 값이 아니라 찾을 말 하나를 넣으세요`,
         );
         return;
       }
       if (node.values[0]!.trim().length === 0) {
-        ctx.errors.push(`Enter a search phrase after ${ref.id}:`);
+        ctx.errors.push(`${ref.id}: 뒤에 찾을 말을 넣으세요`);
         return;
       }
       if (ctx.scopedSearch) {
-        ctx.errors.push("Only one scoped search phrase is supported");
+        ctx.errors.push("범위를 정한 찾기는 하나만 넣으세요");
         return;
       }
       ctx.scopedSearch = {
@@ -407,7 +407,7 @@ function lowerFilterNode(
       };
     } else {
       if (ctx.compatibilitySearchType) {
-        ctx.errors.push("Only one in: scope selection is supported");
+        ctx.errors.push("in: 범위는 하나만 고르세요");
         return;
       }
       const supported = new Set<string>([
@@ -422,7 +422,7 @@ function lowerFilterNode(
       const types = node.values.map((value) => value.toLowerCase());
       if (types.some((type) => !supported.has(type))) {
         ctx.errors.push(
-          `Unsupported search scope — choose ${[...supported].join(", ")}`,
+          `쓸 수 없는 찾기 범위입니다 — ${[...supported].join(", ")} 가운데 고르세요`,
         );
         return;
       }
@@ -465,7 +465,7 @@ function lowerFilter(
 
   const ref = registry.resolveField(node.key);
   if (ref === null) {
-    errors.push(`Unknown field "${node.key}"`);
+    errors.push(`모르는 필드입니다: "${node.key}"`);
     return;
   }
 
@@ -570,7 +570,7 @@ function lowerText(
     // Negated multi-value IS flat: AND of does-not-contain.
     if (!negated && node.values.length > 1) {
       errors.push(
-        `"${field.id}" supports a single *value* — multiple contains terms cannot be combined with OR in the filter contract`,
+        `"${field.id}"에는 *값*을 하나만 쓸 수 있습니다 — 포함 조건 여러 개를 OR로 묶을 수 없습니다`,
       );
       return;
     }
@@ -589,7 +589,7 @@ function lowerText(
     // negationIssue blocks negated forms before this point.
     if (node.values.length > 1) {
       const form = node.op === "^" ? "value*" : "*value";
-      errors.push(`"${field.id}" supports a single ${form}`);
+      errors.push(`"${field.id}"에는 ${form}을(를) 하나만 쓸 수 있습니다`);
       return;
     }
     out.push({
@@ -660,7 +660,7 @@ function lowerText(
       ? node.values.map((value) => field.filterValueByDisplayValue!.get(value))
       : node.values;
     if (values.some((value) => value === undefined)) {
-      errors.push(`"${field.id}" contains an unknown option`);
+      errors.push(`"${field.id}"에 모르는 선택지가 있습니다`);
       return;
     }
     out.push({
@@ -718,7 +718,7 @@ function parseNumbers(
     (v) => v.trim().length === 0 || !Number.isFinite(Number(v)),
   );
   if (bad !== undefined) {
-    errors.push(`"${label}" expects a number, got "${bad}"`);
+    errors.push(`"${label}"에는 숫자를 넣으세요. 지금 값: "${bad}"`);
     return null;
   }
   return node.values.map((v) => Number(v));
@@ -738,7 +738,7 @@ function lowerNumber(
     // negationIssue blocks negated equality (needs < OR >) before this point.
     if (numbers.length > 1) {
       errors.push(
-        `"${field.id}" expects a single value — any-of number lists are not supported`,
+        `"${field.id}"에는 값 하나를 넣으세요 — 숫자 목록은 지원하지 않습니다`,
       );
       return;
     }
@@ -752,7 +752,7 @@ function lowerNumber(
   }
 
   if (!isComparison(node.op)) {
-    errors.push(`"${field.id}" does not support ${node.op}`);
+    errors.push(`"${field.id}"은(는) ${node.op}을(를) 지원하지 않습니다`);
     return;
   }
   out.push({
@@ -772,14 +772,14 @@ function lowerDatetime(
 ): void {
   if (!isComparison(node.op)) {
     errors.push(
-      `"${field.id}" is a datetime field — use a comparison (e.g. ${field.id}:>2026-06-01)`,
+      `"${field.id}"은(는) 날짜 필드입니다 — 비교를 쓰세요 (예: ${field.id}:>2026-06-01)`,
     );
     return;
   }
   const raw = node.values[0]!;
   const ms = Date.parse(raw);
   if (Number.isNaN(ms)) {
-    errors.push(`"${field.id}" expects an ISO date, got "${raw}"`);
+    errors.push(`"${field.id}"에는 ISO 날짜를 넣으세요. 지금 값: "${raw}"`);
     return;
   }
   out.push({
@@ -798,12 +798,14 @@ function lowerBoolean(
   errors: string[],
 ): void {
   if ((node.op !== "=" && node.op !== "exact") || node.values.length !== 1) {
-    errors.push(`"${field.id}" expects exactly one of true/false`);
+    errors.push(`"${field.id}"에는 true와 false 가운데 하나를 넣으세요`);
     return;
   }
   const raw = node.values[0]!.toLowerCase();
   if (raw !== "true" && raw !== "false") {
-    errors.push(`"${field.id}" expects true or false, got "${node.values[0]}"`);
+    errors.push(
+      `"${field.id}"에는 true 또는 false를 넣으세요. 지금 값: "${node.values[0]}"`,
+    );
     return;
   }
   const value = raw === "true";
@@ -831,7 +833,7 @@ function lowerMetadata(
 ): void {
   if (node.values.length > 1) {
     errors.push(
-      `metadata.${quoteIfNeeded(key)} supports a single value — any-of metadata groups are not supported`,
+      `metadata.${quoteIfNeeded(key)}에는 값을 하나만 쓸 수 있습니다 — 값 묶음은 지원하지 않습니다`,
     );
     return;
   }
@@ -879,7 +881,7 @@ function lowerMetadata(
   // surface the same suggestion.
   if (negated) {
     errors.push(
-      `negated equality on metadata is not representable — use -metadata.${quoteIfNeeded(key)}:*value* (does not contain)`,
+      `metadata가 값과 다르다는 조건은 나타낼 수 없습니다 — -metadata.${quoteIfNeeded(key)}:*value* (포함하지 않음)를 쓰세요`,
     );
     return;
   }
@@ -921,13 +923,13 @@ function lowerScores(
     if (node.op === "=" || node.op === "exact") {
       if (negated) {
         errors.push(
-          `negated numeric score equality is not representable — use comparisons (${path}:<n or ${path}:>n)`,
+          `숫자 점수가 값과 다르다는 조건은 나타낼 수 없습니다 — 비교를 쓰세요 (${path}:<n 또는 ${path}:>n)`,
         );
         return;
       }
       if (numbers.length > 1) {
         errors.push(
-          `${path} expects a single numeric value — any-of number lists are not supported`,
+          `${path}에는 숫자 하나를 넣으세요 — 숫자 목록은 지원하지 않습니다`,
         );
         return;
       }
@@ -964,19 +966,19 @@ function lowerScores(
   const lowerBooleanScore = (): void => {
     if (isComparison(node.op)) {
       errors.push(
-        `${path} is boolean — comparison operators only apply to numeric scores`,
+        `${path}은(는) 참 · 거짓입니다 — 비교는 숫자 점수에만 쓸 수 있습니다`,
       );
       return;
     }
     if (node.values.length > 1) {
       errors.push(
-        `${path} expects a single boolean value — grouped boolean values are not supported`,
+        `${path}에는 참 · 거짓 값 하나를 넣으세요 — 값 묶음은 지원하지 않습니다`,
       );
       return;
     }
     const raw = node.values[0]?.toLowerCase();
     if (raw !== "true" && raw !== "false") {
-      errors.push(`${path} is boolean — use true or false`);
+      errors.push(`${path}은(는) 참 · 거짓입니다 — true 또는 false를 쓰세요`);
       return;
     }
     out.push({
@@ -1028,7 +1030,7 @@ function lowerScores(
     // lower to categoryOptions exactly like `scores.<name>:x`.
     if (isComparison(node.op)) {
       errors.push(
-        `${path} is categorical — comparison operators only apply to numeric scores`,
+        `${path}은(는) 분류입니다 — 비교는 숫자 점수에만 쓸 수 있습니다`,
       );
       return;
     }
@@ -1068,7 +1070,7 @@ function lowerHas(
     // has:(a OR b) would be an OR of null checks — not flat. The negated
     // form De-Morgans to an AND of is-null, which IS flat.
     errors.push(
-      "has: accepts a single field — combine multiple has: filters with AND instead",
+      "has: 뒤에는 필드 하나를 넣으세요 — 여럿이면 has: 필터를 AND로 묶으세요",
     );
     return;
   }
@@ -1085,7 +1087,7 @@ function lowerHas(
       continue;
     }
     if (target === null || target.type !== "field") {
-      errors.push(`has: expects a field name, got "${v}"`);
+      errors.push(`has: 뒤에는 필드 이름을 넣으세요. 지금 값: "${v}"`);
       continue;
     }
     out.push({

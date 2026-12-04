@@ -195,14 +195,14 @@ export function SessionFilterInput({
   return (
     <QueryInput
       inputId={inputId}
-      label="Observation filters"
+      label="Observation 필터"
       value={query}
       onValueChange={setQuery}
       onCommit={commit}
       diagnostics={diagnostics}
       tokens={tokens}
       placeholder={
-        SESSION_TRACE_FIELD_REGISTRY.searchPlaceholder ?? "Filter observations…"
+        SESSION_TRACE_FIELD_REGISTRY.searchPlaceholder ?? "Observation 거르기…"
       }
       controller={controller}
       completions={completions}

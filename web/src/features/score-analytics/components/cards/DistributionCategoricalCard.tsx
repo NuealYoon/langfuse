@@ -127,9 +127,9 @@ export function DistributionCategoricalCard() {
         categories: distribution.categories ?? [],
         stackedDistribution: undefined,
         score2Categories: undefined,
-        description: `${statistics.score1.total.toLocaleString()} observations${
+        description: `${statistics.score1.total.toLocaleString()}개${
           statistics.score1.mode
-            ? ` | Most frequent: ${statistics.score1.mode.category} (${statistics.score1.mode.count.toLocaleString()})`
+            ? ` | 가장 많은 것: ${statistics.score1.mode.category} (${statistics.score1.mode.count.toLocaleString()})`
             : ""
         }`,
       };
@@ -143,7 +143,7 @@ export function DistributionCategoricalCard() {
           categories: distribution.categories ?? [],
           stackedDistribution: undefined,
           score2Categories: undefined,
-          description: `${score1.name} - ${statistics.score1.total.toLocaleString()} observations`,
+          description: `${score1.name} - ${statistics.score1.total.toLocaleString()}개`,
         };
       case "score2":
         return {
@@ -151,7 +151,7 @@ export function DistributionCategoricalCard() {
           categories: distribution.score2Categories ?? [],
           stackedDistribution: undefined,
           score2Categories: undefined,
-          description: `${score2?.name ?? "Score 2"} - ${statistics.score2?.total.toLocaleString()} observations`,
+          description: `${score2?.name ?? "점수 2"} - ${statistics.score2?.total.toLocaleString()}개`,
         };
       case "all": {
         // Calculate unmatched score2 items and augment stackedDistribution
@@ -181,7 +181,7 @@ export function DistributionCategoricalCard() {
           categories: distribution.categories ?? [],
           stackedDistribution: distribution.stackedDistributionMatched,
           score2Categories: distribution.score2Categories ?? [],
-          description: `${score1.name} vs ${score2?.name} - ${statistics.comparison?.matchedCount.toLocaleString()} matched`,
+          description: `${score1.name} vs ${score2?.name} - 짝이 맞는 것 ${statistics.comparison?.matchedCount.toLocaleString()}개`,
         };
     }
   }, [data, activeTab, params]);
@@ -214,8 +214,8 @@ export function DistributionCategoricalCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Distribution</CardTitle>
-          <CardDescription>Loading chart...</CardDescription>
+          <CardTitle>분포</CardTitle>
+          <CardDescription>차트를 불러오는 중...</CardDescription>
         </CardHeader>
         <CardContent className="flex h-[340px] flex-col items-center justify-center pl-0">
           <Spinner size="xl" variant="muted" />
@@ -229,11 +229,11 @@ export function DistributionCategoricalCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Distribution</CardTitle>
-          <CardDescription>No data available</CardDescription>
+          <CardTitle>분포</CardTitle>
+          <CardDescription>자료가 없습니다</CardDescription>
         </CardHeader>
         <CardContent className="text-muted-foreground flex h-[340px] flex-col items-center justify-center pl-0 text-sm">
-          Select a score to view distribution
+          점수를 고르면 분포를 볼 수 있습니다
         </CardContent>
       </Card>
     );
@@ -261,7 +261,7 @@ export function DistributionCategoricalCard() {
       }
       return score2.name;
     }
-    return "Score 2";
+    return "점수 2";
   })();
 
   return (
@@ -271,7 +271,7 @@ export function DistributionCategoricalCard() {
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <CardTitle className="flex items-center gap-2">
-                Distribution
+                분포
                 {data.samplingMetadata.isSampled && (
                   <SamplingDetailsHoverCard
                     samplingMetadata={data.samplingMetadata}
@@ -290,8 +290,8 @@ export function DistributionCategoricalCard() {
               <Tabs.List variant="inset" size="md">
                 <Tabs.Trigger value="score1" label={score1FullLabel} />
                 <Tabs.Trigger value="score2" label={score2FullLabel} />
-                <Tabs.Trigger value="all" label="all" />
-                <Tabs.Trigger value="matched" label="matched" />
+                <Tabs.Trigger value="all" label="모두" />
+                <Tabs.Trigger value="matched" label="짝이 맞는 것" />
               </Tabs.List>
             </Tabs>
           )}
@@ -327,7 +327,7 @@ export function DistributionCategoricalCard() {
           />
         ) : (
           <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
-            No distribution data available for the selected time range
+            고른 기간에 분포 자료가 없습니다
           </div>
         )}
       </CardContent>

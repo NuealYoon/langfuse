@@ -18,9 +18,10 @@ export function describeRunComparison({
   /** "scored" for a score, "cost" for cost, "took" for latency. */
   verb?: "scored" | "cost" | "took";
 }): string {
-  const baseline = baselineName ?? "The baseline";
+  const baseline = baselineName ?? "기준";
   if (verb === "scored") {
-    return `${baseline} ${baselineText} · this run ${currentText}`;
+    return `${baseline} ${baselineText} · 이 실행 ${currentText}`;
   }
-  return `${baseline} ${verb} ${baselineText} · this run ${verb} ${currentText}`;
+  const metric = verb === "cost" ? "비용" : "걸린 시간";
+  return `${baseline} ${metric} ${baselineText} · 이 실행 ${metric} ${currentText}`;
 }

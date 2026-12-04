@@ -12,9 +12,9 @@ export function AvailableExperimentFilters({
   return (
     <div
       className="ph-no-capture flex flex-col gap-1"
-      aria-label="Available filters"
+      aria-label="쓸 수 있는 필터"
     >
-      <p className="text-muted-foreground px-2 text-xs">Available filters</p>
+      <p className="text-muted-foreground px-2 text-xs">쓸 수 있는 필터</p>
       {experimentFilterCreationChoices(options, optionsError).map((choice) => (
         <ExperimentFilterAvailableChoice
           key={choice.column}

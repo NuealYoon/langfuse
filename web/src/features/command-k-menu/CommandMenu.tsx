@@ -78,7 +78,7 @@ export const getIdNavigationItem = (
     const filter = `${isV4 ? "traceId;string;;contains" : "id;string;;="};${encodeURIComponent(id)}`;
     return {
       type: "trace_id",
-      title: "Find trace by ID",
+      title: "ID로 trace 찾기",
       url: `/project/${encodedProjectId}/traces?filter=${encodeURIComponent(filter)}`,
     };
   }
@@ -89,7 +89,7 @@ export const getIdNavigationItem = (
       : `id;stringOptions;;any of;${encodeURIComponent(id)}`;
     return {
       type: "observation_id",
-      title: "Find observation by ID",
+      title: "ID로 observation 찾기",
       url: `/project/${encodedProjectId}/${isV4 ? "traces" : "observations"}?filter=${encodeURIComponent(filter)}`,
     };
   }
@@ -128,7 +128,7 @@ const ENTITY_GROUPS: Record<
     pathKey: "name",
   },
   dataset: {
-    heading: "Datasets",
+    heading: "데이터셋",
     navHref: "/project/[projectId]/datasets",
     scope: "datasets:read",
     icon: Database,
@@ -136,7 +136,7 @@ const ENTITY_GROUPS: Record<
     pathKey: "id",
   },
   annotation_queue: {
-    heading: "Annotation queues",
+    heading: "사람 평가 목록",
     navHref: "/project/[projectId]/annotation-queues",
     scope: "annotationQueues:read",
     icon: ClipboardPen,
@@ -144,7 +144,7 @@ const ENTITY_GROUPS: Record<
     pathKey: "id",
   },
   evaluator: {
-    heading: "Evaluators",
+    heading: "평가자",
     navHref: "/project/[projectId]/evals",
     scope: "evaluator:read",
     icon: Lightbulb,
@@ -179,25 +179,25 @@ const NAV_CREATE_ACTIONS: Array<{
 }> = [
   {
     navHref: "/project/[projectId]/dashboards",
-    title: "New dashboard",
+    title: "새 대시보드",
     scope: "dashboards:CUD",
     keywords: ["create", "add", "dashboard"],
   },
   {
     navHref: "/project/[projectId]/prompts",
-    title: "New prompt",
+    title: "새 Prompt",
     scope: "prompts:CUD",
     keywords: ["create", "add", "prompt"],
   },
   {
     navHref: "/project/[projectId]/evals",
-    title: "New evaluator",
+    title: "새 평가자",
     scope: "evaluator:CUD",
     keywords: ["create", "add", "evaluator", "eval", "llm as a judge"],
   },
   {
     navHref: "/project/[projectId]/alerts",
-    title: "New alert",
+    title: "새 알림",
     scope: "alerts:CUD",
     keywords: ["create", "add", "alert", "monitor"],
   },
@@ -215,14 +215,14 @@ const NAV_PAGE_SHORTCUTS: Array<{
   {
     navHref: "/project/[projectId]/dashboards",
     path: "widgets",
-    title: "Widgets",
+    title: "위젯",
     scope: "dashboards:read",
     keywords: ["widget", "chart", "dashboard"],
   },
   {
     navHref: "/project/[projectId]/evals",
     path: "evals/rules",
-    title: "Evaluator rules",
+    title: "평가자 규칙",
     scope: "evaluationRule:read",
     keywords: ["evaluator", "eval", "rule", "filter", "sampling"],
     v4Only: true,
@@ -230,7 +230,7 @@ const NAV_PAGE_SHORTCUTS: Array<{
   {
     navHref: "/project/[projectId]/evals",
     path: "evals/default-model",
-    title: "Default evaluation model",
+    title: "기본 평가 모델",
     scope: "evalDefaultModel:read",
     keywords: ["evaluator", "eval", "default", "model", "llm"],
   },
@@ -248,7 +248,7 @@ function RecentGroup({
   if (recents.length === 0) return null;
 
   return (
-    <CommandGroup heading="Recent">
+    <CommandGroup heading="최근">
       {recents.map((entry) => (
         <RecentItem
           key={entry.url}
@@ -346,7 +346,7 @@ function AssistantItem({ onDone }: { onDone: () => void }) {
       onSelect={handleSelect}
     >
       <BotMessageSquare size="base" />
-      Ask Assistant
+      도우미에게 묻기
       <CommandShortcut keys={["Mod", "I"]} variant="subtle" />
     </CommandItem>
   );
@@ -374,7 +374,7 @@ function ThemeItem({ onDone }: { onDone: () => void }) {
       onSelect={handleSelect}
     >
       <Icon size="base" />
-      Switch to {nextTheme} theme
+      {nextTheme === "dark" ? "어두운 화면으로 바꾸기" : "밝은 화면으로 바꾸기"}
     </CommandItem>
   );
 }
@@ -395,7 +395,7 @@ function MainNavigationGroup({
   onDone: () => void;
 }) {
   return (
-    <CommandGroup heading="Go to">
+    <CommandGroup heading="바로 가기">
       <AssistantItem onDone={onDone} />
       {navItems.map((item) => (
         <Fragment key={item.url}>
@@ -496,7 +496,7 @@ function ProjectsGroup({
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading="Projects">
+      <CommandGroup heading="프로젝트">
         {allProjectItems.map((item) => (
           <CommandItem
             key={item.url}
@@ -558,7 +558,7 @@ function DashboardsGroup({
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading="Dashboards">
+      <CommandGroup heading="대시보드">
         {dashboards.map((dashboard) => (
           <CommandItem
             key={dashboard.id}
@@ -574,7 +574,7 @@ function DashboardsGroup({
               router.push(url);
               capture("cmd_k_menu:navigated", {
                 type: "dashboard",
-                title: `Dashboard > ${dashboard.name}`,
+                title: `대시보드 > ${dashboard.name}`,
                 url: url,
               });
               onNavigate({ title: dashboard.name, url, type: "dashboard" });
@@ -689,7 +689,7 @@ function ProjectSettingsGroup({
   const projectSettingsItems = settingsPages
     .filter((page) => page.show !== false && !("href" in page))
     .map((page) => ({
-      title: `Project Settings > ${page.title}`,
+      title: `프로젝트 설정 > ${page.title}`,
       url: `/project/${project?.id}/settings${page.slug === "index" ? "" : `/${page.slug}`}`,
       keywords: page.cmdKKeywords || [],
     }));
@@ -699,7 +699,7 @@ function ProjectSettingsGroup({
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading="Project settings">
+      <CommandGroup heading="프로젝트 설정">
         {projectSettingsItems.map((item) => (
           <CommandItem
             key={item.url}
@@ -741,7 +741,7 @@ function OrganizationSettingsGroup({
   const orgSettingsItems = orgSettingsPages
     .filter((page) => page.show !== false && !("href" in page))
     .map((page) => ({
-      title: `Organization Settings > ${page.title}`,
+      title: `조직 설정 > ${page.title}`,
       url: `/organization/${organization?.id}/settings${page.slug === "index" ? "" : `/${page.slug}`}`,
       keywords: page.cmdKKeywords || [],
     }));
@@ -751,7 +751,7 @@ function OrganizationSettingsGroup({
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading="Organization settings">
+      <CommandGroup heading="조직 설정">
         {orgSettingsItems.map((item) => (
           <CommandItem
             key={item.url}
@@ -792,7 +792,7 @@ function AccountSettingsGroup({
   const accountSettingsItems = accountSettingsPages
     .filter((page) => !("href" in page))
     .map((page) => ({
-      title: `Account Settings > ${page.title}`,
+      title: `계정 설정 > ${page.title}`,
       url: `/account/settings${page.slug === "index" ? "" : `/${page.slug}`}`,
       keywords: page.cmdKKeywords || [],
     }));
@@ -802,7 +802,7 @@ function AccountSettingsGroup({
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading="Account settings">
+      <CommandGroup heading="계정 설정">
         {accountSettingsItems.map((item) => (
           <CommandItem
             key={item.url}
@@ -948,7 +948,7 @@ function CommandMenuComponent({
       }
     >
       <CommandInput
-        placeholder="Search pages, projects, dashboards…"
+        placeholder="화면, 프로젝트, 대시보드 찾기…"
         className="border-none text-lg focus:border-none focus:ring-0 focus:ring-transparent focus:outline-hidden"
         value={search}
         onValueChange={(value) => {
@@ -957,7 +957,7 @@ function CommandMenuComponent({
         }}
       />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty>찾은 것이 없습니다.</CommandEmpty>
         {idNavigationItem && (
           <IdNavigationGroup
             heading="Tracing"
@@ -1281,7 +1281,7 @@ export function buildCreateActions({
   const standalone: CreateAction[] = canCreate("automations:CUD")
     ? [
         {
-          title: "New automation",
+          title: "새 자동 실행",
           url: `/project/${projectId}/automations?view=create`,
           keywords: ["create", "add", "automation", "webhook", "slack"],
         },
@@ -1320,7 +1320,7 @@ export function buildPageShortcuts({
   const standalone: NavMenuItem[] = canRead("automations:read")
     ? [
         {
-          title: "Automations",
+          title: "자동 실행",
           url: `/project/${projectId}/automations`,
           icon: Zap,
           keywords: ["automation", "webhook", "slack", "trigger"],

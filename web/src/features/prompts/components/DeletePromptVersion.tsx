@@ -74,21 +74,21 @@ export function DeletePromptVersion({
           }}
         >
           <Trash size="base" color="default" __rawClassName="mr-2" />
-          Delete version
+          버전 지우기
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <h2 className="mb-3 font-bold">Please confirm</h2>
+        <h2 className="mb-3 font-bold">확인하세요</h2>
         <p className="mb-3 text-sm">
-          This action deletes the prompt version. Requests of version{" "}
+          이 Prompt 버전을 지웁니다. 지우면 버전{" "}
           <code className="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-bold">
             {version}
           </code>
-          of this prompt will return an error.
+          을(를) 가져오는 요청은 오류가 납니다.
         </p>
         {error && (
           <div className="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            <p className="font-bold">Error:</p>
+            <p className="font-bold">오류:</p>
             <p className="whitespace-pre-wrap">{error}</p>
           </div>
         )}
@@ -111,7 +111,7 @@ export function DeletePromptVersion({
               });
             }}
           >
-            Delete Prompt Version
+            Prompt 버전 지우기
           </Button>
         </div>
       </PopoverContent>

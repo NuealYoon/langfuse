@@ -138,19 +138,19 @@ describe("Weighted F1 Score Calculation", () => {
   it("should calculate weighted average correctly", () => {
     // Binary classification with clear precision/recall tradeoff
     const confusionMatrix: ConfusionMatrixRow[] = [
-      { rowCategory: "positive", colCategory: "positive", count: 40 },
-      { rowCategory: "positive", colCategory: "negative", count: 10 },
-      { rowCategory: "negative", colCategory: "positive", count: 20 },
-      { rowCategory: "negative", colCategory: "negative", count: 30 },
+      { rowCategory: "양의", colCategory: "양의", count: 40 },
+      { rowCategory: "양의", colCategory: "음의", count: 10 },
+      { rowCategory: "음의", colCategory: "양의", count: 20 },
+      { rowCategory: "음의", colCategory: "음의", count: 30 },
     ];
 
     const f1 = calculateWeightedF1Score(confusionMatrix);
 
     // Manual calculation:
-    // For "positive": TP=40, FP=20, FN=10
+    // For "양의": TP=40, FP=20, FN=10
     // Precision = 40/60 = 0.667, Recall = 40/50 = 0.8
     // F1 = 2 * 0.667 * 0.8 / (0.667 + 0.8) = 0.727
-    // For "negative": TP=30, FP=10, FN=20
+    // For "음의": TP=30, FP=10, FN=20
     // Precision = 30/40 = 0.75, Recall = 30/50 = 0.6
     // F1 = 2 * 0.75 * 0.6 / (0.75 + 0.6) = 0.667
     // Weighted: (0.727 * 50 + 0.667 * 50) / 100 = 0.697
@@ -216,46 +216,46 @@ describe("Pearson Correlation Interpretation", () => {
 
   it("should interpret very strong positive correlation", () => {
     const result = interpretPearsonCorrelation(0.95);
-    expect(result.strength).toBe("Very Strong");
+    expect(result.strength).toBe("매우 강함");
     expect(result.color).toBe("green");
-    expect(result.description).toContain("positive");
+    expect(result.description).toContain("양의");
   });
 
   it("should interpret very strong negative correlation", () => {
     const result = interpretPearsonCorrelation(-0.92);
-    expect(result.strength).toBe("Very Strong");
+    expect(result.strength).toBe("매우 강함");
     expect(result.color).toBe("green");
-    expect(result.description).toContain("negative");
+    expect(result.description).toContain("음의");
   });
 
   it("should interpret strong correlation", () => {
     const result = interpretPearsonCorrelation(0.75);
-    expect(result.strength).toBe("Strong");
+    expect(result.strength).toBe("강함");
     expect(result.color).toBe("blue");
   });
 
   it("should interpret moderate correlation", () => {
     const result = interpretPearsonCorrelation(0.55);
-    expect(result.strength).toBe("Moderate");
+    expect(result.strength).toBe("보통");
     expect(result.color).toBe("yellow");
   });
 
   it("should interpret weak correlation", () => {
     const result = interpretPearsonCorrelation(0.35);
-    expect(result.strength).toBe("Weak");
+    expect(result.strength).toBe("약함");
     expect(result.color).toBe("orange");
   });
 
   it("should interpret very weak correlation", () => {
     const result = interpretPearsonCorrelation(0.1);
-    expect(result.strength).toBe("Very Weak");
+    expect(result.strength).toBe("매우 약함");
     expect(result.color).toBe("red");
   });
 
   it("should interpret zero correlation", () => {
     const result = interpretPearsonCorrelation(0);
-    expect(result.strength).toBe("Very Weak");
-    expect(result.description).toContain("no linear correlation");
+    expect(result.strength).toBe("매우 약함");
+    expect(result.description).toContain("직선 상관이 매우 약하거나 없음");
   });
 });
 
@@ -268,14 +268,14 @@ describe("Spearman Correlation Interpretation", () => {
 
   it("should interpret very strong monotonic relationship", () => {
     const result = interpretSpearmanCorrelation(0.93);
-    expect(result.strength).toBe("Very Strong");
+    expect(result.strength).toBe("매우 강함");
     expect(result.color).toBe("green");
-    expect(result.description).toContain("monotonic");
+    expect(result.description).toContain("단조");
   });
 
   it("should interpret moderate relationship", () => {
     const result = interpretSpearmanCorrelation(0.6);
-    expect(result.strength).toBe("Moderate");
+    expect(result.strength).toBe("보통");
     expect(result.color).toBe("yellow");
   });
 });
@@ -289,39 +289,39 @@ describe("Cohen's Kappa Interpretation", () => {
 
   it("should interpret almost perfect agreement", () => {
     const result = interpretCohensKappa(0.85);
-    expect(result.strength).toBe("Almost Perfect");
+    expect(result.strength).toBe("거의 완전 일치");
     expect(result.color).toBe("green");
   });
 
   it("should interpret substantial agreement", () => {
     const result = interpretCohensKappa(0.7);
-    expect(result.strength).toBe("Substantial");
+    expect(result.strength).toBe("상당함");
     expect(result.color).toBe("blue");
   });
 
   it("should interpret moderate agreement", () => {
     const result = interpretCohensKappa(0.5);
-    expect(result.strength).toBe("Moderate");
+    expect(result.strength).toBe("보통");
     expect(result.color).toBe("yellow");
   });
 
   it("should interpret fair agreement", () => {
     const result = interpretCohensKappa(0.3);
-    expect(result.strength).toBe("Fair");
+    expect(result.strength).toBe("어느 정도");
     expect(result.color).toBe("orange");
   });
 
   it("should interpret slight agreement", () => {
     const result = interpretCohensKappa(0.1);
-    expect(result.strength).toBe("Slight");
+    expect(result.strength).toBe("조금");
     expect(result.color).toBe("red");
   });
 
   it("should interpret poor agreement (negative kappa)", () => {
     const result = interpretCohensKappa(-0.1);
-    expect(result.strength).toBe("Poor");
+    expect(result.strength).toBe("나쁨");
     expect(result.color).toBe("red");
-    expect(result.description).toContain("worse than chance");
+    expect(result.description).toContain("우연보다 못함");
   });
 });
 
@@ -334,31 +334,31 @@ describe("F1 Score Interpretation", () => {
 
   it("should interpret excellent performance", () => {
     const result = interpretF1Score(0.95);
-    expect(result.strength).toBe("Excellent");
+    expect(result.strength).toBe("매우 좋음");
     expect(result.color).toBe("green");
   });
 
   it("should interpret good performance", () => {
     const result = interpretF1Score(0.85);
-    expect(result.strength).toBe("Good");
+    expect(result.strength).toBe("좋음");
     expect(result.color).toBe("blue");
   });
 
   it("should interpret fair performance", () => {
     const result = interpretF1Score(0.7);
-    expect(result.strength).toBe("Fair");
+    expect(result.strength).toBe("보통");
     expect(result.color).toBe("yellow");
   });
 
   it("should interpret poor performance", () => {
     const result = interpretF1Score(0.5);
-    expect(result.strength).toBe("Poor");
+    expect(result.strength).toBe("나쁨");
     expect(result.color).toBe("orange");
   });
 
   it("should interpret very poor performance", () => {
     const result = interpretF1Score(0.2);
-    expect(result.strength).toBe("Very Poor");
+    expect(result.strength).toBe("매우 나쁨");
     expect(result.color).toBe("red");
   });
 });
@@ -372,35 +372,35 @@ describe("Overall Agreement Interpretation", () => {
 
   it("should interpret excellent agreement", () => {
     const result = interpretOverallAgreement(0.95);
-    expect(result.strength).toBe("Excellent");
+    expect(result.strength).toBe("매우 좋음");
     expect(result.color).toBe("green");
     expect(result.description).toContain("95%");
   });
 
   it("should interpret good agreement", () => {
     const result = interpretOverallAgreement(0.85);
-    expect(result.strength).toBe("Good");
+    expect(result.strength).toBe("좋음");
     expect(result.color).toBe("blue");
     expect(result.description).toContain("85%");
   });
 
   it("should interpret fair agreement", () => {
     const result = interpretOverallAgreement(0.7);
-    expect(result.strength).toBe("Fair");
+    expect(result.strength).toBe("보통");
     expect(result.color).toBe("yellow");
     expect(result.description).toContain("70%");
   });
 
   it("should interpret poor agreement", () => {
     const result = interpretOverallAgreement(0.5);
-    expect(result.strength).toBe("Poor");
+    expect(result.strength).toBe("나쁨");
     expect(result.color).toBe("orange");
     expect(result.description).toContain("50%");
   });
 
   it("should interpret very poor agreement", () => {
     const result = interpretOverallAgreement(0.2);
-    expect(result.strength).toBe("Very Poor");
+    expect(result.strength).toBe("매우 나쁨");
     expect(result.color).toBe("red");
     expect(result.description).toContain("20%");
   });

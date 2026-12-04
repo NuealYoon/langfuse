@@ -23,7 +23,7 @@ export function ExperimentPeekFooter({ projectId }: { projectId: string }) {
     experimentNames.find((e) => e.experimentId === currentExperimentId)
       ?.experimentName ??
     currentExperimentId?.slice(0, 8) ??
-    "Unknown";
+    "알 수 없음";
   const colorStyles = currentExperimentId
     ? getExperimentColorStyles(currentExperimentId, allExperimentIds)
     : undefined;
@@ -38,7 +38,7 @@ export function ExperimentPeekFooter({ projectId }: { projectId: string }) {
           {currentName}
         </span>
         <ExperimentRunBadge colorClass={colorStyles?.badgeClass} strong>
-          {currentIndex === 0 ? "Baseline" : "Comp"}
+          {currentIndex === 0 ? "기준" : "비교"}
         </ExperimentRunBadge>
       </div>
       <div className="flex items-center gap-1">
@@ -47,7 +47,7 @@ export function ExperimentPeekFooter({ projectId }: { projectId: string }) {
           className="gap-1.5 px-2"
           disabled={!hasPrev}
           onClick={goToPrev}
-          title="Previous experiment"
+          title="이전 평가 실행"
         >
           <ArrowLeft size="base" color="default" />
         </Button>
@@ -59,7 +59,7 @@ export function ExperimentPeekFooter({ projectId }: { projectId: string }) {
           className="gap-1.5 px-2"
           disabled={!hasNext}
           onClick={goToNext}
-          title="Next experiment"
+          title="다음 평가 실행"
         >
           <ArrowRight size="base" color="default" />
         </Button>

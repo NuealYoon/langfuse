@@ -14,7 +14,7 @@ export function usePieChart({
 
   const chartData = useMemo(() => {
     return data.map((item) => ({
-      label: item.dimension || "Unknown",
+      label: item.dimension || "모름",
       value: typeof item.metric === "number" ? item.metric : 0,
     }));
   }, [data]);

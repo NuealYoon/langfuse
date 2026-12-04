@@ -27,8 +27,8 @@ type WidgetFilterPreset = {
  */
 export const WIDGET_FILTER_PRESETS = {
   allExperimentData: {
-    label: "Experiment Data",
-    description: "All experiment-items linked to experiments",
+    label: "평가 실행 자료",
+    description: "평가 실행에 이어진 모든 항목",
     icon: BeakerIcon,
     view: "observations",
     filters: [

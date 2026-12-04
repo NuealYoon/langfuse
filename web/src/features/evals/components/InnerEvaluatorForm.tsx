@@ -152,11 +152,9 @@ const TracesPreview = memo(
       <>
         <div className="flex flex-col items-start gap-1">
           <span className="text-sm leading-none font-bold">
-            Preview sample matched traces
+            조건에 맞는 Trace 표본 미리 보기
           </span>
-          <FormDescription>
-            Sample over the last 24 hours that match these filters
-          </FormDescription>
+          <FormDescription>최근 24시간 중 이 필터에 맞는 표본</FormDescription>
         </div>
         <div className="mb-4 flex max-h-[30dvh] w-full flex-col overflow-hidden border-r border-b border-l">
           <Suspense fallback={<Skeleton className="h-[30dvh] w-full" />}>
@@ -209,9 +207,7 @@ const ObservationsPreview = memo(
     return (
       <>
         <div className="flex flex-col items-start gap-1">
-          <FormDescription>
-            Sample over the last 24 hours that match filters
-          </FormDescription>
+          <FormDescription>최근 24시간 중 필터에 맞는 표본</FormDescription>
         </div>
         <div className="mb-4 flex max-h-[30dvh] w-full flex-col overflow-hidden border-r border-b border-l">
           <Suspense fallback={<Skeleton className="h-[30dvh] w-full" />}>
@@ -220,21 +216,20 @@ const ObservationsPreview = memo(
                 <AlertTriangle size="xl" __rawClassName="text-dark-yellow " />
                 <div className="flex flex-col gap-1">
                   <span className="text-foreground font-bold">
-                    Please verify your SDK version
+                    SDK 버전을 확인하세요
                   </span>
                   <span className="text-muted-foreground max-w-md text-sm">
-                    We did not find any data ingested with langfuse
-                    OTEL-compatible SDKs in the last 7 days. Observation-level
-                    evaluators require JS SDK v4+ or Python SDK v3+. You can
-                    still configure this evaluator now—it will start running
-                    once you upgrade.{" "}
+                    최근 7일 동안 OTEL을 지원하는 Langfuse SDK로 들어온 데이터가
+                    없습니다. Observation 평가자는 JS SDK v4+ 또는 Python SDK
+                    v3+가 필요합니다. 지금 설정해 두면 SDK를 올린 뒤부터
+                    실행됩니다.{" "}
                     <a
                       href="https://langfuse.com/docs/observability/sdk/upgrade-path"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-dark-blue font-bold hover:opacity-80"
                     >
-                      Learn more
+                      더 알아보기
                     </a>
                     .
                   </span>
@@ -301,7 +296,7 @@ function CodeEvalSourceLink({
         target="_blank"
         rel="noopener noreferrer"
       >
-        Edit source code
+        원본 코드 고치기
         <ExternalLink size="base" color="default" __rawClassName="ml-1" />
       </Link>
     </Button>
@@ -309,9 +304,9 @@ function CodeEvalSourceLink({
     <Button
       variant="outline"
       disabled
-      title="Only user-managed templates can be edited"
+      title="직접 관리하는 틀만 고칠 수 있습니다"
     >
-      Edit source code
+      원본 코드 고치기
       <ExternalLink size="base" color="default" __rawClassName="ml-1" />
     </Button>
   );
@@ -614,15 +609,14 @@ export const InnerEvaluatorForm = (props: {
     ) {
       form.setError("timeScope", {
         type: "manual",
-        message:
-          "The evaluator ran on existing traces already. This cannot be changed anymore.",
+        message: "이 평가자는 이미 기존 Trace에 실행되어 바꿀 수 없습니다.",
       });
       return;
     }
     if (form.getValues("timeScope").length === 0) {
       form.setError("timeScope", {
         type: "manual",
-        message: "Please select at least one.",
+        message: "하나 이상 고르세요.",
       });
       return;
     }
@@ -630,7 +624,7 @@ export const InnerEvaluatorForm = (props: {
     if (validatedFilter.success === false) {
       form.setError("filter", {
         type: "manual",
-        message: "Please fill out all filter fields",
+        message: "필터 칸을 모두 채우세요",
       });
       return;
     }
@@ -642,7 +636,7 @@ export const InnerEvaluatorForm = (props: {
     ) {
       form.setError("target", {
         type: "manual",
-        message: "Code evaluators can only run on observations or experiments.",
+        message: "코드 평가자는 Observation이나 평가 실행에만 쓸 수 있습니다.",
       });
       return;
     }
@@ -659,7 +653,7 @@ export const InnerEvaluatorForm = (props: {
       form.setError("mapping", {
         type: "manual",
         message:
-          "Trace-level evaluators targeting observations are no longer supported. Please use observation-level evaluators or target trace IO instead.",
+          "Observation을 대상으로 하는 Trace 평가자는 이제 지원하지 않습니다. Observation 평가자를 쓰거나 Trace의 입력 · 출력을 대상으로 하세요.",
       });
       return;
     }
@@ -844,7 +838,7 @@ export const InnerEvaluatorForm = (props: {
           name="scoreName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Generated Score Name</FormLabel>
+              <FormLabel>만드는 점수 이름</FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
@@ -857,11 +851,10 @@ export const InnerEvaluatorForm = (props: {
         <Card className="flex max-w-full flex-col gap-2 overflow-y-auto p-4">
           {hasInvalidTraceFilters && (
             <Alert variant="destructive" icon={AlertTriangle}>
-              <Alert.Title>Unsupported filter detected</Alert.Title>
+              <Alert.Title>지원하지 않는 필터가 있습니다</Alert.Title>
               <Alert.Description>
-                This evaluator has a filter that is not supported for
-                trace-level evaluators. It is effectively paused. Please remove
-                all filters and re-add them from scratch to resume execution.
+                Trace 평가자가 지원하지 않는 필터가 있어 평가자가 멈춰 있습니다.
+                다시 실행하려면 필터를 모두 빼고 새로 추가하세요.
               </Alert.Description>
             </Alert>
           )}
@@ -873,7 +866,7 @@ export const InnerEvaluatorForm = (props: {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Run on{" "}
+                      평가 대상{" "}
                       {props.mode === "edit" && (
                         <Tooltip>
                           <TooltipTrigger>
@@ -881,8 +874,7 @@ export const InnerEvaluatorForm = (props: {
                           </TooltipTrigger>
                           <TooltipContent className="max-w-[200px] p-2">
                             <span className="leading-4">
-                              An evaluator&apos;s target data may only be
-                              configured at creation.
+                              평가 대상은 평가자를 만들 때만 정할 수 있습니다.
                             </span>
                           </TooltipContent>
                         </Tooltip>
@@ -909,7 +901,7 @@ export const InnerEvaluatorForm = (props: {
                               value="event"
                               disabled={props.disabled || props.mode === "edit"}
                               icon={CircleDot}
-                              label="Observations"
+                              label="Observation"
                             />
                           </span>
                           {showLegacyTargetOptions && (
@@ -921,7 +913,7 @@ export const InnerEvaluatorForm = (props: {
                                 }
                                 icon={ListTree}
                               >
-                                Traces
+                                Trace
                                 <FeatureReleaseStatus status="legacy" />
                               </Tabs.Trigger>
                             </span>
@@ -931,7 +923,7 @@ export const InnerEvaluatorForm = (props: {
                               value="offline-experiment"
                               disabled={props.disabled || props.mode === "edit"}
                               icon={FlaskConical}
-                              label="Experiments"
+                              label="평가 실행"
                             />
                           </span>
                         </Tabs.List>
@@ -948,7 +940,7 @@ export const InnerEvaluatorForm = (props: {
               userFacingTarget === "offline-experiment" &&
               showLegacyTargetOptions && (
                 <div className="flex flex-col gap-2">
-                  <FormLabel className="text-sm">Experiment Method</FormLabel>
+                  <FormLabel className="text-sm">평가 실행 방법</FormLabel>
                   <Tabs
                     value={useOtelDataForExperiment ? "otel" : "non-otel"}
                     onValueChange={(value) => {
@@ -1001,7 +993,7 @@ export const InnerEvaluatorForm = (props: {
                           disabled={props.mode === "edit" || props.disabled}
                           icon={BetweenHorizonalStart}
                         >
-                          Low-level SDK methods
+                          저수준 SDK 함수
                           <FeatureReleaseStatus status="legacy" />
                         </Tabs.Trigger>
                       </span>
@@ -1025,7 +1017,7 @@ export const InnerEvaluatorForm = (props: {
                   name="timeScope"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>Evaluate</FormLabel>
+                      <FormLabel>평가할 것</FormLabel>
                       <FormControl>
                         <div className="flex flex-col gap-2">
                           <div className="flex space-x-2">
@@ -1045,7 +1037,7 @@ export const InnerEvaluatorForm = (props: {
                                 htmlFor="newObjects"
                                 className="text-sm leading-none font-bold peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               >
-                                New {getTargetDisplayName(form.watch("target"))}
+                                새 {getTargetDisplayName(form.watch("target"))}
                               </label>
                             </div>
                           </div>
@@ -1070,7 +1062,7 @@ export const InnerEvaluatorForm = (props: {
                                 htmlFor="existingObjects"
                                 className="text-sm leading-none font-bold peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               >
-                                Existing{" "}
+                                기존{" "}
                                 {getTargetDisplayName(form.watch("target"))}
                               </label>
                               {field.value.includes("EXISTING") &&
@@ -1082,17 +1074,12 @@ export const InnerEvaluatorForm = (props: {
                                     </TooltipTrigger>
                                     <TooltipContent className="max-w-[300px] p-2">
                                       <span className="leading-4">
-                                        This evaluator has already run on
-                                        existing{" "}
-                                        {getTargetDisplayName(
-                                          form.watch("target"),
-                                        )}{" "}
-                                        once. Set up a new evaluator to re-run
-                                        on existing{" "}
+                                        이 평가자는 기존{" "}
                                         {getTargetDisplayName(
                                           form.watch("target"),
                                         )}
-                                        .
+                                        에 이미 한 번 실행되었습니다. 다시
+                                        실행하려면 새 평가자를 만드세요.
                                       </span>
                                     </TooltipContent>
                                   </Tooltip>
@@ -1127,11 +1114,11 @@ export const InnerEvaluatorForm = (props: {
                           <div className="space-y-0.5">
                             <FormLabel>
                               {isEventTarget(target)
-                                ? "Run on live incoming observations"
-                                : "Run on new experiments"}
+                                ? "새로 들어오는 Observation에 실행"
+                                : "새 평가 실행에 실행"}
                             </FormLabel>
                             <FormDescription>
-                              Automatically evaluate new incoming{" "}
+                              새로 들어오는 대상을 자동으로 평가합니다:{" "}
                               {getTargetDisplayName(target)}.
                             </FormDescription>
                           </div>
@@ -1145,15 +1132,15 @@ export const InnerEvaluatorForm = (props: {
                         </FormItem>
                         {!field.value && isEventTarget(target) && (
                           <p className="text-muted-foreground text-xs">
-                            This evaluator can still be used for batched
-                            evaluation of historic observations.{" "}
+                            이 평가자는 지난 Observation을 묶어 평가할 때도 쓸
+                            수 있습니다.{" "}
                             <a
                               href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-dark-blue hover:opacity-80"
                             >
-                              Read the docs
+                              문서 보기
                             </a>
                           </p>
                         )}
@@ -1206,13 +1193,13 @@ export const InnerEvaluatorForm = (props: {
 
                     return (
                       <FormItem>
-                        <FormLabel>Filter</FormLabel>
+                        <FormLabel>필터</FormLabel>
                         <FormControl>
                           <div className="max-w-[500px]">
                             {props.disabled && !hasFilters ? (
                               <p className="text-muted-foreground text-xs">
-                                All {getTargetDisplayName(target)} will be
-                                evaluated
+                                모든 {getTargetDisplayName(target)}을(를)
+                                평가합니다
                               </p>
                             ) : (
                               <InlineFilterBuilder
@@ -1268,8 +1255,9 @@ export const InnerEvaluatorForm = (props: {
                               __rawClassName="text-dark-yellow "
                             />
                             <div className="text-dark-yellow text-sm [&_p]:leading-relaxed">
-                              No filters set. This evaluator will run on all{" "}
-                              {getTargetDisplayName(target)}.
+                              필터가 없습니다. 모든{" "}
+                              {getTargetDisplayName(target)}에 이 평가자를
+                              실행합니다.
                             </div>
                           </div>
                         )}
@@ -1314,7 +1302,7 @@ export const InnerEvaluatorForm = (props: {
                       name="sampling"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Sampling</FormLabel>
+                          <FormLabel>표본 뽑기</FormLabel>
                           <FormControl>
                             <div className="max-w-[500px]">
                               <Slider
@@ -1341,14 +1329,13 @@ export const InnerEvaluatorForm = (props: {
                         name="delay"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Delay (seconds)</FormLabel>
+                            <FormLabel>기다리는 시간 (초)</FormLabel>
                             <FormControl>
                               <Input {...field} type="number" min={0} />
                             </FormControl>
                             <FormDescription>
-                              Time between first Trace/Dataset run event and
-                              evaluation execution to ensure all data is
-                              available
+                              데이터가 모두 들어오도록, 첫 Trace · 평가 실행
+                              기록이 들어온 뒤 평가할 때까지 기다리는 시간
                             </FormDescription>
                             <FormMessage />
                           </FormItem>
@@ -1417,7 +1404,7 @@ export const InnerEvaluatorForm = (props: {
           disabled={hasJsonPathCompatibilityError}
           className="mt-3 max-w-fit"
         >
-          {props.mode === "edit" ? "Update" : "Execute"}
+          {props.mode === "edit" ? "고치기" : "실행"}
         </Button>
       ) : null}
     </div>
@@ -1455,19 +1442,18 @@ export const InnerEvaluatorForm = (props: {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>You selected a legacy evaluator</DialogTitle>
+            <DialogTitle>옛 방식의 평가자를 골랐습니다</DialogTitle>
           </DialogHeader>
           <DialogBody className="text-sm">
-            We strongly recommend using observation evaluators. Trace evaluators
-            will be deprecated in the future. Only proceed if you are sure you
-            cannot upgrade your SDK version now.
+            Observation 평가자를 쓰기를 권합니다. Trace 평가자는 앞으로
+            없어집니다. 지금 SDK 버전을 올릴 수 없을 때만 계속하세요.
           </DialogBody>
           <DialogFooter>
             <Button
               variant="outline"
               onClick={() => setShowTraceConfirmDialog(false)}
             >
-              Cancel
+              취소
             </Button>
             <Button
               onClick={() => {
@@ -1487,7 +1473,7 @@ export const InnerEvaluatorForm = (props: {
                 form.setValue("target", actualTarget);
               }}
             >
-              Continue
+              계속
             </Button>
           </DialogFooter>
         </DialogContent>

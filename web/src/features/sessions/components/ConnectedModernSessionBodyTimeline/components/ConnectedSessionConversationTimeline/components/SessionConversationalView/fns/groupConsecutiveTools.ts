@@ -37,7 +37,7 @@ export function groupConsecutiveTools<T>(
     }
     const counts = new Map<string, number>();
     for (const tool of tools) {
-      const name = options.getToolName(tool)?.trim() || "Tool";
+      const name = options.getToolName(tool)?.trim() || "도구";
       counts.set(name, (counts.get(name) ?? 0) + 1);
     }
     const names = [...counts].sort((a, b) => b[1] - a[1]);
@@ -53,7 +53,7 @@ export function groupConsecutiveTools<T>(
         .reduce((sum, [, count]) => sum + count, 0);
       const candidate =
         labels.slice(0, shown + 1).join(" · ") +
-        (omitted ? ` · +${omitted} more` : "");
+        (omitted ? ` · 외 ${omitted}개` : "");
       if (measureSummary(candidate) > options.summaryBudget) break;
       shown++;
     }
@@ -61,7 +61,7 @@ export function groupConsecutiveTools<T>(
       const [name, count] = names[0]!;
       const prefix = count > 1 ? `${count}x ` : "";
       const remainingCalls = tools.length - count;
-      const firstSuffix = remainingCalls ? ` · +${remainingCalls} more` : "";
+      const firstSuffix = remainingCalls ? ` · 외 ${remainingCalls}개` : "";
       const characters = [...name];
       let fittingLength = 0;
       let upperBound = characters.length;
@@ -79,7 +79,7 @@ export function groupConsecutiveTools<T>(
     const omitted = names
       .slice(shown)
       .reduce((sum, [, count]) => sum + count, 0);
-    const suffix = omitted ? ` · +${omitted} more` : "";
+    const suffix = omitted ? ` · 외 ${omitted}개` : "";
     const summary = labels.slice(0, shown).join(" · ") + suffix;
     groups.push({ type: "tools", rows: tools, summary, title });
   }

@@ -15,13 +15,13 @@ const EVALUATOR_START_OPTIONS = [
   },
   {
     type: EvalTemplateTypeEnum.DECISION_MODEL,
-    title: "Decision model",
+    title: "판정 모델",
     isNew: true,
     description: "빠르고 쌉니다. 단순한 물음에 알맞습니다.",
   },
   {
     type: EvalTemplateTypeEnum.CODE,
-    title: "Code",
+    title: "코드",
     description: "정해 둔 규칙으로 잽니다. 모델을 부르지 않습니다.",
   },
 ] as const;

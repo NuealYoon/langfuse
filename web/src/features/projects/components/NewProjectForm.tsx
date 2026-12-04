@@ -70,7 +70,7 @@ export const NewProjectForm = ({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Project name</FormLabel>
+              <FormLabel>프로젝트 이름</FormLabel>
               <FormControl>
                 <Input
                   placeholder="my-llm-project"
@@ -83,7 +83,7 @@ export const NewProjectForm = ({
           )}
         />
         <Button type="submit" loading={createProjectMutation.isPending}>
-          Create
+          새로 만들기
         </Button>
       </form>
     </Form>

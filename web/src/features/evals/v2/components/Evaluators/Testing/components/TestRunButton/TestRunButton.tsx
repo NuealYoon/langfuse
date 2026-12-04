@@ -25,14 +25,12 @@ export function TestRunButton({
       size="sm"
       loading={isPending}
       disabled={Boolean(disabledReason)}
-      title={
-        disabledReason ? undefined : "Run the evaluator on the selected sample"
-      }
+      title={disabledReason ? undefined : "고른 표본에 평가자 실행"}
       className={disabledReason ? "pointer-events-none" : undefined}
       onClick={onRun}
     >
       <Play size="base" color="default" __rawClassName="mr-1.5" />
-      Run test on this sample
+      이 표본으로 시험하기
     </Button>
   );
 

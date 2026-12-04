@@ -27,13 +27,13 @@ export function ConnectedWebCalloutSettingsTable({
       await utils.webCallouts.invalidate();
       showSuccessToast({
         operation: "web_callout_endpoint.delete",
-        title: "Callout endpoint deleted",
-        description: "The endpoint was removed from this project.",
+        title: "외부 호출 엔드포인트를 지웠습니다",
+        description: "이 프로젝트에서 엔드포인트를 뺐습니다.",
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to delete callout endpoint",
+        "외부 호출 엔드포인트를 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "web_callout_endpoint.delete"),
       );
@@ -45,7 +45,7 @@ export function ConnectedWebCalloutSettingsTable({
     if (endpoints.isError) {
       return {
         status: "error",
-        error: "Failed to load the callout endpoint. Please try again.",
+        error: "외부 호출 엔드포인트를 불러오지 못했습니다. 다시 시도하세요.",
       };
     }
     return { status: "success", data: endpoints.data ?? [] };
@@ -53,22 +53,22 @@ export function ConnectedWebCalloutSettingsTable({
 
   const disabledReason = useMemo(() => {
     if (endpoints.isLoading) {
-      return "Loading callout endpoint configuration.";
+      return "외부 호출 엔드포인트 설정을 불러오는 중…";
     }
     if (endpoints.isError) {
-      return "Could not load the callout endpoint configuration.";
+      return "외부 호출 엔드포인트 설정을 불러오지 못했습니다.";
     }
     if (endpoints.data?.length) {
-      return "Currently you can only create one callout per project.";
+      return "지금은 프로젝트마다 외부 호출을 하나만 만들 수 있습니다.";
     }
     return undefined;
   }, [endpoints.data, endpoints.isError, endpoints.isLoading]);
 
   return (
     <ConfirmationDialogController<WebCalloutEndpoint>
-      title="Delete Callout Endpoint"
-      text="This removes the configured endpoint and hides the web callout action."
-      confirmLabel="Delete endpoint"
+      title="외부 호출 엔드포인트 지우기"
+      text="설정한 엔드포인트를 지우고 외부 호출을 숨깁니다."
+      confirmLabel="엔드포인트 지우기"
       variant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={(endpoint) =>
@@ -78,7 +78,7 @@ export function ConnectedWebCalloutSettingsTable({
       {({ openDialog }) => (
         <WebCalloutSettingsTable
           data={data}
-          noResultsMessage="No callout endpoint configured."
+          noResultsMessage="외부 호출 엔드포인트가 없습니다."
           createAction={{ disabledReason, onClick: onCreate }}
           onEdit={onEdit}
           onDelete={openDialog}

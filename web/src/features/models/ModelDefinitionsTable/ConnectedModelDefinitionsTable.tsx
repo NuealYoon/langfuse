@@ -135,9 +135,9 @@ export function ConnectedModelDefinitionsTable({
               >
                 {({ openDialog: openCreateDialog }) => (
                   <ConfirmationDialogController<GetModelResult>
-                    title="Delete model?"
-                    text="This action permanently deletes this model definition."
-                    confirmLabel="Delete model"
+                    title="모델을 지울까요?"
+                    text="이 모델 정의를 완전히 지웁니다."
+                    confirmLabel="모델 지우기"
                     variant="destructive"
                     loading={deleteModel.isPending}
                     error={deleteModel.error?.message}
@@ -177,14 +177,14 @@ export function ConnectedModelDefinitionsTable({
                         toolbarActions={[
                           {
                             id: "test-model-match",
-                            label: "Test Model Match",
+                            label: "모델 맞춤 시험",
                             variant: "secondary",
                             icon: <FlaskConical size="base" />,
                             onClick: openTestMatchDialog,
                           },
                           {
                             id: "add-model-definition",
-                            label: "Add Model Definition",
+                            label: "모델 정의 추가",
                             variant: "secondary",
                             icon: <PlusIcon size="base" />,
                             hasAccess: hasWriteAccess,

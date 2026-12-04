@@ -127,7 +127,7 @@ const PromptHistoryTraceNode = (props: {
                 </div>
               )}
               <div className="text-muted-foreground flex flex-wrap gap-1 text-xs">
-                {prompt.createdAt.toLocaleString()} by{" "}
+                {prompt.createdAt.toLocaleString()} ·{" "}
                 {prompt.creator || prompt.createdBy}
               </div>
             </div>
@@ -148,14 +148,14 @@ const PromptHistoryTraceNode = (props: {
               {({ openDialog }) => (
                 <span className="flex shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100">
                   <Tooltip
-                    label="Compare with selected prompt"
+                    label="고른 Prompt와 견주기"
                     hoverableContent={false}
                   >
                     {({ getTriggerProps }) => (
                       <IconButton
                         {...getTriggerProps()}
                         icon={FileDiffIcon}
-                        label="Compare with selected prompt"
+                        label="고른 Prompt와 견주기"
                         size="sm"
                         onClick={(event) => {
                           event.stopPropagation();

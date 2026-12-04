@@ -43,12 +43,12 @@ export const BatchExportTableButton: React.FC<BatchExportTableButtonProps> = (
     onSuccess: () => {
       showSuccessToast({
         operation: "export.queue",
-        title: "Export queued",
-        description: "You will receive an email when the export is ready.",
+        title: "내보내기를 목록에 넣었습니다",
+        description: "내보낼 파일이 준비되면 이메일로 알려 드립니다.",
         duration: 10000,
         link: {
           href: `/project/${props.projectId}/settings/exports`,
-          text: "View exports",
+          text: "내보낸 파일 보기",
         },
       });
     },
@@ -72,15 +72,15 @@ export const BatchExportTableButton: React.FC<BatchExportTableButtonProps> = (
   const getWarningMessage = () => {
     switch (props.tableName) {
       case BatchTableNames.Traces:
-        return "Note: Filters on observation-level columns (Level, Tokens, Cost, Latency) and Comments are not included in trace exports. You may receive more data than expected.";
+        return "참고: Trace를 내보낼 때는 Observation 열(수준, Token, 비용, 걸린 시간)과 의견에 건 필터를 쓰지 않습니다. 생각보다 많은 자료가 나올 수 있습니다.";
       case BatchTableNames.Observations:
-        return "Note: Filters on trace-level columns (Trace Name, Trace Tags, User ID, Trace Environment) and Comments are not included in observation exports. You may receive more data than expected.";
+        return "참고: Observation을 내보낼 때는 Trace 열(Trace 이름, Trace 태그, 사용자 ID, Trace 환경)과 의견에 건 필터를 쓰지 않습니다. 생각보다 많은 자료가 나올 수 있습니다.";
       case BatchTableNames.Events:
-        return "Note: Filters on Comments are not included in event exports. You may receive more data than expected.";
+        return "참고: 이벤트를 내보낼 때는 의견에 건 필터를 쓰지 않습니다. 생각보다 많은 자료가 나올 수 있습니다.";
       case BatchTableNames.Sessions:
-        return "Note: Filters on Comments are not included in session exports. You may receive more data than expected.";
+        return "참고: Session을 내보낼 때는 의견에 건 필터를 쓰지 않습니다. 생각보다 많은 자료가 나올 수 있습니다.";
       case BatchTableNames.AuditLogs:
-        return "Note: Filters are not applied to audit log exports. All audit logs for this project will be exported.";
+        return "참고: 감사 기록을 내보낼 때는 필터를 쓰지 않습니다. 이 프로젝트의 감사 기록을 모두 내보냅니다.";
       default:
         // Note: for Scores, DatasetRunItems, DatasetItems, filters should work as expected
         return null;
@@ -95,7 +95,7 @@ export const BatchExportTableButton: React.FC<BatchExportTableButtonProps> = (
         <Button
           variant="ghost"
           size="icon"
-          title="Export"
+          title="내보내기"
           className="hidden md:inline-flex"
         >
           {isExporting ? (
@@ -107,7 +107,7 @@ export const BatchExportTableButton: React.FC<BatchExportTableButtonProps> = (
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent className="w-80">
-          <DropdownMenuLabel>Export</DropdownMenuLabel>
+          <DropdownMenuLabel>내보내기</DropdownMenuLabel>
           {warningMessage && (
             <div className="text-muted-foreground px-2 py-1.5 text-xs">
               <div className="flex items-start gap-1.5">
@@ -128,7 +128,7 @@ export const BatchExportTableButton: React.FC<BatchExportTableButtonProps> = (
                 className="capitalize"
                 onClick={() => handleExport(key as BatchExportFileFormat)}
               >
-                as {options.label}
+                {options.label} 파일로 내보내기
               </DropdownMenuItem>
             ))
           )}

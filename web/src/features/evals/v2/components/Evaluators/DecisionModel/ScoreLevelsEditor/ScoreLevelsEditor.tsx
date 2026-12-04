@@ -12,11 +12,11 @@ import { moveItem } from "@/src/features/evals/v2/fns/moveItem";
 export type ScoreLevelDraft = { description: string };
 
 function levelPlaceholder(index: number, count: number) {
-  if (index === 0) return "Lowest level, e.g. Calm, just stating facts";
+  if (index === 0) return "가장 낮은 단계. 예: 차분하게 사실만 말함";
   if (index === count - 1) {
-    return "Highest level, e.g. Very angry or threatening to leave";
+    return "가장 높은 단계. 예: 매우 화가 났거나 떠나겠다고 함";
   }
-  return "Describe this level";
+  return "이 단계를 설명하세요";
 }
 
 /**
@@ -43,23 +43,23 @@ export function ScoreLevelsEditor({
   return (
     <div className="flex flex-col gap-2">
       <Label className="flex items-baseline gap-1.5">
-        Levels, low to high
+        단계 (낮은 것부터)
         <span className="inline-flex self-center">
-          <InfoTooltip label="About levels">
-            Each level is one point on the scale. The model judges every level
-            on its own against the state and returns a position between them, so
-            describe situations (“broken, but a workaround exists”), not degrees
-            (“moderately severe”). Two to ten levels; drag to reorder.
+          <InfoTooltip label="단계 설명">
+            단계 하나가 눈금 하나입니다. 모델은 단계마다 자료와 맞는지 따로 보고
+            그 사이의 위치를 돌려줍니다. 그래서 정도(「조금 심각함」)보다
+            상황(「고장 났지만 다른 방법이 있음」)을 적으세요. 2~10단계를 쓸 수
+            있고 끌어서 순서를 바꿉니다.
           </InfoTooltip>
         </span>
         <span className="text-muted-foreground text-xs leading-none font-normal">
-          {levels.length} of {DECISION_MODEL_LIMITS.maxScoreLevels}
+          {levels.length} / {DECISION_MODEL_LIMITS.maxScoreLevels}
         </span>
       </Label>
       <SortableList
         items={levels}
         getId={(_level, index) => `level-${index}`}
-        getLabel={(_level, index) => `level ${index}`}
+        getLabel={(_level, index) => `단계 ${index}`}
         onReorder={(from, to) => onChange(moveItem(levels, from, to))}
         renderItem={(level, index) => (
           <div className="grid grid-cols-[2rem_1fr_auto] items-center gap-2">
@@ -75,7 +75,7 @@ export function ScoreLevelsEditor({
                 update(index, { description: event.target.value })
               }
               placeholder={levelPlaceholder(index, levels.length)}
-              aria-label={`Level ${index} description`}
+              aria-label={`단계 ${index} 설명`}
             />
             <Button
               type="button"
@@ -86,8 +86,8 @@ export function ScoreLevelsEditor({
               onClick={() => remove(index)}
               title={
                 canRemove
-                  ? "Remove level"
-                  : `Keep at least ${DECISION_MODEL_LIMITS.minScoreLevels} levels`
+                  ? "단계 빼기"
+                  : `단계는 ${DECISION_MODEL_LIMITS.minScoreLevels}개 이상이어야 합니다`
               }
             >
               <Trash2 size="sm" color="default" />
@@ -97,13 +97,13 @@ export function ScoreLevelsEditor({
       />
       <div className="flex items-center gap-1.5">
         <TextActionButton
-          text="Add level"
+          text="단계 추가"
           disabled={levels.length >= DECISION_MODEL_LIMITS.maxScoreLevels}
           onClick={() => onChange([...levels, { description: "" }])}
         />
-        <InfoTooltip label="About the score">
-          The score is the probability-weighted average of the level numbers, so
-          it can be a decimal from 0 to {Math.max(levels.length - 1, 0)}.
+        <InfoTooltip label="점수 설명">
+          점수는 단계 번호를 확률로 따져 평균한 값이라 0부터{" "}
+          {Math.max(levels.length - 1, 0)}까지의 소수가 나올 수 있습니다.
         </InfoTooltip>
       </div>
       {error ? <p className="text-destructive text-xs">{error}</p> : null}

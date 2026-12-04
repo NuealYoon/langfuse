@@ -63,8 +63,10 @@ describe("CorrectedOutputDiffDialog original-output state", () => {
       />,
     );
 
-    expect(screen.getByText(/too large to diff/i)).toBeInTheDocument();
-    expect(screen.queryByText(/^No original output$/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/너무 커서 견줄 수 없습니다/)).toBeInTheDocument();
+    expect(
+      screen.queryByText(/^원래 출력이 없습니다$/),
+    ).not.toBeInTheDocument();
     expect(screen.queryByTestId("diff-viewer")).not.toBeInTheDocument();
   });
 
@@ -79,8 +81,10 @@ describe("CorrectedOutputDiffDialog original-output state", () => {
       />,
     );
 
-    expect(screen.getByText(/^No original output$/i)).toBeInTheDocument();
-    expect(screen.queryByText(/too large to diff/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/^원래 출력이 없습니다$/)).toBeInTheDocument();
+    expect(
+      screen.queryByText(/너무 커서 견줄 수 없습니다/),
+    ).not.toBeInTheDocument();
     expect(screen.queryByTestId("diff-viewer")).not.toBeInTheDocument();
   });
 
@@ -96,7 +100,9 @@ describe("CorrectedOutputDiffDialog original-output state", () => {
     );
 
     expect(screen.getByTestId("diff-viewer")).toBeInTheDocument();
-    expect(screen.queryByText(/No original output/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/too large to diff/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/원래 출력이 없습니다/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/너무 커서 견줄 수 없습니다/),
+    ).not.toBeInTheDocument();
   });
 });

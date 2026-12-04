@@ -15,7 +15,7 @@ export function DatasetItemPreviewField({
       <h4 className="border-b px-3 py-2 text-xs font-bold">{label}</h4>
       <div className="max-h-64 overflow-auto">
         {value === undefined ? (
-          <p className="text-muted-foreground p-3 text-xs">No value</p>
+          <p className="text-muted-foreground p-3 text-xs">값 없음</p>
         ) : (
           <JSONView json={value} className="text-xs" />
         )}

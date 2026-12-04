@@ -100,14 +100,14 @@ export const FacetHeader = forwardRef<HTMLButtonElement, FacetHeaderProps>(
                   }
                 }}
                 className="text-muted-foreground hover:text-foreground flex shrink-0 cursor-pointer items-center gap-0.5 rounded-sm px-1 py-0.5 text-[11px] leading-4 font-normal transition-colors hover:underline focus-visible:underline focus-visible:outline-none"
-                aria-label={`Clear ${label} filter`}
+                aria-label={`${label} 필터 지우기`}
               >
                 <X size="sm" />
                 Clear
               </div>
             </TooltipTrigger>
             <TooltipContent side="right" className="text-xs">
-              Clear {label.toLowerCase()} filter
+              {label} 필터 지우기
             </TooltipContent>
           </Tooltip>
         )}

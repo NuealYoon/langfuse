@@ -49,7 +49,7 @@ export function experimentItemsFilterTargeting({
       {
         id: "all",
         label: "All experiments",
-        displayLabel: "All experiments",
+        displayLabel: "모든 평가 실행",
         keyword: true,
       },
       ...(baselineId
@@ -57,7 +57,7 @@ export function experimentItemsFilterTargeting({
             {
               id: "baseline",
               label: "baseline",
-              displayLabel: "Baseline",
+              displayLabel: "기준",
               keyword: true,
               textClassName: getExperimentColorStyles(
                 baselineId,

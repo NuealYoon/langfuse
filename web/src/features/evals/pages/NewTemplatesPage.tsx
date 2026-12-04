@@ -13,7 +13,7 @@ export default function NewTemplatesPage() {
   });
 
   if (!hasAccess) {
-    return <div>You do not have access to this page.</div>;
+    return <div>이 화면을 볼 권한이 없습니다.</div>;
   }
 
   return (
@@ -21,10 +21,10 @@ export default function NewTemplatesPage() {
       withPadding
       scrollable
       headerProps={{
-        title: "Create custom evaluator",
+        title: "평가자 직접 만들기",
         breadcrumb: [
           {
-            name: "Evaluators",
+            name: "평가자",
             href: `/project/${projectId}/evals/templates`,
           },
         ],

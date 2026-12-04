@@ -98,7 +98,7 @@ function SingleBarChart({
   color = "hsl(var(--chart-fill-1))",
   hideXAxisLabels = false,
   zeroBaseline = true,
-  ariaLabel = "Bar chart",
+  ariaLabel = "막대그래프",
   legend,
   tooltipHeading,
   tooltipValueLabel,
@@ -192,7 +192,7 @@ function SingleBarChart({
                 if (barSpacing === "histogram" && xScale.bandwidth() < 1) {
                   return (
                     <div className="text-muted-foreground absolute inset-0 flex items-center justify-center p-4 text-center">
-                      Insufficient space
+                      자리가 좁아 그릴 수 없습니다
                     </div>
                   );
                 }
@@ -276,7 +276,7 @@ function SingleBarChart({
                             value: valueFormatter(datum.value ?? 0),
                             heading: tooltipHeading?.(datum.label),
                             color: hasDistinctColors ? barColor : undefined,
-                            hint: "Click or press Enter to copy label",
+                            hint: "누르거나 Enter를 누르면 이름을 복사합니다",
                             copyLabel: datum.label,
                           };
                           const { onPointerLeave, ...referenceProps } =
@@ -604,8 +604,8 @@ function MultiSeriesBarChart({
                         height={height}
                         ariaLabel={
                           layout === "grouped"
-                            ? "Grouped bar chart"
-                            : "Stacked bar chart"
+                            ? "묶은 막대그래프"
+                            : "쌓은 막대그래프"
                         }
                         plot={plot}
                         yTicks={yTicks}
@@ -908,10 +908,10 @@ function MultiSeriesBarChart({
           items={series.map((item) => {
             const hidden = hiddenIds.has(item.id);
             const focused = highlightedId === item.id;
-            let label = `Show only ${item.label}`;
+            let label = `${item.label}만 보기`;
             if (legend.interaction === "toggle")
-              label = hidden ? `Show ${item.label}` : `Hide ${item.label}`;
-            else if (focused) label = "Show all series";
+              label = hidden ? `${item.label} 보기` : `${item.label} 숨기기`;
+            else if (focused) label = "모든 계열 보기";
             const summary = summaries.get(item.id);
             return {
               id: item.id,
@@ -921,7 +921,7 @@ function MultiSeriesBarChart({
                 legend.summary === "sum" &&
                 summary !== null &&
                 summary !== undefined
-                  ? { label: "Sum", value: valueFormatter(summary) }
+                  ? { label: "합", value: valueFormatter(summary) }
                   : undefined,
               muted:
                 hidden ||

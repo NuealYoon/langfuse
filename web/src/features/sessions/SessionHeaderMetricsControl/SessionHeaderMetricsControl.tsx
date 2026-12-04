@@ -48,24 +48,26 @@ function MetadataEditor({
     onClose();
   };
   const preview = (() => {
-    if (!path) return "Enter a JSONPath to preview metadata.";
-    if (isDuplicate) return "This JSONPath is already shown.";
+    if (!path) return "JSONPath를 적으면 덧붙인 정보를 미리 봅니다.";
+    if (isDuplicate) return "이미 보이는 JSONPath입니다.";
     if (resolution.state === "match") return resolution.displayValue;
     if (resolution.state === "invalid") return resolution.message;
     if (resolution.state === "loading" || resolution.state === "idle")
-      return "Loading first visible observation…";
+      return "보이는 첫 Observation을 불러오는 중…";
     if (resolution.state === "error")
-      return "Could not load the first visible observation.";
+      return "보이는 첫 Observation을 불러오지 못했습니다.";
     if (resolution.state === "empty")
-      return "No observation matches the current view.";
+      return "지금 보기에 맞는 Observation이 없습니다.";
     if (resolution.state === "no-match")
-      return "No match on the first visible observation.";
+      return "보이는 첫 Observation에는 맞는 것이 없습니다.";
     return assertUnreachable(resolution);
   })();
   return (
     <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="session-metadata-jsonpath">Metadata JSONPath</Label>
+        <Label htmlFor="session-metadata-jsonpath">
+          덧붙인 정보의 JSONPath
+        </Label>
         <Input
           id="session-metadata-jsonpath"
           value={draftPath}
@@ -76,12 +78,12 @@ function MetadataEditor({
         />
       </div>
       <div className="bg-muted/40 flex min-h-14 flex-col gap-1 rounded-md border p-2 text-xs">
-        <span className="text-muted-foreground font-bold">Preview</span>
+        <span className="text-muted-foreground font-bold">미리 보기</span>
         <span className="font-mono break-all">{preview}</span>
         {metadataJsonPaths.source.state === "ready" &&
           metadataJsonPaths.source.metadataTruncated && (
             <span className="text-amber-600 dark:text-amber-500">
-              Metadata is truncated in this session preview.
+              이 Session 미리 보기에는 덧붙인 정보의 앞부분만 있습니다.
             </span>
           )}
       </div>
@@ -90,10 +92,10 @@ function MetadataEditor({
           type="button"
           variant="ghost"
           size="sm"
-          text="Cancel"
+          text="취소"
           onClick={onClose}
         />
-        <Button type="submit" size="sm" text="Save" disabled={!isValid} />
+        <Button type="submit" size="sm" text="저장" disabled={!isValid} />
       </div>
     </form>
   );
@@ -180,7 +182,7 @@ export function SessionHeaderMetricsControl({
       title: path,
       searchText: `metadata ${path} ${label} ${text}`,
       remove: {
-        label: `Remove metadata JSONPath ${path}`,
+        label: `덧붙인 정보의 JSONPath ${path} 빼기`,
         onClick: () => {
           metadataJsonPaths.onRemove(path);
           capture("session_detail:metadata_jsonpath_config_changed", {
@@ -206,7 +208,7 @@ export function SessionHeaderMetricsControl({
         <div
           {...floatingProps}
           className="ph-no-capture bg-popover text-popover-foreground w-96 rounded-md border p-4 shadow-md outline-hidden"
-          aria-label="Add metadata JSONPath"
+          aria-label="덧붙인 정보의 JSONPath 추가"
         >
           <MetadataEditor
             metadataJsonPaths={metadataJsonPaths}
@@ -222,7 +224,7 @@ export function SessionHeaderMetricsControl({
           {
             id: "edit-metadata",
             type: "action",
-            label: "Edit Metadata",
+            label: "덧붙인 정보 고치기",
             icon: Plus,
             onClick: () => handleEditorOpenChange(!isEditorOpen),
             // FloatingController supplies an HTMLElement ref; useInteractions types it as unknown.

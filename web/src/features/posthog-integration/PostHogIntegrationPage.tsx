@@ -42,40 +42,36 @@ export default function PostHogIntegrationPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "PostHog Integration",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "PostHog 연동",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
         actionButtonsRight: (
           <Button
             href="https://langfuse.com/integrations/analytics/posthog"
-            text="Integration Docs"
+            text="연동 문서"
             variant="secondary"
           />
         ),
       }}
     >
       <p className="text-primary mb-4 text-sm">
-        We have teamed up with{" "}
+        Langfuse의 이벤트와 지표를{" "}
         <Link href="https://posthog.com" className="underline">
           PostHog
-        </Link>{" "}
-        (OSS product analytics) to make Langfuse events/metrics available in
-        your PostHog dashboards. Upon activation, all historical data from your
-        project will be synced. After the initial sync, new data is
-        automatically synced every hour to keep your PostHog dashboards up to
-        date.
+        </Link>
+        (오픈소스 제품 분석 도구) 대시보드에서 봅니다. 켜면 프로젝트의 지난
+        데이터를 모두 보내고, 그다음부터는 새 데이터를 한 시간마다 자동으로
+        보냅니다.
       </p>
       {!hasAccess && (
         <p className="text-sm">
-          You current role does not grant you access to these settings, please
-          reach out to your project admin or owner.
+          지금 역할로는 이 설정을 볼 수 없습니다. 프로젝트 관리자나 소유자에게
+          문의하세요.
         </p>
       )}
       {hasAccess && (
         <>
-          <Header title="Configuration" />
+          <Header title="설정" />
           <Card className="p-3">
             <PostHogLogo className="text-foreground mb-4 w-36" />
             {!state.data || !project ? (

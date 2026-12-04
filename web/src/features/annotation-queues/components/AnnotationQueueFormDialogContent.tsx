@@ -33,7 +33,7 @@ type AnnotationQueueFormDialogContentProps = {
 const queueFormSchema = CreateQueueWithAssignmentsData.extend({
   scoreConfigIds: z
     .array(z.string())
-    .min(1, "Add or create at least one score config."),
+    .min(1, "점수 설정을 하나 이상 추가하거나 만드세요."),
 });
 
 export function AnnotationQueueFormDialogContent({
@@ -64,7 +64,7 @@ export function AnnotationQueueFormDialogContent({
           context.addIssue({
             code: "custom",
             path: ["name"],
-            message: "Queue name already exists.",
+            message: "같은 이름의 목록이 이미 있습니다.",
           });
         }
       }),
@@ -81,7 +81,7 @@ export function AnnotationQueueFormDialogContent({
   return (
     <Dialog
       stopPropagationOnEnterSpace={false}
-      title={mode === "edit" ? "Queue settings" : "New annotation queue"}
+      title={mode === "edit" ? "목록 설정" : "새 사람 평가 목록"}
       actions={[
         {
           label: submitLabel,
@@ -94,7 +94,7 @@ export function AnnotationQueueFormDialogContent({
     >
       <Dialog.Body>
         <Form id={formId} actions={[]} onSubmit={form.handleSubmit(onSubmit)}>
-          <Form.Field control={form.control} name="name" label="Name">
+          <Form.Field control={form.control} name="name" label="이름">
             {(field) => (
               <Input
                 id={field.id}
@@ -116,7 +116,7 @@ export function AnnotationQueueFormDialogContent({
           <Form.Field
             control={form.control}
             name="description"
-            label="Description (optional)"
+            label="설명 (적지 않아도 됨)"
           >
             {(field) => (
               <Textarea
@@ -126,7 +126,7 @@ export function AnnotationQueueFormDialogContent({
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 ref={field.ref}
-                placeholder="Add description..."
+                placeholder="설명 추가..."
                 aria-describedby={field.inputDescribedById}
                 aria-invalid={!!field.error}
               />
@@ -136,8 +136,8 @@ export function AnnotationQueueFormDialogContent({
             <Form.Field
               control={form.control}
               name="scoreConfigIds"
-              label="Score configs"
-              description="Choose the fields annotators will fill in."
+              label="점수 설정"
+              description="사람 평가하는 사람이 채울 칸을 고르세요."
             >
               {(field) => (
                 <div>
@@ -153,13 +153,13 @@ export function AnnotationQueueFormDialogContent({
             <Form.Field
               control={form.control}
               name="newAssignmentUserIds"
-              label="Advanced Settings"
+              label="고급 설정"
             >
               {(field) => (
                 <Accordion type="single" collapsible>
                   <Accordion.Item value="assignments">
                     <Accordion.Trigger size="sm">
-                      User Assignment
+                      담당자 정하기
                     </Accordion.Trigger>
                     <Accordion.Content>
                       <div className="py-3">

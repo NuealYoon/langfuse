@@ -24,7 +24,7 @@ export function useVerticalBarChart({
   const chartData = useMemo(
     () =>
       (categoryBars?.rows ?? data).map((row, index) => ({
-        label: row.dimension ?? "Unknown",
+        label: row.dimension ?? "모름",
         value: typeof row.metric === "number" ? row.metric : null,
         color: categoryBars?.rows[index]?.fill,
       })),

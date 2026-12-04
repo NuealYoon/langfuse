@@ -36,7 +36,7 @@ export function SessionToolStatusCountBadge({
     <BadgeShell color={color} size="sm" {...props}>
       {variant === "sidebar" && <Icon size="sm" aria-hidden="true" />}
       {variant === "timeline"
-        ? `${count} ${severity}${count === 1 ? "" : "s"}`
+        ? `${severity === "error" ? "오류" : "경고"} ${count}개`
         : count}
     </BadgeShell>
   );

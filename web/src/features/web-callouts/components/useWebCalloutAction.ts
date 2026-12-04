@@ -31,7 +31,7 @@ export function useWebCalloutAction(props: WebCalloutTarget, enabled: boolean) {
     },
     onError: (error) => {
       showErrorToast(
-        "Web callout failed",
+        "외부 호출에 실패했습니다",
         error.message,
         classifyTrpcToastError(error, "web_callout.invoke"),
       );
@@ -58,7 +58,7 @@ export function useWebCalloutAction(props: WebCalloutTarget, enabled: boolean) {
   }
 
   return {
-    endpointName: endpoint.data?.name ?? "Web callout",
+    endpointName: endpoint.data?.name ?? "외부 호출",
     isLoading: invokeMutation.isPending,
     invokeCallout,
   };

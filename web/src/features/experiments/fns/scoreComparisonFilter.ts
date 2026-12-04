@@ -117,9 +117,9 @@ export const matchesScoreComparisonFilter = ({
 };
 
 const OPERATOR_WORDS: Record<ScoreComparisonOperator, string> = {
-  lower: "Worse",
-  higher: "Better",
-  differs: "Different",
+  lower: "나쁜",
+  higher: "좋은",
+  differs: "다른",
 };
 
 /** The chip's plain English: "Worse groundedness than judge-haiku-baseline". */
@@ -132,9 +132,9 @@ export const describeScoreComparisonFilter = ({
   scoreName: string;
   comparisonName: string;
 }): string =>
-  `${OPERATOR_WORDS[operator]} ${scoreName} ${
-    operator === "differs" ? "vs" : "than"
-  } ${comparisonName}`;
+  `${comparisonName}${
+    operator === "differs" ? "과(와)" : "보다"
+  } ${OPERATOR_WORDS[operator]} ${scoreName}`;
 
 /** Which of a row's two score maps a level's scores live in. */
 export const scoreFieldForLevel = (level: ScoreLevel) =>
@@ -208,8 +208,8 @@ export const describeEmptyScoreComparison = ({
   comparisonName: string;
 }): string => {
   if (operator === "differs")
-    return `No item on this page scored ${scoreName} differently from ${comparisonName}.`;
+    return `이 쪽에는 ${comparisonName}과(와) ${scoreName} 점수가 다른 항목이 없습니다.`;
   if (operator === "lower")
-    return `No regressions on this score — no item on this page scored lower on ${scoreName} than ${comparisonName}.`;
-  return `No item on this page scored higher on ${scoreName} than ${comparisonName}.`;
+    return `나빠진 항목이 없습니다. 이 쪽에는 ${comparisonName}보다 ${scoreName} 점수가 낮은 항목이 없습니다.`;
+  return `이 쪽에는 ${comparisonName}보다 ${scoreName} 점수가 높은 항목이 없습니다.`;
 };

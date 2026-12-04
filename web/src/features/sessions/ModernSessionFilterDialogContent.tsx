@@ -48,7 +48,7 @@ export function ModernSessionFilterDialogContent({
   return (
     <DialogContent size="lg">
       <DialogHeader>
-        <DialogTitle>Filter observations</DialogTitle>
+        <DialogTitle>Observation 거르기</DialogTitle>
       </DialogHeader>
       <DialogBody className="overflow-y-auto">
         <InlineFilterBuilder
@@ -60,14 +60,14 @@ export function ModernSessionFilterDialogContent({
       </DialogBody>
       <DialogFooter>
         <Button variant="outline" onClick={onCancel}>
-          Cancel
+          취소
         </Button>
         {viewActions.type !== "none" ? (
           <Button
             variant="outline"
             onClick={() => viewActions.onCreate(filters)}
           >
-            Save as new view
+            새 보기로 저장
           </Button>
         ) : null}
         {viewActions.type === "update" ? (
@@ -76,10 +76,10 @@ export function ModernSessionFilterDialogContent({
             loading={viewActions.isUpdating}
             onClick={() => viewActions.onUpdate(filters)}
           >
-            Update &quot;{viewActions.viewName}&quot;
+            「{viewActions.viewName}」 고치기
           </Button>
         ) : null}
-        <Button onClick={() => onApplyFilters(filters)}>Apply filters</Button>
+        <Button onClick={() => onApplyFilters(filters)}>필터 적용</Button>
       </DialogFooter>
     </DialogContent>
   );

@@ -113,14 +113,14 @@ describe("AutomationForm handleActionTypeChange", () => {
     fireEvent.click(screen.getAllByRole("combobox")[1]);
     fireEvent.click(await screen.findByRole("option", { name: "Webhook" }));
 
-    fireEvent.change(screen.getByPlaceholderText(/automation name/i), {
+    fireEvent.change(screen.getByPlaceholderText(/자동 실행 이름/), {
       target: { value: "My automation" },
     });
     fireEvent.change(screen.getByPlaceholderText(/https/i), {
       target: { value: "https://example.com/hook" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /save automation/i }));
+    fireEvent.click(screen.getByRole("button", { name: /자동 실행 저장/ }));
 
     await waitFor(() => {
       expect(createAutomationMutateAsync).toHaveBeenCalledTimes(1);
@@ -141,16 +141,16 @@ describe("AutomationForm handleActionTypeChange", () => {
 
     // comboboxes: [0] eventSource, [1] actionType.
     fireEvent.click(screen.getAllByRole("combobox")[0]);
-    fireEvent.click(await screen.findByRole("option", { name: "Alert" }));
+    fireEvent.click(await screen.findByRole("option", { name: "알림" }));
 
-    fireEvent.change(screen.getByPlaceholderText(/automation name/i), {
+    fireEvent.change(screen.getByPlaceholderText(/자동 실행 이름/), {
       target: { value: "My automation" },
     });
     fireEvent.change(screen.getByPlaceholderText(/https/i), {
       target: { value: "https://example.com/hook" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /save automation/i }));
+    fireEvent.click(screen.getByRole("button", { name: /자동 실행 저장/ }));
 
     await waitFor(() => {
       expect(createAutomationMutateAsync).toHaveBeenCalledTimes(1);

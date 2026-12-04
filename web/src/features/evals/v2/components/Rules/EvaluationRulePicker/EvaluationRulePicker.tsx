@@ -41,7 +41,7 @@ function EvaluationRulePickerOption({ rule }: { rule: EvaluationRule }) {
           {rule.name}
         </span>
         {rule.enabled !== undefined ? (
-          <Badge color="filled" text={rule.enabled ? "Active" : "Inactive"} />
+          <Badge color="filled" text={rule.enabled ? "켜짐" : "꺼짐"} />
         ) : null}
       </div>
       {hasMetadata ? (
@@ -59,14 +59,14 @@ function EvaluationRulePickerOption({ rule }: { rule: EvaluationRule }) {
               ) : null}
               <span
                 className="min-w-0 truncate"
-                title={`Created by ${creator}`}
+                title={`만든 사람: ${creator}`}
               >
                 {creator}
               </span>
               {updated ? (
                 <>
                   <span aria-hidden>·</span>
-                  <span className="shrink-0" title={`Updated ${updated}`}>
+                  <span className="shrink-0" title={`고친 때: ${updated}`}>
                     {updated}
                   </span>
                 </>
@@ -133,25 +133,25 @@ export function EvaluationRulePicker<Rule extends EvaluationRule>({
       >
         <Command shouldFilter={onSearchChange === undefined}>
           <CommandInput
-            placeholder="Find a rule..."
+            placeholder="규칙 찾기…"
             value={search}
             onValueChange={onSearchChange}
           />
           <CommandList>
-            <CommandEmpty>No rule found.</CommandEmpty>
+            <CommandEmpty>규칙이 없습니다.</CommandEmpty>
             {onCreateRule ? (
-              <CommandGroup heading="New rule">
+              <CommandGroup heading="새 규칙">
                 <CommandItem
                   value="create new rule"
                   onSelect={() => select(onCreateRule)}
                 >
                   <Plus size="base" />
-                  Create a new rule
+                  새 규칙 만들기
                 </CommandItem>
               </CommandGroup>
             ) : null}
             {disabledRules.length > 0 ? (
-              <CommandGroup heading="Already attached">
+              <CommandGroup heading="이미 붙음">
                 {disabledRules.map(({ rule, reason }) => (
                   <CommandItem
                     key={rule.id}
@@ -166,7 +166,7 @@ export function EvaluationRulePicker<Rule extends EvaluationRule>({
                 ))}
               </CommandGroup>
             ) : null}
-            <CommandGroup heading="Available rules">
+            <CommandGroup heading="붙일 수 있는 규칙">
               {loading ? (
                 <Skeleton className="m-2 h-16" />
               ) : (
@@ -184,7 +184,7 @@ export function EvaluationRulePicker<Rule extends EvaluationRule>({
               )}
               {!loading && availableRules.length === 0 ? (
                 <div className="text-muted-foreground px-2 py-1.5 text-sm">
-                  No rules available
+                  붙일 수 있는 규칙이 없습니다
                 </div>
               ) : null}
             </CommandGroup>

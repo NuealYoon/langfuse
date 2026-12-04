@@ -35,7 +35,7 @@ export const TopbarBrand = ({
   return (
     <Link
       href="/"
-      aria-label="Langfuse home"
+      aria-label="Langfuse 홈"
       className={cn("flex shrink-0 items-center gap-1", className)}
     >
       {logoLight && logoDark ? (
@@ -44,12 +44,12 @@ export const TopbarBrand = ({
         <>
           <img
             src={logoLight}
-            alt="Logo"
+            alt="로고"
             className="max-h-5 max-w-16 dark:hidden"
           />
           <img
             src={logoDark}
-            alt="Logo"
+            alt="로고"
             className="hidden max-h-5 max-w-16 dark:block"
           />
           <PlusIcon size="sm" color="muted" />

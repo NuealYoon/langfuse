@@ -145,15 +145,15 @@ export function CustomMappingEditor({
   return (
     <div className="bg-muted/30 space-y-2 rounded-md border p-4">
       <div>
-        <Label className="text-sm font-bold">Target</Label>
+        <Label className="text-sm font-bold">넣을 곳</Label>
         <div className="mt-2">
           <Tabs
             value={config.type}
             onValueChange={(v) => handleTypeChange(v as MappingTarget)}
           >
             <Tabs.List variant="inset" size="md" layout="full">
-              <Tabs.Trigger value="root" label="Root" />
-              <Tabs.Trigger value="keyValueMap" label="Key-value map" />
+              <Tabs.Trigger value="root" label="맨 위" />
+              <Tabs.Trigger value="keyValueMap" label="이름과 값으로 나누기" />
             </Tabs.List>
           </Tabs>
         </div>
@@ -162,7 +162,7 @@ export function CustomMappingEditor({
       {config.type === "root" && (
         <div className="space-y-4">
           <div>
-            <Label className="text-sm font-bold">Source</Label>
+            <Label className="text-sm font-bold">가져올 곳</Label>
             <div className="mt-1">
               <SourceFieldSelector
                 value={config.rootConfig?.sourceField ?? defaultSourceField}
@@ -183,7 +183,7 @@ export function CustomMappingEditor({
               />
             </div>
             <p className="text-muted-foreground p-1 text-xs">
-              Start with $. to use a JSONPath (e.g., $.field)
+              JSONPath를 쓰려면 $.로 시작하세요(예: $.field)
             </p>
           </div>
         </div>
@@ -191,10 +191,10 @@ export function CustomMappingEditor({
 
       {config.type === "keyValueMap" && (
         <div className="max-h-[35vh] space-y-3 overflow-auto">
-          <Label className="text-sm font-bold">Key-value mappings</Label>
+          <Label className="text-sm font-bold">이름과 값의 연결</Label>
           <p className="text-muted-foreground text-xs">
-            Build an object with custom keys. Values starting with $ are treated
-            as JSONPaths.
+            이름을 직접 정해 객체를 만듭니다. $로 시작하는 값은 JSONPath로
+            봅니다.
           </p>
 
           <div className="space-y-3">
@@ -232,7 +232,7 @@ export function CustomMappingEditor({
             className="w-full"
           >
             <Plus size="base" color="default" __rawClassName="mr-2" />
-            Add field
+            칸 추가
           </Button>
         </div>
       )}
@@ -272,10 +272,10 @@ function KeyValueEntryRow({
       <div className="grid grid-cols-[1fr_auto] gap-2">
         <div>
           <Label className="text-muted-foreground text-xs">
-            Key
+            이름
             {isRequired && <span className="text-destructive ml-1">*</span>}
             {isSchemaField && (
-              <span className="text-primary ml-2">(from schema)</span>
+              <span className="text-primary ml-2">(스키마에서)</span>
             )}
           </Label>
           <Input
@@ -297,8 +297,8 @@ function KeyValueEntryRow({
             className="h-8 w-8 p-0"
             title={
               isSchemaField && isRequired
-                ? "Required schema field cannot be removed"
-                : "Remove field"
+                ? "스키마에 꼭 있어야 하는 칸이라 뺄 수 없습니다"
+                : "칸 빼기"
             }
           >
             <Trash2
@@ -315,7 +315,7 @@ function KeyValueEntryRow({
 
       <div className="grid grid-cols-[38fr_62fr] gap-2">
         <div>
-          <Label className="text-muted-foreground text-xs">Source</Label>
+          <Label className="text-muted-foreground text-xs">가져올 곳</Label>
           <div className="mt-1">
             <SourceFieldSelector
               value={entry.sourceField}
@@ -326,7 +326,7 @@ function KeyValueEntryRow({
         </div>
         <div>
           <Label className="text-muted-foreground text-xs">
-            Value {!isPath && "(literal)"}
+            값 {!isPath && "(적은 그대로)"}
           </Label>
           <div className="mt-1">
             {isPath ? (
@@ -341,13 +341,13 @@ function KeyValueEntryRow({
               <Input
                 value={entry.value}
                 onChange={(e) => onValueChange(e.target.value)}
-                placeholder="literal value"
+                placeholder="적은 그대로 쓸 값"
                 className="h-9"
               />
             )}
 
             <p className="text-muted-foreground pt-1 text-xs">
-              Start with $. to use a JSONPath (e.g., $.field)
+              JSONPath를 쓰려면 $.로 시작하세요(예: $.field)
             </p>
           </div>
         </div>

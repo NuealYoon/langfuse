@@ -52,7 +52,7 @@ export function NewDatasetItemFromExistingObjectDialogController(props: {
       renderContent={({ state, closeDialog }) => (
         <>
           <DialogHeader>
-            <DialogTitle>Add item to datasets</DialogTitle>
+            <DialogTitle>데이터셋에 항목 추가</DialogTitle>
           </DialogHeader>
           <NewDatasetItemForm
             key={state.instance}

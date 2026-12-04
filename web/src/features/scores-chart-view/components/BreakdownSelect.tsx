@@ -39,7 +39,7 @@ export const BreakdownSelect = React.memo(function BreakdownSelect({
       value={value}
       onValueChange={(v) => onChange(v as ScoreDimensionKey)}
     >
-      <SelectTrigger className={TRIGGER_CLASS} aria-label="Breakdown dimension">
+      <SelectTrigger className={TRIGGER_CLASS} aria-label="나누는 기준">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

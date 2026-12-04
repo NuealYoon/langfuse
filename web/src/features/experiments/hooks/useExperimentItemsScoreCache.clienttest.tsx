@@ -91,7 +91,7 @@ it("shares a new score column across the table and updates summaries from cached
   });
   expect(
     within(screen.getByTestId("baseline")).getByLabelText(
-      "Observation: review: not scored",
+      "Observation: review: 점수 없음",
     ),
   ).toBeInTheDocument();
   expect(

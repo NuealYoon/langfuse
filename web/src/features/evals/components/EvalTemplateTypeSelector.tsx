@@ -94,7 +94,7 @@ export function EvalTemplateTypeSelector({
       name="type"
       render={() => (
         <FormItem>
-          <FormLabel>Type</FormLabel>
+          <FormLabel>종류</FormLabel>
           <FormControl>
             <Tabs
               value={selectedValue}

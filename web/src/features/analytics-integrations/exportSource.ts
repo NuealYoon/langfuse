@@ -117,12 +117,12 @@ const EXPORT_SOURCE_UNAVAILABLE_MESSAGES: Record<
   string
 > = {
   "enriched-unavailable":
-    "This integration is configured to export enriched observations, but this deployment runs LANGFUSE_MIGRATION_V4_WRITE_MODE=legacy and does not write the enriched observations table. Saving is blocked until you select an available export source above.",
+    "이 연동은 보강된 Observation을 내보내도록 설정되어 있지만, 이 서버는 LANGFUSE_MIGRATION_V4_WRITE_MODE=legacy로 돌고 있어 그 표를 쓰지 않습니다. 위에서 쓸 수 있는 내보낼 데이터를 골라야 저장할 수 있습니다.",
   "cloud-cutoff":
-    "This integration is configured to export legacy traces and observations, which is no longer available for this project. Saving is blocked until you select an available export source above.",
+    "이 연동은 옛 방식의 Trace와 Observation을 내보내도록 설정되어 있지만, 이 프로젝트에서는 더는 쓸 수 없습니다. 위에서 쓸 수 있는 내보낼 데이터를 골라야 저장할 수 있습니다.",
   // Self-hosted-operator-facing: naming the env var is intentional.
   "legacy-writes-disabled":
-    "This integration is configured to export legacy traces and observations, but this deployment runs LANGFUSE_MIGRATION_V4_WRITE_MODE=events_only and no longer writes the legacy traces/observations tables. Saving is blocked until you select an available export source above.",
+    "이 연동은 옛 방식의 Trace와 Observation을 내보내도록 설정되어 있지만, 이 서버는 LANGFUSE_MIGRATION_V4_WRITE_MODE=events_only로 돌고 있어 그 표를 더는 쓰지 않습니다. 위에서 쓸 수 있는 내보낼 데이터를 골라야 저장할 수 있습니다.",
 };
 
 export function getExportSourceUnavailableMessage(

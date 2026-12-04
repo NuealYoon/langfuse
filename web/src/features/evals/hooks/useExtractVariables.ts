@@ -77,8 +77,8 @@ export function useExtractVariables({
     if (!extractionError) return;
     const title =
       extractionError.kind === "jsonPath"
-        ? "Invalid JSONPath in variable mapping"
-        : "Failed to extract variable";
+        ? "변수 연결의 JSONPath가 올바르지 않습니다"
+        : "변수를 꺼내지 못했습니다";
     showErrorToast(
       title,
       extractionError.message,
@@ -220,7 +220,7 @@ export function useExtractVariables({
         console.error("Error extracting variables:", error);
         setExtractionError({
           kind: "unexpected",
-          message: error instanceof Error ? error.message : "Unknown error",
+          message: error instanceof Error ? error.message : "알 수 없는 오류",
         });
         setExtractedVariables(
           variables.map((variable) => ({

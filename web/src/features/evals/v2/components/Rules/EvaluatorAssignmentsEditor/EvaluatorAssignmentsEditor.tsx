@@ -38,8 +38,8 @@ export function EvaluatorAssignmentsEditor({
   sampleObject,
   unvalidatedSourceColumnIds,
   emptyActionLabel = "평가자 붙이기",
-  additionalActionLabel = "Attach another evaluator",
-  emptyDescription = "Attach an evaluator to run on matching observations.",
+  additionalActionLabel = "평가자 더 붙이기",
+  emptyDescription = "조건에 맞는 Observation에 실행할 평가자를 붙이세요.",
   sourceUnavailableMessage,
   pickerWidth = "fixed",
   disabled = false,
@@ -118,14 +118,14 @@ export function EvaluatorAssignmentsEditor({
       >
         <Command shouldFilter={false}>
           <CommandInput
-            placeholder="Find an evaluator..."
+            placeholder="평가자 찾기…"
             value={search}
             onValueChange={onSearchChange}
           />
           <CommandList className="min-h-0 flex-1">
-            <CommandEmpty>No evaluator found.</CommandEmpty>
+            <CommandEmpty>평가자가 없습니다.</CommandEmpty>
             {attached.length > 0 ? (
-              <CommandGroup heading="Already attached">
+              <CommandGroup heading="이미 붙음">
                 {attached.map((evaluator) => (
                   <CommandItem
                     key={evaluator.id}
@@ -140,7 +140,7 @@ export function EvaluatorAssignmentsEditor({
               </CommandGroup>
             ) : null}
             {available.length > 0 ? (
-              <CommandGroup heading="Available evaluators">
+              <CommandGroup heading="붙일 수 있는 평가자">
                 {available.map((evaluator) => (
                   <CommandItem
                     key={evaluator.id}
@@ -194,7 +194,7 @@ export function EvaluatorAssignmentsEditor({
                   key={evaluatorId}
                   evaluatorId={evaluatorId}
                   evaluatorName={
-                    assignment?.evaluatorName ?? evaluator?.name ?? "Evaluator"
+                    assignment?.evaluatorName ?? evaluator?.name ?? "평가자"
                   }
                   evaluatorType={
                     assignment?.evaluatorType ??

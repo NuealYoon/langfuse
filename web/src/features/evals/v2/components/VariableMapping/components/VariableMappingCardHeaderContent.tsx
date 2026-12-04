@@ -25,12 +25,12 @@ function VariableMappingCardHeaderContent({
         {variableDisplay === "stateKey" ? variable : `{{${variable}}}`}
       </span>
       <span className="text-muted-foreground shrink-0">
-        {variableDisplay === "stateKey" ? "from" : "maps to"}
+        {variableDisplay === "stateKey" ? "가져오는 곳:" : "연결된 곳:"}
       </span>
       {isUnmapped ? (
         <span className="text-dark-yellow flex min-w-0 items-center gap-1.5 font-bold">
           <TriangleAlert size="base" />
-          <span>nothing yet</span>
+          <span>아직 없음</span>
         </span>
       ) : (
         <span className="@container flex min-w-0 flex-1 items-center gap-1.5">
@@ -38,7 +38,7 @@ function VariableMappingCardHeaderContent({
           {warningMessage ? (
             <span
               className="text-dark-yellow relative -top-px h-4 w-4 shrink-0 self-center"
-              aria-label={`Warning: ${warningMessage}`}
+              aria-label={`주의: ${warningMessage}`}
               title={warningMessage}
             >
               <TriangleAlert size="base" aria-hidden="true" />

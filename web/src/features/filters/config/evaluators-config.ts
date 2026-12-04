@@ -14,17 +14,17 @@ export const evaluatorFilterConfig: FilterConfig = {
     {
       type: "categorical" as const,
       column: "status",
-      label: "Status",
+      label: "상태",
     },
     {
       type: "categorical" as const,
       column: "target",
-      label: "Target",
+      label: "대상",
     },
     {
       type: "categorical" as const,
       column: "timeScope",
-      label: "Time Scope",
+      label: "시간 범위",
     },
   ],
 };

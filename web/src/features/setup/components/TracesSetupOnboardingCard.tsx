@@ -136,7 +136,7 @@ export function TracesSetupOnboardingCard({
                   loading={mutCreateApiKey.isPending}
                   className="self-start"
                 >
-                  Create new API key
+                  새 API 키 만들기
                 </Button>
               ) : (
                 <Button disabled className="self-start">
@@ -145,14 +145,14 @@ export function TracesSetupOnboardingCard({
                     __rawClassName="mr-2 -ml-0.5"
                     aria-hidden="true"
                   />
-                  Create new API key
+                  새 API 키 만들기
                 </Button>
               )}
               <ActionButton
                 href={`/project/${projectId}/settings/api-keys`}
                 variant="secondary"
               >
-                Manage API keys
+                API 키 관리
               </ActionButton>
             </div>
           ),
@@ -185,7 +185,7 @@ export function TracesSetupOnboardingCard({
                     })
                   }
                 >
-                  or follow our docs to set up tracing manually
+                  또는 문서를 보고 직접 설정하기
                 </Link>
               </div>
             </>

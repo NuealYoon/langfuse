@@ -159,8 +159,8 @@ const ScoreItem = ({
           {diff?.type === "CATEGORICAL" && (
             <span
               className="text-muted-foreground text-xs"
-              aria-label="Changed compared to baseline"
-              title="Changed compared to baseline"
+              aria-label="기준과 견주어 바뀜"
+              title="기준과 견주어 바뀜"
             >
               ↻
             </span>
@@ -224,7 +224,7 @@ const CellMetadataFooter = ({
       {(visible("latencyMs") || visible("startTime")) && (
         <div className="flex items-center justify-between gap-2">
           <div className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-2">
-            {visible("latencyMs") && <span>Latency</span>}
+            {visible("latencyMs") && <span>걸린 시간</span>}
             {visible("startTime") && startTime && (
               <>
                 <span aria-hidden>·</span>
@@ -261,7 +261,7 @@ const CellMetadataFooter = ({
       )}
       {visible("totalCost") && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Cost</span>
+          <span className="text-muted-foreground">비용</span>
           <div className={valueColumnsClass(data.showBaselineDelta)}>
             {data.totalCost != null ? (
               <span className="font-bold tabular-nums">
@@ -283,7 +283,7 @@ const CellMetadataFooter = ({
       )}
       {visible("level") && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Status</span>
+          <span className="text-muted-foreground">상태</span>
           <div className={valueColumnsClass(data.showBaselineDelta)}>
             <Metric value={data.level} />
           </div>
@@ -430,7 +430,7 @@ export const ExperimentGridCell = ({
     // follows the list-view columns.
     {
       accessorKey: "scores",
-      header: "Scores",
+      header: "점수",
       children: [
         ...(columnVisibility.observationScores !== false
           ? observationScoreOrder.map((key) =>
@@ -461,7 +461,7 @@ export const ExperimentGridCell = ({
     // Output section. JSON tree. Row height does not collapse it to one line.
     {
       accessorKey: "output",
-      header: "Output",
+      header: "출력",
       cell: ({ data }) =>
         data.isLoading ? (
           <ConnectedIOTableCell
@@ -520,7 +520,7 @@ export const ExperimentGridCell = ({
       {onAnnotate && (
         <div className="bg-background absolute right-1 bottom-1 z-1 rounded-md opacity-0 group-focus-within/grid-cell:opacity-100 group-hover/grid-cell:opacity-100">
           <Button
-            text="Annotate"
+            text="사람 평가하기"
             icon={SquarePen}
             variant="ghost"
             size="sm"
@@ -606,7 +606,7 @@ export const ExperimentGridCell = ({
 export const ExperimentGridCellEmpty = () => {
   return (
     <div className="flex h-full w-full min-w-0 items-start justify-start p-2">
-      <span className="text-muted-foreground text-xs">No data</span>
+      <span className="text-muted-foreground text-xs">자료 없음</span>
     </div>
   );
 };

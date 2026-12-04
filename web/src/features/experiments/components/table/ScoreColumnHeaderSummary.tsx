@@ -23,9 +23,9 @@ const movementCountsTitle = (summary: ScoreColumnSummary) => {
   const { movement } = summary;
   if (!movement) return "";
   return [
-    movement.improved ? `${movement.improved} improved` : null,
-    movement.regressed ? `${movement.regressed} regressed` : null,
-    movement.changed ? `${movement.changed} changed` : null,
+    movement.improved ? `좋아짐 ${movement.improved}개` : null,
+    movement.regressed ? `나빠짐 ${movement.regressed}개` : null,
+    movement.changed ? `바뀜 ${movement.changed}개` : null,
   ]
     .filter(Boolean)
     .join(", ");
@@ -59,30 +59,25 @@ const ComparisonHoverCard = ({
       content={
         <div className="flex w-64 flex-col gap-1 p-3 font-normal">
           <SummaryRow
-            label={hasBaseline ? "Baseline" : "This experiment"}
-            value={
-              baseline ? formatScoreColumnAggregate(baseline) : "no values"
-            }
+            label={hasBaseline ? "기준" : "이 평가 실행"}
+            value={baseline ? formatScoreColumnAggregate(baseline) : "값 없음"}
           />
           {movement && (
             <>
               <SummaryRow
-                label={comparisonName ?? "Comparison"}
+                label={comparisonName ?? "견줄 대상"}
                 value={
                   comparison
                     ? formatScoreColumnAggregate(comparison)
-                    : "no values"
+                    : "값 없음"
                 }
               />
               {dataType === "CATEGORICAL" ? (
-                <SummaryRow
-                  label="Changed value"
-                  value={`↻${movement.changed}`}
-                />
+                <SummaryRow label="바뀐 값" value={`↻${movement.changed}`} />
               ) : (
                 <>
                   <SummaryRow
-                    label="Improved"
+                    label="좋아짐"
                     value={
                       <span className="text-dark-green font-bold">
                         ↗{movement.improved}
@@ -90,7 +85,7 @@ const ComparisonHoverCard = ({
                     }
                   />
                   <SummaryRow
-                    label="Regressed"
+                    label="나빠짐"
                     value={
                       <span className="text-dark-red font-bold">
                         ↘{movement.regressed}
@@ -99,8 +94,8 @@ const ComparisonHoverCard = ({
                   />
                 </>
               )}
-              <SummaryRow label="Unchanged" value={movement.unchanged} />
-              <SummaryRow label="Not scored" value={movement.notComparable} />
+              <SummaryRow label="그대로" value={movement.unchanged} />
+              <SummaryRow label="점수 없음" value={movement.notComparable} />
             </>
           )}
         </div>
@@ -136,11 +131,11 @@ const BaselineHeaderLine = ({
           {baselineText}
         </span>
         {baseline.kind === "average" && (
-          <span className="text-muted-foreground">AVG</span>
+          <span className="text-muted-foreground">평균</span>
         )}
       </>
     ) : (
-      <span>no values</span>
+      <span>값 없음</span>
     )}
   </span>
 );
@@ -156,7 +151,7 @@ const ComparisonHeaderLine = ({
   const deltaToShow = delta !== null && delta !== 0 ? delta : null;
   const comparisonText = comparison
     ? formatScoreColumnAggregate(comparison)
-    : "no values";
+    : "값 없음";
 
   return (
     <span className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-1 overflow-hidden text-[10px] leading-tight font-normal tabular-nums">
@@ -236,7 +231,7 @@ export const ScoreColumnHeaderSummary = ({
   );
   const baselineText = baseline
     ? formatScoreColumnAggregate(baseline)
-    : "no values";
+    : "값 없음";
 
   return (
     // The filter menu sits outside the hover-card trigger so its own popover is

@@ -1138,9 +1138,9 @@ export default function ObservationsEventsTable({
     onSuccess: () => {
       showSuccessToast({
         operation: "trace.bulk_delete",
-        title: "Traces deleted",
+        title: "Trace를 지웠습니다",
         description:
-          "Selected traces will be deleted. Traces are removed asynchronously and may continue to be visible for up to 15 minutes.",
+          "고른 Trace를 지웁니다. 뒤에서 따로 지우므로 최대 15분 동안 보일 수 있습니다.",
       });
     },
     onSettled: () => {
@@ -1230,10 +1230,10 @@ export default function ObservationsEventsTable({
   const isSelectAllCountUnavailable = isTotalCountLoading || isTotalCountError;
   const selectAllCountUnavailableReason = (() => {
     if (isTotalCountLoading) {
-      return "Counting selected observations.";
+      return "고른 Observation의 수를 세고 있습니다.";
     }
     if (isTotalCountError) {
-      return "Could not count selected observations. Clear selection and try again.";
+      return "고른 Observation의 수를 세지 못했습니다. 고른 것을 풀고 다시 시도하세요.";
     }
     return undefined;
   })();
@@ -1243,8 +1243,8 @@ export default function ObservationsEventsTable({
           {
             id: ActionId.TraceDelete,
             type: BatchActionType.Delete,
-            label: "Delete Traces",
-            description: `${itemCountDisplay} ${selectedItemCount === 1 ? "item is" : "items are"} selected, spanning ${traceCountDisplay} unique ${selectedUniqueTraceCount === 1 ? "trace" : "traces"}. A trace is always deleted as a whole — if at least one of its observations is selected, all of its observations are deleted with it. This action cannot be undone. Trace deletion happens asynchronously and may take up to 24 hours.`,
+            label: "Trace 지우기",
+            description: `${itemCountDisplay}개를 골랐고 Trace ${traceCountDisplay}개에 걸쳐 있습니다. Trace는 통째로 지우므로, Observation을 하나라도 고르면 그 Trace의 Observation을 모두 지웁니다. 되돌릴 수 없습니다. 뒤에서 따로 지우므로 최대 24시간 걸릴 수 있습니다.`,
             // Select-all is not gated on the visible-page selection: the
             // batch path deletes by query and ignores traceIds. Page
             // selection needs concrete trace IDs.
@@ -1253,10 +1253,10 @@ export default function ObservationsEventsTable({
               : selectedTraceIds.length === 0,
             disabledReason: (() => {
               if (selectAll && hasCommentFilter)
-                return "Batch deletion does not support comment filters. Remove the comment filter to delete.";
+                return "의견 필터가 걸려 있으면 한꺼번에 지울 수 없습니다. 의견 필터를 빼고 지우세요.";
               if (selectAll && hasTopicFilter)
                 return TOPIC_FILTERS_IN_BATCH_JOBS_MESSAGE;
-              return "Selected observations are missing trace IDs.";
+              return "고른 Observation에 Trace ID가 없습니다.";
             })(),
             // The server keys every trace-delete batch row under the traces
             // table (row id `${projectId}-traces-trace-delete`), whichever
@@ -1278,8 +1278,8 @@ export default function ObservationsEventsTable({
     {
       id: ActionId.ObservationAddToAnnotationQueue,
       type: BatchActionType.Create,
-      label: "Add to Annotation Queue",
-      description: `Add ${itemCountDisplay} selected observations to an annotation queue.`,
+      label: "사람 평가 목록에 추가",
+      description: `고른 Observation ${itemCountDisplay}개를 사람 평가 목록에 추가합니다.`,
       customDialog: true,
       disabled: selectAll && hasTopicFilter,
       disabledReason: TOPIC_FILTERS_IN_BATCH_JOBS_MESSAGE,
@@ -1290,8 +1290,8 @@ export default function ObservationsEventsTable({
     {
       id: ActionId.ObservationAddToDataset,
       type: BatchActionType.Create,
-      label: "Add to Dataset",
-      description: "Add selected observations to a dataset",
+      label: "데이터셋에 추가",
+      description: "고른 Observation을 데이터셋에 추가합니다",
       customDialog: true,
       disabled: hasTopicFilter || isSelectAllCountUnavailable,
       disabledReason: hasTopicFilter
@@ -1304,8 +1304,8 @@ export default function ObservationsEventsTable({
     {
       id: ActionId.ObservationBatchEvaluation,
       type: BatchActionType.Create,
-      label: "Evaluate",
-      description: "Run evaluations on selected observations.",
+      label: "평가하기",
+      description: "고른 Observation을 평가합니다.",
       customDialog: true,
       icon: <LightbulbIcon size="base" __rawClassName="sm:mr-2" />,
       disabled: hasTopicFilter || isSelectAllCountUnavailable,
@@ -1735,7 +1735,7 @@ export default function ObservationsEventsTable({
       ? [
           {
             accessorKey: "topics",
-            header: "Topics",
+            header: "주제",
             id: "topics",
             enableHiding: true,
             defaultHidden: true,
@@ -2036,7 +2036,7 @@ export default function ObservationsEventsTable({
                     currentQuery={searchQuery ?? undefined}
                     updateQuery={handleSearchQueryChange}
                     tableAllowsFullTextSearch
-                    metadataSearchFields={["ID", "Name", "Trace Name", "Model"]}
+                    metadataSearchFields={["ID", "이름", "Trace 이름", "모델"]}
                     tableName={eventsFilterConfig.tableName}
                     isV4
                   />
@@ -2189,9 +2189,9 @@ export default function ObservationsEventsTable({
                     : {
                         metadataSearchFields: [
                           "ID",
-                          "Name",
-                          "Trace Name",
-                          "Model",
+                          "이름",
+                          "Trace 이름",
+                          "모델",
                         ],
                         updateQuery: handleSearchQueryChange,
                         currentQuery: searchQuery ?? undefined,
@@ -2264,7 +2264,7 @@ export default function ObservationsEventsTable({
                       tableName={BatchExportTableName.Events}
                       alternateTableName={BatchExportTableName.Observations}
                       objectLabel="observations"
-                      description={`Add ${itemCountDisplay} selected observations to an annotation queue.`}
+                      description={`고른 Observation ${itemCountDisplay}개를 사람 평가 목록에 추가합니다.`}
                       onAddToQueue={handleAddToAnnotationQueue}
                       onSuccess={() => {
                         setSelectedRows({});

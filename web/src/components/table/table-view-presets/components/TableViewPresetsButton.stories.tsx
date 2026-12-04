@@ -18,7 +18,7 @@ export const ProjectDefault = meta.story({
   args: {
     selectedView: {
       name: "Production traces",
-      defaultLabel: "Project default",
+      defaultLabel: "프로젝트 기본 보기",
     },
     count: 3,
   },
@@ -28,7 +28,7 @@ export const WithLongName = meta.story({
   args: {
     selectedView: {
       name: "Production agent traces with errors and high latency",
-      defaultLabel: "Your default",
+      defaultLabel: "내 기본 보기",
     },
     count: 3,
   },

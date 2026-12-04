@@ -12,22 +12,21 @@ export function PersonalEnablementWarning({
   if (!canOpenPersonalPreviews) {
     return (
       <p className="text-destructive text-xs">
-        Enable this preview in your personal Feature Preview settings before
-        enabling it for the organization.
+        조직에 켜기 전에 내 미리 써 보기 설정에서 먼저 켜세요.
       </p>
     );
   }
 
   return (
     <p className="text-destructive text-xs">
-      Enable this preview in your{" "}
+      조직에 켜기 전에{" "}
       <Button
         variant="text"
         size="sm"
-        text="personal Feature Preview settings"
+        text="내 미리 써 보기 설정"
         onClick={onOpenPersonalPreviews}
-      />{" "}
-      before enabling it for the organization.
+      />
+      에서 먼저 켜세요.
     </p>
   );
 }

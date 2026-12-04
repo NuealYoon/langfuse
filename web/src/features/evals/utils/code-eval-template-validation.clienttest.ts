@@ -607,7 +607,7 @@ export function evaluate(ctx: EvaluationContext): EvaluationResult {
     expect(result.hasErrors).toBe(true);
     expect(
       result.diagnostics.some((diagnostic) =>
-        diagnostic.message.includes("Exports are not supported"),
+        diagnostic.message.includes("export는 쓸 수 없습니다"),
       ),
     ).toBe(true);
   });
@@ -639,7 +639,7 @@ export default function evaluate(): EvaluationResult {
     expect(result.hasErrors).toBe(true);
     expect(
       result.diagnostics.some((diagnostic) =>
-        diagnostic.message.includes("Exports are not supported"),
+        diagnostic.message.includes("export는 쓸 수 없습니다"),
       ),
     ).toBe(true);
   });

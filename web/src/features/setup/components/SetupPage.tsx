@@ -29,15 +29,15 @@ export function SetupPage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "Setup",
+        title: "처음 설정",
         help: {
           description:
-            "Create a new organization. This will be used to manage your projects and teams.",
+            "새 조직을 만듭니다. 조직에서 프로젝트와 팀을 관리합니다.",
         },
         ...(stepInt === 1 && {
           breadcrumb: [
             {
-              name: "Home",
+              name: "처음 화면",
               href: "/",
             },
           ],
@@ -54,7 +54,7 @@ export function SetupPage() {
                   : "text-foreground font-bold",
               )}
             >
-              1. Create Organization
+              1. 조직 만들기
               {stepInt > 1 && (
                 <Check size="sm" __rawClassName="ml-1 inline-block" />
               )}
@@ -69,7 +69,7 @@ export function SetupPage() {
                   : "text-foreground font-bold",
               )}
             >
-              2. Create Project
+              2. 프로젝트 만들기
             </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
@@ -79,9 +79,9 @@ export function SetupPage() {
           // 1. Create Org
           stepInt === 1 && (
             <div>
-              <Header title="New Organization" />
+              <Header title="새 조직" />
               <p className="text-muted-foreground mb-4 text-sm">
-                Organizations are used to manage your projects and teams.
+                조직에서 프로젝트와 팀을 관리합니다.
               </p>
               <ConnectedNewOrganizationForm
                 onSuccess={async (orgId, sessionRefreshed) => {
@@ -101,11 +101,10 @@ export function SetupPage() {
           // 2. Create Project
           stepInt === 2 && organization && (
             <div>
-              <Header title="New Project" />
+              <Header title="새 프로젝트" />
               <p className="text-muted-foreground mb-4 text-sm">
-                Projects are used to group traces, datasets, evals and prompts.
-                Environments can be separated using the built-in environment
-                feature.
+                프로젝트는 Trace, 데이터셋, 평가, Prompt를 한데 모읍니다. 환경
+                기능으로 환경을 나눌 수 있습니다.
               </p>
               <NewProjectForm
                 orgId={organization.id}

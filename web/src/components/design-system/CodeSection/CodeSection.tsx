@@ -188,12 +188,12 @@ export function CodeSection({
         </Tooltip>
       ))}
       {isCollapsible ? (
-        <Tooltip label={isCollapsed ? "Expand" : "Collapse"}>
+        <Tooltip label={isCollapsed ? "펼치기" : "접기"}>
           {({ getTriggerProps }) => (
             <IconButton
               {...getTriggerProps()}
               icon={isCollapsed ? ChevronsUpDown : ChevronsDownUp}
-              label={isCollapsed ? "Expand" : "Collapse"}
+              label={isCollapsed ? "펼치기" : "접기"}
               size="sm"
               variant="ghost"
               aria-expanded={!isCollapsed}
@@ -203,12 +203,12 @@ export function CodeSection({
         </Tooltip>
       ) : null}
       {isCopyable ? (
-        <Tooltip label={isCopied ? "Copied" : "Copy"}>
+        <Tooltip label={isCopied ? "복사했습니다" : "복사"}>
           {({ getTriggerProps }) => (
             <IconButton
               {...getTriggerProps()}
               icon={isCopied ? Check : CopyIcon}
-              label="Copy to clipboard"
+              label="복사"
               size="sm"
               variant="ghost"
               onClick={handleCopy}

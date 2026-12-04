@@ -135,7 +135,9 @@ describe("Add observations to dataset lifecycle", () => {
   it("clears selection once after submission and keeps its original progress context", async () => {
     render(<SelectionHarness />);
     prepareSubmission();
-    fireEvent.click(screen.getByRole("button", { name: "Add 2 observations" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Observation 2개 추가" }),
+    );
     await waitFor(() => expect(submitted).toHaveBeenCalledTimes(1));
     expect(screen.getByText("0 rows selected")).toBeInTheDocument();
     expect(screen.getByText("2 observations submitted")).toBeInTheDocument();
@@ -151,14 +153,18 @@ describe("Add observations to dataset lifecycle", () => {
     submit.mockRejectedValueOnce(new Error("Temporarily unavailable"));
     render(<SelectionHarness />);
     prepareSubmission();
-    fireEvent.click(screen.getByRole("button", { name: "Add 2 observations" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Observation 2개 추가" }),
+    );
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
     expect(submitted).not.toHaveBeenCalled();
     expect(screen.getByText("2 rows selected")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Add 2 observations" }),
+      screen.getByRole("button", { name: "Observation 2개 추가" }),
     ).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "Add 2 observations" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Observation 2개 추가" }),
+    );
     await waitFor(() => expect(submitted).toHaveBeenCalledTimes(1));
   });
 });

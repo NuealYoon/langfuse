@@ -53,7 +53,7 @@ describe("V4IntroDialog", () => {
     });
 
     expect(
-      screen.getByRole("dialog", { name: "Welcome to a faster Langfuse" }),
+      screen.getByRole("dialog", { name: "더 빨라진 Langfuse입니다" }),
     ).toBeInTheDocument();
     expect(titleWarnings()).toEqual([]);
   });
@@ -101,7 +101,7 @@ describe("mobile sidebar sheet", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "메뉴 열고 닫기" }));
 
-    expect(screen.getByRole("dialog", { name: "Sidebar" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "옆 메뉴" })).toBeInTheDocument();
     expect(titleWarnings()).toEqual([]);
   });
 });

@@ -40,12 +40,12 @@ describe("prepareReusableRuleFilterPresets", () => {
       {
         sections: [
           {
-            title: "Reuse rule filters",
+            title: "규칙의 필터 다시 쓰기",
             options: [
               {
                 id: "rule-filter:rule-1",
                 label: expectedQuery,
-                detail: "Used by 3 evaluators",
+                detail: "평가자 3개가 쓰는 중",
                 query: expectedQuery,
               },
             ],

@@ -69,7 +69,7 @@ export function resolveFilterTarget(
 ): { id: string } | { error: string } {
   const capability = registry.targeting;
   if (!capability || !supportsFilterTarget(node, registry)) {
-    return { error: "This filter does not support a target" };
+    return { error: "이 필터는 대상을 지원하지 않습니다" };
   }
   const ref = node.target;
   const matches = capability.targets.filter((target) => {
@@ -85,8 +85,8 @@ export function resolveFilterTarget(
     return {
       error:
         matches.length > 1
-          ? "Target name is ambiguous; select a specific target"
-          : "Target is unavailable; select an available target",
+          ? "같은 이름의 대상이 여럿입니다. 하나를 고르세요"
+          : "쓸 수 없는 대상입니다. 다른 대상을 고르세요",
     };
   }
   return { id: matches[0].id };

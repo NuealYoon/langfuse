@@ -33,7 +33,7 @@ function AudioPlayer({ src }: { src?: string }) {
   return (
     <audio controls className="w-full" preload="metadata">
       <source src={src} />
-      Your browser does not support the audio element.
+      이 브라우저에서는 소리를 들을 수 없습니다.
     </audio>
   );
 }
@@ -47,7 +47,7 @@ function VideoPlayer({ src }: { src?: string }) {
   return (
     <video controls className="w-full" preload="metadata" playsInline>
       <source src={src} />
-      Your browser does not support the video element.
+      이 브라우저에서는 영상을 볼 수 없습니다.
     </video>
   );
 }
@@ -66,11 +66,11 @@ function ImagePreview({ src }: { src?: string }) {
     <button
       onClick={openInNewTab}
       className="bg-muted h-24 w-24 overflow-hidden rounded-md border transition-opacity hover:opacity-80"
-      aria-label="Open image in new tab"
+      aria-label="새 탭에서 이미지 열기"
     >
       <img
         src={src}
-        alt="Media preview"
+        alt="미디어 미리 보기"
         className="h-full w-full object-cover"
       />
     </button>

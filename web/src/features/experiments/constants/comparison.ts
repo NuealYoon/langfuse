@@ -4,8 +4,8 @@ export const MAX_SELECTED_EXPERIMENTS = 10;
 export const NO_DATASET_KEY = "__no_dataset__";
 
 /** Group labels for a dataset we cannot name. */
-export const NO_DATASET_LABEL = "No dataset";
-export const UNNAMED_DATASET_LABEL = "Deleted dataset";
+export const NO_DATASET_LABEL = "데이터셋 없음";
+export const UNNAMED_DATASET_LABEL = "지워진 데이터셋";
 
 /**
  * Per-user preference: auto-select a comparison when a results page opens

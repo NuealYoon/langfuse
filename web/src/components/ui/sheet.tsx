@@ -106,7 +106,7 @@ const SheetContent = React.forwardRef<
         </LayerContainerProvider>
         <SheetPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-2 right-2 inline-flex size-8 items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
           <X size="base" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">닫기</span>
         </SheetPrimitive.Close>
         <div
           className="absolute isolate"

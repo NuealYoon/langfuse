@@ -154,12 +154,12 @@ export function buildMetricOptions(
   return [
     {
       id: BASE_CHART_IDS.COST,
-      label: "Cost ($)",
+      label: "비용 ($)",
       group: "Base Metrics",
     },
     {
       id: BASE_CHART_IDS.LATENCY,
-      label: "Latency (ms)",
+      label: "걸린 시간 (ms)",
       group: "Base Metrics",
     },
     ...scoreOptions,

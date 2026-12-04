@@ -46,20 +46,20 @@ export function SessionViewTabs({
   return (
     <Tabs value={value} onValueChange={onValueChange}>
       <TabBar
-        label="Session views"
+        label="Session 보기"
         tabs={[
           ...(isMessagesPinned
             ? [
                 {
                   value: "messages",
-                  label: "Messages",
+                  label: "메시지",
                   menu: {
-                    label: "Messages options",
+                    label: "메시지 설정",
                     items: [
                       {
                         type: "item" as const,
                         id: "unpin",
-                        title: "Unpin",
+                        title: "고정 풀기",
                         icon: PinOff,
                         onClick: () => onUnpin("messages"),
                       },
@@ -68,7 +68,7 @@ export function SessionViewTabs({
                             {
                               type: "item" as const,
                               id: "duplicate",
-                              title: "Duplicate",
+                              title: "복제",
                               icon: Copy,
                               onClick: () =>
                                 onViewAction("messages", "duplicate"),
@@ -85,12 +85,12 @@ export function SessionViewTabs({
             label: view.name,
             noCapture: true,
             menu: {
-              label: `${view.name} options`,
+              label: `${view.name} 설정`,
               items: [
                 {
                   type: "item" as const,
                   id: "unpin",
-                  title: "Unpin",
+                  title: "고정 풀기",
                   icon: PinOff,
                   onClick: () => onUnpin(view.id),
                 },
@@ -100,8 +100,8 @@ export function SessionViewTabs({
                         type: "item" as const,
                         id: "set-default-pin",
                         title: view.isPinnedByDefaultForProject
-                          ? "Remove default pin"
-                          : "Pin by default",
+                          ? "기본 고정 풀기"
+                          : "기본으로 고정",
                         icon: view.isPinnedByDefaultForProject ? PinOff : Pin,
                         onClick: () =>
                           onSetDefaultPin(
@@ -116,9 +116,11 @@ export function SessionViewTabs({
                       {
                         type: "item" as const,
                         id: "edit",
-                        title: "Edit",
+                        title: "고치기",
                         disabled: !view.canEdit
-                          ? { reason: "Only the creator can edit this view." }
+                          ? {
+                              reason: "만든 사람만 이 보기를 고칠 수 있습니다.",
+                            }
                           : undefined,
                         icon: Pencil,
                         onClick: () => onViewAction(view.id, "edit"),
@@ -126,17 +128,17 @@ export function SessionViewTabs({
                       {
                         type: "item" as const,
                         id: "duplicate",
-                        title: "Duplicate",
+                        title: "복제",
                         icon: Copy,
                         onClick: () => onViewAction(view.id, "duplicate"),
                       },
                       {
                         type: "item" as const,
                         id: "delete",
-                        title: "Delete",
+                        title: "지우기",
                         disabled: !view.canEdit
                           ? {
-                              reason: "Only the creator can delete this view.",
+                              reason: "만든 사람만 이 보기를 지울 수 있습니다.",
                             }
                           : undefined,
                         icon: Trash2,
@@ -152,16 +154,16 @@ export function SessionViewTabs({
             ? [
                 {
                   value: "unsaved",
-                  label: "Unsaved view",
+                  label: "저장하지 않은 보기",
                   menu: {
-                    label: "Unsaved view options",
+                    label: "저장하지 않은 보기 설정",
                     items: [
                       ...(canManageViews && onSaveUnsaved
                         ? [
                             {
                               type: "item" as const,
                               id: "save",
-                              title: "Save",
+                              title: "저장",
                               icon: Save,
                               onClick: onSaveUnsaved,
                             },
@@ -170,14 +172,14 @@ export function SessionViewTabs({
                       {
                         type: "item" as const,
                         id: "edit",
-                        title: "Edit",
+                        title: "고치기",
                         icon: Pencil,
                         onClick: onEditUnsaved,
                       },
                       {
                         type: "item" as const,
                         id: "discard",
-                        title: "Discard",
+                        title: "버리기",
                         icon: Trash2,
                         variant: "destructive" as const,
                         onClick: onRemoveUnsaved,
@@ -188,8 +190,8 @@ export function SessionViewTabs({
               ]
             : []),
         ]}
-        createAction={{ label: "Create custom view", onClick: onCreate }}
-        manageAction={{ label: "Manage views", onClick: onManageViews }}
+        createAction={{ label: "보기 직접 만들기", onClick: onCreate }}
+        manageAction={{ label: "보기 관리", onClick: onManageViews }}
       />
     </Tabs>
   );

@@ -8,7 +8,7 @@ import type { InterpolatedPromptPreviewState } from "@/src/features/evals/v2/com
 import type { VariableFieldState } from "@/src/features/evals/v2/types/variableMapping";
 
 const SAMPLE_REQUIRED_MESSAGE =
-  "Select a sample observation in the test panel to preview the interpolated prompt.";
+  "변수를 채운 Prompt를 미리 보려면 시험 칸에서 표본 Observation을 고르세요.";
 
 export function buildInterpolatedPromptPreview({
   prompt,
@@ -28,7 +28,7 @@ export function buildInterpolatedPromptPreview({
     if (!fieldState.selectedColumnId) {
       return {
         status: "unavailable",
-        message: `Map {{${variable}}} to sample data before previewing the prompt.`,
+        message: `Prompt를 미리 보려면 {{${variable}}}을(를) 표본 데이터에 연결하세요.`,
       };
     }
 
@@ -40,7 +40,7 @@ export function buildInterpolatedPromptPreview({
     if (extracted.error) {
       return {
         status: "unavailable",
-        message: `Fix the mapping for {{${variable}}} before previewing the prompt.`,
+        message: `Prompt를 미리 보려면 {{${variable}}}의 연결을 고치세요.`,
       };
     }
     values.set(variable, extracted.value);

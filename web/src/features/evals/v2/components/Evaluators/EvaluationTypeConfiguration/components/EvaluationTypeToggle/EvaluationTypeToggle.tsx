@@ -18,12 +18,12 @@ const evaluationTypes = [
   },
   {
     value: EvalTemplateTypeEnum.CODE,
-    label: "Code evaluator",
+    label: "코드 평가자",
     icon: getEvaluatorMethodIcon(EvalTemplateTypeEnum.CODE),
   },
   {
     value: EvalTemplateTypeEnum.DECISION_MODEL,
-    label: "Decision model",
+    label: "판정 모델",
     icon: getEvaluatorMethodIcon(EvalTemplateTypeEnum.DECISION_MODEL),
   },
 ] as const;
@@ -53,7 +53,7 @@ export function EvaluationTypeToggle({
           onValueChange={(mode) => onValueChange(mode as EvalTemplateType)}
           disabled={disabled}
         >
-          <SelectTrigger aria-label="Evaluation type">
+          <SelectTrigger aria-label="평가 종류">
             <SelectValue>
               <span className="flex min-w-0 items-center gap-2">
                 <SelectedIcon size="base" />

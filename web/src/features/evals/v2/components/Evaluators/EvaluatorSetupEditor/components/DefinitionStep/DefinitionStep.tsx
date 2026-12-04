@@ -49,8 +49,8 @@ export function DefinitionStep(props: DefinitionStepProps) {
   return (
     <Stepper
       number={1}
-      title="Define evaluation method"
-      tooltipText="Use custom code for deterministic checks like exact matches, regex, or schema validation. Use an LLM when the check needs judgment, such as rating helpfulness, tone, or answer quality. Use a decision model for a fast, cheap label with calibrated probabilities when the possible answers are known upfront."
+      title="평가 방법 정하기"
+      tooltipText="글자 일치 · 정규식 · 형식 검사처럼 답이 정해진 것은 코드를 쓰세요. 도움이 되는지 · 말투 · 답변의 질처럼 판단이 필요한 것은 LLM을 쓰세요. 나올 답을 미리 알고 확률까지 빠르고 싸게 얻으려면 판정 모델을 쓰세요."
       open={props.open}
       onOpenChange={props.onOpenChange}
     >

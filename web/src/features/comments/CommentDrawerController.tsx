@@ -91,7 +91,7 @@ export function CommentDrawerController({
               target,
               onCommentChange,
               confirmDiscard: () =>
-                window.confirm("Discard your unsent comment?"),
+                window.confirm("보내지 않은 의견을 버릴까요?"),
             });
             const current = reviewPanel.getState();
             if (
@@ -107,7 +107,7 @@ export function CommentDrawerController({
             target,
             canWrite: hasWriteAccess,
             confirmDiscard: () =>
-              window.confirm("Discard your unsent comment?"),
+              window.confirm("보내지 않은 의견을 버릴까요?"),
             loadComments: () =>
               utils.comments.getByObjectId.fetch({
                 projectId,

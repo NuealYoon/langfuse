@@ -114,11 +114,9 @@ const retype = (input: HTMLInputElement, text: string) => {
 
 // Queried by placeholder, so these tests do not depend on the editor's markup.
 const usageTypeInputs = () =>
-  screen.getAllByPlaceholderText(
-    "Key (e.g. input, output)",
-  ) as HTMLInputElement[];
+  screen.getAllByPlaceholderText("키(예: input, output)") as HTMLInputElement[];
 const priceInputs = () =>
-  screen.getAllByPlaceholderText("Price per unit") as HTMLInputElement[];
+  screen.getAllByPlaceholderText("1개당 가격") as HTMLInputElement[];
 
 const openEditDialog = (pricingTiers: GetModelResult["pricingTiers"]) => {
   render(
@@ -147,7 +145,7 @@ const openCloneDialog = (matchPattern: string) => {
 };
 
 const submit = () =>
-  fireEvent.click(screen.getByRole("button", { name: /^(Save|Submit)$/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^(저장|만들기)$/ }));
 
 describe("UpsertModelFormDialogController price editor", () => {
   afterEach(async () => {
@@ -182,7 +180,7 @@ describe("UpsertModelFormDialogController price editor", () => {
       />,
     );
 
-    const trigger = screen.getByTitle("Create model definition");
+    const trigger = screen.getByTitle("모델 정의 새로 만들기");
     const label = within(trigger).getByText("claude-sonnet-4-5");
 
     expect(trigger.tagName).toBe("BUTTON");
@@ -286,7 +284,7 @@ describe("UpsertModelFormDialogController price editor", () => {
     openEditDialog([defaultTier]);
     retype(priceInputs()[0], "0.000009");
     await act(async () => submit());
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "취소" }));
     expect(confirm).not.toHaveBeenCalled();
     expect(document.querySelector('div[role="dialog"]')).toBeNull();
 
@@ -310,7 +308,7 @@ describe("UpsertModelFormDialogController price editor", () => {
     });
 
     expect(priceInputs()[0].value).toBe("0.000011");
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "취소" }));
     expect(confirm).toHaveBeenCalledTimes(1);
     expect(document.querySelector('div[role="dialog"]')).not.toBeNull();
     confirm.mockRestore();
@@ -320,7 +318,7 @@ describe("UpsertModelFormDialogController price editor", () => {
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
     openEditDialog([defaultTier]);
     retype(priceInputs()[0], "0.000009");
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "취소" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Open editor" }));
     expect(priceInputs()[0].value).toBe("0.000004");
@@ -335,9 +333,9 @@ describe("UpsertModelFormDialogController price editor", () => {
     submit();
 
     expect(
-      await screen.findByText('Duplicate usage type "audio"'),
+      await screen.findByText('사용 종류 "audio"이(가) 겹칩니다'),
     ).toBeTruthy();
-    expect(screen.getByText("Enter a price of 0 or more")).toBeTruthy();
+    expect(screen.getByText("0 이상의 가격을 적으세요")).toBeTruthy();
     expect(upsertMutateAsync).not.toHaveBeenCalled();
   });
 });

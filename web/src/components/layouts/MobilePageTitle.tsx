@@ -174,7 +174,7 @@ export const MobilePageTitle = ({
                   variant="outline"
                   size="icon"
                   ref={menuTriggerRef}
-                  aria-label="More actions"
+                  aria-label="다른 작업"
                   className={cn("shrink-0", !mobileActionButtons && "ml-auto")}
                 >
                   <MoreHorizontal size="base" color="default" />

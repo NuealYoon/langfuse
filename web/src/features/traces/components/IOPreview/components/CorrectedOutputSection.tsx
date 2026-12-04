@@ -171,7 +171,7 @@ export function CorrectedOutputSection({
     if (embedded) return nested;
     return (
       <div className="pt-2">
-        <IOSection title="Corrected output">{nested}</IOSection>
+        <IOSection title="고친 출력">{nested}</IOSection>
       </div>
     );
   }

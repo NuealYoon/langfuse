@@ -43,10 +43,10 @@ export function TransferProjectDialog({
     .toLowerCase();
   const formSchema = z.object({
     name: z.string().includes(confirmMessage, {
-      message: `Please confirm with "${confirmMessage}"`,
+      message: `"${confirmMessage}"을(를) 적으세요`,
     }),
     organizationId: z.string().min(1, {
-      message: "Please select an organization",
+      message: "조직을 고르세요",
     }),
   });
   const form = useForm<z.infer<typeof formSchema>>({
@@ -59,10 +59,10 @@ export function TransferProjectDialog({
 
   return (
     <Dialog
-      title="Transfer Project"
+      title="프로젝트 옮기기"
       actions={[
         {
-          label: "Transfer project",
+          label: "프로젝트 옮기기",
           type: "submit",
           form: formId,
           variant: "destructive",
@@ -80,20 +80,18 @@ export function TransferProjectDialog({
         >
           <Dialog.Body>
             <Alert variant="warning" icon={TriangleAlert}>
-              <Alert.Title>Warning</Alert.Title>
+              <Alert.Title>주의</Alert.Title>
               <Alert.Description>
-                Transferring the project will move it to a different
-                organization:
+                프로젝트를 다른 조직으로 옮깁니다.
                 <ul className="list-disc pl-4">
                   <li>
-                    Members who are not part of the new organization will lose
-                    access.
+                    새 조직에 속하지 않은 구성원은 더는 프로젝트를 볼 수
+                    없습니다.
                   </li>
                   <li>
-                    The project remains fully operational as API keys, settings,
-                    and data will remain unchanged. All features (e.g. tracing,
-                    prompt management) will continue to work without
-                    interruption.
+                    API 키, 설정, 데이터가 그대로여서 프로젝트는 계속
+                    동작합니다. 모든 기능(예: Trace 기록, Prompt 관리)을 멈춤
+                    없이 쓸 수 있습니다.
                   </li>
                 </ul>
               </Alert.Description>
@@ -103,14 +101,14 @@ export function TransferProjectDialog({
               name="organizationId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Select New Organization</FormLabel>
+                  <FormLabel>새 조직 고르기</FormLabel>
                   <FormControl>
                     <SelectInput
                       onValueChange={field.onChange}
                       value={field.value}
                       disabled={isPending}
-                      placeholder="Select organization"
-                      emptyMessage="No eligible organizations available. You need owner or admin access to another organization to transfer this project."
+                      placeholder="조직 고르기"
+                      emptyMessage="옮길 수 있는 조직이 없습니다. 프로젝트를 옮기려면 다른 조직의 소유자나 관리자여야 합니다."
                       options={organizations.map((organization) => ({
                         value: organization.id,
                         label: organization.name,
@@ -118,8 +116,8 @@ export function TransferProjectDialog({
                     />
                   </FormControl>
                   <FormDescription>
-                    Transfer this project to another organization where you have
-                    the ability to create projects.
+                    내가 프로젝트를 만들 수 있는 다른 조직으로 이 프로젝트를
+                    옮깁니다.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -130,12 +128,12 @@ export function TransferProjectDialog({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm</FormLabel>
+                  <FormLabel>확인</FormLabel>
                   <FormControl>
                     <Input placeholder={confirmMessage} {...field} />
                   </FormControl>
                   <FormDescription>
-                    {`To confirm, type "${confirmMessage}" in the input box `}
+                    {`옮기려면 입력 칸에 "${confirmMessage}"을(를) 적으세요`}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

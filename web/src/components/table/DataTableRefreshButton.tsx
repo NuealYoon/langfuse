@@ -54,7 +54,7 @@ export function DataTableRefreshButton({
           "rounded-r-none border-r-0",
           compact && isActive && "border-primary",
         )}
-        title="Refresh"
+        title="새로 고침"
       >
         <RefreshCw
           size="base"

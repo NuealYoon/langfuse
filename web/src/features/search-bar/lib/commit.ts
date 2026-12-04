@@ -141,18 +141,18 @@ export function classifySearchError(
   let reason: SearchErrorReason;
   if (errors.some((d) => d.message === OR_NOT_SUPPORTED_MESSAGE)) {
     reason = "unsupported_or";
-  } else if (has(/^Unknown field\b/)) {
+  } else if (has(/^(Unknown field\b|모르는 필드입니다)/)) {
     reason = "unknown_field";
   } else if (
     has(
-      /\bdoes not support\b|\bis not supported\b|\bare not supported\b|\bnot representable\b|\bonly applies\b|\bonly works\b|\bsupports a single\b|\bis an? (number|datetime|boolean|text|array) field\b|\bAND grouping\b|\ball-of groups\b/,
+      /\bdoes not support\b|\bis not supported\b|\bare not supported\b|\bnot representable\b|\bonly applies\b|\bonly works\b|\bsupports a single\b|\bis an? (number|datetime|boolean|text|array) field\b|\bAND grouping\b|\ball-of groups\b|지원하지 않습니다|나타낼 수 없습니다|에만 쓸 수 있습니다|하나만 쓸 수 있습니다|(날짜|목록) 필드입니다|AND 묶음/,
     )
   ) {
     reason = "bad_operator";
   } else if (
     ast === null ||
     has(
-      /\bUnclosed\b|\bMissing (value|grouped)\b|\bMissing value\b|\bEmpty value\b|\bNested groups\b|\bIncomplete field\b/,
+      /\bUnclosed\b|\bMissing (value|grouped)\b|\bMissing value\b|\bEmpty value\b|\bNested groups\b|\bIncomplete field\b|닫히지 않았습니다|값이 빠졌습니다|빈 값이 있습니다|덜 적은 필드입니다/,
     )
   ) {
     reason = "parse_error";

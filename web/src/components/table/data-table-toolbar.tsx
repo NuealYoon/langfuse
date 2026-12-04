@@ -319,32 +319,32 @@ function getSearchDescription(
 ): React.ReactNode {
   const fields = metadataFields?.join(", ") ?? "";
   const performanceWarning = !hidePerformanceWarning
-    ? " For improved performance, please filter the table down."
+    ? " 더 빨리 찾으려면 필터로 범위를 줄이세요."
     : "";
 
   if (tableAllowsFullTextSearch && searchType?.includes("content")) {
     return (
       <p className="text-primary text-xs font-normal">
-        Searches in Input/Output and {fields}.{performanceWarning}
+        입력/출력과 {fields}에서 찾습니다.{performanceWarning}
       </p>
     );
   }
   if (tableAllowsFullTextSearch && searchType?.includes("input")) {
     return (
       <p className="text-primary text-xs font-normal">
-        Searches in Input and {fields}.{performanceWarning}
+        입력과 {fields}에서 찾습니다.{performanceWarning}
       </p>
     );
   }
   if (tableAllowsFullTextSearch && searchType?.includes("output")) {
     return (
       <p className="text-primary text-xs font-normal">
-        Searches in Output and {fields}.{performanceWarning}
+        출력과 {fields}에서 찾습니다.{performanceWarning}
       </p>
     );
   }
   return (
-    <p className="text-primary text-xs font-normal">Searches in {fields}.</p>
+    <p className="text-primary text-xs font-normal">{fields}에서 찾습니다.</p>
   );
 }
 
@@ -482,8 +482,8 @@ export function DataTableToolbar<TData, TValue>({
               autoFocus
               placeholder={
                 searchConfig.tableAllowsFullTextSearch
-                  ? "Search..."
-                  : `Search (${searchConfig.metadataSearchFields?.join(", ")})`
+                  ? "찾기..."
+                  : `찾기 (${searchConfig.metadataSearchFields?.join(", ")})`
               }
               value={searchString}
               onChange={(newValue) => {
@@ -537,7 +537,7 @@ export function DataTableToolbar<TData, TValue>({
                         >
                           <DropdownMenuRadioItem value="metadata">
                             {searchConfig.customDropdownLabels?.metadata ??
-                              "IDs / Names"}
+                              "ID / 이름"}
                           </DropdownMenuRadioItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger
@@ -551,7 +551,7 @@ export function DataTableToolbar<TData, TValue>({
                                   <span className="h-2 w-2 shrink-0 rounded-full bg-current" />
                                 )}
                                 {searchConfig.customDropdownLabels?.fullText ??
-                                  "Full Text"}
+                                  "전체 글"}
                               </span>
                             </DropdownMenuSubTrigger>
                             <DropdownMenuSubContent>
@@ -571,21 +571,21 @@ export function DataTableToolbar<TData, TValue>({
                                   searchConfig.availableSearchTypes
                                     .content) && (
                                   <DropdownMenuRadioItem value="metadata_fulltext">
-                                    Input/Output
+                                    입력/출력
                                   </DropdownMenuRadioItem>
                                 )}
                                 {(searchConfig.availableSearchTypes ===
                                   undefined ||
                                   searchConfig.availableSearchTypes.input) && (
                                   <DropdownMenuRadioItem value="metadata_fulltext_input">
-                                    Input
+                                    입력
                                   </DropdownMenuRadioItem>
                                 )}
                                 {(searchConfig.availableSearchTypes ===
                                   undefined ||
                                   searchConfig.availableSearchTypes.output) && (
                                   <DropdownMenuRadioItem value="metadata_fulltext_output">
-                                    Output
+                                    출력
                                   </DropdownMenuRadioItem>
                                 )}
                               </DropdownMenuRadioGroup>
@@ -618,8 +618,8 @@ export function DataTableToolbar<TData, TValue>({
         )}
         {environmentFilter && (
           <MultiSelectFilter
-            title="Environment"
-            label="Env"
+            title="환경"
+            label="환경"
             values={environmentFilter.values}
             onValueChange={environmentFilter.onValueChange}
             options={environmentFilter.options}
@@ -665,12 +665,12 @@ export function DataTableToolbar<TData, TValue>({
                     <SheetTitle className="sr-only">필터</SheetTitle>
                     <div className="flex shrink-0 items-center gap-2 border-b px-4 py-3">
                       <span className="text-foreground text-lg font-bold">
-                        Filters
+                        필터
                       </span>
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label="Close filters"
+                        aria-label="필터 닫기"
                         className="ml-auto h-8 w-8 shrink-0"
                         onClick={() => {
                           setLegacyMobileFiltersOpen(false);

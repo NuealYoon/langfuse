@@ -59,16 +59,16 @@ export function AnnotationPanelContent({
   if (scores === undefined) {
     return (
       <div className="flex flex-col gap-4">
-        <Header title="Annotate" actionButtons={[actionButtons]} />
+        <Header title="사람 평가하기" actionButtons={[actionButtons]} />
         {scoresQuery.isError ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-sm">Could not load scores.</p>
+            <p className="text-sm">점수를 불러오지 못했습니다.</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => scoresQuery.refetch()}
             >
-              Try again
+              다시 시도
             </Button>
           </div>
         ) : (

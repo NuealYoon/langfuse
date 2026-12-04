@@ -5,9 +5,9 @@ export const LLMSchemaNameSchema = z
   .string()
   .regex(
     /^[a-zA-Z0-9\._-]+$/,
-    "Name must contain only alphanumeric letters, hyphens, periods and underscores",
+    "이름에는 영문자, 숫자, 하이픈(-), 마침표(.), 밑줄(_)만 쓸 수 있습니다",
   )
-  .min(1, "Name is required");
+  .min(1, "이름을 적으세요");
 
 const LLMSchemaInput = z.object({
   name: LLMSchemaNameSchema,

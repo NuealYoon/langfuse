@@ -13,10 +13,10 @@ type LangfuseErrorPageProps = ErrorProps & {
 };
 
 const statusTitles: Record<number, string> = {
-  400: "Bad Request",
-  404: "This page could not be found",
-  405: "Method Not Allowed",
-  500: "Internal Server Error",
+  400: "잘못된 요청입니다",
+  404: "화면을 찾을 수 없습니다",
+  405: "쓸 수 없는 요청 방식입니다",
+  500: "서버에 오류가 생겼습니다",
 };
 
 const ErrorPage = ({
@@ -29,17 +29,15 @@ const ErrorPage = ({
   const resolvedTitle =
     title ??
     (statusCode ? statusTitles[statusCode] : undefined) ??
-    "An unexpected error has occurred";
+    "예상하지 못한 오류가 생겼습니다";
 
   const description = statusCode
     ? `${resolvedTitle}.`
-    : `Application error: a client-side exception has occurred${
-        hostname ? ` while loading ${hostname}` : ""
-      } (see the browser console for more information).`;
+    : `앱 오류: 화면에서 오류가 생겼습니다${hostname ? `(${hostname}을 불러오는 중)` : ""}. 자세한 내용은 브라우저 콘솔에서 볼 수 있습니다.`;
 
   const documentTitle = statusCode
     ? `${statusCode}: ${resolvedTitle}`
-    : "Application error: a client-side exception has occurred";
+    : "앱 오류: 화면에서 오류가 생겼습니다";
 
   return (
     <>

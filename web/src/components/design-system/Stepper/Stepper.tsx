@@ -124,7 +124,7 @@ export function Stepper({
       <div className="flex flex-col items-center">
         <div className={cn(markerVariants({ variant, size, status }))}>
           {status === "complete" ? (
-            <Check size="sm" aria-label="Completed" />
+            <Check size="sm" aria-label="마침" />
           ) : (
             number
           )}
@@ -143,7 +143,7 @@ export function Stepper({
             <button
               type="button"
               className="inline-flex items-center gap-1.5"
-              aria-label={`Step ${number}: ${title}`}
+              aria-label={`${number}단계: ${title}`}
               aria-expanded={expanded}
               onClick={toggle}
             >
@@ -166,7 +166,7 @@ export function Stepper({
                 <button
                   {...getTriggerProps()}
                   type="button"
-                  aria-label={`About ${title}`}
+                  aria-label={`${title} 설명`}
                   className="inline-flex cursor-help items-center"
                 >
                   <Info aria-hidden size="base" color="muted" />

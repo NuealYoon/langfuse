@@ -636,9 +636,9 @@ function TracesTableInternal({
     onSuccess: () => {
       showSuccessToast({
         operation: "trace.bulk_delete",
-        title: "Traces deleted",
+        title: "Trace를 지웠습니다",
         description:
-          "Selected traces will be deleted. Traces are removed asynchronously and may continue to be visible for up to 15 minutes.",
+          "고른 Trace를 지웁니다. 뒤에서 따로 지우므로 최대 15분 동안 보일 수 있습니다.",
       });
     },
     onSettled: () => {
@@ -661,11 +661,11 @@ function TracesTableInternal({
       }
       showSuccessToast({
         operation: "trace.add_to_annotation_queue",
-        title: "Traces added to queue",
-        description: `Selected traces will be added to queue "${data.queueName}". This may take a minute.`,
+        title: "Trace를 목록에 추가했습니다",
+        description: `고른 Trace를 목록 「${data.queueName}」에 추가합니다. 1분쯤 걸릴 수 있습니다.`,
         link: {
           href: `/project/${projectId}/annotation-queues/${data.queueId}`,
-          text: `View queue "${data.queueName}"`,
+          text: `목록 「${data.queueName}」 보기`,
         },
       });
     },
@@ -740,11 +740,11 @@ function TracesTableInternal({
           {
             id: ActionId.TraceDelete,
             type: BatchActionType.Delete,
-            label: "Delete Traces",
-            description: `This action permanently deletes ${displayCount} traces and cannot be undone. Trace deletion happens asynchronously and may take up to 24 hours.`,
+            label: "Trace 지우기",
+            description: `Trace ${displayCount}개를 완전히 지우며 되돌릴 수 없습니다. 뒤에서 따로 지우므로 최대 24시간 걸릴 수 있습니다.`,
             disabled: selectAll && hasCommentFilter,
             disabledReason:
-              "Batch deletion does not support comment filters. Remove the comment filter to delete.",
+              "의견 필터가 걸려 있으면 한꺼번에 지울 수 없습니다. 의견 필터를 빼고 지우세요.",
             accessCheck: {
               scope: "traces:delete",
               entitlement: "trace-deletion",
@@ -756,8 +756,8 @@ function TracesTableInternal({
     {
       id: ActionId.TraceAddToAnnotationQueue,
       type: BatchActionType.Create,
-      label: "Add to Annotation Queue",
-      description: `Add ${displayCount} selected traces to an annotation queue.`,
+      label: "사람 평가 목록에 추가",
+      description: `고른 Trace ${displayCount}개를 사람 평가 목록에 추가합니다.`,
       customDialog: true,
       accessCheck: {
         scope: "annotationQueues:CUD",
@@ -771,21 +771,21 @@ function TracesTableInternal({
     ...(hideControls ? [] : [selectActionColumn]),
     createDateTableColumn<TracesTableRow>({
       accessorKey: "timestamp",
-      header: "Timestamp",
+      header: "시각",
       size: 150,
       enableHiding: true,
       enableSorting,
     }),
     createTextTableColumn<TracesTableRow>({
       accessorKey: "name",
-      header: "Name",
+      header: "이름",
       size: 150,
       enableHiding: true,
       enableSorting,
     }),
     {
       accessorKey: "input",
-      header: "Input",
+      header: "입력",
       id: "input",
       size: 400,
       cellBackground: "gray",
@@ -810,7 +810,7 @@ function TracesTableInternal({
     },
     {
       accessorKey: "output",
-      header: "Output",
+      header: "출력",
       id: "output",
       size: 400,
       cellBackground: "green",
@@ -836,7 +836,7 @@ function TracesTableInternal({
     {
       accessorKey: "levelCounts",
       id: "levelCounts",
-      header: "Observation Levels",
+      header: "Observation 수준",
       size: 150,
       loadingCell: <Skeleton className="h-4 w-1/2" />,
       cell: ({ row }) => {
@@ -861,7 +861,7 @@ function TracesTableInternal({
     {
       accessorKey: "latency",
       id: "latency",
-      header: "Latency",
+      header: "걸린 시간",
       size: 100,
       loadingCell: <Skeleton className="h-4 w-1/2" />,
       cell: ({ row }) => {
@@ -880,7 +880,7 @@ function TracesTableInternal({
     createTokenUsageTableColumn<TracesTableRow, TracesTableRow["usage"]>({
       id: "tokens",
       accessorFn: (row) => row.usage,
-      header: "Tokens",
+      header: "Token",
       size: 180,
       enableSorting,
       enableHiding: true,
@@ -902,7 +902,7 @@ function TracesTableInternal({
     {
       accessorKey: "totalCost",
       id: "totalCost",
-      header: "Total Cost",
+      header: "전체 비용",
       size: 130,
       loadingCell: <Skeleton className="h-4 w-1/2" />,
       cell: ({ row }) => {
@@ -928,18 +928,18 @@ function TracesTableInternal({
     },
     createTagTableColumn<TracesTableRow>({
       accessorKey: "environment",
-      header: "Environment",
+      header: "환경",
       size: 150,
       enableHiding: true,
     }),
     createTagsTableColumn<TracesTableRow>({
       accessorKey: "tags",
-      header: "Tags",
+      header: "태그",
       size: 150,
       headerTooltip: {
         description: (
           <>
-            Group traces with tags. Read more about implementing tags{" "}
+            태그로 Trace를 묶습니다. 태그를 다는 법은{" "}
             <a
               href="https://langfuse.com/docs/observability/features/tags"
               target="_blank"
@@ -947,9 +947,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/tags",
@@ -959,7 +959,7 @@ function TracesTableInternal({
     }),
     {
       accessorKey: "metadata",
-      header: "Metadata",
+      header: "덧붙인 정보",
       size: 400,
       loadingCell: () => (
         <ConnectedIOTableCell isLoading singleLine={compactRows} />
@@ -967,8 +967,7 @@ function TracesTableInternal({
       headerTooltip: {
         description: (
           <>
-            Add metadata to traces to track additional information. Read more
-            about adding metadata{" "}
+            Trace에 덧붙인 정보입니다. 정보를 덧붙이는 법은{" "}
             <a
               href="https://langfuse.com/docs/observability/features/metadata"
               target="_blank"
@@ -976,9 +975,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/metadata",
@@ -1004,7 +1003,7 @@ function TracesTableInternal({
       : [
           {
             accessorKey: "scores",
-            header: "Scores",
+            header: "점수",
             id: "scores",
             enableHiding: true,
             defaultHidden: true,
@@ -1024,8 +1023,8 @@ function TracesTableInternal({
       headerTooltip: {
         description: (
           <>
-            Group traces into sessions to track longer conversations/workflows.
-            Read more about sessions{" "}
+            긴 대화나 작업을 보도록 Trace를 Session으로 묶습니다. Session에
+            대해서는{" "}
             <a
               href="https://langfuse.com/docs/observability/features/sessions"
               target="_blank"
@@ -1033,9 +1032,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/sessions",
@@ -1046,13 +1045,13 @@ function TracesTableInternal({
     }),
     createIdTableColumn<TracesTableRow>({
       accessorKey: "userId",
-      header: "User",
+      header: "사용자",
       size: 150,
       headerTooltip: {
         description: (
           <>
-            Add <code>userId</code> to traces to track users. Read more about
-            user tracking{" "}
+            Trace에 <code>userId</code>를 넣으면 사용자를 볼 수 있습니다. 넣는
+            법은{" "}
             <a
               href="https://langfuse.com/docs/observability/features/users"
               target="_blank"
@@ -1060,9 +1059,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/users",
@@ -1073,10 +1072,10 @@ function TracesTableInternal({
     }),
     createNumberTableColumn<TracesTableRow, bigint>({
       accessorKey: "observationCount",
-      header: "Observations",
+      header: "Observation",
       size: 120,
       headerTooltip: {
-        description: "The number of observations in the trace.",
+        description: "Trace 안에 있는 Observation의 수입니다.",
       },
       enableHiding: true,
       defaultHidden: true,
@@ -1086,7 +1085,7 @@ function TracesTableInternal({
     }),
     createStatusTableColumn<TracesTableRow, ObservationLevelType>({
       accessorKey: "level",
-      header: "Status",
+      header: "상태",
       size: 75,
       defaultHidden: true,
       enableHiding: true,
@@ -1104,12 +1103,12 @@ function TracesTableInternal({
     }),
     createTextTableColumn<TracesTableRow>({
       accessorKey: "version",
-      header: "Version",
+      header: "버전",
       size: 100,
       headerTooltip: {
         description: (
           <>
-            Track changes via the version tag. Read more about versions{" "}
+            버전으로 바뀐 것을 살펴봅니다. 버전에 대해서는{" "}
             <a
               href="https://langfuse.com/docs/observability/features/releases-and-versioning"
               target="_blank"
@@ -1117,9 +1116,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/releases-and-versioning",
@@ -1130,13 +1129,12 @@ function TracesTableInternal({
     }),
     createTextTableColumn<TracesTableRow>({
       accessorKey: "release",
-      header: "Release",
+      header: "릴리스",
       size: 100,
       headerTooltip: {
         description: (
           <>
-            Track changes to your application via the release tag. Read more
-            about the release tag{" "}
+            릴리스로 앱이 바뀐 것을 살펴봅니다. 릴리스에 대해서는{" "}
             <a
               href="https://langfuse.com/docs/observability/features/releases-and-versioning"
               target="_blank"
@@ -1144,9 +1142,9 @@ function TracesTableInternal({
               className="decoration-primary/30 hover:decoration-primary underline"
               onClick={(e) => e.stopPropagation()}
             >
-              here
+              여기
             </a>
-            .
+            에 있습니다.
           </>
         ),
         href: "https://langfuse.com/docs/observability/features/releases-and-versioning",
@@ -1165,7 +1163,7 @@ function TracesTableInternal({
     }),
     {
       accessorKey: "cost",
-      header: "Cost",
+      header: "비용",
       id: "cost",
       enableHiding: true,
       defaultHidden: true,
@@ -1178,7 +1176,7 @@ function TracesTableInternal({
         createNumberTableColumn<TracesTableRow>({
           accessorFn: (row) => row.cost?.inputCost?.toNumber(),
           id: "inputCost",
-          header: "Input Cost",
+          header: "입력 비용",
           size: 100,
           formatter: (value) => usdFormatter(value),
           getValue: (value, { row }) => {
@@ -1192,7 +1190,7 @@ function TracesTableInternal({
         createNumberTableColumn<TracesTableRow>({
           accessorFn: (row) => row.cost?.outputCost?.toNumber(),
           id: "outputCost",
-          header: "Output Cost",
+          header: "출력 비용",
           size: 100,
           formatter: (value) => usdFormatter(value),
           getValue: (value, { row }) => {
@@ -1207,7 +1205,7 @@ function TracesTableInternal({
     },
     {
       accessorKey: "usage",
-      header: "Usage",
+      header: "사용량",
       id: "usage",
       enableHiding: true,
       defaultHidden: true,
@@ -1220,7 +1218,7 @@ function TracesTableInternal({
         createNumberTableColumn<TracesTableRow, bigint>({
           accessorFn: (row) => row.usage.inputUsage,
           id: "inputTokens",
-          header: "Input Tokens",
+          header: "입력 Token",
           size: 110,
           formatter: (value) => numberFormatter(value, 0),
           getValue: (value, { row }) =>
@@ -1234,7 +1232,7 @@ function TracesTableInternal({
         createNumberTableColumn<TracesTableRow, bigint>({
           accessorFn: (row) => row.usage.outputUsage,
           id: "outputTokens",
-          header: "Output Tokens",
+          header: "출력 Token",
           size: 110,
           formatter: (value) => numberFormatter(value, 0),
           getValue: (value, { row }) =>
@@ -1248,7 +1246,7 @@ function TracesTableInternal({
         createNumberTableColumn<TracesTableRow, bigint>({
           accessorFn: (row) => row.usage.totalUsage,
           id: "totalTokens",
-          header: "Total Tokens",
+          header: "전체 Token",
           size: 110,
           formatter: (value) => numberFormatter(value, 0),
           getValue: (value, { row }) =>
@@ -1267,7 +1265,7 @@ function TracesTableInternal({
           createDropdownTableColumn<TracesTableRow, TracesTableRow["id"]>({
             id: "action",
             accessorFn: (row) => row.id,
-            header: "Action",
+            header: "작업",
             size: 70,
             isFixedPosition: true,
             renderMenu: (traceId) =>
@@ -1279,7 +1277,7 @@ function TracesTableInternal({
                   onSelect={() => openDeleteTraceDialog(traceId)}
                 >
                   <Trash2 size="base" color="default" __rawClassName="mr-2" />
-                  Delete
+                  지우기
                 </DropdownMenuItem>
               ) : null,
           }),
@@ -1517,7 +1515,7 @@ function TracesTableInternal({
                           setSelectedRows({});
                           setSelectAll(false);
                         }}
-                        description={`Add ${displayCount} selected traces to an annotation queue.`}
+                        description={`고른 Trace ${displayCount}개를 사람 평가 목록에 추가합니다.`}
                         onAddToQueue={handleAddToAnnotationQueue}
                       >
                         {({ openDialog }) => (
@@ -1726,9 +1724,9 @@ export default function TracesTable(props: TracesTableProps) {
       capture("trace:delete", { source: "table-single-row" });
       showSuccessToast({
         operation: "trace.delete",
-        title: "Trace deleted",
+        title: "Trace를 지웠습니다",
         description:
-          "Selected trace will be deleted. Traces are removed asynchronously and may continue to be visible for up to 24 hours.",
+          "고른 Trace를 지웁니다. 뒤에서 따로 지우므로 최대 24시간 동안 보일 수 있습니다.",
       });
       utils.traces.all.invalidate();
     },
@@ -1736,9 +1734,9 @@ export default function TracesTable(props: TracesTableProps) {
 
   return (
     <ConfirmationDialogController
-      title="Please confirm"
-      text="This action cannot be undone. It removes all the data associated with this trace."
-      confirmLabel="Delete trace"
+      title="확인하세요"
+      text="되돌릴 수 없습니다. 이 Trace의 자료를 모두 지웁니다."
+      confirmLabel="Trace 지우기"
       variant="destructive"
       loading={traceMutation.isPending}
       onConfirm={async () => {

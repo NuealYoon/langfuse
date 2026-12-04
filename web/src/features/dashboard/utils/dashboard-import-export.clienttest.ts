@@ -138,7 +138,7 @@ describe("parseDashboardImport", () => {
 
     expect(result.status).toBe("invalid");
     if (result.status === "invalid") {
-      expect(result.reason).toContain("format version");
+      expect(result.reason).toContain("형식 버전");
     }
   });
 
@@ -210,7 +210,7 @@ describe("parseDashboardImport", () => {
 
     expect(result.status).toBe("invalid");
     if (result.status === "invalid") {
-      expect(result.reason).toContain("preset cards");
+      expect(result.reason).toContain("이 Langfuse 버전에 없는 카드");
     }
   });
 });

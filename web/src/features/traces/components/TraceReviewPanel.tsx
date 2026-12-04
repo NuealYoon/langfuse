@@ -41,7 +41,7 @@ function CloseReviewPanelButton() {
     <Button
       variant="ghost"
       size="icon-xs"
-      aria-label="Close side panel"
+      aria-label="옆 칸 닫기"
       onClick={() => closeReviewPanel(store, router)}
     >
       <X size="sm" color="default" />
@@ -89,12 +89,12 @@ function CommentsPanel({
   const actions = store.getState().actions;
   return (
     <section
-      aria-label="Comments"
+      aria-label="의견"
       className="flex h-full min-h-0 flex-col"
       hidden={!active}
     >
       <div className="flex shrink-0 items-center justify-between border-b px-4 py-2">
-        <h2 className="text-sm font-bold">Comments</h2>
+        <h2 className="text-sm font-bold">의견</h2>
         <CloseReviewPanelButton />
       </div>
       <div className="min-h-0 flex-1">
@@ -171,7 +171,7 @@ function TraceAnnotationPanel() {
   ) {
     return (
       <div className="p-4 text-sm" hidden={!active}>
-        Loading annotation…
+        사람 평가를 불러오는 중…
       </div>
     );
   }
@@ -217,7 +217,7 @@ function AnnotationPanel({
   const store = useTraceReviewPanel();
   return (
     <section
-      aria-label="Annotate"
+      aria-label="사람 평가하기"
       className="h-full overflow-y-auto p-1 [--annotation-surface:var(--background)]"
       hidden={!active}
     >

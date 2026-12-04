@@ -101,7 +101,7 @@ function lex(input: string, diagnostics: Diagnostic[]): Token[] {
               from: i,
               to: input.length,
               severity: "error",
-              message: 'Unclosed "("',
+              message: '"("가 닫히지 않았습니다',
             });
             i = input.length;
             break;
@@ -118,7 +118,7 @@ function lex(input: string, diagnostics: Diagnostic[]): Token[] {
             from: i,
             to: input.length,
             severity: "error",
-            message: "Unclosed quote",
+            message: "따옴표가 닫히지 않았습니다",
           });
           i = input.length;
           break;
@@ -251,14 +251,14 @@ export function parseGlob(
 // (`"or"`) escapes the word back into free text.
 function reservedTokenIssue(raw: string): string | null {
   if (raw.startsWith("!")) {
-    return '"!" is not supported yet — use -field:value to exclude (e.g. -env:dev)';
+    return '"!"는 아직 지원하지 않습니다 — 빼려면 -field:value를 쓰세요 (예: -env:dev)';
   }
   const lower = raw.toLowerCase();
   if (lower === "not") {
-    return '"not" is not supported yet — use -field:value to exclude (e.g. -env:dev)';
+    return '"not"은 아직 지원하지 않습니다 — 빼려면 -field:value를 쓰세요 (예: -env:dev)';
   }
   if (lower === "or" || lower === "and") {
-    return `"${raw}" between filters is not supported yet — combine one field's values with field:(A OR B), or quote "${raw}" to search text`;
+    return `필터 사이의 "${raw}"은(는) 아직 지원하지 않습니다 — 한 필드의 값은 field:(A OR B)로 묶고, 글로 찾으려면 "${raw}"처럼 따옴표로 감싸세요`;
   }
   return null;
 }
@@ -283,7 +283,7 @@ function parseTermNode(
     diagnostics.push({
       ...span,
       severity: "error",
-      message: "Incomplete targeted filter — choose a field and value",
+      message: "대상이 있는 필터를 덜 적었습니다 — 필드와 값을 고르세요",
     });
     return {
       kind: "filter",
@@ -338,7 +338,7 @@ function parseUnscopedTermNode(
       from: span.from,
       to: span.from + Math.max(colon, 1),
       severity: "error",
-      message: `Unknown field "${keyRaw}"`,
+      message: `모르는 필드입니다: "${keyRaw}"`,
     });
   }
   // A dot-path key segment with grammar chars (`scores."Rouge Score"`,
@@ -369,7 +369,7 @@ function parseUnscopedTermNode(
       from: span.from,
       to: span.to,
       severity: "error",
-      message: `Missing value after "${keyRaw}:"`,
+      message: `"${keyRaw}:" 뒤에 값이 빠졌습니다`,
     });
     return { kind: "filter", key, rawKey: keyRaw, op: "=", values: [], span };
   }
@@ -385,7 +385,7 @@ function parseUnscopedTermNode(
         from: span.from + colon + 1,
         to: span.to,
         severity: "error",
-        message: 'Unclosed "("',
+        message: '"("가 닫히지 않았습니다',
       });
     }
     if (group.values.length === 0) {
@@ -393,7 +393,7 @@ function parseUnscopedTermNode(
         from: span.from,
         to: span.to,
         severity: "error",
-        message: `Missing grouped value after "${keyRaw}:("`,
+        message: `"${keyRaw}:(" 뒤에 값이 빠졌습니다`,
       });
     }
     pushOpIssue("=", group.valueOp);
@@ -421,7 +421,7 @@ function parseUnscopedTermNode(
           from: span.from,
           to: span.to,
           severity: "error",
-          message: `Missing value after "${keyRaw}:${prefix}"`,
+          message: `"${keyRaw}:${prefix}" 뒤에 값이 빠졌습니다`,
         });
       }
       pushOpIssue(op);
@@ -452,7 +452,7 @@ function parseUnscopedTermNode(
           from: span.from,
           to: span.to,
           severity: "error",
-          message: `Missing value in "${keyRaw}:${segments[0]!.text}"`,
+          message: `"${keyRaw}:${segments[0]!.text}"에 값이 빠졌습니다`,
         });
       }
       pushOpIssue(glob.op);
@@ -477,7 +477,7 @@ function parseUnscopedTermNode(
         from: span.from,
         to: span.to,
         severity: "error",
-        message: "Empty value in comma list",
+        message: "쉼표 목록에 빈 값이 있습니다",
       });
       continue;
     }
@@ -520,7 +520,7 @@ function parseGroupedValues(
         from: span.from,
         to: span.to,
         severity: "error",
-        message: "Nested groups are not supported inside grouped values",
+        message: "묶음 안의 묶음은 지원하지 않습니다",
       });
       continue;
     }
@@ -532,7 +532,7 @@ function parseGroupedValues(
           from: span.from,
           to: span.to,
           severity: "error",
-          message: `${token.raw} is missing a left-hand value`,
+          message: `${token.raw} 앞에 값이 없습니다`,
         });
       }
       if (sawSeparator !== null && sawSeparator !== sep) {
@@ -540,7 +540,7 @@ function parseGroupedValues(
           from: span.from,
           to: span.to,
           severity: "error",
-          message: "Cannot mix AND and OR inside one value group",
+          message: "값 묶음 하나에 AND와 OR를 섞을 수 없습니다",
         });
       }
       sawSeparator = sep;
@@ -556,7 +556,7 @@ function parseGroupedValues(
         to: span.to,
         severity: "error",
         message:
-          "Expected uppercase OR (any of) or AND (all of) between grouped values",
+          "묶음 값 사이에는 대문자 OR(하나라도) 또는 AND(모두)를 넣으세요",
       });
     }
 
@@ -568,7 +568,7 @@ function parseGroupedValues(
         from: span.from,
         to: span.to,
         severity: "error",
-        message: "Empty grouped value",
+        message: "묶음에 값이 없습니다",
       });
     } else {
       // A bare comma inside a group (`tags:(a,b)`) lexes as one token, so it
@@ -581,8 +581,7 @@ function parseGroupedValues(
           from: span.from,
           to: span.to,
           severity: "error",
-          message:
-            "Separate grouped values with uppercase OR or AND, not commas",
+          message: "묶음 값은 쉼표가 아니라 대문자 OR 또는 AND로 나누세요",
         });
       }
       values.push(value);
@@ -600,7 +599,7 @@ function parseGroupedValues(
       from: lastSeparator.span.from,
       to: lastSeparator.span.to,
       severity: "error",
-      message: `Dangling ${lastSeparator.raw} — expected a grouped value after it`,
+      message: `${lastSeparator.raw} 뒤에 묶음 값이 없습니다`,
     });
   }
 
@@ -632,7 +631,7 @@ export function parse(
             from: t.span.from,
             to: t.span.to,
             severity: "error",
-            message: "Dangling OR — expected an expression after it",
+            message: "OR 뒤에 조건이 없습니다",
           });
           return left;
         }
@@ -641,7 +640,7 @@ export function parse(
             from: t.span.from,
             to: t.span.to,
             severity: "error",
-            message: "OR is missing a left-hand expression",
+            message: "OR 앞에 조건이 없습니다",
           });
           left = right;
           continue;
@@ -674,7 +673,7 @@ export function parse(
               from: t.span.from,
               to: t.span.to,
               severity: "error",
-              message: "AND is missing a left-hand expression",
+              message: "AND 앞에 조건이 없습니다",
             });
           }
           const upcoming = peek();
@@ -690,7 +689,7 @@ export function parse(
               from: t.span.from,
               to: t.span.to,
               severity: "error",
-              message: "Dangling AND — expected an expression after it",
+              message: "AND 뒤에 조건이 없습니다",
             });
           }
           continue;
@@ -716,7 +715,7 @@ export function parse(
             diagnostics.push({
               ...suffix.span,
               severity: "error",
-              message: "A filter can only have one experiment target",
+              message: "필터 하나에는 평가 실행 대상을 하나만 넣으세요",
             });
           }
           const raw = suffix.raw.slice(1);
@@ -730,7 +729,7 @@ export function parse(
             diagnostics.push({
               ...suffix.span,
               severity: "error",
-              message: "Missing target after @",
+              message: "@ 뒤에 대상이 없습니다",
             });
           if (filter.span) filter.span.to = suffix.span.to;
           if (node?.kind === "not" && node.span) node.span.to = suffix.span.to;
@@ -753,7 +752,7 @@ export function parse(
         from: t.span.from,
         to: t.span.to,
         severity: "error",
-        message: 'Unmatched ")"',
+        message: '")"의 짝이 없습니다',
       });
       return null;
     }
@@ -771,7 +770,7 @@ export function parse(
           from: t.span.from,
           to: t.span.to,
           severity: "error",
-          message: 'Unclosed "("',
+          message: '"("가 닫히지 않았습니다',
         });
       }
       if (inner === null) {
@@ -779,7 +778,7 @@ export function parse(
           from: t.span.from,
           to: t.span.to,
           severity: "error",
-          message: 'Empty group "()"',
+          message: '"()" 묶음이 비었습니다',
         });
       }
       // Remember the paren extent so structured edits can remove the wrapping
@@ -800,7 +799,7 @@ export function parse(
           from: t.span.from,
           to: t.span.to,
           severity: "error",
-          message: "Dangling NOT — expected an expression after it",
+          message: "NOT 뒤에 조건이 없습니다",
         });
         return null;
       }
@@ -822,7 +821,7 @@ export function parse(
         from: t.span.from,
         to: t.span.to,
         severity: "error",
-        message: "Negation (-) only applies to field filters, e.g. -env:dev",
+        message: "부정(-)은 필드 필터에만 쓸 수 있습니다. 예: -env:dev",
       });
       return parseTermNode(t.raw, t.span, diagnostics, registry);
     }
@@ -839,7 +838,7 @@ export function parse(
           from: t.span.from,
           to: t.span.to,
           severity: "error",
-          message: "Negation (-) only applies to field filters, e.g. -env:dev",
+          message: "부정(-)은 필드 필터에만 쓸 수 있습니다. 예: -env:dev",
         });
         return inner;
       }
@@ -859,7 +858,9 @@ export function parse(
       to: leftover.span.to,
       severity: "error",
       message:
-        leftover.type === "rparen" ? 'Unmatched ")"' : "Unexpected input",
+        leftover.type === "rparen"
+          ? '")"의 짝이 없습니다'
+          : "알 수 없는 글입니다",
     });
     const more = parseOr();
     if (more !== null) {

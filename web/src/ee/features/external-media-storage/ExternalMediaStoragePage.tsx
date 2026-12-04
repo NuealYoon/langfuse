@@ -55,13 +55,13 @@ export default function ExternalMediaStoragePage() {
       await utils.externalMediaStorage.invalidate();
       showSuccessToast({
         operation: "external_media_storage.save",
-        title: "External media storage saved",
-        description: "The integration configuration has been saved.",
+        title: "외부 미디어 저장소를 저장했습니다",
+        description: "연동 설정을 저장했습니다.",
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to save external media storage",
+        "외부 미디어 저장소를 저장하지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "external_media_storage.save"),
       );
@@ -74,13 +74,13 @@ export default function ExternalMediaStoragePage() {
       await utils.externalMediaStorage.invalidate();
       showSuccessToast({
         operation: "external_media_storage.delete",
-        title: "External media storage deleted",
-        description: "The integration configuration has been deleted.",
+        title: "외부 미디어 저장소를 지웠습니다",
+        description: "연동 설정을 지웠습니다.",
       });
     },
     onError: (error) => {
       showErrorToast(
-        "Failed to delete external media storage",
+        "외부 미디어 저장소를 지우지 못했습니다",
         error.message,
         classifyTrpcToastError(error, "external_media_storage.delete"),
       );
@@ -126,10 +126,10 @@ export default function ExternalMediaStoragePage() {
                   return result.signedUrl;
                 } catch (error) {
                   showErrorToast(
-                    "External media test failed",
+                    "외부 미디어 시험에 실패했습니다",
                     error instanceof Error
                       ? error.message
-                      : "The media object could not be loaded.",
+                      : "미디어를 불러오지 못했습니다.",
                     failureOrigin === "trpc"
                       ? classifyTrpcToastError(
                           error,
@@ -149,7 +149,7 @@ export default function ExternalMediaStoragePage() {
         >
           {({ openDialog }) => (
             <DesignSystemButton
-              text="Test"
+              text="시험"
               variant="secondary"
               onClick={openDialog}
             />
@@ -160,10 +160,10 @@ export default function ExternalMediaStoragePage() {
 
     if (!config) {
       return (
-        <Tooltip label="Save the integration before running the validation.">
+        <Tooltip label="시험하려면 먼저 연동을 저장하세요.">
           {({ getTriggerProps }) => (
             <span {...getTriggerProps()}>
-              <DesignSystemButton text="Test" variant="secondary" disabled />
+              <DesignSystemButton text="시험" variant="secondary" disabled />
             </span>
           )}
         </Tooltip>
@@ -176,10 +176,8 @@ export default function ExternalMediaStoragePage() {
   return (
     <ContainerPage
       headerProps={{
-        title: "External Media Storage",
-        breadcrumb: [
-          { name: "Settings", href: `/project/${projectId}/settings` },
-        ],
+        title: "외부 미디어 저장소",
+        breadcrumb: [{ name: "설정", href: `/project/${projectId}/settings` }],
         actionButtonsLeft: status && <StatusBadge type={status} />,
         actionButtonsRight: (
           <Button asChild variant="secondary">
@@ -187,15 +185,15 @@ export default function ExternalMediaStoragePage() {
               href="https://langfuse.com/docs/observability/features/multi-modality#external-s3-media"
               target="_blank"
             >
-              Integration Docs ↗
+              연동 문서 ↗
             </Link>
           </Button>
         ),
       }}
     >
       <p className="text-primary mb-4 text-sm">
-        Resolve media referenced by s3:// URIs from your own Amazon S3 or
-        S3-compatible bucket.
+        s3:// URI로 가리킨 미디어를 내 Amazon S3 버킷이나 S3 호환 버킷에서
+        불러옵니다.
       </p>
       {(() => {
         if (featureAvailability.isPending) {
@@ -205,8 +203,8 @@ export default function ExternalMediaStoragePage() {
         if (!isFeatureEnabled) {
           return (
             <p className="text-sm">
-              External media storage is an Enterprise feature. Upgrade your plan
-              to resolve s3:// media references from your own bucket.
+              외부 미디어 저장소는 Enterprise 기능입니다. s3://로 가리킨
+              미디어를 내 버킷에서 불러오려면 요금제를 올리세요.
             </p>
           );
         }
@@ -214,15 +212,15 @@ export default function ExternalMediaStoragePage() {
         if (!hasAccess) {
           return (
             <p className="text-sm">
-              Your current role does not grant you access to these settings,
-              please reach out to your project admin or owner.
+              지금 역할로는 이 설정을 볼 수 없습니다. 프로젝트 관리자나
+              소유자에게 문의하세요.
             </p>
           );
         }
 
         return (
           <>
-            <Header title="Configuration" />
+            <Header title="설정" />
             {configuration.isLoading || !configuration.data ? (
               <Card className="p-3">
                 <IntegrationSettingsSkeleton />
@@ -246,9 +244,9 @@ export default function ExternalMediaStoragePage() {
                     {renderTestAction()}
                     {config ? (
                       <ConfirmationDialogController
-                        title="Delete external media storage?"
-                        text="Media stored in this bucket will no longer be resolved in Langfuse."
-                        confirmLabel="Delete"
+                        title="외부 미디어 저장소를 지울까요?"
+                        text="이 버킷의 미디어를 더는 Langfuse에서 불러오지 않습니다."
+                        confirmLabel="지우기"
                         variant="destructive"
                         loading={deleteMutation.isPending}
                         onConfirm={() =>
@@ -257,7 +255,7 @@ export default function ExternalMediaStoragePage() {
                       >
                         {({ openDialog }) => (
                           <DesignSystemButton
-                            text="Delete"
+                            text="지우기"
                             variant="destructive"
                             onClick={openDialog}
                           />
@@ -265,11 +263,11 @@ export default function ExternalMediaStoragePage() {
                       </ConfirmationDialogController>
                     ) : null}
                     {!isDirty ? (
-                      <Tooltip label="Make a change before saving.">
+                      <Tooltip label="바꾼 내용이 있어야 저장할 수 있습니다.">
                         {({ getTriggerProps }) => (
                           <span {...getTriggerProps()}>
                             <DesignSystemButton
-                              text="Save"
+                              text="저장"
                               form={EXTERNAL_MEDIA_STORAGE_FORM_ID}
                               type="submit"
                               disabled
@@ -279,7 +277,7 @@ export default function ExternalMediaStoragePage() {
                       </Tooltip>
                     ) : (
                       <DesignSystemButton
-                        text="Save"
+                        text="저장"
                         form={EXTERNAL_MEDIA_STORAGE_FORM_ID}
                         type="submit"
                         loading={updateMutation.isPending}

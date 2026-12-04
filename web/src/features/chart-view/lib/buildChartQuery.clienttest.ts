@@ -129,7 +129,7 @@ describe("rowsToDataPoints", () => {
       breakdown: "none",
       chartType: "LINE_TIME_SERIES",
     });
-    expect(point.dimension).toBe("Count");
+    expect(point.dimension).toBe("개수");
     expect(point.metric).toBe(8);
   });
 

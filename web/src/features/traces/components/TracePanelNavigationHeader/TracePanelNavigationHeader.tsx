@@ -222,7 +222,7 @@ function TracePanelNavigationHeaderExpanded({
         ) : (
           <FoldVertical size="base" color="default" __rawClassName="mr-2" />
         )}
-        {isEverythingCollapsed ? "Expand all" : "Collapse all"}
+        {isEverythingCollapsed ? "모두 펼치기" : "모두 접기"}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <TraceViewOptionsMenuItems />
@@ -239,7 +239,7 @@ function TracePanelNavigationHeaderExpanded({
       <CommandInput
         showBorder={false}
         variant="toolbar"
-        placeholder="Search"
+        placeholder="찾기"
         className="@max-[299px]/navheader:placeholder:text-muted-foreground min-w-0 border-0 pr-0 focus:ring-0 @max-[299px]/navheader:h-[1.625rem]"
         value={searchInputValue}
         onValueChange={setSearchInputValue}
@@ -277,7 +277,7 @@ function TracePanelNavigationHeaderExpanded({
                 onClick={handleToggleTreeNodes}
                 variant="ghost"
                 size="icon"
-                title={isEverythingCollapsed ? "Expand all" : "Collapse all"}
+                title={isEverythingCollapsed ? "모두 펼치기" : "모두 접기"}
                 className="h-7 w-7"
               >
                 {isEverythingCollapsed ? (
@@ -296,8 +296,8 @@ function TracePanelNavigationHeaderExpanded({
                   <Button
                     variant="ghost"
                     size="icon"
-                    title="More"
-                    aria-label="More options"
+                    title="더 보기"
+                    aria-label="더 많은 설정"
                     className="h-7 w-7"
                   >
                     <MoreVertical size="base" color="default" />
@@ -327,17 +327,17 @@ function TracePanelNavigationHeaderExpanded({
                     }
                   >
                     <DropdownMenuRadioItem value="tree">
-                      Tree
+                      트리
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="timeline">
-                      Timeline
+                      시간 흐름
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem
                       value="graph"
                       disabled={Boolean(graphDisabledReason)}
                     >
                       <span className="flex min-w-0 flex-col">
-                        <span>Graph</span>
+                        <span>그래프</span>
                         {graphDisabledReason && (
                           <span className="text-muted-foreground text-xs font-normal">
                             {graphDisabledReason}
@@ -353,7 +353,7 @@ function TracePanelNavigationHeaderExpanded({
                     <Button
                       variant="outline"
                       size="sm"
-                      aria-label="Select trace view"
+                      aria-label="Trace 보기 고르기"
                       className="h-7 min-w-20 justify-between gap-1 px-2 text-xs font-bold"
                     >
                       {TRACE_VIEW_LABELS[activeView]}
@@ -383,17 +383,17 @@ function TracePanelNavigationHeaderExpanded({
 }
 
 const GRAPH_UNAVAILABLE_COPY: Record<GraphUnavailableReason, string> = {
-  "no-data": "No graph data on this trace.",
-  "too-large": "Too many observations to graph.",
-  "no-structure": "Nothing to graph. This trace has only one node.",
+  "no-data": "이 Trace에는 그래프 자료가 없습니다.",
+  "too-large": "Observation이 너무 많아 그래프로 그릴 수 없습니다.",
+  "no-structure": "이 Trace에는 점이 하나뿐이라 그릴 그래프가 없습니다.",
 };
 
 type TraceViewMode = "tree" | "timeline" | "graph";
 
 const TRACE_VIEW_LABELS: Record<TraceViewMode, string> = {
-  tree: "Tree",
-  timeline: "Timeline",
-  graph: "Graph",
+  tree: "트리",
+  timeline: "시간 흐름",
+  graph: "그래프",
 };
 
 function ViewModeSwitch({
@@ -411,12 +411,12 @@ function ViewModeSwitch({
       value={activeView}
       onValueChange={(value) => onSelect(value as TraceViewMode)}
     >
-      <Tabs.List variant="inset" size="md" aria-label="Trace view">
-        <Tabs.Trigger value="tree" label="Tree" />
+      <Tabs.List variant="inset" size="md" aria-label="Trace 보기">
+        <Tabs.Trigger value="tree" label="트리" />
         {/* One Timeline. What it IS depends on the Compact Timeline feature
             preview — see TracePanelNavigation — rather than on a third segment
             the user has to understand. */}
-        <Tabs.Trigger value="timeline" label="Timeline" />
+        <Tabs.Trigger value="timeline" label="시간 흐름" />
         {graphDisabledReason ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -424,13 +424,13 @@ function ViewModeSwitch({
                 tabIndex={0}
                 className="focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-hidden"
               >
-                <Tabs.Trigger value="graph" disabled label="Graph" />
+                <Tabs.Trigger value="graph" disabled label="그래프" />
               </span>
             </TooltipTrigger>
             <TooltipContent>{graphDisabledReason}</TooltipContent>
           </Tooltip>
         ) : (
-          <Tabs.Trigger value="graph" label="Graph" />
+          <Tabs.Trigger value="graph" label="그래프" />
         )}
       </Tabs.List>
     </Tabs>

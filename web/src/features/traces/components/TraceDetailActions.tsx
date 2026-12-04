@@ -36,7 +36,7 @@ export function TraceDetailActions({
       {
         id: "download-json",
         type: "button",
-        label: "Download JSON",
+        label: "JSON 내려받기",
         icon: Download,
         iconOnly: true,
         disabled: true,
@@ -45,7 +45,7 @@ export function TraceDetailActions({
       {
         id: "trace-options",
         type: "dropdown",
-        label: "More actions",
+        label: "더 많은 작업",
         icon: MoreVertical,
         iconOnly: true,
         placement: "trailing",
@@ -121,8 +121,8 @@ function LoadedTraceDetailActions({
       {({ disabled: deleteDisabled, openDialog: openDeleteDialog }) => (
         <ConnectedDetailHeaderActionsMenuController
           idItems={[
-            { id: trace.id, name: "trace ID" },
-            ...(trace.name ? [{ id: trace.name, name: "trace name" }] : []),
+            { id: trace.id, name: "Trace ID" },
+            ...(trace.name ? [{ id: trace.name, name: "Trace 이름" }] : []),
           ]}
           projectId={trace.projectId}
           renderMenu={(copyItems) => {
@@ -134,7 +134,7 @@ function LoadedTraceDetailActions({
                     {
                       type: "item" as const,
                       id: "show-trace-transcript",
-                      title: "Show trace transcript",
+                      title: "Trace 대화 기록 보기",
                       icon: FileText,
                       badge: <FeatureReleaseStatus status="internal" />,
                       onClick: onShowTranscript,
@@ -146,7 +146,7 @@ function LoadedTraceDetailActions({
                     {
                       type: "item" as const,
                       id: "show-topics-transcript",
-                      title: "Show topics transcript",
+                      title: "주제 분석용 대화 기록 보기",
                       icon: FileText,
                       badge: <FeatureReleaseStatus status="internal" />,
                       onClick: onShowTopicsTranscript,
@@ -157,7 +157,7 @@ function LoadedTraceDetailActions({
               {
                 type: "item",
                 id: "delete",
-                title: "Delete",
+                title: "지우기",
                 icon: TrashIcon,
                 variant: "destructive",
                 disabled: deleteDisabled,
@@ -168,7 +168,7 @@ function LoadedTraceDetailActions({
               {
                 id: "download-json",
                 type: "button",
-                label: "Download JSON",
+                label: "JSON 내려받기",
                 icon: Download,
                 isLoading: isDownloading,
                 iconOnly: true,
@@ -184,7 +184,7 @@ function LoadedTraceDetailActions({
                   isPlaceholderData,
                 ]),
                 type: "dropdown",
-                label: "More actions",
+                label: "더 많은 작업",
                 icon: MoreVertical,
                 iconOnly: true,
                 placement: "trailing",

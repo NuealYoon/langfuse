@@ -67,8 +67,8 @@ export const RemoteExperimentTriggerModal = ({
       onSuccess: (data) => {
         if (data.success && data.skipped) {
           showErrorToast(
-            "Trigger is disabled",
-            "Enable the trigger in settings to run remote experiments.",
+            "시작 설정이 꺼져 있습니다",
+            "원격 평가를 실행하려면 설정에서 켜세요.",
             {
               operation: "remote_experiment.trigger",
               errorOrigin: "backend",
@@ -79,15 +79,13 @@ export const RemoteExperimentTriggerModal = ({
         } else if (data.success) {
           showSuccessToast({
             operation: "remote_experiment.trigger",
-            title: "Remote experiment triggered",
-            description:
-              "Your remote experiment may take a few minutes to complete.",
+            title: "원격 평가를 시작했습니다",
+            description: "원격 평가가 끝나려면 몇 분 걸릴 수 있습니다.",
           });
         } else {
           showErrorToast(
-            "Failed to trigger remote experiment",
-            data.error ||
-              "Please try again or check your remote experiment configuration.",
+            "원격 평가를 시작하지 못했습니다",
+            data.error || "다시 시도하거나 원격 평가 설정을 확인하세요.",
             {
               operation: "remote_experiment.trigger",
               errorOrigin: "backend",
@@ -105,7 +103,7 @@ export const RemoteExperimentTriggerModal = ({
         JSON.parse(data.payload);
       } catch {
         form.setError("payload", {
-          message: "Invalid JSON format",
+          message: "JSON 형식이 올바르지 않습니다",
         });
         return;
       }
@@ -126,12 +124,11 @@ export const RemoteExperimentTriggerModal = ({
           onClick={() => setShowTriggerModal(false)}
           className="inline-block self-start"
         >
-          ← Back
+          ← 뒤로
         </Button>
-        <DialogTitle>Run remote dataset run</DialogTitle>
+        <DialogTitle>원격 평가 실행하기</DialogTitle>
         <DialogDescription>
-          This action will send the following information to{" "}
-          <strong>{remoteExperimentConfig.url}</strong>.
+          아래 정보를 보낼 주소: <strong>{remoteExperimentConfig.url}</strong>
         </DialogDescription>
       </DialogHeader>
 
@@ -144,11 +141,11 @@ export const RemoteExperimentTriggerModal = ({
                 name="payload"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Config</FormLabel>
+                    <FormLabel>설정</FormLabel>
                     <FormDescription>
-                      Confirm the config you want to send to the remote dataset
-                      run URL along with the{" "}
-                      <strong>{dataset.data?.name}</strong> dataset information.
+                      원격 평가 실행 URL에 데이터셋 정보와 함께 보낼 설정을
+                      확인하세요. 데이터셋:{" "}
+                      <strong>{dataset.data?.name}</strong>
                     </FormDescription>
                     <FormControl>
                       <CodeMirrorEditor
@@ -175,7 +172,7 @@ export const RemoteExperimentTriggerModal = ({
                 onClick={() => setShowTriggerModal(false)}
                 disabled={runRemoteExperimentMutation.isPending}
               >
-                Cancel
+                취소
               </Button>
               <Button
                 type="submit"
@@ -186,7 +183,7 @@ export const RemoteExperimentTriggerModal = ({
                     <Spinner size="sm" />
                   </div>
                 )}
-                Run
+                실행
               </Button>
             </div>
           </DialogFooter>

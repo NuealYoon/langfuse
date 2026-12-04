@@ -11,7 +11,7 @@ const LlmApiKeyInputSchema = z.object({
   provider: z
     .string()
     .min(1)
-    .regex(/^[^:]+$/, "Provider name cannot contain colons"),
+    .regex(/^[^:]+$/, "제공 업체 이름에는 콜론(:)을 쓸 수 없습니다"),
   adapter: z.enum(LLMAdapter),
   baseURL: z.url().nullish(),
   withDefaultModels: z.boolean().optional(),
@@ -30,10 +30,7 @@ export const UpdateLlmApiKey = LlmApiKeyInputSchema.extend({
   secretKey: z
     .string()
     .optional()
-    .refine(
-      (val) => !val || val.length >= 1,
-      "Secret key must be at least 1 character long",
-    ),
+    .refine((val) => !val || val.length >= 1, "비밀 키를 적으세요"),
   id: z.string(),
 });
 

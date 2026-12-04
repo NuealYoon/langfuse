@@ -7,10 +7,10 @@ import { cn } from "@/src/utils/tailwind";
 import type { DetailTab } from "../contexts/SelectionProvider";
 
 const labels: Record<DetailTab, string> = {
-  preview: "Preview",
-  attributes: "Metadata",
-  scores: "Scores",
-  log: "Log View",
+  preview: "미리 보기",
+  attributes: "덧붙인 정보",
+  scores: "점수",
+  log: "기록 보기",
 };
 
 const rowClassName = "flex h-9 shrink-0 items-center border-b";
@@ -61,7 +61,7 @@ function LoadedTraceDetailTabsBarList({
 }: TraceDetailTabsBarListProps) {
   return (
     <div className={rowClassName}>
-      <Tabs.List variant="underline" overflow="menu" aria-label="Detail views">
+      <Tabs.List variant="underline" overflow="menu" aria-label="자세히 보기">
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab}

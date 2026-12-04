@@ -263,16 +263,16 @@ export function shouldUseWidgetSSE({
 
 const widgetUnitLabels: Record<string, string> = {
   USD: "USD",
-  milliseconds: "Duration",
-  tokens: "Tokens",
-  "tokens/s": "Tokens/s",
-  traces: "Traces",
-  observations: "Observations",
-  scores: "Scores",
-  users: "Users",
-  sessions: "Sessions",
-  tools: "Tools",
-  calls: "Calls",
+  milliseconds: "걸린 시간",
+  tokens: "Token",
+  "tokens/s": "초당 Token",
+  traces: "Trace",
+  observations: "Observation",
+  scores: "점수",
+  users: "사용자",
+  sessions: "Session",
+  tools: "도구",
+  calls: "호출",
 };
 
 /**

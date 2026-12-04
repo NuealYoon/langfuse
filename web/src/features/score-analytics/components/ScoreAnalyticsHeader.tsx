@@ -64,14 +64,14 @@ export function ScoreAnalyticsHeader({
           value={urlState.score1}
           onChange={setScore1}
           options={scoreOptions}
-          placeholder="First score"
+          placeholder="첫째 점수"
           className="h-8 w-[200px]"
         />
         <ScoreCombobox
           value={urlState.score2}
           onChange={setScore2}
           options={scoreOptions}
-          placeholder="Second score"
+          placeholder="둘째 점수"
           filterByDataType={compatibleScore2DataTypes}
           disabled={!urlState.score1}
           className="h-8 w-[200px]"
@@ -80,10 +80,10 @@ export function ScoreAnalyticsHeader({
           content={
             <div className="w-80 p-3">
               <div className="space-y-2">
-                <h4 className="text-sm font-bold">Beta Feature</h4>
+                <h4 className="text-sm font-bold">베타 기능</h4>
                 <p className="text-muted-foreground text-sm">
-                  Score analytics is currently in beta. We&apos;re actively
-                  improving this feature and would love to hear your feedback.
+                  점수 분석은 베타 기능입니다. 계속 고치고 있으니 의견을
+                  들려주세요.
                 </p>
                 <a
                   href="https://langfuse.com/discussions"
@@ -91,7 +91,7 @@ export function ScoreAnalyticsHeader({
                   rel="noopener noreferrer"
                   className="text-primary inline-flex items-center gap-1 text-sm font-bold hover:underline"
                 >
-                  Share feedback on GitHub Discussions
+                  GitHub Discussions에 의견 남기기
                   <ExternalLink size="sm" />
                 </a>
               </div>

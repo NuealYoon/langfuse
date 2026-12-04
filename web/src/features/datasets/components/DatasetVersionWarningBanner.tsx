@@ -32,7 +32,7 @@ export function DatasetVersionWarningBanner({
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm wrap-break-word">
-            Viewing version from{" "}
+            보고 있는 버전:{" "}
             <span className="text-foreground font-bold">
               {format(selectedVersion, "MMM d, yyyy 'at' h:mm a")}
             </span>
@@ -42,17 +42,15 @@ export function DatasetVersionWarningBanner({
             variant="link"
             className="h-auto shrink-0 p-0 text-sm underline-offset-4"
           >
-            Return to latest
+            최신으로 돌아가기
           </Button>
         </div>
         {changeCounts && hasChanges && (
           <p className="text-muted-foreground text-xs">
-            {totalChanges} change{totalChanges !== 1 ? "s" : ""} since this
-            version,
+            이 버전 뒤로 {totalChanges}번 바뀜:
             {changeCounts.upserts > 0 &&
-              ` ${changeCounts.upserts} upsert${changeCounts.upserts !== 1 ? "s" : ""}`}
-            {changeCounts.deletes > 0 &&
-              ` ${changeCounts.deletes} delete${changeCounts.deletes !== 1 ? "s" : ""}`}
+              ` 추가 · 고침 ${changeCounts.upserts}개`}
+            {changeCounts.deletes > 0 && ` 지움 ${changeCounts.deletes}개`}
           </p>
         )}
       </div>

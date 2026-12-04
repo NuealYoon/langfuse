@@ -99,7 +99,7 @@ export function SetPromptVersionLabels({
   const handleSubmitLabels = async () => {
     try {
       if (!projectId) {
-        alert("Project ID is missing");
+        alert("프로젝트 ID가 없습니다");
         return;
       }
 
@@ -187,7 +187,7 @@ export function SetPromptVersionLabels({
             className="gap-1"
           >
             <Plus size="sm" color="default" aria-hidden />
-            Add label
+            이름표 추가
           </Button>
         </PopoverTrigger>
       </div>
@@ -201,16 +201,15 @@ export function SetPromptVersionLabels({
           onClick={(event) => event.stopPropagation()}
           className="flex flex-col"
         >
-          <h2 className="mb-3 font-bold">Prompt labels</h2>
+          <h2 className="mb-3 font-bold">Prompt 이름표</h2>
           <h2 className="mb-3 text-xs">
-            Use labels to fetch prompts via SDKs. The{" "}
-            <strong>production</strong> labeled prompt will be served by
-            default.
+            이름표로 SDK에서 Prompt를 가져옵니다. 이름표를 정하지 않으면{" "}
+            <strong>production</strong> 이름표가 붙은 Prompt를 씁니다.
           </h2>
           <InputCommand className="mx-0 my-3 px-0">
             <InputCommandList className="max-h-full overflow-hidden">
               <InputCommandSeparator />
-              <InputCommandGroup heading="Promote to production?">
+              <InputCommandGroup heading="production으로 올릴까요?">
                 <LabelCommandItem
                   {...{
                     selectedLabels,
@@ -220,11 +219,11 @@ export function SetPromptVersionLabels({
                 />
               </InputCommandGroup>
               <InputCommandSeparator />
-              <InputCommandGroup heading="Custom labels">
+              <InputCommandGroup heading="직접 만든 이름표">
                 {/* Search + create input */}
                 <div className="px-2 pt-1 pb-2">
                   <Input
-                    placeholder="Search or create label…"
+                    placeholder="이름표를 찾거나 만드세요…"
                     value={searchValue}
                     onChange={(e) => setSearchValue(e.target.value)}
                     onKeyDown={(e) => {
@@ -252,8 +251,8 @@ export function SetPromptVersionLabels({
                       }
                     >
                       {filteredUnselectedCount > 0
-                        ? `Select all ${filteredUnselectedCount}`
-                        : "Select all"}
+                        ? `${filteredUnselectedCount}개 모두 고르기`
+                        : "모두 고르기"}
                     </button>
                     <span className="text-muted-foreground text-xs">·</span>
                     <button
@@ -306,9 +305,9 @@ export function SetPromptVersionLabels({
                     >
                       <span
                         className="truncate"
-                        title={`Create a new label: ${trimmedSearch}`}
+                        title={`새 이름표 만들기: ${trimmedSearch}`}
                       >
-                        Create a new label:{" "}
+                        새 이름표 만들기:{" "}
                         <strong className="text-foreground">
                           {trimmedSearch}
                         </strong>
@@ -332,10 +331,10 @@ export function SetPromptVersionLabels({
             onClick={handleSubmitLabels}
           >
             {isPromotingToProduction
-              ? "Save and promote to production"
+              ? "저장하고 production으로 올리기"
               : isDemotingFromProduction
-                ? "Save and remove from production"
-                : "Save"}
+                ? "저장하고 production에서 빼기"
+                : "저장"}
           </Button>
         </div>
       </PopoverContent>

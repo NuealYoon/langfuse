@@ -147,7 +147,7 @@ export function SelectWidgetDialog({
   // never contradict each other.
   const hiddenWidgetsNote =
     hiddenWidgetCount > 0
-      ? `${hiddenWidgetCount} trace-based widget${hiddenWidgetCount === 1 ? "" : "s"} hidden — the Traces view is not available for new charts. Manage them under Widgets.`
+      ? `Trace를 쓰는 위젯 ${hiddenWidgetCount}개를 숨겼습니다 — 새 차트에는 Trace 보기를 쓸 수 없습니다. 「위젯」에서 관리하세요.`
       : null;
 
   const selectWidget = (widget: WidgetItem) => {
@@ -166,17 +166,17 @@ export function SelectWidgetDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[640px]">
         <DialogHeader>
-          <DialogTitle>Add widget</DialogTitle>
+          <DialogTitle>위젯 추가</DialogTitle>
         </DialogHeader>
 
         <DialogBody>
           {/* !isResolved: an unresolved session reads as v3, which would
               briefly offer the unfiltered list to a v4 user. */}
           {widgets.isPending || !isResolved ? (
-            <div className="py-8 text-center">Loading widgets...</div>
+            <div className="py-8 text-center">위젯을 불러오는 중...</div>
           ) : widgets.isError ? (
             <div className="text-destructive py-8 text-center">
-              Error: {widgets.error.message}
+              오류: {widgets.error.message}
             </div>
           ) : (
             <div className="flex flex-col gap-3 p-1">
@@ -202,9 +202,9 @@ export function SelectWidgetDialog({
               >
                 <RowIllustration type="CUSTOM" />
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold">Custom Chart</div>
+                  <div className="font-bold">직접 만드는 차트</div>
                   <div className="text-muted-foreground text-xs">
-                    Pick a data view, metrics, and chart type from scratch
+                    자료, 지표, 그래프 종류를 처음부터 고릅니다
                   </div>
                 </div>
               </button>
@@ -224,12 +224,12 @@ export function SelectWidgetDialog({
                 <Tabs.List variant="inset" size="md">
                   <Tabs.Trigger
                     value="project"
-                    label={`Your widgets (${projectWidgets.length})`}
+                    label={`내 위젯 (${projectWidgets.length})`}
                   />
                   {onSelectPreset && (
                     <Tabs.Trigger
                       value="home-cards"
-                      label={`Home cards (${HOME_DASHBOARD_PRESET_IDS.length})`}
+                      label={`홈 카드 (${HOME_DASHBOARD_PRESET_IDS.length})`}
                     />
                   )}
                 </Tabs.List>
@@ -246,7 +246,7 @@ export function SelectWidgetDialog({
                       {projectWidgets.length === 0 ? (
                         <div className="text-muted-foreground py-8 text-center text-sm">
                           {hiddenWidgetsNote ??
-                            "No saved widgets in this project yet — build one with Custom Chart."}
+                            "이 프로젝트에 저장한 위젯이 없습니다 — 「직접 만드는 차트」로 만드세요."}
                         </div>
                       ) : hiddenWidgetsNote ? (
                         <div className="text-muted-foreground px-1 py-2 text-xs">
@@ -295,7 +295,7 @@ export function SelectWidgetDialog({
                                   {meta.description}
                                 </div>
                                 <div className="text-muted-foreground/80 mt-0.5 text-xs">
-                                  Home card · fixed configuration
+                                  홈 카드 · 설정을 바꿀 수 없음
                                 </div>
                               </div>
                             </button>
@@ -312,7 +312,7 @@ export function SelectWidgetDialog({
 
         <DialogFooter className="mt-4">
           <Button onClick={() => onOpenChange(false)} variant="outline">
-            Cancel
+            취소
           </Button>
         </DialogFooter>
       </DialogContent>

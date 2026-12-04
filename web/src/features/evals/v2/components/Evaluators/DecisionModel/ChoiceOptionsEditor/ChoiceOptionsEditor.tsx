@@ -38,32 +38,32 @@ export function ChoiceOptionsEditor({
   return (
     <div className="flex flex-col gap-2">
       <Label className="flex items-baseline gap-1.5">
-        Options
+        선택지
         <span className="inline-flex self-center">
-          <InfoTooltip label="About options">
-            One label per option. A short description sharpens the boundary
-            between options; add an “other” option when the list may not cover
-            every input.
+          <InfoTooltip label="선택지 설명">
+            선택지마다 이름표를 하나씩 적습니다. 짧은 설명을 붙이면 선택지끼리
+            더 잘 구분됩니다. 목록에 없는 입력이 있을 수 있으면 「기타」
+            선택지를 추가하세요.
           </InfoTooltip>
         </span>
         {options.length >= 240 ? (
           <span className="text-muted-foreground text-xs leading-none font-normal">
-            {options.length} of {DECISION_MODEL_LIMITS.maxChoiceOptions}
+            {options.length} / {DECISION_MODEL_LIMITS.maxChoiceOptions}
           </span>
         ) : null}
       </Label>
       <SortableList
         items={options}
         getId={(_option, index) => `option-${index}`}
-        getLabel={(option, index) => option.value || `option ${index + 1}`}
+        getLabel={(option, index) => option.value || `선택지 ${index + 1}`}
         onReorder={(from, to) => onChange(moveItem(options, from, to))}
         renderItem={(option, index) => (
           <div className="grid grid-cols-[minmax(8rem,1fr)_2fr_auto] items-center gap-2">
             <Input
               value={option.value}
               onChange={(event) => update(index, { value: event.target.value })}
-              placeholder="label"
-              aria-label={`Option ${index + 1} label`}
+              placeholder="이름표"
+              aria-label={`선택지 ${index + 1} 이름표`}
               className="font-mono"
             />
             <Input
@@ -71,8 +71,8 @@ export function ChoiceOptionsEditor({
               onChange={(event) =>
                 update(index, { description: event.target.value })
               }
-              placeholder="What this option covers (optional)"
-              aria-label={`Option ${index + 1} description`}
+              placeholder="이 선택지에 들어가는 것 (선택)"
+              aria-label={`선택지 ${index + 1} 설명`}
             />
             <Button
               type="button"
@@ -83,8 +83,8 @@ export function ChoiceOptionsEditor({
               onClick={() => remove(index)}
               title={
                 canRemove
-                  ? "Remove option"
-                  : `Keep at least ${DECISION_MODEL_LIMITS.minChoiceOptions} options`
+                  ? "선택지 빼기"
+                  : `선택지는 ${DECISION_MODEL_LIMITS.minChoiceOptions}개 이상이어야 합니다`
               }
             >
               <Trash2 size="sm" color="default" />
@@ -93,7 +93,7 @@ export function ChoiceOptionsEditor({
         )}
       />
       <TextActionButton
-        text="Add option"
+        text="선택지 추가"
         disabled={options.length >= DECISION_MODEL_LIMITS.maxChoiceOptions}
         onClick={() => onChange([...options, { value: "", description: "" }])}
       />

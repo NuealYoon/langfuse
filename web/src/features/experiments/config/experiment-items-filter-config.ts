@@ -134,12 +134,24 @@ export const experimentItemsTableCols: ColumnDefinition[] = [
 /**
  * Helper function to get column name from experimentItemsTableCols by ID
  */
+const EXPERIMENT_ITEMS_COLUMN_LABELS: Record<string, string> = {
+  startTime: "시작 시간",
+  level: "상태",
+  totalCost: "비용 ($)",
+  latencyMs: "걸린 시간 (ms)",
+  scores_avg: "숫자 점수",
+  score_categories: "분류 점수",
+  score_booleans: "참 · 거짓 점수",
+  itemMetadata: "항목의 덧붙인 정보",
+  eventMetadata: "덧붙인 정보",
+};
+
 export const getExperimentItemsColumnName = (id: string): string => {
   const column = experimentItemsTableCols.find((col) => col.id === id);
   if (!column) {
     throw new Error(`Column ${id} not found in experimentItemsTableCols`);
   }
-  return column.name;
+  return EXPERIMENT_ITEMS_COLUMN_LABELS[id] ?? column.name;
 };
 
 /**

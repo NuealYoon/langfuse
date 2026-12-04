@@ -263,8 +263,8 @@ export const MultiStepExperimentForm = ({
     onSuccess: handleExperimentSuccess ?? (() => {}),
     onError: (error) => {
       showErrorToast(
-        error.message || "Failed to trigger dataset run",
-        "Please try again.",
+        error.message || "평가 실행을 시작하지 못했습니다",
+        "다시 시도하세요.",
         classifyTrpcToastError(error, "experiment.create"),
       );
     },
@@ -323,7 +323,7 @@ export const MultiStepExperimentForm = ({
     ) {
       showErrorToast(
         PROMPT_TOOL_STRUCTURED_OUTPUT_CONFLICT_MESSAGE,
-        "Disable structured output or choose a prompt without tools.",
+        "정해진 형식으로 답하기를 끄거나 도구가 없는 Prompt를 고르세요.",
         {
           operation: "experiment.create",
           errorOrigin: "frontend",
@@ -474,7 +474,7 @@ export const MultiStepExperimentForm = ({
     ) {
       return (
         <CircleX
-          aria-label={`${stepLabel} has errors`}
+          aria-label={`${stepLabel}에 오류가 있습니다`}
           size="base"
           __rawClassName="mr-1.5 text-red-500"
         />
@@ -743,7 +743,9 @@ export const MultiStepExperimentForm = ({
                     type="submit"
                     disabled={!isStepValid("review")}
                     loading={form.formState.isSubmitting}
-                  >평가 한 번 돌리기</Button>
+                  >
+                    평가 한 번 돌리기
+                  </Button>
                 )}
               </div>
             </div>

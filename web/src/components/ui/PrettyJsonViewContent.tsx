@@ -56,13 +56,13 @@ const PREVIEW_TEXT_CLASSES = "text-gray-500 dark:text-gray-400";
 function getEmptyValueDisplay(value: unknown): string | null {
   if (value === null) return "null";
   if (value === undefined) return "undefined";
-  if (value === "") return "empty string";
+  if (value === "") return "빈 글";
   if (
     typeof value === "object" &&
     !Array.isArray(value) &&
     Object.keys(value).length === 0
   )
-    return "empty object";
+    return "빈 객체";
   return null;
 }
 
@@ -290,7 +290,7 @@ function JsonPrettyTable({
             <Button
               variant="ghost"
               size="sm"
-              aria-label={`${row.getIsExpanded() ? "Collapse" : "Expand"} ${row.original.key}`}
+              aria-label={`${row.original.key} ${row.getIsExpanded() ? "접기" : "펼치기"}`}
               aria-expanded={row.getIsExpanded()}
               onClick={(e) => {
                 e.stopPropagation();
@@ -335,7 +335,7 @@ function JsonPrettyTable({
 
   const keyColumn: LangfuseColumnDef<JsonTableRow, unknown> = {
     accessorKey: "key",
-    header: "Path",
+    header: "경로",
     size: 1,
     cell: ({ row }) => {
       const content = renderKey(row);
@@ -363,7 +363,7 @@ function JsonPrettyTable({
 
   const valueColumn: LangfuseColumnDef<JsonTableRow, unknown> = {
     accessorKey: "value",
-    header: "Value",
+    header: "값",
     size: 99,
     cell: ({ row }) => renderValue(row),
   };
@@ -489,8 +489,8 @@ function JsonPrettyTable({
       <table className="w-full table-auto caption-bottom border-separate border-spacing-0 space-y-4 overflow-auto text-sm">
         <thead className="sr-only">
           <tr>
-            <th scope="col">Path</th>
-            <th scope="col">Value</th>
+            <th scope="col">경로</th>
+            <th scope="col">값</th>
           </tr>
         </thead>
         <tbody className="text-xs [&_tr:last-child]:border-0">
@@ -581,7 +581,7 @@ export function PrettyJsonViewContent(props: {
               <Skeleton className="h-3 w-2/3" />
               {isParsing && (
                 <div className="text-muted-foreground mt-2 text-xs">
-                  Parsing in background...
+                  뒤에서 읽는 중…
                 </div>
               )}
             </div>
@@ -692,7 +692,7 @@ export function PrettyJsonViewContent(props: {
       {shouldRenderStandaloneMedia && remainingMarkdownMedia.length > 0 && (
         <>
           <div className="text-muted-foreground my-1 px-2 py-1 text-xs">
-            Media
+            미디어
           </div>
           <div className="ph-no-capture flex flex-wrap gap-2 px-2 pt-1 pb-4">
             {remainingMarkdownMedia.map((m) => (
@@ -708,7 +708,7 @@ export function PrettyJsonViewContent(props: {
       {media && media.length > 0 && isPrettyView && !isMarkdownMode && (
         <>
           <div className="text-muted-foreground my-1 px-2 py-1 text-xs">
-            Media
+            미디어
           </div>
           <div className="ph-no-capture flex flex-wrap gap-2 px-2 pt-1 pb-4">
             {media.map((m) => (

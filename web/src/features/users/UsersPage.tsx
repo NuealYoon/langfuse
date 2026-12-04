@@ -49,8 +49,8 @@ export default function UsersPage() {
         help: {
           description: (
             <>
-              Attribute data in Langfuse to a user by adding a userId to your
-              traces. See{" "}
+              Trace에 userId를 넣으면 Langfuse의 자료를 사용자와 이을 수
+              있습니다. 자세한 것은{" "}
               <a
                 href="https://langfuse.com/docs/observability/features/users"
                 target="_blank"
@@ -58,9 +58,9 @@ export default function UsersPage() {
                 className="decoration-primary/30 hover:decoration-primary underline"
                 onClick={(e) => e.stopPropagation()}
               >
-                docs
-              </a>{" "}
-              to learn more.
+                문서
+              </a>
+              를 보세요.
             </>
           ),
           href: "https://langfuse.com/docs/observability/features/users",

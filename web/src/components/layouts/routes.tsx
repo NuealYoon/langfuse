@@ -7,6 +7,7 @@ import {
   type IconComponent,
   Settings,
   UsersIcon,
+  TerminalIcon,
   Lightbulb,
   Grid2X2,
   Sparkle,
@@ -167,6 +168,14 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
+    title: "시험해 보기",
+    href: "/project/[projectId]/playground",
+    icon: TerminalIcon,
+    productModule: "playground",
+    group: RouteGroup.ContextManagement,
+    section: RouteSection.Main,
+  },
+  {
     title: "점수",
     href: `/project/[projectId]/scores`,
     group: RouteGroup.Evaluation,
@@ -211,7 +220,7 @@ export const ROUTES: Route[] = [
   {
     // Keep Action required first in the secondary nav so it is not sandwiched
     // between regular items like Upgrade plan and Settings.
-    title: "Update",
+    title: "업데이트",
     id: "v4-migration",
     href: "",
     section: RouteSection.Secondary,
@@ -219,7 +228,7 @@ export const ROUTES: Route[] = [
       v4UpgradeUiAvailable && projectId !== undefined,
   },
   {
-    title: "Cloud status",
+    title: "클라우드 상태",
     section: RouteSection.Secondary,
     href: "",
     show: ({ isLangfuseCloud, hasActiveCloudIncident }) =>
@@ -243,7 +252,7 @@ export const ROUTES: Route[] = [
     menuNode: <V4SidebarToggle />,
   },
   {
-    title: "Upgrade plan",
+    title: "요금제 올리기",
     icon: Sparkle,
     href: "/project/[projectId]/settings/billing",
     section: RouteSection.Secondary,
@@ -252,7 +261,7 @@ export const ROUTES: Route[] = [
     show: ({ organization }) => organization?.plan === "cloud:hobby",
   },
   {
-    title: "Upgrade plan",
+    title: "요금제 올리기",
     icon: Sparkle,
     href: "/organization/[organizationId]/settings/billing",
     section: RouteSection.Secondary,

@@ -58,7 +58,7 @@ export function MarkdownJsonViewHeader({
         {controlButtons}
         {!hideCopyButton && (
           <Button
-            title="Copy to clipboard"
+            title="복사"
             variant="ghost"
             size="icon-xs"
             type="button"

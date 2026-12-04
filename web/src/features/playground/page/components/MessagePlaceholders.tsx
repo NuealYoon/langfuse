@@ -9,10 +9,9 @@ export const MessagePlaceholders = () => {
     <div className="flex h-full flex-col">
       {messagePlaceholders.length === 0 ? (
         <div className="text-xs">
-          <p className="mb-2">No message placeholders defined.</p>
+          <p className="mb-2">정한 메시지 자리 표시가 없습니다.</p>
           <p>
-            Placeholders can be used to e.g. inject message histories into
-            prompts.
+            자리 표시로 앞선 메시지 같은 것을 Prompt에 끼워 넣을 수 있습니다.
           </p>
         </div>
       ) : (

@@ -155,7 +155,7 @@ export function LazyJsonViewer({
         </div>
       ) : status === "error" ? (
         <div className="text-destructive flex h-full items-center justify-center p-4 text-sm">
-          Failed to read JSON: {error}
+          JSON을 읽지 못했습니다: {error}
         </div>
       ) : (
         <LazyJsonList store={store} />

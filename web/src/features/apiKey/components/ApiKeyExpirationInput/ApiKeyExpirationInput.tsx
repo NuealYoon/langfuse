@@ -30,19 +30,19 @@ export function ApiKeyExpirationInput({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>Expiration</Label>
+      <Label htmlFor={id}>만료</Label>
       <div className="flex gap-2">
         <SelectInput
           id={id}
           value={expiryPreset}
           options={apiKeyExpirationOptions}
-          placeholder="Select expiration"
+          placeholder="만료 고르기"
           onValueChange={onExpiryPresetChange}
         />
         {expiryPreset === "custom" ? (
           <Input
             type="date"
-            aria-label="Custom expiration date"
+            aria-label="직접 정한 만료 날짜"
             min={localDateInputValue(new Date())}
             value={customExpiry}
             onChange={handleCustomExpiryChange}

@@ -47,17 +47,17 @@ export default function QueueItems({
         itemType: "ANNOTATION_QUEUE",
         breadcrumb: [
           {
-            name: "Annotation Queues",
+            name: "사람 평가 목록",
             href: `/project/${projectId}/annotation-queues`,
           },
         ],
         actionButtonsRight: !hasWriteAccess ? (
-          <Button disabled icon={Lock} text="Process queue" />
+          <Button disabled icon={Lock} text="목록 처리하기" />
         ) : (
           <Button
             href={`/project/${projectId}/annotation-queues/${queueId}/items`}
             icon={ClipboardPen}
-            text="Process queue"
+            text="목록 처리하기"
           />
         ),
       }}
@@ -72,7 +72,7 @@ export default function QueueItems({
           queueId={queueId}
           renderLayout={(content) => (
             <SidePanel
-              mobileTitle="Queue setup"
+              mobileTitle="목록 설정"
               id="queue-details"
               scrollable={false}
               variant="sidebar"
@@ -82,7 +82,7 @@ export default function QueueItems({
               }}
             >
               <SidePanelHeader>
-                <span className="text-sm font-bold">Queue setup</span>
+                <span className="text-sm font-bold">목록 설정</span>
               </SidePanelHeader>
               <SidePanelContent className="isolate min-h-0 flex-1 gap-0">
                 {content}

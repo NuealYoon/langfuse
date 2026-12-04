@@ -519,7 +519,7 @@ describe("getExportSourceFieldState", () => {
 describe("getExportSourceUnavailableMessage", () => {
   it("names the write mode for enriched-unavailable (self-hosted operator-facing)", () => {
     const message = getExportSourceUnavailableMessage("enriched-unavailable");
-    expect(message).toContain("enriched observations");
+    expect(message).toContain("보강된 Observation");
     expect(message).toContain("LANGFUSE_MIGRATION_V4_WRITE_MODE=legacy");
     // The preview opt-in no longer affects enriched availability, so pointing
     // an operator at it during a blocked save sends them to a dead end.
@@ -528,14 +528,14 @@ describe("getExportSourceUnavailableMessage", () => {
 
   it("describes the Cloud cutoff for cloud-cutoff", () => {
     expect(getExportSourceUnavailableMessage("cloud-cutoff")).toContain(
-      "no longer available for this project",
+      "이 프로젝트에서는 더는 쓸 수 없습니다",
     );
   });
 
   it("names the env var for legacy-writes-disabled (self-hosted operator-facing)", () => {
     const message = getExportSourceUnavailableMessage("legacy-writes-disabled");
     expect(message).toContain("LANGFUSE_MIGRATION_V4_WRITE_MODE=events_only");
-    expect(message).not.toContain("no longer available for this project");
+    expect(message).not.toContain("이 프로젝트에서는 더는 쓸 수 없습니다");
   });
 });
 

@@ -731,8 +731,8 @@ describe("saved-view demotion on user filter edits", () => {
     expect(screen.queryByDisplayValue("draft-region")).not.toBeInTheDocument();
     expect(screen.getByDisplayValue("eu")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("Add condition"));
-    fireEvent.change(screen.getAllByPlaceholderText("Key")[1], {
+    fireEvent.click(screen.getByText("조건 추가"));
+    fireEvent.change(screen.getAllByPlaceholderText("키")[1], {
       target: { value: "pending-key" },
     });
     expect(screen.getByTestId("selected-view-id").textContent).toBe(
