@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary, react/no-unstable-nested-components */
+import { translateServerError } from "@/src/utils/translateServerError";
 import { createStatusTableColumn } from "@/src/components/design-system/table/columns/createStatusTableColumn";
 import { DataTable } from "@/src/components/table/data-table";
 import {
@@ -262,7 +263,9 @@ export default function EvalLogTable({
       executionTraceId: jobConfig.executionTraceId ?? undefined,
       templateId: jobConfig.jobTemplateId ?? "",
       evaluatorId: jobConfig.jobConfigurationId,
-      error: jobConfig.error ?? undefined,
+      error: jobConfig.error
+        ? translateServerError(jobConfig.error)
+        : undefined,
     };
   };
 

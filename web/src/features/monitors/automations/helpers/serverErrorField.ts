@@ -15,19 +15,20 @@ function actionFieldFor(
 ): ServerErrorField | undefined {
   switch (actionType) {
     case "SLACK":
-      if (/channel/i.test(message)) return "slack.channelId";
+      if (/channel|채널/i.test(message)) return "slack.channelId";
       return undefined;
     case "WEBHOOK":
-      if (/header/i.test(message)) return undefined;
-      if (/url|host|dns/i.test(message)) return "webhook.url";
+      if (/header|헤더/i.test(message)) return undefined;
+      if (/url|host|dns|주소/i.test(message)) return "webhook.url";
       return undefined;
     case "GITHUB_DISPATCH":
-      if (/token/i.test(message)) return "githubDispatch.githubToken";
-      if (/event type/i.test(message)) return "githubDispatch.eventType";
-      if (/url|host|dns/i.test(message)) return "githubDispatch.url";
+      if (/token|토큰/i.test(message)) return "githubDispatch.githubToken";
+      if (/event type|이벤트 종류/i.test(message))
+        return "githubDispatch.eventType";
+      if (/url|host|dns|주소/i.test(message)) return "githubDispatch.url";
       return undefined;
     case "PAGERDUTY":
-      if (/routing key|integration key/i.test(message)) {
+      if (/routing key|integration key|연동 키/i.test(message)) {
         return "pagerDuty.routingKey";
       }
       return undefined;

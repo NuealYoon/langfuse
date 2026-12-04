@@ -32,6 +32,7 @@ import { reportError } from "@/src/utils/reportError";
 import { setUpSuperjson } from "@/src/utils/superjson";
 import { EXPECTED_TRPC_BAD_REQUEST_PATHS } from "@/src/utils/trpcErrorClassification";
 import { trpcErrorToast } from "@/src/utils/trpcErrorToast";
+import { translateServerError } from "@/src/utils/translateServerError";
 import {
   createToastOperationMutationCache,
   rememberTrpcToastOperation,
@@ -633,6 +634,7 @@ const requestTooLargeDiagnosticsLink = (): TRPCLink<AppRouter> => () => {
               // diagnostics only — never throw from the logging path
             }
           }
+          err.message = translateServerError(err.message);
           observer.error(err);
         },
         complete() {
