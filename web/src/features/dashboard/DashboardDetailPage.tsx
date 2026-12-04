@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
 import {
@@ -1284,7 +1285,8 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                   scrollable
                   headerProps={{
                     title:
-                      (dashboard.data?.name || "대시보드") +
+                      (displayBuiltInDashboardText(dashboard.data?.name) ||
+                        "대시보드") +
                       (dashboard.data?.owner === "LANGFUSE"
                         ? " (Langfuse가 관리)"
                         : ""),
@@ -1296,7 +1298,9 @@ function DashboardDetailView({ readPath }: { readPath: ResolvedReadPath }) {
                     ],
                     help: {
                       description:
-                        dashboard.data?.description || "설명이 없습니다",
+                        displayBuiltInDashboardText(
+                          dashboard.data?.description,
+                        ) || "설명이 없습니다",
                     },
                     actionButtonsLeft: (
                       <>

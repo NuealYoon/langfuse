@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import React, { useState } from "react";
 import { api, type RouterOutputs } from "@/src/utils/api";
 import {
@@ -21,12 +22,13 @@ const columns: LangfuseColumnDef<Dashboard>[] = [
   createTextTableColumn<Dashboard>({
     accessorKey: "name",
     header: "이름",
+    mapValue: (name) => displayBuiltInDashboardText(name) ?? undefined,
   }),
   {
     accessorKey: "description",
     header: "설명",
     cell: ({ getValue }) => {
-      const description = getValue<string>();
+      const description = displayBuiltInDashboardText(getValue<string>());
       return (
         <span className="block truncate" title={description}>
           {description}
@@ -119,7 +121,9 @@ export function SelectDashboardDialog({
                 noResultsMessage={null}
                 selectedRowId={selectedDashboardId}
                 onRowClick={(dashboard) => setSelectedDashboardId(dashboard.id)}
-                getRowLabel={(dashboard) => `${dashboard.name} 대시보드 고르기`}
+                getRowLabel={(dashboard) =>
+                  `${displayBuiltInDashboardText(dashboard.name)} 대시보드 고르기`
+                }
               />
             )}
           </div>

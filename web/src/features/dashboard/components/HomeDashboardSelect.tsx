@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import { LayoutDashboard } from "@langfuse/icons";
 import { api } from "@/src/utils/api";
 import { Combobox } from "@/src/components/ui/Combobox";
@@ -46,7 +47,7 @@ export function HomeDashboardSelect({
     const items = dashboards.data?.dashboards ?? [];
     const toOption = (d: { id: string; name: string; owner: string }) => ({
       value: d.id,
-      label: d.name,
+      label: displayBuiltInDashboardText(d.name),
       ...(d.owner === "LANGFUSE" ? { icon: <LangfuseIcon size={14} /> } : {}),
       ...(d.id === defaultDashboardId ? { badge: "기본" } : {}),
     });

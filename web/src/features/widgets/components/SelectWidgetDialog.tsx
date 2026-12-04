@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary, @typescript-eslint/no-deprecated -- Legacy UI usage retained during migration to design-system components. */
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
@@ -65,15 +66,18 @@ function WidgetRow({
     <button type="button" onClick={onClick} className={rowClassName}>
       <RowIllustration type={widget.chartType} />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-bold" title={widget.name}>
-          {widget.name}
+        <div
+          className="truncate font-bold"
+          title={displayBuiltInDashboardText(widget.name)}
+        >
+          {displayBuiltInDashboardText(widget.name)}
         </div>
         {widget.description ? (
           <div
             className="text-muted-foreground truncate text-xs"
-            title={widget.description}
+            title={displayBuiltInDashboardText(widget.description)}
           >
-            {widget.description}
+            {displayBuiltInDashboardText(widget.description)}
           </div>
         ) : null}
         <div className="text-muted-foreground/80 mt-0.5 text-xs">

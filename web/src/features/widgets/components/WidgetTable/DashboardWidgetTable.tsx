@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from "react";
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import { Copy, CopyPlus, FileJson, Trash } from "@langfuse/icons";
 import startCase from "lodash/startCase";
 import { type DashboardWidgetChartType } from "@langfuse/shared/src/db";
@@ -109,7 +110,7 @@ export function DashboardWidgetTable({
                 type: "link",
                 props: {
                   path: `/project/${projectId}/widgets/${encodeURIComponent(row.original.id)}`,
-                  value: name,
+                  value: displayBuiltInDashboardText(name),
                 },
               }
             : undefined,
@@ -118,6 +119,8 @@ export function DashboardWidgetTable({
         accessorKey: "description",
         header: "설명",
         size: 300,
+        mapValue: (description) =>
+          displayBuiltInDashboardText(description) ?? undefined,
       }),
       createBadgeTableColumn<WidgetTableRow>({
         range: "decorative",

@@ -1,4 +1,5 @@
 import { showErrorToast } from "@/src/features/notifications/showErrorToast";
+import { displayBuiltInDashboardText } from "@/src/features/dashboard/lib/builtInDashboardLabels";
 import { showSuccessToast } from "@/src/features/notifications/showSuccessToast";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/src/utils/api";
@@ -589,8 +590,8 @@ export function DashboardWidget({
       )}
       <WidgetChartCard
         chartType={widget.data.chartType}
-        title={widget.data.name}
-        description={widget.data.description}
+        title={displayBuiltInDashboardText(widget.data.name)}
+        description={displayBuiltInDashboardText(widget.data.description)}
         badge={
           dashboardOwner === "PROJECT" && widget.data.owner === "LANGFUSE"
             ? {
